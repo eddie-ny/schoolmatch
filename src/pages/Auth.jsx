@@ -55,7 +55,8 @@ export function Login() {
       <form onSubmit={submit} className="card space-y-4">
         <Field label="Email"><input className="input" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
         <Field label="Password"><PasswordInput required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
-        {error && <p className="text-red-700 text-sm">{error}</p>}
+        {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
+        {/closed or disabled/i.test(error) && <BlockedHelp email={email} />}
         <button className="btn btn-orange w-full" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</button>
         <p className="text-xs text-neutral-600 bg-neutral-100 rounded-xl p-3">On a phone or computer that other people use, do not let the browser save your password. Sign out when you finish.</p>
         <p className="text-sm"><Link to="/forgot-password" className="underline inline-block py-3">Forgot your password?</Link></p>
@@ -104,6 +105,20 @@ function CodeBoxes({ value, onChange }) {
           onChange={(e) => onInput(i, e.target.value)} onKeyDown={(e) => onKey(i, e)} onFocus={(e) => e.target.select()}
         />
       ))}
+    </div>
+  )
+}
+
+// Shown when sign-in fails because the account is disabled or closed, so the person can reach Jamba.
+// Same contacts as the Contact page.
+function BlockedHelp({ email }) {
+  const text = `Hello Jamba, I cannot sign in. My account says it is closed or disabled. My email is ${email.trim()}.`
+  return (
+    <div className="rounded-xl bg-brand-orange/20 p-4 space-y-2 text-sm">
+      <p className="font-semibold">Contact Jamba support</p>
+      <a className="btn btn-outline w-full" href={`https://wa.me/233205658716?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">WhatsApp +233 20 565 8716</a>
+      <a className="btn btn-outline w-full" href={`mailto:info@inbox.jambaconsult.com?subject=${encodeURIComponent('Cannot sign in')}&body=${encodeURIComponent(text)}`}>Email info@inbox.jambaconsult.com</a>
+      <p>Or call +233 20 565 8716, or see <Link to="/contact" className="underline">all contact options</Link>.</p>
     </div>
   )
 }

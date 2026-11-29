@@ -59,7 +59,7 @@ Answers from the app code. The app has no ads, no analytics, no crash reporting 
 
 - **Shared with third parties:** No. Supabase (database, sign-in, file storage) and Resend (account emails) process data for Jamba as service providers, which Google does not count as sharing.
 - **Encrypted in transit:** Yes (HTTPS only).
-- **Can users ask for their data to be deleted?** OWNER TO CONFIRM. The app's "Close account" disables the account. Google asks for (a) a way to start deletion in the app and (b) a web page where people can ask for deletion without the app. The Privacy page says people can ask by email; a database job `purge-trash` runs every hour, but I have not checked what it erases. Confirm the process, then answer.
+- **Can users ask for their data to be deleted?** NOT YET, see section 6. Checked 29 Nov: the app's "Close account" (`close_my_account`) only disables and bans the account; nothing is ever erased. Only staff Delete puts an account in the 7-day Trash, after which the hourly `purge-trash` job erases it (a private copy is kept in the Archive and payment records are kept).
 
 ## 3. Apple: App Privacy ("nutrition label")
 
@@ -78,3 +78,10 @@ Answers from the app code. The app has no ads, no analytics, no crash reporting 
 - Google Play Console developer account (one-time fee; I last knew it as USD 25 but cannot confirm today's fee: check Google's sign-up page).
 - Apple Developer Program (yearly fee; I last knew it as USD 99 but cannot confirm today's fee: check Apple's page). Only if an iPhone version is wanted.
 - Both in the client's (Jamba's) name, not a developer's.
+
+## 6. Account deletion: what exists and what the stores need (checked 29 Nov 2026)
+
+- **Student taps Close account (app or website):** `close_my_account` sets `disabled_at` and bans sign-in. The account stays forever. Not erased.
+- **Staff Delete (website staff area, step223, applied by the owner 28 Nov):** moves the account to the Trash (signed out, blocked, hidden). A super admin can restore it within 7 days. After 7 days the hourly cron job `purge-trash` (edge function `purge-trash`) calls `purge_trashed_account`: erases the account, keeps a private copy in the Archive, keeps payment records, removes uploaded files.
+- **Stores:** Apple 5.1.1(v) wants account deletion started inside the app; Google wants an in-app way plus a web page to ask for deletion. A disabled-only account does not meet that.
+- **Simplest fix (needs owner approval, function change):** make `close_my_account` also set `trashed_at = now()`, so a student's own Close account goes through the same 7-day Trash and is then erased by the existing job. Change the Close account wording in the app and website to say the account and files are erased after 7 days and can be restored by contacting Jamba before then. The Privacy page then needs to say what the Archive copy and payment records keep, and for how long (lawyer item).

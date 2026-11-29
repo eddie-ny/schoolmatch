@@ -203,7 +203,7 @@ export async function getCurrentUser() {
     isMinor: p.is_minor,
     disabled: !!p.disabled_at,
     role: adm.data ? (adm.data.role === 'support' ? 'support' : 'admin') : 'student',
-    staffRole: adm.data ? adm.data.role : null, // 'owner' (super admin), 'admin' or 'support'
+    staffRole: adm.data ? adm.data.role : null, // 'owner', 'super_admin', 'admin' or 'support'
     createdAt: p.created_at,
     trialEndsAt: p.trial_ends_at,
     profile: {

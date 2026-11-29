@@ -128,7 +128,7 @@ Deno.serve(async (req) => {
       if (!user) return json({ error: 'Please sign in.' }, 401)
       // Staff only, and only after the authenticator step.
       const { data: staff } = await admin.from('admin_users').select('role').eq('user_id', user.id).maybeSingle()
-      if (!staff || !['owner', 'admin', 'support'].includes(staff.role)) return json({ error: 'Not allowed.' }, 403)
+      if (!staff || !['owner', 'super_admin', 'admin', 'support'].includes(staff.role)) return json({ error: 'Not allowed.' }, 403)
       if (jwtClaims(bearer).aal !== 'aal2') return json({ error: 'Finish two-step verification first.' }, 403)
 
       let origin = ''
@@ -169,7 +169,7 @@ Deno.serve(async (req) => {
       const user = auth?.user
       if (!user) return json({ error: 'Please sign in.' }, 401)
       const { data: staff } = await admin.from('admin_users').select('role').eq('user_id', user.id).maybeSingle()
-      if (!staff || !['owner', 'admin', 'support'].includes(staff.role)) return json({ error: 'Not allowed.' }, 403)
+      if (!staff || !['owner', 'super_admin', 'admin', 'support'].includes(staff.role)) return json({ error: 'Not allowed.' }, 403)
       if (jwtClaims(bearer).aal !== 'aal2') return json({ error: 'Finish two-step verification first.' }, 403)
       const studentId = String(body.studentId ?? '')
       const r = await sendParentEmail(studentId, user.id, 'staff', `parent-staff-${studentId}-${crypto.randomUUID()}`)

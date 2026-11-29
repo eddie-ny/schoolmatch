@@ -6,7 +6,9 @@ import { acceptParent, rejectParent, createParentLink, emailParentLink, cancelIn
 import { Badge, ConfirmDialog, Field, Spinner } from './ui'
 import { checkPhone } from '../lib/phone'
 
-export const ROLE_LABEL = { owner: 'Super admin', admin: 'Admin', support: 'Support' }
+export const ROLE_LABEL = { owner: 'Owner', super_admin: 'Super admin', admin: 'Admin', support: 'Support' }
+// owner and super_admin have the same powers (rank 3).
+export const ROLE_RANK = { owner: 3, super_admin: 3, admin: 2, support: 1 }
 
 export function accessLabel(u) {
   const now = Date.now()
@@ -272,7 +274,7 @@ function RatePanel() {
   if (!rate) return err ? <p className="text-red-700 text-sm" role="alert">{err}</p> : null
   return (
     <section className="card space-y-3" aria-label="Exchange rate">
-      <p className="font-semibold">Exchange rate (owner only)</p>
+      <p className="font-semibold">Exchange rate (admin and above)</p>
       <p className="text-sm text-neutral-600">Prices are in US dollars. Paystack charges cedis at this rate. Set {rate.perUsd.toFixed(2)} on {new Date(rate.updatedAt).toLocaleDateString()}{rate.source ? ` (${rate.source})` : ''}. Check today's rate, for example on tradingeconomics.com/ghana/currency, before saving.</p>
       <div className="flex flex-wrap items-end gap-3">
         <label className="block"><span className="block text-sm font-semibold mb-1">GHS for USD 1</span>
@@ -799,7 +801,7 @@ export function ArchivePage() {
   return (
     <section className="space-y-3">
       <h2 className="text-xl font-bold">Archive ({found.length})</h2>
-      <p className="text-sm text-neutral-600">Private copies of accounts that were deleted. These people are gone from the site; this is only a record. Only super admins can see it.</p>
+      <p className="text-sm text-neutral-600">Private copies of accounts that were deleted. These people are gone from the site; this is only a record. Only admins and above can see it.</p>
       {err && <p className="text-red-700 text-sm" role="alert">{err}</p>}
       <input className="input max-w-xl" type="search" placeholder="Search by name or email" aria-label="Search the archive" value={q} onChange={(e) => setQ(e.target.value)} />
       <ul className="space-y-2">
@@ -847,7 +849,7 @@ export function TrashPage({ reload }) {
   return (
     <section className="space-y-3">
       <h2 className="text-xl font-bold">Trash ({rows.length})</h2>
-      <p className="text-sm text-neutral-600">Accounts deleted in the last 7 days. They are signed out, blocked and hidden from People. Restore brings everything back. After 7 days they are erased for good and a private copy goes to the Archive. Only super admins can see this.</p>
+      <p className="text-sm text-neutral-600">Accounts deleted in the last 7 days. They are signed out, blocked and hidden from People. Restore brings everything back. After 7 days they are erased for good and a private copy goes to the Archive. Only admins and above can see this.</p>
       {msg.err && <p className="text-red-700 text-sm" role="alert">{msg.err}</p>}
       {msg.ok && <p className="text-sm font-semibold text-green-800" role="status">{msg.ok}</p>}
       <ConfirmDialog
@@ -880,9 +882,13 @@ export function TrashPage({ reload }) {
   )
 }
 
-// ---------- Team (super admin only) ----------
+// ---------- Team (admin and above) ----------
+// Admins can add, change or remove admin and support only. Owner and super admin can also give super admin.
+// Owners and super admins cannot be removed or deleted here. Nobody changes their own role.
 
-export function TeamSection() {
+export function TeamSection({ myRole, myId }) {
+  const myRank = ROLE_RANK[myRole] || 0
+  const canManage = (role) => (ROLE_RANK[role] || 0) < 3 && (ROLE_RANK[role] || 0) <= myRank
   const [team, setTeam] = useState([])
   const [email, setEmail] = useState('')
   const [role, setRole] = useState('support')
@@ -927,7 +933,7 @@ export function TeamSection() {
     <section className="space-y-3">
       <h2 className="text-xl font-bold">Team</h2>
       <p className="text-sm text-neutral-600">
-        Only super admins can add, remove or delete staff. Admin: manages sign-ups, parent confirmations and data. Support: can see sign-ups and parents waiting, and create and send links. Neither can change roles.
+        Owner and super admin: everything. Admin: everything except changing owners and super admins; can add, change or remove admin and support. Support: the People side (people, parents, payments and refunds), but cannot delete, give or end plans, or use this page. Anyone given admin or above triggers an email to the owner and super admins.
       </p>
       <ConfirmDialog
         open={!!removeTarget}
@@ -959,9 +965,9 @@ export function TeamSection() {
               <p className="break-all text-neutral-600">{m.email}</p>
             </div>
             <div className="flex items-center gap-3">
-              <Badge tone={m.role === 'owner' ? 'orange' : 'green'}>{ROLE_LABEL[m.role] || m.role}</Badge>
-              {m.role !== 'owner' && <button className="btn btn-outline !min-h-11 !py-1" onClick={() => setRemoveTarget(m)}>Remove role</button>}
-              {m.role !== 'owner' && <button className="btn btn-outline !min-h-11 !py-1" onClick={() => setDeleteTarget(m)}>Delete</button>}
+              <Badge tone={(ROLE_RANK[m.role] || 0) === 3 ? 'orange' : 'green'}>{ROLE_LABEL[m.role] || m.role}</Badge>
+              {m.userId !== myId && canManage(m.role) && <button className="btn btn-outline !min-h-11 !py-1" onClick={() => setRemoveTarget(m)}>Remove role</button>}
+              {m.userId !== myId && canManage(m.role) && <button className="btn btn-outline !min-h-11 !py-1" onClick={() => setDeleteTarget(m)}>Delete</button>}
             </div>
           </li>
         ))}
@@ -973,7 +979,7 @@ export function TeamSection() {
             {invites.map((i) => (
               <li key={i.email} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="break-all">{i.email} <Badge tone="orange">{ROLE_LABEL[i.role]}</Badge></span>
-                <button className="btn btn-outline !min-h-11 !py-1" onClick={async () => { try { await cancelInvite(i.email); load() } catch (e) { setMsg({ ok: '', err: e.message }) } }}>Cancel invite</button>
+                {(ROLE_RANK[i.role] || 0) <= myRank && <button className="btn btn-outline !min-h-11 !py-1" onClick={async () => { try { await cancelInvite(i.email); load() } catch (e) { setMsg({ ok: '', err: e.message }) } }}>Cancel invite</button>}
               </li>
             ))}
           </ul>
@@ -987,6 +993,7 @@ export function TeamSection() {
           <select className="input" value={role} onChange={(e) => setRole(e.target.value)}>
             <option value="support">Support</option>
             <option value="admin">Admin</option>
+            {myRank >= 3 && <option value="super_admin">Super admin</option>}
           </select>
         </Field>
         {msg.err && <p className="text-red-700 text-sm" role="alert">{msg.err}</p>}

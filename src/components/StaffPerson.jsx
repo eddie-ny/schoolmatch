@@ -66,7 +66,7 @@ function RefundDialog({ pay, onClose, onDone }) {
   )
 }
 
-export function PersonPage({ users, reload, canDisable, canEditStaff, canDelete, canPlan, canRefund }) {
+export function PersonPage({ users, reload, canDisable, canEditStaff, canDelete, canPlan, canRefund, canDocs, canSeeAll }) {
   const { id } = useParams()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
@@ -117,7 +117,7 @@ export function PersonPage({ users, reload, canDisable, canEditStaff, canDelete,
     refund: canRefund && Array.isArray(data.payments) && data.payments.some((y) => y.status === 'success'),
     activate: !!reload && data.unconfirmed && !staff,
     toggle: canDisable && !staff && !data.unconfirmed,
-    remove: canDelete && staff !== 'owner',
+    remove: canDelete && staff !== 'owner' && staff !== 'super_admin',
   }
 
   return (
@@ -217,7 +217,7 @@ export function PersonPage({ users, reload, canDisable, canEditStaff, canDelete,
               {data.documents.map((d) => (
                 <li key={d.id} className="flex flex-wrap items-center gap-3">
                   <span className="break-all">{d.doc_type || d.file_path.split('/').pop()}, uploaded {day(d.uploaded_at)}</span>
-                  {canRefund && <button className="btn btn-outline !min-h-11 !py-1" onClick={() => openDoc(d.file_path)}>Open</button>}
+                  {canDocs && <button className="btn btn-outline !min-h-11 !py-1" onClick={() => openDoc(d.file_path)}>Open</button>}
                 </li>
               ))}
               {data.documents.length === 0 && <li className="text-neutral-500">No documents.</li>}
@@ -241,7 +241,7 @@ export function PersonPage({ users, reload, canDisable, canEditStaff, canDelete,
                 <p>By {h.actor_name || 'system'}{h.actor_role ? ` (${ROLE_LABEL[h.actor_role] || h.actor_role})` : ''}{h.detail?.reason ? `. Reason: ${h.detail.reason}` : ''}</p>
               </li>
             ))}
-            {data.history.length === 0 && <li className="text-neutral-500">{canRefund ? 'No staff actions yet.' : 'You have taken no actions on this person yet. Only admins see all actions.'}</li>}
+            {data.history.length === 0 && <li className="text-neutral-500">{canSeeAll ? 'No staff actions yet.' : 'You have taken no actions on this person yet. Only admins see all actions.'}</li>}
           </ul>
         )}
       </div>

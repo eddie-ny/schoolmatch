@@ -107,20 +107,20 @@ export default function StaffArea({ base, isAdminArea }) {
   if (!user || !allowed) return <NotFound />
   if (mfa.current !== 'aal2') return <NeedMfa what={label} />
 
-  const owner = user.staffRole === 'owner'
+  const top = user.staffRole === 'owner' || user.staffRole === 'super_admin'
   const tabs = [
     { to: base, label: 'Overview', end: true },
     { to: `${base}/people`, label: 'People' },
     { to: `${base}/parents`, label: `Parents${pending.length ? ` (${pending.length})` : ''}` },
-    ...(owner && isAdminArea ? [{ to: `${base}/team`, label: 'Team' }] : []),
+    ...(isAdminArea ? [{ to: `${base}/team`, label: 'Team' }] : []),
     { to: `${base}/activity`, label: 'Activity' },
-    ...(owner && isAdminArea ? [{ to: `${base}/trash`, label: 'Trash' }] : []),
-    ...(owner && isAdminArea ? [{ to: `${base}/archive`, label: 'Archive' }] : []),
+    ...(isAdminArea ? [{ to: `${base}/trash`, label: 'Trash' }] : []),
+    ...(isAdminArea ? [{ to: `${base}/archive`, label: 'Archive' }] : []),
     ...(isAdminArea ? [{ to: `${base}/data`, label: 'Data' }] : []),
   ]
   const sub = isAdminArea
-    ? (owner ? 'Super admin: numbers, people, parent confirmations, team, activity and data.' : 'Numbers, people, parent confirmations, activity and data.')
-    : 'People, parents waiting for a link and your activity.'
+    ? `${top ? (user.staffRole === 'owner' ? 'Owner' : 'Super admin') : 'Admin'}: numbers, people, parents, team, activity and data.`
+    : 'People, parents, payments and your activity.'
   const canSeeAll = isAdminArea
 
   return (
@@ -134,13 +134,13 @@ export default function StaffArea({ base, isAdminArea }) {
         ))}
       </nav>
       <Routes>
-        <Route index element={<Overview base={base} isAdmin={isAdminArea} users={users} pending={pending} log={log} canSeeAll={canSeeAll} canRate={owner && isAdminArea} />} />
+        <Route index element={<Overview base={base} isAdmin={isAdminArea} users={users} pending={pending} log={log} canSeeAll={canSeeAll} canRate={isAdminArea} />} />
         <Route path="people" element={<SignupsSection users={users} reload={load} />} />
-        <Route path="people/:id" element={<PersonPage users={users} reload={load} canDisable={isAdminArea} canEditStaff={isAdminArea} canDelete={owner && isAdminArea} canPlan={owner && isAdminArea} canRefund={isAdminArea} />} />
-        <Route path="parents" element={<ParentsSection pending={pending} canAccept={isAdminArea} reload={load} />} />
-        {owner && isAdminArea && <Route path="team" element={<TeamSection />} />}
-        {owner && isAdminArea && <Route path="trash" element={<TrashPage reload={load} />} />}
-        {owner && isAdminArea && <Route path="archive" element={<ArchivePage />} />}
+        <Route path="people/:id" element={<PersonPage users={users} reload={load} canDisable canEditStaff={isAdminArea} canDelete={isAdminArea} canPlan={isAdminArea} canRefund canDocs={isAdminArea} canSeeAll={isAdminArea} />} />
+        <Route path="parents" element={<ParentsSection pending={pending} canAccept reload={load} />} />
+        {isAdminArea && <Route path="team" element={<TeamSection myRole={user.staffRole} myId={user.id} />} />}
+        {isAdminArea && <Route path="trash" element={<TrashPage reload={load} />} />}
+        {isAdminArea && <Route path="archive" element={<ArchivePage />} />}
         <Route path="activity" element={<ActivityPage log={log} users={users} canSeeAll={canSeeAll} />} />
         {isAdminArea && <Route path="data" element={<DataSection />} />}
         <Route path="*" element={<p>Page not found. <Link className="underline" to={base}>Back to {label}</Link></p>} />

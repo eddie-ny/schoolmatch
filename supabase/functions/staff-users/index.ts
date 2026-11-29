@@ -1,10 +1,10 @@
 // Staff-created student accounts.
 //   POST /staff-users/create-student { fullName, phone, email, dateOfBirth, gender?, parentName?, parentPhone?, parentEmail? }
-//   POST /staff-users/delete-account { userId }   super admin only: archives and erases the account, then removes their uploaded files from storage
+//   POST /staff-users/delete-account { userId }   admin and above (owner, super_admin, admin): archives and erases the account, then removes their uploaded files from storage
 //   POST /staff-users/activate-account { userId }  any staff: confirms the email of a student whose link failed
-//   POST /staff-users/refund-email { paymentId }  owner or admin: emails the person that a recorded refund was made (D10).
+//   POST /staff-users/refund-email { paymentId }  any staff: emails the person that a recorded refund was made (D10).
 //        Sends once per payment (logged as refund_email_sent). Uses RESEND_INBOX_API_KEY, like the plan emails.
-// Allowed for any staff member (owner, admin, support) who finished the authenticator step.
+// Allowed for any staff member (owner, super_admin, admin, support) who finished the authenticator step.
 // The account is created with a one-time temporary password that is shown once to the staff member.
 // No subscription is created or changed here. Staff cannot assign subscriptions.
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
     const user = auth?.user
     if (!user) return json({ error: 'Please sign in.' }, 401)
     const { data: staff } = await admin.from('admin_users').select('role').eq('user_id', user.id).maybeSingle()
-    if (!staff || !['owner', 'admin', 'support'].includes(staff.role)) return json({ error: 'Not allowed.' }, 403)
+    if (!staff || !['owner', 'super_admin', 'admin', 'support'].includes(staff.role)) return json({ error: 'Not allowed.' }, 403)
     if (jwtClaims(bearer).aal !== 'aal2') return json({ error: 'Finish two-step verification first.' }, 403)
 
     if (path.endsWith('/create-student')) {
@@ -130,7 +130,6 @@ Deno.serve(async (req) => {
       return json({ ok: true })
     }
     if (path.endsWith('/refund-email')) {
-      if (staff.role !== 'owner' && staff.role !== 'admin') return json({ error: 'Only an owner or admin can send this.' }, 403)
       const paymentId = String(body.paymentId ?? '')
       if (!/^[0-9a-f-]{36}$/i.test(paymentId)) return json({ error: 'Bad payment id.' }, 400)
       const { data: pay } = await admin.from('payments')
@@ -162,13 +161,13 @@ Deno.serve(async (req) => {
       return json({ ok: true })
     }
     if (path.endsWith('/delete-account')) {
-      if (staff.role !== 'owner') return json({ error: 'Only a super admin can delete accounts.' }, 403)
+      if (!['owner', 'super_admin', 'admin'].includes(staff.role)) return json({ error: 'Only an admin or above can delete accounts.' }, 403)
       const userId = String(body.userId ?? '')
       if (!/^[0-9a-f-]{36}$/i.test(userId)) return json({ error: 'Bad account id.' }, 400)
       // Note the file paths first; the database function removes the rows.
       const { data: docs } = await admin.from('documents').select('file_path').eq('student_id', userId)
       const paths = (docs ?? []).map((d: { file_path: string }) => d.file_path).filter(Boolean)
-      // Run the database function as the signed-in super admin so its own checks and the audit log apply.
+      // Run the database function as the signed-in staff member so its own checks and the audit log apply.
       const asCaller = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
         global: { headers: { Authorization: `Bearer ${bearer}` } },
       })

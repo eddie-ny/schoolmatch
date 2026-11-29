@@ -6,7 +6,7 @@
 --          and can see the Team page. On the team they can only add, change or remove admin and support,
 --          never give a role above admin, and never touch an owner or super_admin.
 --   support: People side only: see and edit people, accept or reject parents, disable or reactivate,
---          see payments and record refunds. No Team page, no delete, no give or end plan.
+--          see payments, record refunds, open documents. No Team page, no delete, no give or end plan.
 --   Owner and super_admin accounts cannot be changed, removed or deleted from the app (only here in SQL).
 --   Nobody can change their own role.
 --   When anyone gets admin or above, an email goes to every owner and super_admin
@@ -480,13 +480,19 @@ begin
   return new;
 end $function$;
 
+-- 7. Support can open uploaded documents too (was admin only).
+drop policy if exists "admin reads documents files" on storage.objects;
+drop policy if exists "staff reads documents files" on storage.objects;
+create policy "staff reads documents files" on storage.objects for select to authenticated
+  using (bucket_id = 'documents' and (select public.is_staff()));
+
 drop trigger if exists staff_role_alert on public.admin_users;
 create trigger staff_role_alert after insert or update of role on public.admin_users
   for each row execute function public.staff_role_alert();
 
 commit;
 
--- 7. Make Mary the owner and Edward super_admin (runs after the roles above exist).
+-- 8. Make Mary the owner and Edward super_admin (runs after the roles above exist).
 --    Each change sends a role alert email to the owner and super admins.
 update public.admin_users set role = 'super_admin'
  where user_id = (select id from auth.users where lower(email) = 'eaacquah@proton.me');

@@ -136,7 +136,7 @@ export default function StaffArea({ base, isAdminArea }) {
       <Routes>
         <Route index element={<Overview base={base} isAdmin={isAdminArea} users={users} pending={pending} log={log} canSeeAll={canSeeAll} canRate={isAdminArea} />} />
         <Route path="people" element={<SignupsSection users={users} reload={load} />} />
-        <Route path="people/:id" element={<PersonPage users={users} reload={load} canDisable canEditStaff={isAdminArea} canDelete={isAdminArea} canPlan={isAdminArea} canRefund canDocs={isAdminArea} canSeeAll={isAdminArea} />} />
+        <Route path="people/:id" element={<PersonPage users={users} reload={load} canDisable canEditStaff={isAdminArea} canDelete={isAdminArea} canPlan={isAdminArea} canRefund canDocs canSeeAll={isAdminArea} />} />
         <Route path="parents" element={<ParentsSection pending={pending} canAccept reload={load} />} />
         {isAdminArea && <Route path="team" element={<TeamSection myRole={user.staffRole} myId={user.id} />} />}
         {isAdminArea && <Route path="trash" element={<TrashPage reload={load} />} />}

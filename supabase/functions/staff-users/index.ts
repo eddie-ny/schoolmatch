@@ -4,10 +4,12 @@
 //   POST /staff-users/activate-account { userId }  any staff: confirms the email of a student whose link failed
 //   POST /staff-users/refund-email { paymentId }  any staff: emails the person that a recorded refund was made (D10).
 //        Sends once per payment (logged as refund_email_sent). Uses RESEND_INBOX_API_KEY, like the plan emails.
+//        30 Nov 2026: also a short SMS to the phone on the profile, through Hubtel (_shared/sms.ts; off until the HUBTEL_* secrets are set).
 // Allowed for any staff member (owner, super_admin, admin, support) who finished the authenticator step.
 // The account is created with a one-time temporary password that is shown once to the staff member.
 // No subscription is created or changed here. Staff cannot assign subscriptions.
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { sendSms } from '../_shared/sms.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -143,7 +145,7 @@ Deno.serve(async (req) => {
       const email = target?.user?.email
       if (!email) return json({ error: 'This person has no email address.' }, 400)
       const [{ data: prof }, { data: plan }, { data: sub }] = await Promise.all([
-        admin.from('profiles').select('full_name').eq('id', pay.user_id).maybeSingle(),
+        admin.from('profiles').select('full_name, phone').eq('id', pay.user_id).maybeSingle(),
         admin.from('plans').select('label').eq('id', pay.plan).maybeSingle(),
         admin.from('subscriptions').select('status').eq('user_id', pay.user_id).maybeSingle(),
       ])
@@ -158,7 +160,12 @@ Deno.serve(async (req) => {
       await admin.from('audit_log').insert({
         actor_id: user.id, actor_role: staff.role, action: 'refund_email_sent', target_user: pay.user_id, detail: { payment_id: paymentId },
       })
-      return json({ ok: true })
+      // After the log row, so a second press finds refund_email_sent and sends neither the email nor the SMS again.
+      const sms = await sendSms(admin, {
+        to: prof?.phone, kind: 'refund', userId: pay.user_id,
+        text: `Jamba: we have refunded ${cedis(pay.refund_amount_minor, pay.currency)} for your ${plan?.label || pay.plan || 'Jamba'} plan. It can take a few days to reach you. Questions: WhatsApp 0205658716`,
+      })
+      return json({ ok: true, sms: sms.ok })
     }
     if (path.endsWith('/delete-account')) {
       if (!['owner', 'super_admin', 'admin'].includes(staff.role)) return json({ error: 'Only an admin or above can delete accounts.' }, 403)

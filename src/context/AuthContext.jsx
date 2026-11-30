@@ -99,6 +99,9 @@ export function AuthProvider({ children }) {
         requestPasswordReset: api.requestPasswordReset,
         resendConfirmation: api.resendConfirmation,
         verifySignupCode: api.verifySignupCode,
+        phoneConfirmEnabled: api.phoneConfirmEnabled,
+        sendPhoneCode: api.sendPhoneCode,
+        checkPhoneCode: api.checkPhoneCode,
         setNewPassword: async (pw) => { await api.setNewPassword(pw); setRecovering(false) },
       }}
     >

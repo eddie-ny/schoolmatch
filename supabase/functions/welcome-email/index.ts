@@ -6,7 +6,9 @@
 //   - app_metadata.welcome_sent_at must be empty (users cannot edit app_metadata)
 //   - Resend gets an Idempotency-Key per user
 // Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_INBOX_API_KEY (already set for resend-inbox-forwarder).
+// 30 Nov 2026: also a short welcome SMS to the phone on the profile, through Hubtel (_shared/sms.ts; off until the HUBTEL_* secrets are set).
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { sendSms } from '../_shared/sms.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -107,7 +109,7 @@ Deno.serve(async (req) => {
   if (!confirmedAt) return json({ sent: false, reason: 'email not confirmed' })
   if (Date.now() - confirmedAt > 2 * 60 * 60 * 1000) return json({ sent: false, reason: 'not a new sign-up' })
 
-  const { data: p } = await admin.from('profiles').select('full_name, is_minor, trial_ends_at').eq('id', user.id).maybeSingle()
+  const { data: p } = await admin.from('profiles').select('full_name, is_minor, trial_ends_at, phone').eq('id', user.id).maybeSingle()
   const first = String(p?.full_name ?? '').trim().split(/\s+/)[0].slice(0, 40)
   const trial = !!p?.trial_ends_at && Date.parse(p.trial_ends_at) > Date.now()
   const minor = !!p?.is_minor
@@ -132,5 +134,10 @@ Deno.serve(async (req) => {
   await admin.auth.admin.updateUserById(user.id, {
     app_metadata: { ...user.app_metadata, welcome_sent_at: new Date().toISOString() },
   })
-  return json({ sent: true })
+  // Runs only once, because welcome_sent_at is set above and checked at the top.
+  const sms = await sendSms(admin, {
+    to: p?.phone, kind: 'welcome', userId: user.id,
+    text: `Welcome to Jamba${first ? `, ${first}` : ''}! Your account is ready. Add your results at jambaconsult.com/profile to see the schools you can reach. Help: WhatsApp 0205658716`,
+  })
+  return json({ sent: true, sms: sms.ok })
 })

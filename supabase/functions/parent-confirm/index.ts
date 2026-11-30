@@ -5,11 +5,14 @@
 //   POST /parent-confirm/email    { studentId }  staff only (same checks): creates a new link and emails it to the parent from Jamba
 //   POST /parent-confirm/auto     (student's JWT) sent once after sign-up: emails the parent of an under-18 student a link
 // Emails go through Resend from info@inbox.jambaconsult.com (secret RESEND_INBOX_API_KEY, same as welcome-email).
+// 30 Nov 2026: the same link also goes by SMS to the parent phone on file, through Hubtel (_shared/sms.ts; off until the HUBTEL_* secrets are set).
+// The send counts as done if either the email or the SMS went out.
 // The sign-up email is weaker proof than the staff phone check (a student could type their own second address),
 // so staff still see every pending student and the parent email is shown next to the student email.
 // The random code is shown only to the person who creates the link. The database keeps only a hash of it.
 // All database work happens in functions that only the service role can run.
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { sendSms } from '../_shared/sms.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -72,9 +75,9 @@ ${paras.slice(3).map((t) => `<p style="margin:0 0 14px;font-size:16px">${esc(t)}
 
 type SendResult = { sent: true; to: string } | { error: string }
 async function sendParentEmail(studentId: string, createdBy: string | null, why: 'signup' | 'staff', idemKey: string): Promise<SendResult> {
-  const { data: c } = await admin.from('parent_contacts').select('name, email').eq('student_id', studentId).maybeSingle()
+  const { data: c } = await admin.from('parent_contacts').select('name, email, phone').eq('student_id', studentId).maybeSingle()
   const { data: p } = await admin.from('profiles').select('full_name').eq('id', studentId).maybeSingle()
-  if (!c?.email) return { error: 'No parent email on file.' }
+  if (!c?.email && !c?.phone) return { error: 'No parent email on file.' }
   const token = randomToken()
   const { data: result, error } = await admin.rpc('issue_parent_token', {
     p_student: studentId, p_token_hash: await sha256Hex(token), p_method: 'email_link', p_created_by: createdBy,
@@ -83,16 +86,23 @@ async function sendParentEmail(studentId: string, createdBy: string | null, why:
   if (result !== 'ok') return { error: String(result) }
   const student = String(p?.full_name ?? '').trim().split(/\s+/)[0].slice(0, 40) || 'Your child'
   const mail = parentEmail(String(c.name ?? '').trim().slice(0, 60), student, `${SITE}/parent-confirm?token=${token}`, why)
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': idemKey },
-    body: JSON.stringify({ from: 'Jamba <info@inbox.jambaconsult.com>', to: [c.email], subject: mail.subject, html: mail.html, text: mail.text }),
-  })
-  if (!res.ok) {
-    console.error('Resend failed', res.status, await res.text())
-    return { error: 'send_failed' }
+  const url = `${SITE}/parent-confirm?token=${token}`
+  let emailed = false
+  if (c.email) {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': idemKey },
+      body: JSON.stringify({ from: 'Jamba <info@inbox.jambaconsult.com>', to: [c.email], subject: mail.subject, html: mail.html, text: mail.text }),
+    })
+    if (res.ok) emailed = true
+    else console.error('Resend failed', res.status, await res.text())
   }
-  return { sent: true, to: String(c.email) }
+  const sms = await sendSms(admin, {
+    to: c.phone, kind: 'parent-link', userId: studentId,
+    text: `Jamba: ${student} listed you as their parent or guardian. Please confirm their account here (works once, for 7 days): ${url} Not you? Call 0205658716`,
+  })
+  if (!emailed && !sms.ok) return { error: 'send_failed' }
+  return { sent: true, to: [emailed ? String(c.email) : '', sms.ok ? 'SMS to parent phone' : ''].filter(Boolean).join(' and ') }
 }
 
 function jwtClaims(token: string): Record<string, unknown> {

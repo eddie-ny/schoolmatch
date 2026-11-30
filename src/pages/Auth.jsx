@@ -124,12 +124,17 @@ function BlockedHelp({ email }) {
 }
 
 function VerifyCode({ email, firstWait = 60, trial = true }) {
-  const { verifySignupCode, resendConfirmation } = useAuth()
+  const { verifySignupCode, resendConfirmation, phoneConfirmEnabled, sendPhoneCode, checkPhoneCode } = useAuth()
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const [wait, setWait] = useState(firstWait)
+  // 'email' = the code from the sign-up email; 'phone' = a code by SMS (D6). SMS is offered only once Hubtel is set up.
+  const [via, setVia] = useState('email')
+  const [smsOn, setSmsOn] = useState(false)
+  const [smsTo, setSmsTo] = useState('')
+  useEffect(() => { phoneConfirmEnabled().then(setSmsOn).catch(() => {}) }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (wait <= 0) return
@@ -142,10 +147,11 @@ function VerifyCode({ email, firstWait = 60, trial = true }) {
     setError('')
     setMsg('')
     const clean = code.replace(/\s+/g, '')
-    if (clean.length !== OTP_LENGTH || !/^\d+$/.test(clean)) return setError('Enter the code from the email. It is made of numbers only.')
+    if (clean.length !== OTP_LENGTH || !/^\d+$/.test(clean)) return setError(via === 'phone' ? 'Enter the code from the SMS. It is made of numbers only.' : 'Enter the code from the email. It is made of numbers only.')
     setBusy(true)
     try {
-      await verifySignupCode(email, clean)
+      if (via === 'phone') await checkPhoneCode(email, clean)
+      else await verifySignupCode(email, clean)
     } catch (err) {
       setError(err.message)
     } finally {
@@ -158,8 +164,14 @@ function VerifyCode({ email, firstWait = 60, trial = true }) {
     setMsg('')
     setBusy(true)
     try {
-      await resendConfirmation(email)
-      setMsg('A new code is on its way. Use only the newest email. Older codes stop working.')
+      if (via === 'phone') {
+        const r = await sendPhoneCode(email)
+        setSmsTo(r?.endsWith || '')
+        setMsg('A new code is on its way by SMS. Use only the newest one.')
+      } else {
+        await resendConfirmation(email)
+        setMsg('A new code is on its way. Use only the newest email. Older codes stop working.')
+      }
     } catch (err) {
       setError(err.message)
     } finally {
@@ -168,18 +180,39 @@ function VerifyCode({ email, firstWait = 60, trial = true }) {
     }
   }
 
+  const usePhone = async () => {
+    setError('')
+    setMsg('')
+    setCode('')
+    setBusy(true)
+    try {
+      const r = await sendPhoneCode(email)
+      setSmsTo(r?.endsWith || '')
+      setVia('phone')
+      setWait(60)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const phone = via === 'phone'
+  const sentTo = phone ? `your phone${smsTo ? ` (number ending ${smsTo})` : ''}` : email
   return (
     <div className="max-w-md mx-auto">
-      <PageTitle title="Enter your code" sub={`We sent a code to ${email}.${trial ? ' Your 24-hour free trial starts when you sign up.' : ''}`} />
+      <PageTitle title="Enter your code" sub={`We sent a code to ${sentTo}.${trial ? ' Your 24-hour free trial starts when you sign up.' : ''}`} />
       <form onSubmit={submit} className="card space-y-4">
-        <Field label="Code from the email"><CodeBoxes value={code} onChange={setCode} /></Field>
+        <Field label={phone ? 'Code from the SMS' : 'Code from the email'}><CodeBoxes value={code} onChange={setCode} /></Field>
         {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
         {msg && <p role="status" className="text-sm">{msg}</p>}
         <button className="btn btn-orange w-full" disabled={busy}>{busy ? 'Checking...' : 'Confirm and continue'}</button>
-        <p className="text-sm text-neutral-600">Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.</p>
+        <p className="text-sm text-neutral-600">{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'}</p>
         <button type="button" className="btn btn-outline w-full" onClick={resend} disabled={busy || wait > 0}>
           {wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'}
         </button>
+        {smsOn && !phone && <button type="button" className="underline text-sm w-full" onClick={usePhone} disabled={busy}>No email? Send the code to my phone by SMS instead</button>}
+        {phone && <button type="button" className="underline text-sm w-full" onClick={() => { setVia('email'); setCode(''); setError(''); setMsg('') }}>Use the code from the email instead</button>}
       </form>
     </div>
   )

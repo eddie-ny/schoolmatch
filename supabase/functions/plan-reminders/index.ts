@@ -8,7 +8,10 @@
 // These are account notices about a plan the person paid for. Payment happens on the website only; an email
 // (outside the app) may link to the Pricing page.
 // Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_INBOX_API_KEY (already set).
+// 30 Nov 2026: the same two notices also go by SMS through Hubtel (_shared/sms.ts), marked separately in
+// app_metadata.plan_sms_notices so an email already sent does not block the SMS and nothing is sent twice. SMS is off until the HUBTEL_* secrets are set.
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { sendSms, smsReady } from '../_shared/sms.ts'
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
@@ -85,11 +88,28 @@ Deno.serve(async (req) => {
     const user = got?.user
     if (!user?.email) continue
     const notices = (user.app_metadata?.plan_notices ?? {}) as Record<string, string>
-    if (notices[kind] === s.expires_at) continue // already sent for this plan
-    const { data: p } = await admin.from('profiles').select('full_name').eq('id', s.user_id).maybeSingle()
+    const smsNotices = (user.app_metadata?.plan_sms_notices ?? {}) as Record<string, string>
+    const emailDue = notices[kind] !== s.expires_at
+    const smsDue = smsReady() && smsNotices[kind] !== s.expires_at
+    if (!emailDue && !smsDue) continue // already sent for this plan
+    const { data: p } = await admin.from('profiles').select('full_name, phone').eq('id', s.user_id).maybeSingle()
     const first = String(p?.full_name ?? '').trim().split(/\s+/)[0].slice(0, 40)
     const w = words(kind, first, label(s.plan), when(s.expires_at))
-    if (dry) { out.push({ user: s.user_id, kind, expires_at: s.expires_at, subject: w.subject }); continue }
+    if (dry) { out.push({ user: s.user_id, kind, expires_at: s.expires_at, subject: w.subject, email: emailDue, sms: smsDue && !!p?.phone }); continue }
+
+    let meta = { ...user.app_metadata }
+    if (smsDue && p?.phone) {
+      const text = kind === 'soon'
+        ? `Jamba: your ${label(s.plan)} plan ends on ${when(s.expires_at)}. To keep full access, renew at jambaconsult.com/pricing. Help: WhatsApp 0205658716`
+        : `Jamba: your ${label(s.plan)} plan ended on ${when(s.expires_at)}. Your profile and saved programs are kept. Renew any time at jambaconsult.com/pricing`
+      const r = await sendSms(admin, { to: p.phone, text, kind: `plan-${kind}`, userId: s.user_id })
+      if (r.ok) {
+        meta = { ...meta, plan_sms_notices: { ...smsNotices, [kind]: s.expires_at } }
+        await admin.auth.admin.updateUserById(s.user_id, { app_metadata: meta })
+      }
+      out.push({ user: s.user_id, kind, sms: r.ok })
+    }
+    if (!emailDue) continue
 
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -97,7 +117,7 @@ Deno.serve(async (req) => {
       body: JSON.stringify({ from: 'Jamba <info@inbox.jambaconsult.com>', to: [user.email], subject: w.subject, html: html(w), text: text(w) }),
     })
     if (!res.ok) { console.error('Resend failed', s.user_id, res.status, await res.text()); out.push({ user: s.user_id, kind, sent: false }); continue }
-    await admin.auth.admin.updateUserById(s.user_id, { app_metadata: { ...user.app_metadata, plan_notices: { ...notices, [kind]: s.expires_at } } })
+    await admin.auth.admin.updateUserById(s.user_id, { app_metadata: { ...meta, plan_notices: { ...notices, [kind]: s.expires_at } } })
     out.push({ user: s.user_id, kind, sent: true })
   }
   return json({ dry, checked: subs?.length ?? 0, results: out })

@@ -92,11 +92,11 @@ export async function verifySignupCode(email, code) {
 
 // Confirm by SMS instead of email (D6, 30 Nov 2026). Offered only when the server says Hubtel is set up.
 export async function phoneConfirmEnabled() {
-  const { data, error } = await supabase.functions.invoke('phone-confirm/status')
+  const { data, error } = await supabase.functions.invoke('contact-confirm/status')
   return !error && !!data?.enabled
 }
 async function phoneCall(path, body) {
-  const { data, error } = await supabase.functions.invoke(`phone-confirm/${path}`, { body })
+  const { data, error } = await supabase.functions.invoke(`contact-confirm/${path}`, { body })
   if (error) {
     let msg = ''
     try { msg = (await error.context.json()).error } catch { /* no body */ }
@@ -115,6 +115,16 @@ export async function checkPhoneCode(email, code) {
   fail(error, 'Your account is confirmed. Please sign in.')
   supabase.functions.invoke('welcome-email').catch(() => {})
   supabase.functions.invoke('parent-confirm/auto').catch(() => {})
+}
+
+// Later, from Profile: confirm whichever of email or phone is still open (owner's rule 30 Nov 2026: one is enough to sign up).
+export async function sendContactCode(channel) {
+  return phoneCall('verify-send', { channel })
+}
+export async function checkContactCode(channel, code) {
+  await phoneCall('verify-check', { channel, code: code.replace(/\s+/g, '') })
+  // The email flag lives in the sign-in token, so get a fresh one.
+  if (channel === 'email') await supabase.auth.refreshSession()
 }
 
 export async function resendConfirmation(email) {
@@ -226,6 +236,9 @@ export async function getCurrentUser() {
     fullName: p.full_name,
     email: p.email,
     phone: p.phone,
+    phoneVerified: !!p.phone_verified,
+    // false only for accounts opened by SMS whose email address was never proved (contact-confirm sets the flag).
+    emailVerified: !sess.session.user.app_metadata?.email_unverified,
     dateOfBirth: p.date_of_birth,
     isMinor: p.is_minor,
     disabled: !!p.disabled_at,

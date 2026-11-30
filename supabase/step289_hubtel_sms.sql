@@ -1,7 +1,8 @@
 -- step289: SMS through Hubtel (30 Nov 2026).
 -- 1. sms_log: one row per SMS attempt (who, which kind, masked number, ok or the error). Staff can read it; only the server writes.
--- 2. phone_codes: the 6-digit sign-up codes sent by SMS. Only a hash is kept. Server only.
--- 3. phone_confirm_target(email): lets the phone-confirm function find an unconfirmed sign-up by email. Server only.
+-- 2. verify_codes: 6-digit codes sent by SMS (sign-up or later from Profile) or by email (Profile, for accounts opened by phone).
+--    One open code per person per channel. Only a hash is kept. Server only.
+-- 3. phone_confirm_target(email): lets the contact-confirm function find an unconfirmed sign-up by email. Server only.
 -- 4. If a person changes the phone on their profile, phone_verified goes back to false.
 -- Safe to run more than once.
 
@@ -24,18 +25,20 @@ grant select on public.sms_log to authenticated;
 drop policy if exists "staff read sms log" on public.sms_log;
 create policy "staff read sms log" on public.sms_log for select to authenticated using (public.is_staff());
 
-create table if not exists public.phone_codes (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  phone text not null,
+create table if not exists public.verify_codes (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  channel text not null check (channel in ('email', 'phone')),
+  target text not null,
   code_hash text not null,
   expires_at timestamptz not null,
   attempts int not null default 0,
   last_sent_at timestamptz not null default now(),
   day_start timestamptz not null default now(),
-  sends_today int not null default 1
+  sends_today int not null default 1,
+  primary key (user_id, channel)
 );
-alter table public.phone_codes enable row level security;
-revoke all on public.phone_codes from anon, authenticated;
+alter table public.verify_codes enable row level security;
+revoke all on public.verify_codes from anon, authenticated;
 
 create or replace function public.phone_confirm_target(p_email text)
 returns table (user_id uuid, phone text, email_confirmed_at timestamptz, created_at timestamptz)
@@ -60,7 +63,7 @@ create trigger trg_profiles_phone_changed before update of phone on public.profi
 
 commit;
 
--- Check (should return 3 rows: sms_log, phone_codes, and the function):
-select 'table' as what, relname as name from pg_class where relname in ('sms_log', 'phone_codes') and relnamespace = 'public'::regnamespace
+-- Check (should return 3 rows: sms_log, verify_codes, and the function):
+select 'table' as what, relname as name from pg_class where relname in ('sms_log', 'verify_codes') and relnamespace = 'public'::regnamespace
 union all
 select 'function', proname from pg_proc where proname = 'phone_confirm_target';

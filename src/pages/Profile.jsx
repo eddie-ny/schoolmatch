@@ -87,6 +87,8 @@ function ProfileInner() {
       )}
       {user.isMinor && !parentPending && <Badge tone="green">Parent confirmed</Badge>}
 
+      <ConfirmContact user={user} />
+
       <form onSubmit={save} className="card space-y-5">
         <SectionLabel>Personal information</SectionLabel>
         <Field label="Full name" hint="Your name cannot be changed once it is set. If it is wrong, contact support.">
@@ -167,6 +169,69 @@ function ProfileInner() {
         <Link to="/pricing" className="btn btn-green">See pricing</Link>
         <p className="text-sm text-neutral-600">Name, phone, password and closing your account are in <Link to="/settings" className="underline">Settings</Link>.</p>
       </div>
+    </div>
+  )
+}
+
+
+// Owner's rule (30 Nov 2026): an account needs email OR phone confirmed to open. Whichever is still open gets a Confirm button here.
+// Nothing is blocked while it stays unconfirmed. The phone row shows only when SMS (Hubtel) is switched on.
+function ConfirmContact({ user }) {
+  const { phoneConfirmEnabled, sendContactCode, checkContactCode } = useAuth()
+  const [smsOn, setSmsOn] = useState(false)
+  const [open, setOpen] = useState(null) // 'email' | 'phone' while a code is out
+  const [code, setCode] = useState('')
+  const [msg, setMsg] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { phoneConfirmEnabled().then(setSmsOn).catch(() => {}) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const rows = [
+    { ch: 'email', label: 'Email', value: user.email, ok: user.emailVerified },
+    ...(smsOn || user.phoneVerified ? [{ ch: 'phone', label: 'Phone', value: user.phone, ok: user.phoneVerified }] : []),
+  ]
+  if (rows.every((r) => r.ok)) return null
+
+  const send = async (ch) => {
+    setError(''); setMsg(''); setCode(''); setBusy(true)
+    try {
+      const r = await sendContactCode(ch)
+      setOpen(ch)
+      setMsg(ch === 'phone' ? `We sent a code by SMS${r?.endsWith ? ` to the number ending ${r.endsWith}` : ''}.` : `We sent a code to ${user.email}. Check your spam folder too.`)
+    } catch (err) { setError(err.message) } finally { setBusy(false) }
+  }
+  const check = async (e) => {
+    e.preventDefault()
+    setError(''); setBusy(true)
+    try {
+      await checkContactCode(open, code)
+      setMsg(open === 'phone' ? 'Phone number confirmed.' : 'Email confirmed.')
+      setOpen(null); setCode('')
+    } catch (err) { setError(err.message) } finally { setBusy(false) }
+  }
+
+  return (
+    <div className="card space-y-3">
+      <SectionLabel>Confirm your details</SectionLabel>
+      <p className="text-sm text-neutral-600">Your account works as it is. Confirming both means we can always reach you, for example to reset your password.</p>
+      {rows.map((r) => (
+        <div key={r.ch} className="flex flex-wrap items-center justify-between gap-3">
+          <div className="text-sm"><span className="font-semibold">{r.label}:</span> {r.value || 'not added'}</div>
+          {r.ok ? <Badge tone="green">Confirmed</Badge>
+            : r.value ? <button type="button" className="btn btn-outline !py-2" disabled={busy} onClick={() => send(r.ch)}>{open === r.ch ? 'Send a new code' : `Confirm ${r.label.toLowerCase()}`}</button>
+            : <span className="text-sm text-neutral-500">Add a number below first</span>}
+        </div>
+      ))}
+      {open && (
+        <form onSubmit={check} className="flex flex-wrap gap-3 items-end">
+          <Field label={open === 'phone' ? 'Code from the SMS' : 'Code from the email'}>
+            <input className="input !w-40 tracking-widest" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
+          </Field>
+          <button className="btn btn-orange" disabled={busy || code.length !== 6}>{busy ? 'Checking...' : 'Confirm'}</button>
+        </form>
+      )}
+      {msg && <p role="status" className="text-sm">{msg}</p>}
+      {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
     </div>
   )
 }

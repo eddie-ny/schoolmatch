@@ -102,6 +102,8 @@ export function AuthProvider({ children }) {
         phoneConfirmEnabled: api.phoneConfirmEnabled,
         sendPhoneCode: api.sendPhoneCode,
         checkPhoneCode: api.checkPhoneCode,
+        sendContactCode: api.sendContactCode,
+        checkContactCode: async (ch, code) => { await api.checkContactCode(ch, code); await refresh() },
         setNewPassword: async (pw) => { await api.setNewPassword(pw); setRecovering(false) },
       }}
     >

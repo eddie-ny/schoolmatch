@@ -1,4 +1,4 @@
-// Text messages through Hubtel (30 Nov 2026). Shared by welcome-email, plan-reminders, parent-confirm, staff-users and phone-confirm.
+// Text messages through Hubtel (30 Nov 2026). Shared by welcome-email, plan-reminders, parent-confirm, staff-users and contact-confirm.
 // Endpoint, fields and codes are from Hubtel's SMS API page (developers.hubtel.com/docs/api-documentation/notification-apis/sms, read 30 Nov 2026):
 //   POST https://sms.hubtel.com/v1/messages/send, Basic auth (Client ID : Client Secret), JSON { From, To, Content }.
 //   Success is HTTP 200/201 with status 0. From is the sender ID, at most 11 characters.

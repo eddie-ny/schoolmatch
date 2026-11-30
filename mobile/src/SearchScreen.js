@@ -6,13 +6,14 @@ import * as api from './lib/api'
 import { FIELDS, colors } from './lib/constants'
 import { useScholarships } from './ScholarshipContext'
 import { Monogram, useDebounced } from './SchoolParts'
-import { Badge, ErrorText } from './ui'
+import { Badge, ErrorText, useScope } from './ui'
 
 // One search box for the whole app (30 Nov 2026, owner's request), opened from the magnifier in the header.
 // Works like Instagram's search: type once, then switch between Top, Schools, Programs, Scholarships and Fields.
-// It searches local AND international at once, whatever the Local/International switch says.
+// It follows the Local/International switch like every other tab (owner, 30 Nov 2026): Local = Ghana only, International = everything else.
 const TABS = [['top', 'Top'], ['schools', 'Schools'], ['programs', 'Programs'], ['scholarships', 'Scholarships'], ['fields', 'Fields']]
 const RECENT_KEY = 'wemk.search.recent'
+const isGhana = (c) => /^ghana$/i.test(String(c || '').trim())
 const words = (q) => q.trim().toLowerCase().split(/\s+/).filter(Boolean)
 const hit = (text, ws) => ws.every((w) => String(text || '').toLowerCase().includes(w))
 
@@ -36,6 +37,7 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
   const [recent, setRecent] = useState([])
   const [st, setSt] = useState({ loading: false, schools: [], programs: [], schoolTotal: 0, programTotal: 0, error: '' })
   const dq = useDebounced(q.trim(), 350)
+  const { scope } = useScope()
   const sch = useScholarships()
   const input = useRef(null)
   // Field names differ by side (Ghana has 10 groups, abroad has about 44), so load both lists.
@@ -60,31 +62,33 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
   }
   const forget = (t) => { const next = recent.filter((r) => r !== t); setRecent(next); AsyncStorage.setItem(RECENT_KEY, JSON.stringify(next)).catch(() => {}) }
 
-  // Schools and programs are searched in the database (both sides); scholarships and fields are filtered on the phone.
+  // Schools and programs are searched in the database for the chosen side; scholarships and fields are filtered on the phone.
   useEffect(() => {
     if (dq.length < 2) { setSt({ loading: false, schools: [], programs: [], schoolTotal: 0, programTotal: 0, error: '' }); return }
     let live = true
     setSt((s) => ({ ...s, loading: true, error: '' }))
-    const both = (fn) => Promise.all(['local', 'intl'].map((scope) => fn(scope).catch(() => ({ rows: [], total: 0, failed: true }))))
+    const safe = (pr) => pr.catch(() => ({ rows: [], total: 0, failed: true }))
     Promise.all([
-      both((scope) => api.searchSchools({ scope, q: dq, limit: 20 })),
-      both((scope) => api.searchPrograms({ scope, q: dq, limit: 20 })),
+      safe(api.searchSchools({ scope, q: dq, limit: 40 })),
+      safe(api.searchPrograms({ scope, q: dq, limit: 40 })),
     ]).then(([s, p]) => {
       if (!live) return
-      const failed = [...s, ...p].every((r) => r.failed)
+      const failed = s.failed && p.failed
       setSt({
         loading: false,
-        schools: rank([...s[0].rows, ...s[1].rows], (r) => r.school.name, words(dq)), schoolTotal: s[0].total + s[1].total,
-        programs: rank([...p[0].rows, ...p[1].rows], (r) => r.name, words(dq)), programTotal: p[0].total + p[1].total,
+        schools: rank(s.rows, (r) => r.school.name, words(dq)), schoolTotal: s.total,
+        programs: rank(p.rows, (r) => r.name, words(dq)), programTotal: p.total,
         error: failed ? 'Search did not load. Check your connection and try again.' : '',
       })
     })
     return () => { live = false }
-  }, [dq])
+  }, [dq, scope])
 
   const ws = words(dq)
-  const scholarships = useMemo(() => (ws.length ? sch.rows.filter((s) => hit(`${s.name} ${s.funder} ${s.country} ${s.schoolName}`, ws)) : []), [sch.rows, dq]) // eslint-disable-line react-hooks/exhaustive-deps
-  const fields = ws.length ? allFields.filter((f) => hit(f.field, ws)) : []
+  // Same split as the Scholarships tab: Local = Ghana only, International = every other country.
+  const scholarships = useMemo(() => (ws.length ? rank(sch.rows.filter((s) => (scope === 'local' ? isGhana(s.country) : !isGhana(s.country)) && hit(`${s.name} ${s.funder} ${s.country} ${s.schoolName}`, ws)), (s) => s.name, ws) : []), [sch.rows, dq, scope]) // eslint-disable-line react-hooks/exhaustive-deps
+  const sideFields = allFields.filter((f) => f.scope === scope)
+  const fields = ws.length ? sideFields.filter((f) => hit(f.field, ws)) : []
   const searching = dq.length >= 2
   const open = (fn) => (x) => { remember(q); fn(x) }
 
@@ -124,15 +128,15 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
             <Pressable onPress={() => forget(r)} hitSlop={10} accessibilityLabel={`Remove ${r}`}><Ionicons name="close" size={18} color={colors.muted} /></Pressable>
           </View>
         ))}
-        <Text style={heading}>Browse Ghana programs by field</Text>
+        <Text style={heading}>{scope === 'local' ? 'Browse Ghana programs by field' : 'Browse international programs by field'}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {FIELDS.map((f) => (
-            <Pressable key={f} onPress={() => onOpenField(f, 'local')} style={{ borderWidth: 1, borderColor: colors.line, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' }}>
-              <Text style={{ fontSize: 14, color: colors.ink }}>{f}</Text>
+          {(scope === 'local' ? sideFields : [...sideFields].sort((a, b) => Number(b.n || 0) - Number(a.n || 0)).slice(0, 12)).map((f) => (
+            <Pressable key={f.field} onPress={() => onOpenField(f.field, scope)} style={{ borderWidth: 1, borderColor: colors.line, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' }}>
+              <Text style={{ fontSize: 14, color: colors.ink }}>{f.field}</Text>
             </Pressable>
           ))}
         </View>
-        <Text style={[heading, { fontWeight: '400', color: colors.muted }]}>Type at least 2 letters to search schools, programs and scholarships, in Ghana and abroad.</Text>
+        <Text style={[heading, { fontWeight: '400', color: colors.muted }]}>{`Type at least 2 letters to search ${scope === 'local' ? 'Ghana' : 'international'} schools, programs and scholarships. Use the ${scope === 'local' ? 'LOCAL' : 'INTERNATIONAL'} switch at the top to change sides.`}</Text>
       </View>
     )
   } else if (tab === 'top') {
@@ -158,7 +162,7 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
         <Pressable onPress={onBack} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back"><Ionicons name="arrow-back" size={24} color={colors.ink} /></Pressable>
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#efeee6', borderRadius: 12, paddingHorizontal: 12 }}>
           <Ionicons name="search" size={18} color={colors.muted} />
-          <TextInput ref={input} autoFocus value={q} onChangeText={setQ} placeholder="Search schools, programs, scholarships" placeholderTextColor="#8a8a8a"
+          <TextInput ref={input} autoFocus value={q} onChangeText={setQ} placeholder={scope === 'local' ? 'Search Ghana schools, programs...' : 'Search schools abroad, programs...'} placeholderTextColor="#8a8a8a"
             style={{ flex: 1, paddingVertical: 10, fontSize: 16, color: colors.ink }} autoCorrect={false} returnKeyType="search" onSubmitEditing={() => remember(q)} />
           {!!q && <Pressable onPress={() => { setQ(''); input.current?.focus() }} hitSlop={10} accessibilityLabel="Clear search"><Ionicons name="close-circle" size={18} color={colors.muted} /></Pressable>}
         </View>

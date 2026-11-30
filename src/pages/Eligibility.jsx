@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import ComboBox from '../components/ComboBox'
 import { useAuth } from '../context/AuthContext'
 import { useEffect } from 'react'
 import { listSchoolScholarships, listEligibilityPrograms, checkEligibility, checkMastersEligibility, checkTopupEligibility } from '../lib/api'
@@ -386,10 +387,8 @@ function EligibilityInner() {
           <h2 className="font-bold text-lg">2. What do you want to study?</h2>
           {SHOW_INTERNATIONAL && <Segmented value={scope} onChange={(v) => { setScope(v); setProgramName('') }} options={[{ value: 'local', label: 'Local' }, { value: 'intl', label: 'International' }, { value: 'both', label: 'Both' }]} />}
           <Field label="Field" hint="Pick a field to see your chances across all its programs, or pick a program below for a precise answer. One is enough.">
-            <select className="input" value={field} onChange={(e) => { setField(e.target.value); setProgramName('') }}>
-              <option value="">All fields</option>
-              {FIELDS.map((f) => <option key={f.id}>{f.id}</option>)}
-            </select>
+            <ComboBox ariaLabel="Field" allLabel="All fields" value={field} onChange={(v) => { setField(v); setProgramName('') }}
+              options={FIELDS.map((f) => ({ value: f.id, label: f.id, note: f.blurb }))} />
           </Field>
           <Field label="Program" hint={programNames.length === 0 ? (masters ? 'No masters programs added yet. We are adding them school by school.' : topup ? 'No top-up programs added yet.' : 'No programs added yet.') : 'Type part of the name, then choose from the list.'}>
             <ProgramPicker key={field + scope} options={programNames} value={programName} onChange={setProgramName} disabled={programNames.length === 0} />

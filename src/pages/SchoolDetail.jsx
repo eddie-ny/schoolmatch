@@ -7,6 +7,7 @@ import { useSaved } from '../hooks/useSaved'
 import { BackLink, Badge, Gate, Pagination, Spinner } from '../components/ui'
 import { Monogram, ScholarshipCard } from '../components/Cards'
 import { useCatalog } from '../hooks/useCatalog'
+import ComboBox from '../components/ComboBox'
 import { ProgramResult, SearchBar, useFields, useProgramSearch, PAGE_SIZE } from '../components/Browse'
 import { getSchool } from '../lib/api'
 import { schoolCategory, schoolCategoryLabel } from '../lib/schoolCategory'
@@ -128,10 +129,8 @@ export default function SchoolDetail() {
           <h2 className="text-xl font-bold">Programs at {school.name}</h2>
           <SearchBar q={q} onQ={(v) => setParam('q', v)} placeholder="Search this school's programs (for example law)" />
           <div className="flex flex-wrap gap-3">
-            <select className="input !w-auto !border-brand-orange" value={field} onChange={(e) => setParam('field', e.target.value)} aria-label="Field of study">
-              <option value="">Any field</option>
-              {fields.map((f) => <option key={f.field} value={f.field}>{f.field}</option>)}
-            </select>
+            <ComboBox className="w-56" ariaLabel="Field of study" allLabel="Any field" value={field} onChange={(v) => setParam('field', v)}
+              options={fields.map((f) => ({ value: f.field, label: f.field }))} />
             <select className="input !w-auto !border-brand-green" value={level} onChange={(e) => setParam('level', e.target.value)} aria-label="Level">
               <option value="">All levels</option>
               <option>Undergraduate</option><option>Diploma</option><option>Certificate</option><option>Masters</option><option>Graduate Certificate</option>

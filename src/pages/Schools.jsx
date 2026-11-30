@@ -1,5 +1,6 @@
 import { clearSearchCache } from '../lib/api'
 import { useEffect, useState } from 'react'
+import ComboBox from '../components/ComboBox'
 import { useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useScope } from '../hooks/useScope'
@@ -57,10 +58,8 @@ export function Schools() {
             <option value="">Any country</option>
             {countries.map((c) => <option key={c.country} value={c.country}>{c.country}</option>)}
           </select>}
-          {!international && <select className="input !w-auto !border-brand-orange" value={field} onChange={(e) => setParam('field', e.target.value)} aria-label="Field of study">
-            <option value="">Any field</option>
-            {FIELDS.map((f) => <option key={f.id}>{f.id}</option>)}
-          </select>}
+          {!international && <ComboBox className="w-56" ariaLabel="Field of study" allLabel="Any field" value={field} onChange={(v) => setParam('field', v)}
+            options={FIELDS.map((f) => ({ value: f.id, label: f.id }))} />}
           {!international && <select className="input !w-auto !border-brand-orange" value={offers} onChange={(e) => setParam('offers', e.target.value)} aria-label="Level offered">
             <option value="">Any level</option>
             <option value="Undergraduate">Offers bachelor's degrees</option>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import ComboBox from '../components/ComboBox'
 import { useAuth } from '../context/AuthContext'
 import { FIELDS, SHS_PROGRAMS } from '../lib/constants'
 import { Badge, Field, PageTitle, RequireAuth, SectionLabel } from '../components/ui'
@@ -136,10 +137,8 @@ function ProfileInner() {
           </select>
         </Field>
         <Field label="Field you are interested in (optional)">
-          <select className="input" value={p.studyField || ''} onChange={(e) => setP({ ...p, studyField: e.target.value })}>
-            <option value="">Choose a field</option>
-            {FIELDS.map((f) => <option key={f.id}>{f.id}</option>)}
-          </select>
+          <ComboBox ariaLabel="Field you are interested in" allLabel="No field chosen" placeholder="Type or pick a field" value={p.studyField || ''} onChange={(v) => setP({ ...p, studyField: v })}
+            options={FIELDS.map((f) => ({ value: f.id, label: f.id }))} />
         </Field>
         <Field label="Desired programs (optional)"><input className="input" placeholder="e.g. Computer Science, Engineering" value={p.desiredPrograms} onChange={(e) => setP({ ...p, desiredPrograms: e.target.value })} /></Field>
         {error && <p className="text-red-700 text-sm" role="alert">{error}</p>}

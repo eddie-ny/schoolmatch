@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { useScope } from '../hooks/useScope'
 import { useSaved } from '../hooks/useSaved'
 import { PageTitle, Pagination, Spinner } from '../components/ui'
+import ComboBox from '../components/ComboBox'
 import { ProgramResult, SearchBar, useCountries, useFields, useProgramSearch, PAGE_SIZE } from '../components/Browse'
 
 // Every programme, searched on the server one page at a time so the page opens fast however many there are.
@@ -37,13 +38,11 @@ export default function Programs() {
       <SearchBar q={q} onQ={(v) => setParam('q', v)} />
       <div className="mt-5 grid lg:grid-cols-[16rem_1fr] gap-6 items-start">
         <aside className="card !p-4 space-y-4">
-          <label className="block">
-            <span className="text-sm font-semibold">Field of study</span>
-            <select className="input mt-1" value={field} onChange={(e) => setParam('field', e.target.value)}>
-              <option value="">Any field</option>
-              {fields.map((f) => <option key={f.field} value={f.field}>{f.field} ({Number(f.n).toLocaleString()})</option>)}
-            </select>
-          </label>
+          <div>
+            <label htmlFor="programs-field" className="text-sm font-semibold">Field of study</label>
+            <ComboBox id="programs-field" className="mt-1" ariaLabel="Field of study" allLabel="Any field" value={field} onChange={(v) => setParam('field', v)}
+            options={fields.map((f) => ({ value: f.field, label: f.field, note: Number(f.n).toLocaleString() }))} />
+          </div>
           {international && (
             <label className="block">
               <span className="text-sm font-semibold">Country</span>

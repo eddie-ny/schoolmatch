@@ -71,17 +71,23 @@ function afterSignup() {
 
 // Confirm by SMS instead of email (D6, 30 Nov 2026). Offered only when the server says Hubtel is set up.
 export async function phoneConfirmEnabled() {
-  const { data, error } = await supabase.functions.invoke('phone-confirm/status')
+  const { data, error } = await supabase.functions.invoke('contact-confirm/status')
   return !error && !!data?.enabled
 }
 async function phoneCall(path, body) {
-  const { data, error } = await supabase.functions.invoke(`phone-confirm/${path}`, { body })
+  const { data, error } = await supabase.functions.invoke(`contact-confirm/${path}`, { body })
   if (error) {
     let msg = ''
     try { msg = (await error.context.json()).error } catch { /* no body */ }
     throw new Error(msg || 'Could not reach the server. Please try again.')
   }
   return data
+}
+// Later, from Profile: confirm whichever of email or phone is still open (owner's rule 30 Nov 2026: one is enough to sign up).
+export const sendContactCode = (channel) => phoneCall('verify-send', { channel })
+export async function checkContactCode(channel, code) {
+  await phoneCall('verify-check', { channel, code: code.replace(/\s+/g, '') })
+  if (channel === 'email') await supabase.auth.refreshSession() // the email flag lives in the sign-in token
 }
 export const sendPhoneCode = (email) => phoneCall('send', { email: email.trim() })
 export async function checkPhoneCode(email, code) {
@@ -347,7 +353,7 @@ export async function getCurrentUser() {
   const uid = sess.session?.user?.id
   if (!uid) return null
   const [prof, parent, sub, adm, ext] = await Promise.all([
-    supabase.from('profiles').select('id, full_name, email, phone, date_of_birth, is_minor, trial_ends_at, disabled_at').eq('id', uid).maybeSingle(),
+    supabase.from('profiles').select('id, full_name, email, phone, phone_verified, date_of_birth, is_minor, trial_ends_at, disabled_at').eq('id', uid).maybeSingle(),
     supabase.from('parent_contacts').select('confirmed_at').eq('student_id', uid).maybeSingle(),
     supabase.from('subscriptions').select('plan, status, expires_at').eq('user_id', uid).maybeSingle(),
     supabase.from('admin_users').select('role').eq('user_id', uid).maybeSingle(),
@@ -360,7 +366,7 @@ export async function getCurrentUser() {
     if (m.current === 'aal1' && m.next === 'aal2') return { id: uid, mfaPending: true, email: sess.session.user.email }
     return null // the profile row is created by the sign-up trigger, so it should always exist
   }
-  return { id: p.id, fullName: p.full_name, email: p.email, phone: p.phone, dateOfBirth: p.date_of_birth, isMinor: p.is_minor, trialEndsAt: p.trial_ends_at, disabled: !!p.disabled_at,
+  return { id: p.id, fullName: p.full_name, email: p.email, phone: p.phone, phoneVerified: !!p.phone_verified, emailVerified: !sess.session.user.app_metadata?.email_unverified, dateOfBirth: p.date_of_birth, isMinor: p.is_minor, trialEndsAt: p.trial_ends_at, disabled: !!p.disabled_at,
     staffRole: adm.data ? adm.data.role : null,
     profile: { gender: ext.data?.gender || '', shsAttended: ext.data?.shs_attended || '', shsProgram: ext.data?.shs_program || '', fundingType: ext.data?.funding_type || '', desiredPrograms: ext.data?.desired_programs || '', studyLevel: ext.data?.study_level || '', studyField: ext.data?.study_field || '' },
     parent: parent.data ? { confirmedAt: parent.data.confirmed_at } : null,

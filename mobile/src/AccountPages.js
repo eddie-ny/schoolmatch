@@ -20,6 +20,63 @@ const LEVELS = ['Bachelors', 'Masters', 'Diploma', 'Certificate', 'Graduate Cert
 const Section = ({ children }) => <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: colors.muted }}>{children}</Text>
 
 // ---------- Profile (editable, same fields as the website) ----------
+
+// Owner's rule (30 Nov 2026): an account needs email OR phone confirmed to open. Whichever is still open gets a Confirm button here.
+// Nothing is blocked while it stays unconfirmed. The phone row shows only when SMS (Hubtel) is switched on. Same as the website.
+function ConfirmContact({ user, refresh }) {
+  const [smsOn, setSmsOn] = useState(false)
+  const [open, setOpen] = useState(null)
+  const [code, setCode] = useState('')
+  const [msg, setMsg] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { api.phoneConfirmEnabled().then(setSmsOn).catch(() => {}) }, [])
+  const rows = [
+    { ch: 'email', label: 'Email', value: user.email, ok: user.emailVerified },
+    ...(smsOn || user.phoneVerified ? [{ ch: 'phone', label: 'Phone', value: user.phone, ok: user.phoneVerified }] : []),
+  ]
+  if (rows.every((r) => r.ok)) return null
+  const send = async (ch) => {
+    setError(''); setMsg(''); setCode(''); setBusy(true)
+    try {
+      const r = await api.sendContactCode(ch)
+      setOpen(ch)
+      setMsg(ch === 'phone' ? `We sent a code by SMS${r?.endsWith ? ` to the number ending ${r.endsWith}` : ''}.` : `We sent a code to ${user.email}. Check your spam folder too.`)
+    } catch (err) { setError(err.message) } finally { setBusy(false) }
+  }
+  const check = async () => {
+    setError(''); setBusy(true)
+    try {
+      await api.checkContactCode(open, code)
+      setMsg(open === 'phone' ? 'Phone number confirmed.' : 'Email confirmed.')
+      setOpen(null); setCode('')
+      await refresh()
+    } catch (err) { setError(err.message) } finally { setBusy(false) }
+  }
+  return (
+    <Card>
+      <Text style={{ fontSize: 13, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase', color: colors.muted }}>Confirm your details</Text>
+      <Text style={styles.hint}>Your account works as it is. Confirming both means we can always reach you, for example to reset your password.</Text>
+      {rows.map((r) => (
+        <View key={r.ch} style={{ gap: 8 }}>
+          <Text style={{ fontSize: 15, color: colors.ink }}><Text style={{ fontWeight: '700' }}>{r.label}: </Text>{r.value || 'not added'}</Text>
+          {r.ok ? <Badge tone="green">Confirmed</Badge>
+            : r.value ? <Button variant="outline" label={open === r.ch ? 'Send a new code' : `Confirm ${r.label.toLowerCase()}`} disabled={busy} onPress={() => send(r.ch)} />
+            : <Text style={styles.hint}>Add a number below first.</Text>}
+        </View>
+      ))}
+      {!!open && (
+        <View style={{ gap: 10 }}>
+          <Field label={open === 'phone' ? 'Code from the SMS' : 'Code from the email'}><CodeBoxes value={code} onChange={setCode} length={6} autoFocus /></Field>
+          <Button label={busy ? 'Checking...' : 'Confirm'} busy={busy} disabled={code.length !== 6} onPress={check} />
+        </View>
+      )}
+      <Notice>{msg}</Notice>
+      <ErrorText>{error}</ErrorText>
+    </Card>
+  )
+}
+
 export function ProfilePage({ onBack }) {
   const { user, refresh } = useAuth()
   const { openPage } = useContext(ShellActions)
@@ -57,6 +114,7 @@ export function ProfilePage({ onBack }) {
         </View>
       )}
       {user.isMinor && !parentPending && <View style={{ marginBottom: 12, alignItems: 'flex-start' }}><Badge tone="green">Parent confirmed</Badge></View>}
+      <ConfirmContact user={user} refresh={refresh} />
       <Card>
         <Section>Personal information</Section>
         <Field label="Full name" hint="Cannot be changed. If it is wrong, contact support."><Input value={user.fullName || ''} editable={false} style={{ backgroundColor: '#f4f4f4', color: colors.muted }} /></Field>

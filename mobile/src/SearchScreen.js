@@ -16,6 +16,20 @@ const RECENT_KEY = 'wemk.search.recent'
 const words = (q) => q.trim().toLowerCase().split(/\s+/).filter(Boolean)
 const hit = (text, ws) => ws.every((w) => String(text || '').toLowerCase().includes(w))
 
+// How well a name matches what was typed (30 Nov 2026: "Harv" showed Ghana schools with Post-Harvest programs above Harvard).
+// 4 = name starts with the words, 3 = every word starts a word in the name ("Harv" in "Post-Harvest"), 2 = every word is somewhere
+// in the name, 0 = only something else matched (for a school: one of its programs). Higher comes first; ties keep the database order.
+export function nameScore(name, ws) {
+  const n = String(name || '').toLowerCase()
+  if (!ws.length) return 0
+  if (n.startsWith(ws.join(' '))) return 4
+  const starts = n.split(/[^a-z0-9]+/).filter(Boolean)
+  if (ws.every((w) => starts.some((x) => x.startsWith(w)))) return 3
+  if (ws.every((w) => n.includes(w))) return 2
+  return 0
+}
+const rank = (rows, nameOf, ws) => rows.map((r, i) => ({ r, i, sc: nameScore(nameOf(r), ws) })).sort((a, b) => b.sc - a.sc || a.i - b.i).map((x) => x.r)
+
 export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOpenScholarship, onOpenField }) {
   const [q, setQ] = useState('')
   const [tab, setTab] = useState('top')
@@ -60,8 +74,8 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
       const failed = [...s, ...p].every((r) => r.failed)
       setSt({
         loading: false,
-        schools: [...s[0].rows, ...s[1].rows], schoolTotal: s[0].total + s[1].total,
-        programs: [...p[0].rows, ...p[1].rows], programTotal: p[0].total + p[1].total,
+        schools: rank([...s[0].rows, ...s[1].rows], (r) => r.school.name, words(dq)), schoolTotal: s[0].total + s[1].total,
+        programs: rank([...p[0].rows, ...p[1].rows], (r) => r.name, words(dq)), programTotal: p[0].total + p[1].total,
         error: failed ? 'Search did not load. Check your connection and try again.' : '',
       })
     })
@@ -77,7 +91,9 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
   const schoolRow = (r) => (
     <Row key={`s${r.school.id}`} onPress={() => open(onOpenSchool)({ id: r.school.id, q: dq })}
       left={<Monogram name={r.school.name} logo={r.school.logoUrl} size={44} />}
-      title={r.school.name} sub={[r.school.city, r.school.country].filter(Boolean).join(', ')} tag="School" />
+      title={r.school.name}
+      sub={nameScore(r.school.name, ws) === 0 && r.matches?.length ? `Has ${r.matched || r.matches.length} matching program${(r.matched || r.matches.length) === 1 ? '' : 's'}, for example ${r.matches[0].name || r.matches[0]}` : [r.school.city, r.school.country].filter(Boolean).join(', ')}
+      tag="School" />
   )
   const programRow = (p) => (
     <Row key={`p${p.id}`} onPress={() => open(onOpenProgram)({ id: p.id })}
@@ -120,7 +136,7 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
       </View>
     )
   } else if (tab === 'top') {
-    const list = [...fields.slice(0, 2).map(fieldRow), ...st.schools.slice(0, 4).map(schoolRow), ...st.programs.slice(0, 5).map(programRow), ...scholarships.slice(0, 3).map(scholarshipRow)]
+    const list = [...fields.slice(0, 2).map(fieldRow), ...(st.schools.some((r) => nameScore(r.school.name, ws) > 0) ? st.schools.filter((r) => nameScore(r.school.name, ws) > 0) : st.schools).slice(0, 4).map(schoolRow), ...st.programs.slice(0, 5).map(programRow), ...scholarships.slice(0, 3).map(scholarshipRow)]
     body = list.length ? list : <Empty loading={st.loading || sch.loading} />
   } else {
     const map = { schools: [st.schools, schoolRow], programs: [st.programs, programRow], scholarships: [scholarships.slice(0, 60), scholarshipRow], fields: [fields, fieldRow] }

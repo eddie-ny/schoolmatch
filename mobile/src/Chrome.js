@@ -18,7 +18,7 @@ const MENU = [['profile', 'Profile'], ['interested', 'Interested'], ['invite', '
 const HEADER_H = 56
 
 // Top bar: the Jamba name on the left, the profile button (with its drop-down menu) on the right.
-export function Header({ user, scope = 'local', onScope, onHome, onPage, onSignOut }) {
+export function Header({ user, scope = 'local', onScope, onHome, onPage, onSignOut, onSearch }) {
   const insets = useSafeAreaInsets()
   const [open, setOpen] = useState(false)
   const initial = (user.fullName || user.email || '?').trim().charAt(0).toUpperCase()
@@ -37,12 +37,20 @@ export function Header({ user, scope = 'local', onScope, onHome, onPage, onSignO
             <Ionicons name="swap-horizontal" size={14} color={colors.ink} />
           </Pressable>
         </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        {/* Search everything (30 Nov 2026). */}
+        {!!onSearch && (
+          <Pressable onPress={onSearch} accessibilityRole="button" accessibilityLabel="Search" hitSlop={10}>
+            <Ionicons name="search" size={24} color={colors.ink} />
+          </Pressable>
+        )}
         <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel="Account menu" hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
           <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: colors.orange, alignItems: 'center', justifyContent: 'center' }}>
             <Text style={{ fontWeight: '700', fontSize: 17, color: '#1f1f1f' }}>{initial}</Text>
           </View>
           <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={colors.muted} />
         </Pressable>
+        </View>
       </View>
       <Modal visible={open} transparent animationType="fade" statusBarTranslucent onRequestClose={() => setOpen(false)}>
         <Pressable style={{ flex: 1 }} onPress={() => setOpen(false)}>

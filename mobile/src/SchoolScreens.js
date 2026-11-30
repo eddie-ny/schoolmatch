@@ -60,7 +60,7 @@ export function SchoolsList({ onBack, onOpen, initialKind = '' }) {
         ) : (
           <>
             <Chips value={f.kind} options={KINDS} onChange={set('kind')} />
-            <SelectField title="Field of study" placeholder="Any field" value={f.field} onChange={set('field')} options={[{ value: '', label: 'Any field' }, ...FIELDS.map((x) => ({ value: x, label: x }))]} />
+            <SelectField searchable title="Field of study" placeholder="Any field" value={f.field} onChange={set('field')} options={[{ value: '', label: 'Any field' }, ...FIELDS.map((x) => ({ value: x, label: x }))]} />
             <SelectField title="Level offered" placeholder="Any level" value={f.offers} onChange={set('offers')} options={LEVELS} />
           </>
         )}
@@ -197,7 +197,7 @@ export function SchoolDetail({ id, q: q0 = '', field: field0 = '', onBack, onOpe
       <View style={{ marginTop: 24, gap: 12 }}>
         <Text style={{ fontSize: 19, fontWeight: '700', color: colors.ink }}>Programs at {school.name}</Text>
         <Input placeholder="Search this school's programs (for example law)" value={f.q} onChangeText={set('q')} autoCorrect={false} />
-        <SelectField title="Field of study" placeholder="Any field" value={f.field} onChange={set('field')} options={[{ value: '', label: 'Any field' }, ...fields.map((x) => ({ value: x.field, label: x.field }))]} />
+        <SelectField searchable title="Field of study" placeholder="Any field" value={f.field} onChange={set('field')} options={[{ value: '', label: 'Any field' }, ...fields.map((x) => ({ value: x.field, label: x.field }))]} />
         <SelectField title="Level" placeholder="All levels" value={f.level} onChange={set('level')} options={PROGRAM_LEVELS} />
         {!!(f.q || f.field || f.level) && <Button variant="outline" label="Clear filters" onPress={() => setF({ q: '', field: '', level: '', page: 1 })} />}
         <Text style={styles.hint}>{prog.loading ? 'Searching...' : `${prog.total.toLocaleString()} program${prog.total === 1 ? '' : 's'}`}</Text>

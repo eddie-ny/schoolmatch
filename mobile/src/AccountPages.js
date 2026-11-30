@@ -71,7 +71,7 @@ export function ProfilePage({ onBack }) {
         <Field label="High school program studied *"><SelectField title="Program studied" placeholder="Select program" value={p.shsProgram} onChange={set('shsProgram')} options={opts(SHS_PROGRAMS, 'Select program')} /></Field>
         <Field label="Funding" hint={user.isMinor ? 'Under 18: funding goes through your sponsor.' : ''}><SelectField title="Funding" placeholder="Select" value={p.fundingType} onChange={set('fundingType')} options={opts(FUNDING, 'Select')} /></Field>
         <Field label="What do you want to study? (optional)"><SelectField title="Level" placeholder="Level" value={p.studyLevel} onChange={set('studyLevel')} options={opts(LEVELS, 'Level')} /></Field>
-        <Field label="Field you are interested in (optional)"><SelectField title="Field" placeholder="Choose a field" value={p.studyField} onChange={set('studyField')} options={opts(FIELDS, 'Choose a field')} /></Field>
+        <Field label="Field you are interested in (optional)"><SelectField searchable title="Field" placeholder="Choose a field" value={p.studyField} onChange={set('studyField')} options={opts(FIELDS, 'Choose a field')} /></Field>
         <Field label="Desired programs (optional)"><Input placeholder="e.g. Computer Science, Engineering" value={p.desiredPrograms} onChangeText={set('desiredPrograms')} /></Field>
         <ErrorText>{msg.err}</ErrorText>
         {!!msg.ok && <Notice>{msg.ok}</Notice>}

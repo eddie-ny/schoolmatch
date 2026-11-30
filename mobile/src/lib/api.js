@@ -60,6 +60,36 @@ export async function signUp(form) {
 export async function verifySignupCode(email, code) {
   const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.replace(/\s+/g, ''), type: 'signup' })
   fail(error, 'Could not check that code.')
+  afterSignup()
+}
+
+// Same as the website (30 Nov 2026): welcome email/SMS once, and the parent link for under 18s. The server decides; failures never block sign-up.
+function afterSignup() {
+  supabase.functions.invoke('welcome-email').catch(() => {})
+  supabase.functions.invoke('parent-confirm/auto').catch(() => {})
+}
+
+// Confirm by SMS instead of email (D6, 30 Nov 2026). Offered only when the server says Hubtel is set up.
+export async function phoneConfirmEnabled() {
+  const { data, error } = await supabase.functions.invoke('phone-confirm/status')
+  return !error && !!data?.enabled
+}
+async function phoneCall(path, body) {
+  const { data, error } = await supabase.functions.invoke(`phone-confirm/${path}`, { body })
+  if (error) {
+    let msg = ''
+    try { msg = (await error.context.json()).error } catch { /* no body */ }
+    throw new Error(msg || 'Could not reach the server. Please try again.')
+  }
+  return data
+}
+export const sendPhoneCode = (email) => phoneCall('send', { email: email.trim() })
+export async function checkPhoneCode(email, code) {
+  const r = await phoneCall('check', { email: email.trim(), code: code.replace(/\s+/g, '') })
+  if (!r?.tokenHash) throw new Error('Your account is confirmed. Please sign in.')
+  const { error } = await supabase.auth.verifyOtp({ token_hash: r.tokenHash, type: 'email' })
+  fail(error, 'Your account is confirmed. Please sign in.')
+  afterSignup()
 }
 
 export async function resendConfirmation(email) {

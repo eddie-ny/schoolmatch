@@ -51,7 +51,7 @@ export function ProgramsList({ initialQ = '', initialField = '', onOpen }) {
       <View style={{ gap: 12, marginBottom: 16 }}>
         <ScopeSwitch />
         <Input placeholder="What do you want to study? (for example nursing, law)" value={f.q} onChangeText={set('q')} autoCorrect={false} style={{ borderWidth: 2, borderColor: colors.green }} />
-        <SelectField title="Field of study" placeholder="Any field" value={f.field} onChange={set('field')} options={[{ value: '', label: 'Any field' }, ...fields.map((x) => ({ value: x.field, label: `${x.field} (${Number(x.n).toLocaleString()})` }))]} />
+        <SelectField searchable title="Field of study" placeholder="Any field" value={f.field} onChange={set('field')} options={[{ value: '', label: 'Any field' }, ...fields.map((x) => ({ value: x.field, label: `${x.field} (${Number(x.n).toLocaleString()})` }))]} />
         {f.scope === 'intl' && <SelectField title="Country" placeholder="Any country" value={f.country} onChange={set('country')} options={[{ value: '', label: 'Any country' }, ...countries.map((c) => ({ value: c.country, label: c.country }))]} />}
         <SelectField title="Level" placeholder="All levels" value={f.level} onChange={set('level')} options={LEVELS} />
         {!!(f.q || f.field || f.level || f.country) && <Button variant="outline" label="Clear all filters" onPress={() => setF((cur) => ({ ...cur, q: '', field: '', level: '', country: '', page: 1 }))} />}

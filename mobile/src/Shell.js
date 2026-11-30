@@ -14,6 +14,7 @@ import { ProgramDetail, ProgramsList } from './ProgramScreens'
 import { SatClassesPage, SatTestPage } from './SatScreens'
 import { ScholarshipDetail, ScholarshipsList } from './ScholarshipScreens'
 import { SchoolDetail, SchoolsList } from './SchoolScreens'
+import SearchScreen from './SearchScreen'
 import { InShell, ShellActions, ScopeContext } from './ui'
 
 const PAGES = { profile: 'Profile', interested: 'Interested', invite: 'Invite friends', contact: 'Contact us', settings: 'Account Settings' }
@@ -60,6 +61,7 @@ export default function Shell() {
   const render = (t, s) => {
     if (s.name === 'school') return <SchoolDetail id={s.id} q={s.q} field={s.field} onBack={back} onOpenProgram={openProgram} />
     if (s.name === 'program') return <ProgramDetail id={s.id} onBack={back} onOpenSchool={openSchool} onCheck={(p) => goTab('eligibility', { program: p?.name || '' })} />
+    if (s.name === 'search') return <SearchScreen onBack={back} onOpenSchool={openSchool} onOpenProgram={openProgram} onOpenScholarship={openScholarship} onOpenField={(field, sc) => { if (sc) setScope(sc); goTab('programs', { field }) }} />
     if (s.name === 'sat') return <SatTestPage onBack={back} />
     if (s.name === 'satclasses') return <SatClassesPage onBack={back} />
     if (s.name === 'scholarship') return <ScholarshipDetail id={s.id} onBack={back} onOpenSchool={openSchool} />
@@ -86,7 +88,7 @@ export default function Shell() {
     <InShell.Provider value>
       <ShellActions.Provider value={{ openPage, goTab, openSchool, openScholarship }}>
       <View style={{ flex: 1, backgroundColor: colors.page }}>
-        <Header user={user} scope={scope} onScope={() => setScope((s) => (s === 'local' ? 'intl' : 'local'))} onHome={() => { toRoot('home'); show('home') }} onPage={openPage} onSignOut={() => setConfirmOut(true)} />
+        <Header user={user} scope={scope} onScope={() => setScope((s) => (s === 'local' ? 'intl' : 'local'))} onHome={() => { toRoot('home'); show('home') }} onPage={openPage} onSignOut={() => setConfirmOut(true)} onSearch={() => { if (stacks[tab][stacks[tab].length - 1].name !== 'search') push({ name: 'search' }) }} />
         <TrialBanner user={user} />
         <View style={{ flex: 1 }}>
           {TABS.filter((t) => seen[t.key]).map((t) => (

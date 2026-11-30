@@ -278,7 +278,7 @@ export default function EligibilityScreen({ initialProgram = '', onOpenProgram, 
         <Card>
           <Text style={H2}>2. What do you want to study?</Text>
           <Field label="Field" hint={masters || topup ? 'Optional. Narrows the program list below.' : 'Pick a field to see your chances across all its programs, or pick a program below for a precise answer. One is enough.'}>
-            <SelectField title="Field" placeholder="All fields" value={field} onChange={(v) => { setField(v); setProgramName('') }} options={[{ value: '', label: 'All fields' }, ...FIELDS.map((f) => ({ value: f, label: f }))]} />
+            <SelectField searchable title="Field" placeholder="All fields" value={field} onChange={(v) => { setField(v); setProgramName('') }} options={[{ value: '', label: 'All fields' }, ...FIELDS.map((f) => ({ value: f, label: f }))]} />
           </Field>
           <Field label="Program" hint={programNames.length === 0 ? (masters ? 'No masters programs added yet. We are adding them school by school.' : topup ? 'No top-up programs added yet.' : 'No programs added yet.') : 'Type part of the name, then choose from the list.'}>
             <ProgramPicker key={field} options={programNames} value={programName} onChange={setProgramName} disabled={programNames.length === 0} />

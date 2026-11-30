@@ -80,32 +80,50 @@ export const TextLink = ({ label, onPress }) => (
 )
 
 // A box that opens a list to pick from (months, fields, levels).
-export function SelectField({ value, options, onChange, placeholder, title }) {
+// A picker. With `searchable` (Field boxes, 30 Nov 2026) the sheet also has a box at the top:
+// scroll and tap like a normal picker, or type to narrow the list.
+export function SelectField({ value, options, onChange, placeholder, title, searchable }) {
   const [open, setOpen] = useState(false)
+  const [q, setQ] = useState('')
   const cur = options.find((o) => String(o.value) === String(value))
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const shown = words.length ? options.filter((o) => o.value !== '' && words.every((w) => String(o.label).toLowerCase().includes(w))) : options
+  const close = () => { setOpen(false); setQ('') }
   return (
     <>
       <Pressable style={[styles.input, styles.selectRow]} onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel={title || placeholder}>
         <Text style={[styles.selectText, !cur && { color: '#9a9a9a' }]} numberOfLines={1}>{cur ? cur.label : placeholder}</Text>
-        <Ionicons name="chevron-down" size={18} color={colors.muted} />
+        <Ionicons name={searchable ? 'search' : 'chevron-down'} size={18} color={colors.muted} />
       </Pressable>
-      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
-          <Pressable style={styles.sheet} onPress={() => {}}>
-            {!!title && <Text style={styles.sheetTitle}>{title}</Text>}
-            <ScrollView>
-              {options.map((o) => {
-                const on = String(o.value) === String(value)
-                return (
-                  <Pressable key={String(o.value)} style={styles.option} onPress={() => { onChange(o.value); setOpen(false) }}>
-                    <Text style={[styles.optionText, on && { fontWeight: '700' }]}>{o.label}</Text>
-                    {on && <Ionicons name="checkmark" size={20} color={colors.orangeInk} />}
-                  </Pressable>
-                )
-              })}
-            </ScrollView>
+      <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          <Pressable style={styles.backdrop} onPress={close}>
+            <Pressable style={styles.sheet} onPress={() => {}}>
+              {!!title && <Text style={styles.sheetTitle}>{title}</Text>}
+              {searchable && (
+                <View style={styles.sheetSearch}>
+                  <Ionicons name="search" size={18} color={colors.muted} />
+                  <TextInput value={q} onChangeText={setQ} placeholder="Type to search" placeholderTextColor="#9a9a9a"
+                    style={styles.sheetSearchInput} autoCorrect={false} autoCapitalize="none" returnKeyType="done"
+                    onSubmitEditing={() => { if (words.length && shown.length === 1) { onChange(shown[0].value); close() } }} />
+                  {!!q && <Pressable onPress={() => setQ('')} hitSlop={10} accessibilityLabel="Clear"><Ionicons name="close-circle" size={18} color={colors.muted} /></Pressable>}
+                </View>
+              )}
+              <ScrollView keyboardShouldPersistTaps="handled">
+                {shown.map((o) => {
+                  const on = String(o.value) === String(value)
+                  return (
+                    <Pressable key={String(o.value)} style={styles.option} onPress={() => { onChange(o.value); close() }}>
+                      <Text style={[styles.optionText, on && { fontWeight: '700' }]}>{o.label}</Text>
+                      {on && <Ionicons name="checkmark" size={20} color={colors.orangeInk} />}
+                    </Pressable>
+                  )
+                })}
+                {shown.length === 0 && <Text style={[styles.optionText, { padding: 16, color: colors.muted }]}>Nothing matches. Try fewer letters.</Text>}
+              </ScrollView>
+            </Pressable>
           </Pressable>
-        </Pressable>
+        </KeyboardAvoidingView>
       </Modal>
     </>
   )
@@ -227,6 +245,8 @@ export const styles = StyleSheet.create({
   selectText: { flex: 1, fontSize: 16, color: colors.ink },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', padding: 24 },
   sheet: { backgroundColor: '#fff', borderRadius: 16, maxHeight: '75%', paddingVertical: 8 },
+  sheetSearch: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginBottom: 6, paddingHorizontal: 12, borderWidth: 1, borderColor: '#d4d4d4', borderRadius: 12 },
+  sheetSearchInput: { flex: 1, paddingVertical: 10, fontSize: 16, color: colors.ink },
   sheetTitle: { fontSize: 16, fontWeight: '700', color: colors.ink, paddingHorizontal: 16, paddingVertical: 10 },
   option: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14 },
   optionText: { fontSize: 16, color: colors.ink, flex: 1 },

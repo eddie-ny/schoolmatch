@@ -91,6 +91,11 @@ export function VerifyCode({ email, firstWait = 60, onBack }) {
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const [wait, setWait] = useState(firstWait)
+  // 'email' = code from the sign-up email; 'phone' = code by SMS through Hubtel (D6, 30 Nov 2026), offered only when it is set up.
+  const [via, setVia] = useState('email')
+  const [smsOn, setSmsOn] = useState(false)
+  const [smsTo, setSmsTo] = useState('')
+  useEffect(() => { api.phoneConfirmEnabled().then(setSmsOn).catch(() => {}) }, [])
 
   useEffect(() => {
     if (wait <= 0) return
@@ -98,14 +103,16 @@ export function VerifyCode({ email, firstWait = 60, onBack }) {
     return () => clearTimeout(t)
   }, [wait])
 
+  const phone = via === 'phone'
   const submit = async () => {
     setError('')
     setMsg('')
     const clean = code.replace(/\s+/g, '')
-    if (clean.length !== OTP_LENGTH || !/^\d+$/.test(clean)) return setError('Enter the code from the email. It is made of numbers only.')
+    if (clean.length !== OTP_LENGTH || !/^\d+$/.test(clean)) return setError(phone ? 'Enter the code from the SMS. It is made of numbers only.' : 'Enter the code from the email. It is made of numbers only.')
     setBusy(true)
     try {
-      await api.verifySignupCode(email, clean)
+      if (phone) await api.checkPhoneCode(email, clean)
+      else await api.verifySignupCode(email, clean)
       // On success the person is signed in and the auth listener moves the app on.
     } catch (err) {
       setError(err.message)
@@ -118,8 +125,14 @@ export function VerifyCode({ email, firstWait = 60, onBack }) {
     setMsg('')
     setBusy(true)
     try {
-      await api.resendConfirmation(email)
-      setMsg('A new code is on its way. Use only the newest email. Older codes stop working.')
+      if (phone) {
+        const r = await api.sendPhoneCode(email)
+        setSmsTo(r?.endsWith || '')
+        setMsg('A new code is on its way by SMS. Use only the newest one.')
+      } else {
+        await api.resendConfirmation(email)
+        setMsg('A new code is on its way. Use only the newest email. Older codes stop working.')
+      }
     } catch (err) {
       setError(err.message)
     } finally {
@@ -128,18 +141,38 @@ export function VerifyCode({ email, firstWait = 60, onBack }) {
     }
   }
 
+  const usePhone = async () => {
+    setError('')
+    setMsg('')
+    setCode('')
+    setBusy(true)
+    try {
+      const r = await api.sendPhoneCode(email)
+      setSmsTo(r?.endsWith || '')
+      setVia('phone')
+      setWait(60)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const sentTo = phone ? `your phone${smsTo ? ` (number ending ${smsTo})` : ''}` : email
   return (
     <Screen>
-      <Title title="Enter your code" sub={`We sent a code to ${email}. Your 24-hour free trial starts when you sign up.`} />
+      <Title title="Enter your code" sub={`We sent a code to ${sentTo}. Your 24-hour free trial starts when you sign up.`} />
       <Card>
-        <Field label="Code from the email">
+        <Field label={phone ? 'Code from the SMS' : 'Code from the email'}>
           <CodeBoxes value={code} onChange={setCode} length={OTP_LENGTH} autoFocus />
         </Field>
         <ErrorText>{error}</ErrorText>
         <Notice>{msg}</Notice>
         <Button label={busy ? 'Checking...' : 'Confirm and continue'} busy={busy} onPress={submit} />
-        <Text style={styles.hint}>Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.</Text>
+        <Text style={styles.hint}>{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'}</Text>
         <Button variant="outline" label={wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'} disabled={busy || wait > 0} onPress={resend} />
+        {smsOn && !phone && <TextLink label="No email? Send the code to my phone by SMS" onPress={usePhone} />}
+        {phone && <TextLink label="Use the code from the email instead" onPress={() => { setVia('email'); setCode(''); setError(''); setMsg('') }} />}
         {onBack && <TextLink label="Back to sign in" onPress={onBack} />}
       </Card>
     </Screen>

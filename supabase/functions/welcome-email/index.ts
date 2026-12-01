@@ -137,7 +137,7 @@ Deno.serve(async (req) => {
   // Runs only once, because welcome_sent_at is set above and checked at the top.
   const sms = await sendSms(admin, {
     to: p?.phone, kind: 'welcome', userId: user.id,
-    text: `Welcome to Jamba${first ? `, ${first}` : ''}! Your account is ready. Add your results at jambaconsult.com/profile to see the schools you can reach. Help: WhatsApp 0205658716`,
+    text: `Welcome to Jamba${first ? `, ${first}` : ''}! Your account is ready${trial ? ' and your 24-hour free trial has started' : ''}. Plans: jambaconsult.com/pricing. Help: WhatsApp 0205658716`,
   })
   return json({ sent: true, sms: sms.ok })
 })

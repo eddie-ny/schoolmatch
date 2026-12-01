@@ -10,6 +10,10 @@
 // Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_INBOX_API_KEY (already set).
 // 30 Nov 2026: the same two notices also go by SMS through Hubtel (_shared/sms.ts), marked separately in
 // app_metadata.plan_sms_notices so an email already sent does not block the SMS and nothing is sent twice. SMS is off until the HUBTEL_* secrets are set.
+// 1 Dec 2026 (owner): one more notice, when the 24-hour FREE TRIAL has ended and the person has not paid. Email and SMS, once per trial
+// (app_metadata.trial_notice / trial_sms_notice = trial_ends_at). Only trials that ended in the last 3 days; skips disabled or trashed
+// accounts and anyone with a plan that ends after the trial ended (they paid). This is how people who signed up in the
+// app learn that plans are bought on the website: the app itself must not show prices or link to payment (Apple/Google rules).
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { sendSms, smsReady } from '../_shared/sms.ts'
 
@@ -22,18 +26,25 @@ const DAY = 24 * 60 * 60 * 1000
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
 const when = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Accra' })
 
-type Kind = 'soon' | 'ended'
+type Kind = 'soon' | 'ended' | 'trial'
 
 function words(kind: Kind, first: string, plan: string, end: string) {
   const hi = `Hi ${first || 'there'},`
+  if (kind === 'trial') {
+    return { subject: 'Your Jamba free trial has ended', title: 'Your free trial has ended', hi,
+      lines: ['Your 24-hour free trial is over, so Jamba is now in the summary view on the website and in the app: you can still see schools and programs, but not the full details, eligibility results and scholarship links.', 'Your profile and results are saved. To get full access back, choose a plan on the website. It works in the app as soon as you pay.'],
+      button: 'See plans on jambaconsult.com',
+      footer: 'You got this email because your free trial on Jamba ended. We send it once.' }
+  }
   return kind === 'soon'
     ? { subject: `Your Jamba plan ends on ${end}`, title: 'Your plan ends soon', hi,
         lines: [`Your ${plan} plan gives you full access until ${end}.`, 'After that, Jamba goes back to the summary view: you will still see schools and programs, but not the full details, eligibility results and scholarship links.', 'If you want to keep full access, you can renew on the website before then. The new time is added to the end of your current plan.'],
-        button: 'Renew on jambaconsult.com' }
+        button: 'Renew on jambaconsult.com', footer: PAID_FOOTER }
     : { subject: 'Your Jamba plan has ended', title: 'Your plan has ended', hi,
         lines: [`Your ${plan} plan ended on ${end}, so your account is back to the summary view on the website and in the app.`, 'Your profile, results and saved programs are still there. When you renew, full access comes back straight away.'],
-        button: 'See plans on jambaconsult.com' }
+        button: 'See plans on jambaconsult.com', footer: PAID_FOOTER }
 }
+const PAID_FOOTER = 'You got this email because you have a paid plan on Jamba. We send at most two emails per plan: a few days before it ends and when it ends.'
 
 function html(w: ReturnType<typeof words>) {
   return `<!doctype html>
@@ -60,7 +71,7 @@ Email: <a href="mailto:info@inbox.jambaconsult.com" style="color:#6B8E0A;font-we
 Web: <a href="${SITE}" style="color:#6B8E0A;font-weight:600;text-decoration:none">jambaconsult.com</a></p>
 </td></tr>
 </table>
-<p style="max-width:560px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#7A7A7A">You got this email because you have a paid plan on Jamba. We send at most two emails per plan: a few days before it ends and when it ends.<br>&copy; Jamba</p>
+<p style="max-width:560px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#7A7A7A">${esc(w.footer)}<br>&copy; Jamba</p>
 </td></tr></table>
 </body></html>`
 }
@@ -120,5 +131,42 @@ Deno.serve(async (req) => {
     await admin.auth.admin.updateUserById(s.user_id, { app_metadata: { ...meta, plan_notices: { ...notices, [kind]: s.expires_at } } })
     out.push({ user: s.user_id, kind, sent: true })
   }
-  return json({ dry, checked: subs?.length ?? 0, results: out })
+
+  // ---- Free trial ended in the last 3 days, not paid since (1 Dec 2026) ----
+  const { data: trials, error: tErr } = await admin.from('profiles').select('id, full_name, phone, trial_ends_at')
+    .gte('trial_ends_at', new Date(now - 3 * DAY).toISOString()).lte('trial_ends_at', new Date(now).toISOString())
+    .is('disabled_at', null).is('trashed_at', null)
+  if (tErr) console.error('trial query', tErr.message)
+  for (const p of trials || []) {
+    const { data: paid } = await admin.from('subscriptions').select('user_id').eq('user_id', p.id).gt('expires_at', p.trial_ends_at).limit(1)
+    if (paid?.length) continue // they bought a plan after the trial: nothing to say
+    const { data: got } = await admin.auth.admin.getUserById(p.id)
+    const user = got?.user
+    if (!user?.email) continue
+    const meta0 = user.app_metadata ?? {}
+    const emailDue = meta0.trial_notice !== p.trial_ends_at
+    const smsDue = smsReady() && !!p.phone && meta0.trial_sms_notice !== p.trial_ends_at
+    if (!emailDue && !smsDue) continue
+    const first = String(p.full_name ?? '').trim().split(/\s+/)[0].slice(0, 40)
+    const w = words('trial', first, '', '')
+    if (dry) { out.push({ user: p.id, kind: 'trial', ended: p.trial_ends_at, email: emailDue, sms: smsDue }); continue }
+    let meta = { ...meta0 }
+    if (smsDue) {
+      const r = await sendSms(admin, { to: p.phone, kind: 'trial-ended', userId: p.id,
+        text: 'Jamba: your free trial has ended. You can still see summaries. For full access, choose a plan at jambaconsult.com/pricing (it works in the app too). Help: WhatsApp 0205658716' })
+      if (r.ok) { meta = { ...meta, trial_sms_notice: p.trial_ends_at }; await admin.auth.admin.updateUserById(p.id, { app_metadata: meta }) }
+      out.push({ user: p.id, kind: 'trial', sms: r.ok })
+    }
+    if (!emailDue) continue
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `trial-ended-${p.id}-${p.trial_ends_at}` },
+      body: JSON.stringify({ from: 'Jamba <info@inbox.jambaconsult.com>', to: [user.email], subject: w.subject, html: html(w), text: text(w) }),
+    })
+    if (!res.ok) { console.error('Resend failed', p.id, res.status, await res.text()); out.push({ user: p.id, kind: 'trial', sent: false }); continue }
+    await admin.auth.admin.updateUserById(p.id, { app_metadata: { ...meta, trial_notice: p.trial_ends_at } })
+    out.push({ user: p.id, kind: 'trial', sent: true })
+  }
+
+  return json({ dry, checked: subs?.length ?? 0, trials: trials?.length ?? 0, results: out })
 })

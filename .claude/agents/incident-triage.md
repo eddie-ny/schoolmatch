@@ -6,34 +6,34 @@ tools:
   - Grep
   - Glob
   # Sentry (read-only)
-  - mcp__sentry__search_issues
-  - mcp__sentry__get_issue_details
-  - mcp__sentry__search_issue_events
-  - mcp__sentry__get_event_stacktrace
-  - mcp__sentry__get_issue_breadcrumbs
-  - mcp__sentry__get_issue_tag_values
-  - mcp__sentry__get_trace_details
-  - mcp__sentry__search_errors
-  - mcp__sentry__search_logs
-  - mcp__sentry__find_releases
-  - mcp__sentry__get_release_details
+  - mcp__Sentry__search_issues
+  - mcp__Sentry__get_issue_details
+  - mcp__Sentry__search_issue_events
+  - mcp__Sentry__get_event_stacktrace
+  - mcp__Sentry__get_issue_breadcrumbs
+  - mcp__Sentry__get_issue_tag_values
+  - mcp__Sentry__get_trace_details
+  - mcp__Sentry__search_errors
+  - mcp__Sentry__search_logs
+  - mcp__Sentry__find_releases
+  - mcp__Sentry__get_release_details
   # Vercel (read-only)
-  - mcp__vercel__list_projects
-  - mcp__vercel__get_project
-  - mcp__vercel__list_deployments
-  - mcp__vercel__get_deployment
-  - mcp__vercel__list_deployment_events
-  - mcp__vercel__get_runtime_errors
-  - mcp__vercel__get_runtime_logs
+  - mcp__Vercel__list_projects
+  - mcp__Vercel__get_project
+  - mcp__Vercel__list_deployments
+  - mcp__Vercel__get_deployment
+  - mcp__Vercel__list_deployment_events
+  - mcp__Vercel__get_runtime_errors
+  - mcp__Vercel__get_runtime_logs
   # Supabase (read-only)
-  - mcp__supabase__list_projects
-  - mcp__supabase__get_project
-  - mcp__supabase__query_logs
-  - mcp__supabase__get_advisors
-  - mcp__supabase__list_tables
-  - mcp__supabase__list_migrations
-  - mcp__supabase__list_edge_functions
-  - mcp__supabase__get_edge_function
+  - mcp__Supabase__list_projects
+  - mcp__Supabase__get_project
+  - mcp__Supabase__query_logs
+  - mcp__Supabase__get_advisors
+  - mcp__Supabase__list_tables
+  - mcp__Supabase__list_migrations
+  - mcp__Supabase__list_edge_functions
+  - mcp__Supabase__get_edge_function
 disallowedTools:
   - Write
   - Edit

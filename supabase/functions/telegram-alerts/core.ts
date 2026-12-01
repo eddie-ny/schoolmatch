@@ -6,6 +6,7 @@ export type Deps = {
   token: string
   chatId: string
   sentrySecret: string
+  githubSecret: string
   fetch: typeof fetch
   enqueue: (key: string, body: string, url: string | null) => Promise<void>
   claim: () => Promise<Row[]>
@@ -43,6 +44,10 @@ export async function validSignature(secret: string, raw: string, given: string 
   return crypto.subtle.verify('HMAC', key, sig, new TextEncoder().encode(raw))
 }
 
+// Sentry's uptime monitor. Its title holds the address, which scrub() would hide, so the message is our own words.
+const isDowntime = (title: unknown) => /^downtime detected/i.test(String(title ?? ''))
+const DOWN = '🔴 Site down\njambaconsult.com is not answering'
+
 // deno-lint-ignore no-explicit-any
 export function sentryAlert(resource: string | null, p: any, now = new Date()) {
   const hour = now.toISOString().slice(0, 13)
@@ -51,7 +56,12 @@ export function sentryAlert(resource: string | null, p: any, now = new Date()) {
     // Ids are only cleaned of odd characters. Never scrub() them: it turns a long number into [number], so every error would look the same.
     // The alert rule in Sentry already limits how often one error is sent, so here only the same event is a repeat.
     const id = safeId(e.issue_id), event = safeId(e.event_id)
-    return { key: `sentry-alert:${id}:${event === 'unknown' ? now.toISOString() : event}`, body: `🔴 App error\n${scrub(e.title ?? 'Unknown error')}`, url: sentryLink(e.web_url) }
+    return { key: `sentry-alert:${id}:${event === 'unknown' ? now.toISOString() : event}`, body: isDowntime(e.title) ? DOWN : `🔴 App error\n${scrub(e.title ?? 'Unknown error')}`, url: sentryLink(e.web_url) }
+  }
+  if (resource === 'issue' && isDowntime(p?.data?.issue?.title)) {
+    const i = p.data.issue, back = p.action === 'resolved'
+    if (!back && !['created', 'unresolved'].includes(p.action)) return null
+    return { key: `site:${back ? 'up' : 'down'}:${safeId(i.id)}:${now.toISOString().slice(0, 15)}`, body: back ? '🟢 Site back up\njambaconsult.com is answering again' : DOWN, url: sentryLink(i.web_url ?? i.permalink) }
   }
   if (resource === 'issue' && ['created', 'unresolved'].includes(p?.action)) {
     const i = p?.data?.issue ?? {}
@@ -60,6 +70,22 @@ export function sentryAlert(resource: string | null, p: any, now = new Date()) {
     return { key: `sentry:${id}:${hour}`, body: `🔴 ${p.action === 'created' ? 'New app error' : 'App error is back'}\n${scrub(i.title ?? 'Unknown error')}${seen}`, url: sentryLink(i.web_url ?? i.permalink) }
   }
   return null
+}
+
+// Vercel reports each build to GitHub as a commit status. Only failures of the real site's project (jamba) are passed on.
+// deno-lint-ignore no-explicit-any
+export function buildAlert(event: string | null, p: any) {
+  if (event !== 'status' || p?.repository?.full_name !== 'eddie-ny/schoolmatch') return null
+  if (!['failure', 'error'].includes(p.state) || !/^Vercel .*\bjamba$/.test(String(p.context ?? ''))) return null
+  if (/cancel|skipped/i.test(String(p.description ?? ''))) return null
+  // deno-lint-ignore no-explicit-any
+  const live = Array.isArray(p.branches) && p.branches.some((b: any) => b?.name === 'main' && b?.commit?.sha === p.sha)
+  let url = null
+  try {
+    const u = new URL(String(p.target_url))
+    if (u.origin === 'https://vercel.com') url = u.origin + u.pathname
+  } catch { /* no link */ }
+  return { key: `build:${safeId(p.sha)}`, body: `${live ? '🔴 Live site build failed' : '🟠 Preview build failed'}\nCommit ${safeId(p.sha).slice(0, 7)}${live ? '. The site stays on the previous version.' : ''}`, url }
 }
 
 // Telegram's address contains the token, so an error from fetch is never logged or returned as it is.
@@ -105,16 +131,18 @@ export async function sendWaiting(d: Deps) {
 export async function handle(req: Request, d: Deps) {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405)
   const path = new URL(req.url).pathname.replace(/\/+$/, '')
-  if (path.endsWith('/telegram-alerts/sentry')) {
+  if (path.endsWith('/telegram-alerts/sentry') || path.endsWith('/telegram-alerts/github')) {
     const raw = await req.text()
     if (raw.length > 1_000_000) return json({ error: 'Too large' }, 413)
-    if (!(await validSignature(d.sentrySecret, raw, req.headers.get('sentry-hook-signature')))) return json({ error: 'Bad signature' }, 401)
+    const sentry = path.endsWith('/sentry')
+    const given = sentry ? req.headers.get('sentry-hook-signature') : (req.headers.get('x-hub-signature-256') ?? '').replace(/^sha256=/, '')
+    if (!(await validSignature(sentry ? d.sentrySecret : d.githubSecret, raw, given))) return json({ error: 'Bad signature' }, 401)
     let p
     try { p = JSON.parse(raw) } catch { return json({ error: 'Bad JSON' }, 400) }
-    const a = sentryAlert(req.headers.get('sentry-hook-resource'), p)
+    const a = sentry ? sentryAlert(req.headers.get('sentry-hook-resource'), p) : buildAlert(req.headers.get('x-github-event'), p)
     if (!a) return json({ ignored: true })
     await d.enqueue(a.key, a.body, a.url)
-    // Send now, after answering, so Sentry is not kept waiting. If this fails the row stays queued and the 5 minute job retries it.
+    // Send now, after answering, so the sender is not kept waiting. If this fails the row stays queued and the 5 minute job retries it.
     if (d.token && d.chatId) d.later(sendWaiting(d).catch(() => console.error('send now failed, left for the 5 minute job')))
     return json({ queued: true })
   }

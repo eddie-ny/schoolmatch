@@ -168,7 +168,7 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
         </View>
       </View>
       {searching && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, borderBottomWidth: 1, borderColor: colors.line, marginTop: 8 }} contentContainerStyle={{ paddingHorizontal: 8 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 0, borderBottomWidth: 1, borderColor: colors.line, marginTop: 8 }} contentContainerStyle={{ paddingHorizontal: 8 }}>
           {TABS.map(([k, label]) => {
             const on = k === tab
             const n = counts[k]

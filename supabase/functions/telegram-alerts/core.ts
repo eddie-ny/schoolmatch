@@ -26,6 +26,8 @@ export function scrub(text: string, max = 200) {
     .replace(/\s+/g, ' ').trim().slice(0, max)
 }
 
+const safeId = (x: unknown) => String(x ?? '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 64) || 'unknown'
+
 // Only links to our own Sentry are passed on.
 export function sentryLink(url: unknown) {
   try {
@@ -46,8 +48,10 @@ export function sentryAlert(resource: string | null, p: any, now = new Date()) {
   const hour = now.toISOString().slice(0, 13)
   if (resource === 'event_alert') {
     const e = p?.data?.event ?? {}
-    const id = scrub(e.issue_id ?? 'unknown', 40)
-    return { key: `sentry:${id}:${hour}`, body: `🔴 App error\n${scrub(e.title ?? 'Unknown error')}`, url: sentryLink(e.web_url) }
+    // Ids are only cleaned of odd characters. Never scrub() them: it turns a long number into [number], so every error would look the same.
+    // The alert rule in Sentry already limits how often one error is sent, so here only the same event is a repeat.
+    const id = safeId(e.issue_id), event = safeId(e.event_id)
+    return { key: `sentry-alert:${id}:${event === 'unknown' ? now.toISOString() : event}`, body: `🔴 App error\n${scrub(e.title ?? 'Unknown error')}`, url: sentryLink(e.web_url) }
   }
   if (resource === 'issue' && ['created', 'unresolved'].includes(p?.action)) {
     const i = p?.data?.issue ?? {}

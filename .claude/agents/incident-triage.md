@@ -7,33 +7,59 @@ tools:
   - Glob
   # Sentry (read-only)
   - mcp__Sentry__search_issues
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__search_issues
   - mcp__Sentry__get_issue_details
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__get_issue_details
   - mcp__Sentry__search_issue_events
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__search_issue_events
   - mcp__Sentry__get_event_stacktrace
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__get_event_stacktrace
   - mcp__Sentry__get_issue_breadcrumbs
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__get_issue_breadcrumbs
   - mcp__Sentry__get_issue_tag_values
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__get_issue_tag_values
   - mcp__Sentry__get_trace_details
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__get_trace_details
   - mcp__Sentry__search_errors
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__search_errors
   - mcp__Sentry__search_logs
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__search_logs
   - mcp__Sentry__find_releases
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__find_releases
   - mcp__Sentry__get_release_details
+  - mcp__b6afe7cd-3fd9-4c9e-9058-62230a6ec432__get_release_details
   # Vercel (read-only)
   - mcp__Vercel__list_projects
+  - mcp__960f98de-eff6-42e8-92cc-cb94e8c902c5__list_projects
   - mcp__Vercel__get_project
+  - mcp__960f98de-eff6-42e8-92cc-cb94e8c902c5__get_project
   - mcp__Vercel__list_deployments
+  - mcp__960f98de-eff6-42e8-92cc-cb94e8c902c5__list_deployments
   - mcp__Vercel__get_deployment
+  - mcp__960f98de-eff6-42e8-92cc-cb94e8c902c5__get_deployment
   - mcp__Vercel__list_deployment_events
+  - mcp__960f98de-eff6-42e8-92cc-cb94e8c902c5__list_deployment_events
   - mcp__Vercel__get_runtime_errors
+  - mcp__960f98de-eff6-42e8-92cc-cb94e8c902c5__get_runtime_errors
   - mcp__Vercel__get_runtime_logs
+  - mcp__960f98de-eff6-42e8-92cc-cb94e8c902c5__get_runtime_logs
   # Supabase (read-only)
   - mcp__Supabase__list_projects
+  - mcp__05fcda50-a427-4bcc-b9d7-70aa76286dbf__list_projects
   - mcp__Supabase__get_project
+  - mcp__05fcda50-a427-4bcc-b9d7-70aa76286dbf__get_project
   - mcp__Supabase__query_logs
+  - mcp__05fcda50-a427-4bcc-b9d7-70aa76286dbf__query_logs
   - mcp__Supabase__get_advisors
+  - mcp__05fcda50-a427-4bcc-b9d7-70aa76286dbf__get_advisors
   - mcp__Supabase__list_tables
+  - mcp__05fcda50-a427-4bcc-b9d7-70aa76286dbf__list_tables
   - mcp__Supabase__list_migrations
+  - mcp__05fcda50-a427-4bcc-b9d7-70aa76286dbf__list_migrations
   - mcp__Supabase__list_edge_functions
+  - mcp__05fcda50-a427-4bcc-b9d7-70aa76286dbf__list_edge_functions
   - mcp__Supabase__get_edge_function
+  - mcp__05fcda50-a427-4bcc-b9d7-70aa76286dbf__get_edge_function
 disallowedTools:
   - Write
   - Edit

@@ -10,6 +10,7 @@ export type Deps = {
   enqueue: (key: string, body: string, url: string | null) => Promise<void>
   claim: () => Promise<Row[]>
   done: (id: number, error: string | null) => Promise<void>
+  later: (work: Promise<unknown>) => void // keeps working after the answer has gone back
 }
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -109,7 +110,9 @@ export async function handle(req: Request, d: Deps) {
     const a = sentryAlert(req.headers.get('sentry-hook-resource'), p)
     if (!a) return json({ ignored: true })
     await d.enqueue(a.key, a.body, a.url)
-    return json({ queued: true }) // the 5 minute job sends it, so Sentry gets a fast answer
+    // Send now, after answering, so Sentry is not kept waiting. If this fails the row stays queued and the 5 minute job retries it.
+    if (d.token && d.chatId) d.later(sendWaiting(d).catch(() => console.error('send now failed, left for the 5 minute job')))
+    return json({ queued: true })
   }
   if (path.endsWith('/telegram-alerts')) return sendWaiting(d)
   return json({ error: 'Not found' }, 404)

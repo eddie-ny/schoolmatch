@@ -348,6 +348,13 @@ export async function getProgramsFull(ids) {
 
 // The signed-in student, or null. With two-step verification on, the database hides the profile until the code is entered,
 // so a missing profile plus "aal1 -> aal2" means a code is still owed.
+// Plan names only (no prices: the app must not show them, see MyPlanPage). { id: label }.
+export async function planLabels() {
+  const { data, error } = await supabase.from('plans').select('id, label')
+  if (error) throw new Error('Could not load plans.')
+  return Object.fromEntries((data || []).map((p) => [p.id, p.label]))
+}
+
 export async function getCurrentUser() {
   const { data: sess } = await supabase.auth.getSession()
   const uid = sess.session?.user?.id

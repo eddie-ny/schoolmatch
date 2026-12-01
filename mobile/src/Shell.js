@@ -5,7 +5,7 @@ import { ConfirmDialog, Header, TABS, TabBar, TrialBanner } from './Chrome'
 import HomeScreen from './HomeScreen'
 import { colors } from './lib/constants'
 import EligibilityTab from './IntlEligibilityScreen'
-import { InterestedPage, ProfilePage, SettingsPage } from './AccountPages'
+import { InterestedPage, MyPlanPage, ProfilePage, SettingsPage } from './AccountPages'
 import { InvitePage } from './MorePages'
 import { ComingSoon, ContactPage } from './Pages'
 import { SavedProvider } from './SavedContext'
@@ -67,6 +67,7 @@ export default function Shell() {
     if (s.name === 'scholarship') return <ScholarshipDetail id={s.id} onBack={back} onOpenSchool={openSchool} />
     if (PAGES[s.name]) {
       if (s.name === 'profile') return <ProfilePage onBack={back} />
+      if (s.name === 'plan') return <MyPlanPage onBack={back} />
       if (s.name === 'interested') return <InterestedPage onBack={back} onOpenProgram={openProgram} onOpenSchool={openSchool} />
       if (s.name === 'settings') return <SettingsPage onBack={back} />
       if (s.name === 'invite') return <InvitePage onBack={back} />

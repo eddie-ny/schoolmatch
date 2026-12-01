@@ -155,6 +155,68 @@ export function ProfilePage({ onBack }) {
   )
 }
 
+
+// ---------- My plan (1 Dec 2026, owner) ----------
+// Shows what the person has: plan name, status, end date, time left, what is included. Status ONLY.
+// No prices, no buy or renew buttons and no links to the website: Apple and Google do not allow an app to point people
+// to another way of paying (outside the US). People learn about plans from the website, the welcome email/SMS and
+// the trial-ended and plan-ending emails/SMS, which the stores allow because they are outside the app.
+const FULL = ['Full school and program details', 'Your eligibility results', 'Scholarship details and links', 'Saving programs to Interested']
+export function MyPlanPage({ onBack }) {
+  const { user, refresh } = useAuth()
+  const [labels, setLabels] = useState({})
+  const [, tick] = useState(0)
+  useEffect(() => { api.planLabels().then(setLabels).catch(() => {}) }, [])
+  useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 60000); return () => clearInterval(t) }, [])
+  const pull = usePull(refresh)
+  const a = getAccess(user)
+  const sub = user.subscription
+  const subActive = sub && sub.status === 'active' && new Date(sub.expiresAt).getTime() > Date.now()
+  const endText = (iso) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+
+  let name, status, tone, end
+  if (a.staff) { name = 'Staff account'; status = 'Full access'; tone = 'green' }
+  else if (subActive) { name = labels[sub.plan] || 'Paid plan'; status = 'Active'; tone = 'green'; end = sub.expiresAt }
+  else if (a.trial) { name = 'Free trial'; status = 'Active'; tone = 'green'; end = user.trialEndsAt }
+  else if (a.needsParent) { name = 'Waiting for parent or guardian'; status = 'Summaries only'; tone = 'orange' }
+  else if (sub && new Date(sub.expiresAt).getTime() <= Date.now()) { name = labels[sub.plan] || 'Paid plan'; status = 'Ended'; tone = 'orange'; end = sub.expiresAt }
+  else if (a.noTrial) { name = 'No plan'; status = 'Summaries only'; tone = 'orange' }
+  else { name = 'Free trial'; status = 'Ended'; tone = 'orange'; end = user.trialEndsAt }
+  const full = a.level === 'full'
+
+  return (
+    <Screen {...pull}>
+      <BackLink onPress={onBack} />
+      <Title title="My plan" />
+      <Card>
+        <Section>Your plan</Section>
+        <Text style={{ fontSize: 22, fontWeight: '700', color: colors.ink }}>{name}</Text>
+        <Badge tone={tone}>{status}</Badge>
+        {!!end && <Text style={styles.body}>{full ? `Ends ${endText(end)} (${timeLeft(end)} left).` : `Ended ${endText(end)}.`}</Text>}
+        {a.needsParent && <Text style={styles.body}>Full access starts once your parent or guardian confirms your account.</Text>}
+      </Card>
+      <View style={{ marginTop: 12 }}>
+        <Card>
+          <Section>{full ? 'What you have' : 'What you can see now'}</Section>
+          {full
+            ? FULL.map((x) => <Text key={x} style={styles.body}>{'\u2713'}  {x}</Text>)
+            : <Text style={styles.body}>Summaries of schools, programs and scholarships. Full details, eligibility results and scholarship links need full access.</Text>}
+        </Card>
+      </View>
+      {subActive && sub.plan === 'premium5' && (
+        <View style={{ marginTop: 12 }}>
+          <Card>
+            <Section>Premium</Section>
+            <Text style={styles.body}>For counselling, guidance and help with your 5 scholarship applications, message the Jamba team on WhatsApp.</Text>
+            <Button label="Chat on WhatsApp" onPress={() => Linking.openURL(`https://wa.me/233205658716?text=${encodeURIComponent('Hello Jamba, I am a Premium member and would like counselling.')}`)} />
+          </Card>
+        </View>
+      )}
+      <Text style={[styles.hint, { marginTop: 12 }]}>Pull down to refresh. A plan you get on your Jamba account shows here as soon as you sign in.</Text>
+    </Screen>
+  )
+}
+
 // ---------- Documents: same bucket, file types and size limit as the website's Profile page ----------
 const MAX_MB = 5
 const ALLOWED = ['application/pdf', 'image/jpeg', 'image/png']

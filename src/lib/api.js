@@ -381,10 +381,11 @@ export async function loadCatalog() {
   const quiet = (q) => q.then((r) => (r.error ? { data: [] } : r)) // no access to the full tables is normal, not an error
   // Programmes are no longer downloaded here. Pages search them on the server, a page at a time.
   const [sS, sC, fS, fC] = await Promise.all([
-    supabase.from('schools_summary').select('*'),
-    supabase.from('scholarships_summary').select('*'),
-    quiet(supabase.from('schools').select('*')),
-    quiet(supabase.from('scholarships').select('*')),
+    // Both lists are over 1000 rows, so they are read in pages.
+    fetchAll('schools_summary', '*'),
+    fetchAll('scholarships_summary', '*'),
+    quiet(fetchAll('schools', '*')),
+    quiet(fetchAll('scholarships', '*')),
   ])
   fail(sS.error || sC.error, 'Could not load the catalogue.')
 
@@ -542,6 +543,15 @@ export async function listSchoolScholarships(programIds) {
 
 // Program names for the eligibility pickers. Only the teaser columns, which visitors may read.
 export async function listEligibilityPrograms() {
+  // One quick call (step290). If the database does not have it yet, use the slower page by page read below.
+  const quick = await supabase.rpc('eligibility_programs')
+  if (!quick.error && Array.isArray(quick.data)) {
+    return quick.data.map((p) => ({
+      id: p.id, name: p.name, group: p.group_name || p.name, field: p.field, level: p.level, demo: p.demo, mode: p.mode || 'Regular', campus: p.campus || '', entryQualification: p.entry_qualification || '',
+      schoolName: p.school_name || '',
+      international: (p.school_country || '').toLowerCase() !== 'ghana',
+    }))
+  }
   // group_name is the common programme name ("Law") shared by every school that offers it. Until the database has it,
   // fall back to the programme's own name so the page keeps working.
   const ghana = (q) => q.ilike('school_country', 'ghana')
@@ -550,7 +560,7 @@ export async function listEligibilityPrograms() {
   if (progsRes.error) progsRes = await fetchAll('programs_summary', 'id, school_id, name, level, field, demo, group_name', ghana)
   if (progsRes.error) progsRes = await fetchAll('programs_summary', 'id, school_id, name, level, field, demo', ghana)
   const { data: progs, error: e1 } = progsRes
-  const { data: schools, error: e2 } = await supabase.from('schools_summary').select('id, name, country')
+  const { data: schools, error: e2 } = await fetchAll('schools_summary', 'id, name, country')
   fail(e1 || e2, 'Could not load programs.')
   const byId = Object.fromEntries(schools.map((x) => [x.id, x]))
   return progs.map((p) => ({

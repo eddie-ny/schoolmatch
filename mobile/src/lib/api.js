@@ -517,6 +517,11 @@ async function fetchAll(table, columns, filter = (q) => q) {
 
 // Local (Ghana) program names for the eligibility picker. Only the teaser columns, which every account may read.
 export async function listEligibilityPrograms() {
+  // One quick call (step290 on the website branch). If it fails, use the slower page by page read below.
+  const quick = await supabase.rpc('eligibility_programs')
+  if (!quick.error && Array.isArray(quick.data)) {
+    return quick.data.map((p) => ({ id: p.id, name: p.name, group: p.group_name || p.name, field: p.field, level: p.level, entryQualification: p.entry_qualification || '' }))
+  }
   const ghana = (q) => q.ilike('school_country', 'ghana')
   const { data: progs, error } = await fetchAll('programs_summary', 'id, school_id, name, level, field, group_name, entry_qualification', ghana)
   fail(error, 'Could not load programs.')

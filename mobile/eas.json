@@ -10,6 +10,33 @@
         "EXPO_PUBLIC_SUPABASE_URL": "https://zzuoqdeeegzmgtuvspgz.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6dW9xZGVlZWd6bWd0dXZzcGd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1ODc4MDksImV4cCI6MjEwNzE2MzgwOX0.jwEB1H67AfZ8lBURcL470MGmKhZAvfK2gqJyja3sc7E"
       }
+    },
+    "ios-simulator": {
+      "extends": "preview",
+      "ios": {
+        "simulator": true,
+        "image": "latest"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": {
+        "buildType": "app-bundle",
+        "image": "latest"
+      },
+      "ios": {
+        "image": "latest"
+      },
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://zzuoqdeeegzmgtuvspgz.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6dW9xZGVlZWd6bWd0dXZzcGd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1ODc4MDksImV4cCI6MjEwNzE2MzgwOX0.jwEB1H67AfZ8lBURcL470MGmKhZAvfK2gqJyja3sc7E"
+      }
     }
+  },
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "submit": {
+    "production": {}
   }
 }

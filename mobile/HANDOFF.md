@@ -174,3 +174,12 @@ Commit messages end with: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.
 - Waiting on the client: legal placeholders on the website Privacy and Terms pages (complaint reply days, deletion process, Premium partial refund, mail provider instead of Zoho) and a lawyer review (Act 772 cancel exception, liability limit, courts, payment record retention, Act 843 s37).
 - Not done by choice: QR picture for 2-step setup (setup key works).
 - Rules learned this round: no prices, "Subscribe", "renew" or website payment links anywhere in the app or store listing (Apple 3.1.1, Google Play Payments policy, Ghana is not in either store's exception programs). Emails outside the app may link to the website Pricing page. Owner rejected scholarship deadline emails (too many, uses Resend credits).
+
+## iOS build setup (2 Dec 2026)
+- Owner wants the same app on the Apple App Store, built like the Android one (Expo, not a wrapper).
+- `app.json`: iOS bundle id `com.jambaconsult.app` (same as Android; permanent once the app is created in App Store Connect), `ITSAppUsesNonExemptEncryption: false` (HTTPS only, skips the export question on each upload).
+- `eas.json`: new `ios-simulator` profile (no Apple account needed) and `production` profile (Android app bundle for Google Play, iOS for the App Store, build numbers kept by EAS: `cli.appVersionSource: remote`).
+- `preview-update.yml` now publishes for Android and iOS (the `platform: android` line removed).
+- Checked here: `expo export --platform ios` bundles, `expo prebuild --platform ios` gives the right bundle id. No iOS build run yet (uses Expo build credits). Not run on an iPhone.
+- iOS has no hardware back button; every pushed screen already has an on-screen Back link. No swipe-back gesture (custom stack in Shell.js).
+- Still needed for the App Store: Apple Developer account ($99/yr) in the owner's or company's name; account deletion fix (STORE-LISTING.md section 6); the In-App Purchase risk in "Payments: website only" above.

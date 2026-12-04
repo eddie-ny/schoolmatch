@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { SUPPORT_PATH } from '../lib/staffPaths'
 import { Link } from 'react-router-dom'
-import { acceptParent, rejectParent, createParentLink, emailParentLink, cancelInvite, deleteAccount, listArchive, listTrash, restoreAccount, trashAccount, listPlans, getRate, ownerSetRate, ownerGrantPlan, ownerEndPlan, getAccessBreakdown, getStudyInterest, getAdminStats, getAdminChart, getAdminInterest, inviteStaff, listInvites, listStaff, setStaffRole, staffCreateStudent, staffUpdateProfile } from '../lib/api'
+import { acceptParent, rejectParent, createParentLink, emailParentLink, cancelInvite, deleteAccount, listArchive, listTrash, purgeArchived, restoreAccount, trashAccount, listPlans, getRate, ownerSetRate, ownerGrantPlan, ownerEndPlan, getAccessBreakdown, getStudyInterest, getAdminStats, getAdminChart, getAdminInterest, inviteStaff, listInvites, listStaff, setStaffRole, staffCreateStudent, staffUpdateProfile } from '../lib/api'
 import { Badge, ConfirmDialog, Field, Spinner } from './ui'
 import { checkPhone } from '../lib/phone'
 
@@ -786,34 +786,51 @@ export function ActivityPage({ log, users, canSeeAll }) {
 }
 
 // ---------- Archive of deleted accounts (super admin only) ----------
-export function ArchivePage() {
+export function ArchivePage({ myRole }) {
   const [rows, setRows] = useState(null)
   const [err, setErr] = useState('')
+  const [ok, setOk] = useState('')
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(null)
   const [page, setPage] = useState(1)
-  useEffect(() => { listArchive().then(setRows).catch((e) => { setErr(e.message); setRows([]) }) }, [])
+  const [purge, setPurge] = useState(null) // the row being deleted permanently
+  const canPurge = (ROLE_RANK[myRole] || 0) >= 3 // owner and super admin only
+  const load = () => listArchive().then(setRows).catch((e) => { setErr(e.message); setRows([]) })
+  useEffect(() => { load() }, [])
   useEffect(() => { setPage(1) }, [q])
   if (!rows) return <Spinner />
   const needle = q.trim().toLowerCase()
   const found = needle ? rows.filter((r) => `${r.fullName || ''} ${r.email || ''}`.toLowerCase().includes(needle)) : rows
   const shown = found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const purged = (r) => !!r.snapshot?.purged_at
+  const done = (res) => {
+    setPurge(null)
+    setErr('')
+    setOk(`Deleted permanently. Payment records were kept.${res?.filesLeft ? ` ${res.filesLeft} file(s) could not be removed from storage; try again later.` : ''}`)
+    load()
+  }
   return (
     <section className="space-y-3">
       <h2 className="text-xl font-bold">Archive ({found.length})</h2>
-      <p className="text-sm text-neutral-600">Private copies of accounts that were deleted. These people are gone from the site; this is only a record. Only admins and above can see it.</p>
+      <p className="text-sm text-neutral-600">Private copies of accounts that were deleted. These people are gone from the site; this is only a record. Only admins and above can see it.{canPurge && ' Delete permanently erases what is kept about a person here, except their payment records.'}</p>
       {err && <p className="text-red-700 text-sm" role="alert">{err}</p>}
+      {ok && <p className="text-sm font-semibold text-green-800" role="status">{ok}</p>}
+      {purge && <PurgeArchiveDialog row={purge} onDone={done} onCancel={() => setPurge(null)} />}
       <input className="input max-w-xl" type="search" placeholder="Search by name or email" aria-label="Search the archive" value={q} onChange={(e) => setQ(e.target.value)} />
       <ul className="space-y-2">
         {shown.map((r) => (
           <li key={r.id} className="card !p-4 text-sm space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="font-semibold break-words">{r.fullName || '(no name)'} {r.staffRole && <Badge tone="green">{ROLE_LABEL[r.staffRole]}</Badge>}</p>
-                <p className="break-all text-neutral-600">{r.email} {r.phone ? `| ${r.phone}` : ''}</p>
+                <p className="font-semibold break-words">{purged(r) ? '(personal data deleted)' : r.fullName || '(no name)'} {r.staffRole && <Badge tone="green">{ROLE_LABEL[r.staffRole]}</Badge>}</p>
+                {!purged(r) && <p className="break-all text-neutral-600">{r.email} {r.phone ? `| ${r.phone}` : ''}</p>}
                 <p className="text-neutral-600">Deleted {new Date(r.deletedAt).toLocaleString()}</p>
+                {purged(r) && <p className="text-neutral-600">Personal data deleted permanently {new Date(r.snapshot.purged_at).toLocaleString()}. Only the payment records are kept.</p>}
               </div>
-              <button className="btn btn-outline !min-h-11 !py-1" onClick={() => setOpen(open === r.id ? null : r.id)}>{open === r.id ? 'Hide details' : 'View details'}</button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button className="btn btn-outline !min-h-11 !py-1" onClick={() => setOpen(open === r.id ? null : r.id)}>{open === r.id ? 'Hide details' : 'View details'}</button>
+                {canPurge && !purged(r) && <button className="btn btn-outline !min-h-11 !py-1 !border-red-300 text-red-700" onClick={() => { setOk(''); setPurge(r) }}>Delete permanently</button>}
+              </div>
             </div>
             {open === r.id && (
               <pre className="bg-neutral-50 rounded-xl p-3 overflow-x-auto text-xs whitespace-pre-wrap break-words">{JSON.stringify(r.snapshot, null, 2)}</pre>
@@ -824,6 +841,42 @@ export function ArchivePage() {
       </ul>
       <Pager page={page} total={found.length} onPage={setPage} />
     </section>
+  )
+}
+
+// Confirmation for Delete permanently. Asks for a reason, which goes into the activity log.
+function PurgeArchiveDialog({ row, onDone, onCancel }) {
+  const [reason, setReason] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape' && !busy) onCancel() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [busy, onCancel])
+  const go = async () => {
+    if (!reason.trim()) return setErr('Give a reason.')
+    setBusy(true)
+    setErr('')
+    try { onDone(await purgeArchived(row.id, reason.trim())) } catch (e) { setErr(e.message); setBusy(false) }
+  }
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => !busy && onCancel()}>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="purge-title" aria-describedby="purge-text" className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md space-y-4" onClick={(e) => e.stopPropagation()}>
+        <h2 id="purge-title" className="text-lg font-bold">Delete permanently?</h2>
+        <div id="purge-text" className="text-neutral-600 text-sm space-y-2">
+          <p>Everything kept here about {row.fullName || row.email || 'this person'} (profile, parent contact, results and grades, documents and contact details) will be erased, and any of their files left in storage will be removed. <b>This cannot be undone.</b></p>
+          <p>Their payment records are kept exactly as they are.</p>
+        </div>
+        <label className="block text-sm font-semibold" htmlFor="purge-reason">Reason (required)</label>
+        <textarea id="purge-reason" className="input w-full" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: the person asked us to delete their data. Do not write their name." autoFocus />
+        {err && <p className="text-red-700 text-sm" role="alert">{err}</p>}
+        <div className="flex gap-3">
+          <button className="btn btn-outline flex-1" onClick={onCancel} disabled={busy}>Cancel</button>
+          <button className="btn btn-orange flex-1 !bg-red-700 !border-red-700 text-white" onClick={go} disabled={busy || !reason.trim()}>{busy ? 'Deleting...' : 'Delete permanently'}</button>
+        </div>
+      </div>
+    </div>
   )
 }
 

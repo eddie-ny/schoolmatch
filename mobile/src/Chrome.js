@@ -30,12 +30,21 @@ export function Header({ user, scope = 'local', onScope, onHome, onPage, onSignO
           <Pressable onPress={onHome} accessibilityRole="button" accessibilityLabel="Jamba, home">
             <Text style={{ fontSize: 22, fontWeight: '700' }}><Text style={{ color: colors.orange }}>Jam</Text><Text style={{ color: colors.green }}>ba</Text></Text>
           </Pressable>
-          {/* Local or International for the whole app. Tap to switch. */}
-          <Pressable onPress={onScope} accessibilityRole="button" accessibilityLabel={`Showing ${scope === 'local' ? 'local' : 'international'}. Tap to switch.`} hitSlop={8}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 999, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 10, paddingVertical: 5, backgroundColor: scope === 'local' ? '#fff' : colors.greenSoft }}>
-            <Text style={{ fontSize: 11, fontWeight: '700', letterSpacing: 1, color: colors.ink }}>{scope === 'local' ? 'LOCAL' : 'INTERNATIONAL'}</Text>
-            <Ionicons name="swap-horizontal" size={14} color={colors.ink} />
-          </Pressable>
+          {/* Local (Ghana) or International (Abroad) for the whole app. Both choices are shown, so people can see they can switch.
+              Short labels so it fits on 320 pt wide phones next to the search and profile buttons. */}
+          <View accessibilityRole="radiogroup" accessibilityLabel="Schools in Ghana or abroad"
+            style={{ flexDirection: 'row', borderRadius: 999, borderWidth: 1, borderColor: colors.line, backgroundColor: '#fff', padding: 2 }}>
+            {[['local', 'Ghana'], ['intl', 'Abroad']].map(([value, label]) => {
+              const on = scope === value
+              return (
+                <Pressable key={value} onPress={() => !on && onScope(value)} accessibilityRole="radio" accessibilityState={{ selected: on }}
+                  accessibilityLabel={value === 'local' ? 'Ghana, local schools' : 'Abroad, international schools'} hitSlop={6}
+                  style={{ paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, backgroundColor: on ? colors.green : 'transparent' }}>
+                  <Text style={{ fontSize: 12, fontWeight: on ? '800' : '600', color: on ? colors.ink : colors.muted }}>{label}</Text>
+                </Pressable>
+              )
+            })}
+          </View>
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         {/* Search everything (30 Nov 2026). */}
@@ -97,6 +106,22 @@ export function TrialBanner({ user }) {
       <Text style={{ fontSize: 13, color: colors.ink, textAlign: 'center' }}>
         Free trial: {timeLeft(user.trialEndsAt)} left.
       </Text>
+    </View>
+  )
+}
+
+// Shown once, the first time someone uses the app, so they know the Ghana / Abroad switch at the top is there.
+export function ScopeTip({ onDone }) {
+  return (
+    <View accessibilityLiveRegion="polite" style={{ backgroundColor: colors.ink, paddingVertical: 10, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <Ionicons name="arrow-up" size={18} color={colors.green} />
+      <Text style={{ flex: 1, fontSize: 14, color: '#fff' }}>
+        Tap <Text style={{ fontWeight: '800' }}>Abroad</Text> at the top to see universities outside Ghana. Tap <Text style={{ fontWeight: '800' }}>Ghana</Text> to come back.
+      </Text>
+      <Pressable onPress={onDone} accessibilityRole="button" accessibilityLabel="Got it, hide this tip" hitSlop={8}
+        style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, backgroundColor: colors.green }}>
+        <Text style={{ fontSize: 13, fontWeight: '800', color: colors.ink }}>Got it</Text>
+      </Pressable>
     </View>
   )
 }

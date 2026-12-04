@@ -1,6 +1,8 @@
 // Staff-created student accounts.
 //   POST /staff-users/create-student { fullName, phone, email, dateOfBirth, gender?, parentName?, parentPhone?, parentEmail? }
 //   POST /staff-users/delete-account { userId }   admin and above (owner, super_admin, admin): archives and erases the account, then removes their uploaded files from storage
+//   POST /staff-users/purge-archived { archiveId, reason }  owner and super_admin only (step293): clears the personal data
+//        from an Archive entry (payments are kept untouched) and removes any of their files still left in storage
 //   POST /staff-users/activate-account { userId }  any staff: confirms the email of a student whose link failed
 //   POST /staff-users/refund-email { paymentId }  any staff: emails the person that a recorded refund was made (D10).
 //        Sends once per payment (logged as refund_email_sent). Uses RESEND_INBOX_API_KEY, like the plan emails.
@@ -186,6 +188,28 @@ Deno.serve(async (req) => {
         if (rmErr) { console.error(rmErr); filesLeft = paths.length }
       }
       return json({ ok: true, filesRemoved: paths.length - filesLeft, filesLeft })
+    }
+    if (path.endsWith('/purge-archived')) {
+      if (!['owner', 'super_admin'].includes(staff.role)) return json({ error: 'Only an owner or super admin can do this.' }, 403)
+      const archiveId = Number(body.archiveId)
+      const reason = String(body.reason ?? '').trim()
+      if (!Number.isSafeInteger(archiveId) || archiveId <= 0) return json({ error: 'Bad archive id.' }, 400)
+      if (!reason) return json({ error: 'Give a reason.' }, 400)
+      // Run the database function as the signed-in staff member so its own checks and the audit log apply.
+      // It returns the document paths that were listed in the archive copy. public.payments is never touched.
+      const asCaller = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+        global: { headers: { Authorization: `Bearer ${bearer}` } },
+      })
+      const { data: paths, error } = await asCaller.rpc('admin_purge_archived', { p_id: archiveId, p_reason: reason })
+      if (error) return json({ error: error.message }, 400)
+      const list = ((paths ?? []) as string[]).filter(Boolean)
+      let filesLeft = 0
+      if (list.length) {
+        // Most files were already removed when the account was deleted; removing a missing file is not an error.
+        const { error: rmErr } = await admin.storage.from('documents').remove(list)
+        if (rmErr) { console.error('purge-archived files left', archiveId, rmErr); filesLeft = list.length }
+      }
+      return json({ ok: true, filesChecked: list.length, filesLeft })
     }
     return json({ error: 'Not found' }, 404)
   } catch (e) {

@@ -140,7 +140,7 @@ export default function StaffArea({ base, isAdminArea }) {
         <Route path="parents" element={<ParentsSection pending={pending} canAccept reload={load} />} />
         {isAdminArea && <Route path="team" element={<TeamSection myRole={user.staffRole} myId={user.id} />} />}
         {isAdminArea && <Route path="trash" element={<TrashPage reload={load} />} />}
-        {isAdminArea && <Route path="archive" element={<ArchivePage />} />}
+        {isAdminArea && <Route path="archive" element={<ArchivePage myRole={user.staffRole} />} />}
         <Route path="activity" element={<ActivityPage log={log} users={users} canSeeAll={canSeeAll} />} />
         {isAdminArea && <Route path="data" element={<DataSection />} />}
         <Route path="*" element={<p>Page not found. <Link className="underline" to={base}>Back to {label}</Link></p>} />

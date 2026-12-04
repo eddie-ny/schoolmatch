@@ -21,7 +21,7 @@ const press = ({ pressed }) => ({ opacity: pressed ? 0.7 : 1, transform: [{ scal
 export default function HomeScreen({ goTab, onOpenSchool }) {
   const { user } = useAuth()
   const first = (user?.fullName || '').trim().split(/\s+/)[0]
-  const { scope } = useScope()
+  const { scope, setScope } = useScope()
   const { openPage } = useContext(ShellActions)
   const [kind, setKind] = useState('')
   useEffect(() => { setKind('') }, [scope])
@@ -62,6 +62,17 @@ export default function HomeScreen({ goTab, onOpenSchool }) {
           <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 0.6, color: colors.greenInk }}>YOUR NEXT STEP</Text>
           <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>Check what you qualify for</Text>
           <Text style={{ fontSize: 14, color: '#525252' }}>Enter your results and see where you stand.</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={22} color={colors.ink} />
+      </Pressable>
+
+      {/* A second way to find the Abroad switch, where people are already looking. */}
+      <Pressable onPress={() => setScope(scope === 'local' ? 'intl' : 'local')} accessibilityRole="button"
+        style={(s) => [{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 18, padding: 14, marginBottom: 24, borderWidth: 1, borderColor: colors.line }, press(s)]}>
+        <Ionicons name={scope === 'local' ? 'airplane-outline' : 'home-outline'} size={24} color={colors.ink} />
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{scope === 'local' ? 'Studying abroad?' : 'Studying in Ghana?'}</Text>
+          <Text style={{ fontSize: 14, color: '#525252' }}>{scope === 'local' ? 'See universities in the USA, UK, Canada and more.' : 'Go back to schools in Ghana.'}</Text>
         </View>
         <Ionicons name="chevron-forward" size={22} color={colors.ink} />
       </Pressable>

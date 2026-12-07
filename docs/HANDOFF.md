@@ -49,7 +49,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 5. Current state (checked 7 Dec 2026)
 - Data: 1,115 schools, about 91,000 programmes, 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step297, EXCEPT step289 (Hubtel tables, not run). Next free number: step298. Duplicate numbers exist (214, 215, 223): always name the full file.
+- SQL applied up to step297, EXCEPT step289 (Hubtel tables, not run) and step298 (written 7 Dec, waits for the owner). Next free number: step299. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
 - Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS, plus the 7 Dec "use the newest link" wording). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
@@ -86,6 +86,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
+0. Security fix 1 (7 Dec): set Supabase Auth > Email > Email OTP Expiration to 1800 seconds, merge the PR "Sign-up restart wait and 30-minute codes", run step298, and paste the two changed email templates (confirm-signup, reset-password) into Supabase.
 1. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
 
@@ -101,6 +102,11 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - Prices or payment links in the app.
 
 ## 9. Log (newest first; short entries)
+
+### 7 Dec 2026, security audit (Claude Code)
+- Read-only audit, report in project files `security/security-audit-2026-12-07.md`. Weekly (Mondays 09:30 UTC) and monthly (1st, 09:40 UTC) read-only security check scheduled tasks created with the owner's yes. No Supabase Pro, so leaked-password check and backup restore test are dropped. Vercel firewall stays in log mode until the logs are reviewed (owner).
+- Finding 1: anon can call `discard_unconfirmed_signup`, so anyone could cancel someone else's unfinished sign-up. step298 (not run) clears an unfinished sign-up only once it is 30 minutes old and returns the time a fresh start is allowed. The sign-up code page then explains that the first try's details and password are kept, what can be changed in Settings, and that date of birth and parent details cannot. Codes and reset links now say they work for 30 minutes (needs the Supabase OTP expiry set to 1800 s). Mobile app not changed yet (same rpc in mobile/src/lib/api.js; old app keeps working, without the note).
+- Other findings, not acted on: unused Supabase service role, JWT secret and Postgres password stored in Vercel env; react-router 2 high advisories (SSR only, fix 7.18.5); OTP expiry was over 1 hour.
 
 ### 7 Dec 2026, later (claude.ai)
 - Process changes after the switch mix-up (owner approved): (1) preview publishes automatically on push to `mobile`, both platforms, newest wins (mobile branch, workflow validated with Expo); (2) `scripts/session-check.sh` lists side-branch work, newest commits and newest SQL steps; (3) `CLAUDE.md` on main and mobile: start-of-session check, end-of-session merge or record, no hand publishing, no branch deletes; (4) the project doc is now a pointer, this file is the only handoff. The both-platform publish of cc68d2e finished 12:36 (Android and iOS updates).

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { isMinorFromDob, passwordProblem, PASSWORD_RULE } from '../lib/api'
 import { supabase } from '../lib/supabase'
-import { CONFIRM_BY_CODE, OTP_LENGTH } from '../lib/constants'
+import { CODE_EXPIRY_TEXT, CONFIRM_BY_CODE, OTP_LENGTH } from '../lib/constants'
 import { checkPhone, PHONE_HINT } from '../lib/phone'
 
 // Read before Supabase clears the address: did the person just arrive from the email confirmation link?
@@ -123,7 +123,7 @@ function BlockedHelp({ email }) {
   )
 }
 
-function VerifyCode({ email, firstWait = 60, trial = true }) {
+function VerifyCode({ email, firstWait = 60, trial = true, keptUntil = null }) {
   const { verifySignupCode, resendConfirmation, phoneConfirmEnabled, sendPhoneCode, checkPhoneCode } = useAuth()
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
@@ -202,18 +202,31 @@ function VerifyCode({ email, firstWait = 60, trial = true }) {
   return (
     <div className="max-w-md mx-auto">
       <PageTitle title="Enter your code" sub={`We sent a code to ${sentTo}.${trial ? ' Your 24-hour free trial starts when you sign up.' : ''}`} />
+      {keptUntil && <KeptSignupNote until={keptUntil} />}
       <form onSubmit={submit} className="card space-y-4">
         <Field label={phone ? 'Code from the SMS' : 'Code from the email'}><CodeBoxes value={code} onChange={setCode} /></Field>
         {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
         {msg && <p role="status" className="text-sm">{msg}</p>}
         <button className="btn btn-orange w-full" disabled={busy}>{busy ? 'Checking...' : 'Confirm and continue'}</button>
-        <p className="text-sm text-neutral-600">{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'} A new code cancels the one before, so always use the newest.</p>
+        <p className="text-sm text-neutral-600">{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'} A new code cancels the one before, so always use the newest.{phone ? '' : ` ${CODE_EXPIRY_TEXT}`}</p>
         <button type="button" className="btn btn-outline w-full" onClick={resend} disabled={busy || wait > 0}>
           {wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'}
         </button>
         {smsOn && !phone && <button type="button" className="underline text-sm w-full" onClick={usePhone} disabled={busy}>No email? Send the code to my phone by SMS instead</button>}
         {phone && <button type="button" className="underline text-sm w-full" onClick={() => { setVia('email'); setCode(''); setError(''); setMsg('') }}>Use the code from the email instead</button>}
       </form>
+    </div>
+  )
+}
+
+// Shown when the same email started signing up less than 30 minutes ago (step298). Supabase keeps that first try as it was.
+function KeptSignupNote({ until }) {
+  const at = new Date(until).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  return (
+    <div role="status" className="rounded-xl border-2 border-brand-orange bg-brand-orange/10 p-4 mb-4 text-sm space-y-2">
+      <p className="font-semibold">You started signing up with this email less than 30 minutes ago, so we kept that first try.</p>
+      <p>Your name, phone, date of birth and password are the ones from the first try. After you enter the code, you can change your name, phone and password in Settings.</p>
+      <p>Date of birth and parent or guardian details cannot be changed later. If they were wrong, do not enter the code: sign up again from {at}.</p>
     </div>
   )
 }
@@ -274,6 +287,7 @@ export function Signup() {
   const [busy, setBusy] = useState(false)
   const [sentTo, setSentTo] = useState('')
   const [exists, setExists] = useState(false)
+  const [keptUntil, setKeptUntil] = useState(null)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
   const minor = isMinorFromDob(f.dateOfBirth)
 
@@ -297,6 +311,7 @@ export function Signup() {
       if (res.alreadyRegistered) {
         setExists(true)
       } else if (res.needsConfirm) {
+        setKeptUntil(res.keptUntil)
         setSentTo(f.email.trim())
       }
     } catch (err) {
@@ -306,7 +321,7 @@ export function Signup() {
     }
   }
 
-  if (sentTo) return CONFIRM_BY_CODE ? <VerifyCode email={sentTo} /> : <CheckEmailLink email={sentTo} />
+  if (sentTo) return CONFIRM_BY_CODE ? <VerifyCode email={sentTo} keptUntil={keptUntil} /> : <CheckEmailLink email={sentTo} />
 
   return (
     <div className="max-w-md mx-auto">
@@ -382,7 +397,7 @@ export function ForgotPassword() {
       <PageTitle title="Reset your password" />
       {done ? (
         <div className="card space-y-3">
-          <p>If an account exists for <b>{email}</b>, a reset link is on its way. The link can be used once and expires, so use it soon.</p>
+          <p>If an account exists for <b>{email}</b>, a reset link is on its way. The link can be used once and expires 30 minutes after it is sent.</p>
           <p className="text-sm text-neutral-600">Sending another link cancels the one before. If you get more than one email, use the newest.</p>
           <p className="text-sm text-neutral-600">Nothing arrived? Check your spam folder.</p>
           {error && <p className="text-red-700 text-sm">{error}</p>}

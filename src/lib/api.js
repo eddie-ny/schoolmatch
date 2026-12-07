@@ -68,7 +68,8 @@ export async function signUp(form) {
     meta.parent_email = form.parentEmail
   }
   // A sign-up that was started but never confirmed would keep its first details, so it is cleared first (step176). Confirmed accounts are never touched.
-  await supabase.rpc('discard_unconfirmed_signup', { p_email: form.email })
+  // Since step298 only one at least 30 minutes old is cleared. A newer one is kept and the answer is the time a fresh start is allowed.
+  const { data: keptUntil } = await supabase.rpc('discard_unconfirmed_signup', { p_email: form.email })
   const { data, error } = await supabase.auth.signUp({
     email: form.email,
     password: form.password,
@@ -77,7 +78,7 @@ export async function signUp(form) {
   fail(error, 'Could not create your account.')
   // For an address that already has a confirmed account, Supabase answers success but returns a user with no identities and sends nothing.
   const alreadyRegistered = Array.isArray(data.user?.identities) && data.user.identities.length === 0
-  return { needsConfirm: !data.session && !alreadyRegistered, alreadyRegistered }
+  return { needsConfirm: !data.session && !alreadyRegistered, alreadyRegistered, keptUntil: keptUntil || null }
 }
 
 // The confirmation email carries a code. Typing it here confirms the address and signs the person in.

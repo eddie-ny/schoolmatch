@@ -103,6 +103,11 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 7 Dec 2026, evening, Sentry and database load (claude.ai)
+- Sentry D and H resolved by Claude at the owner's request; both came back within minutes (see next point).
+- vite.config.js: `build.modulePreload.polyfill: false`. The polyfill's preload fetch had no catch, so a dropped connection showed as unhandled "Load failed" (SCHOOLMATCH-J/K). Checked: the polyfill fetch is gone from the build.
+- 19:05 to 19:35 UTC traffic spike: about 7,500 Supabase requests from 111 IPs (mostly GH). The database slowed: search_schools and search_programs_c up to about 8 s, statement timeouts, 504s, Auth 504s (Sentry D regressed, M, N, P). Back to normal by 19:35. Not fixed: compute size and the slow search RPCs (owner decision, section 8 "Supabase Pro or not").
+
 ### 7 Dec 2026, Local / International switch (Claude Code)
 - Tester feedback: make the switch borders bright so people see it is a switch. App only (PR 13 into mobile, merged; the push publishes the preview): `ScopeSwitch` in `mobile/src/ui.js` is now one two-part toggle with a 2px brand orange border, chosen side green; header Ghana / Abroad pill border is 2px orange instead of 1px grey. Website not changed: it has no Local / International toggle in the header (side is picked on the start page).
 

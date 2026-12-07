@@ -30,6 +30,8 @@ export default defineConfig({
   ],
   build: {
     sourcemap: upload ? 'hidden' : false,
+    // Browsers in use all support modulepreload. The polyfill's fetch has no catch, so a dropped connection became an unhandled "Load failed" in Sentry (SCHOOLMATCH-J/K, 7 Dec).
+    modulePreload: { polyfill: false },
     rolldownOptions: {
       output: {
         // Libraries change rarely, so keep them in their own files the browser can cache between releases.

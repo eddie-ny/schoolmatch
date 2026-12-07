@@ -1,5 +1,5 @@
 """
-Second try for the 30 Japan, South Korea and China schools that still miss a logo, photo or description (28 Nov 2026).
+Second try for the 46 Japan, South Korea and China schools that still miss a logo, photo or description (28 Nov 2026; 16 schools from step227 added 7 Dec 2026).
 Differences from fetch_school_media.py:
   - each school is looked up by exact English Wikipedia page titles (no guessing, so no wrong pages);
   - logo: Wikidata logo (P154), then the seal or emblem (P158);
@@ -52,6 +52,23 @@ SCHOOLS = [
     ("3a3d8fcc-4149-4e97-8a5c-3e16f3257433", "SUNY Korea (Stony Brook University)", "Incheon", ["State University of New York, Korea", "SUNY Korea"]),
     ("de82895a-2b40-45ba-92a6-0614658ae9ed", "The University of Utah Asia Campus", "Incheon", ["University of Utah Asia Campus"]),
     ("4aeaf998-aa54-4dd4-acd0-70c7f309aa19", "Ulsan National Institute of Science and Technology (UNIST)", "Ulsan", ["Ulsan National Institute of Science and Technology"]),
+    # 16 schools added by step227 (28 Nov 2026), added to this list on 7 Dec 2026
+    ("409fc08e-dd3f-4495-9fe0-e5b4ed9e2c75", "Beijing Institute of Technology", "Beijing", ["Beijing Institute of Technology"]),
+    ("3e55a48d-515e-4cf5-b66b-eaaaac31d26a", "Beijing Normal-Hong Kong Baptist University (BNBU)", "Zhuhai", ["Beijing Normal-Hong Kong Baptist University", "Beijing Normal University–Hong Kong Baptist University United International College", "BNU-HKBU United International College"]),
+    ("e80aa57e-2fe3-43e8-a551-91b566508ef2", "Wenzhou-Kean University", "Wenzhou", ["Wenzhou-Kean University", "Wenzhou–Kean University"]),
+    ("7027e6ac-a2a6-42fc-aaf3-3b13b5a38a29", "Chuo University", "Tokyo", ["Chuo University"]),
+    ("113d2afa-cc57-4bfe-bd69-67800f5a901c", "Kansai Gaidai University", "Hirakata", ["Kansai Gaidai University"]),
+    ("9d95c869-2a41-4e20-88d5-601fecbccd95", "Kwansei Gakuin University", "Nishinomiya", ["Kwansei Gakuin University"]),
+    ("47e257eb-abfa-48a6-afcd-0dba9132c7fd", "Kyoto University of Foreign Studies", "Kyoto", ["Kyoto University of Foreign Studies"]),
+    ("fb387a31-0511-4fca-9151-9cc6da877b50", "Meiji Gakuin University", "Tokyo", ["Meiji Gakuin University"]),
+    ("2afb195a-28d8-485e-bbf0-24ea799ba0e8", "Meiji University", "Tokyo", ["Meiji University"]),
+    ("ca330b56-cb76-47a2-95f7-57e5da50b27e", "Miyazaki International University", "Miyazaki", ["Miyazaki International University", "Miyazaki International College"]),
+    ("b290d792-803c-4cae-a84a-846b55985ffe", "Musashino University", "Tokyo", ["Musashino University"]),
+    ("f5b469a9-3ef7-45c2-bae9-6eb7debe1b9c", "Okayama University", "Okayama", ["Okayama University"]),
+    ("5d98911e-975b-4a9c-979e-a0d605719d1b", "Rikkyo University", "Tokyo", ["Rikkyo University"]),
+    ("5ffd35b6-561e-4e05-ba75-a2a89a72968d", "Tokyo Christian University", "Inzai", ["Tokyo Christian University"]),
+    ("5f8e7d50-ecf1-440d-a489-4f7c9ef6eaca", "Yamanashi Gakuin University", "Kofu", ["Yamanashi Gakuin University"]),
+    ("037690c9-2a52-478c-8fcb-b7e27b8b38ca", "Handong Global University", "Pohang", ["Handong Global University"]),
 ]
 
 

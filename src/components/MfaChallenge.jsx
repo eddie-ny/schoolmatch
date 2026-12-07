@@ -30,7 +30,7 @@ export default function MfaChallenge() {
       <PageTitle title="Enter your code" sub="Open your authenticator app and type the 6-digit code for Jamba." />
       <form onSubmit={submit} className="card space-y-4">
         <Field label="6-digit code">
-          <input className="input" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} />
+          <input className="input" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={7} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} />
         </Field>
         {error && <p className="text-red-700 text-sm" role="alert">{error}</p>}
         <button className="btn btn-orange w-full" disabled={busy || code.replace(/\s/g, '').length < 6}>{busy ? 'Checking...' : 'Continue'}</button>

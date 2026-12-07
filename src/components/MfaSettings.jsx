@@ -66,7 +66,7 @@ export default function MfaSettings() {
           <img src={setup.qr} alt="QR code to add Jamba to your authenticator app" width="180" height="180" className="bg-white p-2 rounded-xl border border-neutral-200" />
           <p className="text-xs text-neutral-700 break-all">Cannot scan? Type this setup key into the app instead: <b>{setup.secret}</b></p>
           <Field label="6-digit code">
-            <input className="input" inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} />
+            <input className="input" inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} />
           </Field>
           <div className="flex gap-3">
             <button className="btn btn-orange" disabled={busy || code.replace(/\s/g, '').length < 6}>{busy ? 'Checking...' : 'Turn on'}</button>

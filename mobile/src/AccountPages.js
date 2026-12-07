@@ -7,6 +7,7 @@ import { useSaved } from './SavedContext'
 import { usePull } from './SchoolParts'
 import * as api from './lib/api'
 import { getAccess, timeLeft } from './lib/access'
+import { PHONE_HINT, checkPhone } from './lib/phone'
 import { FIELDS, SHS_PROGRAMS, colors } from './lib/constants'
 import { PASSWORD_RULE, passwordProblem } from './lib/validation'
 import { groupPrograms } from './lib/variants'
@@ -93,7 +94,11 @@ export function ProfilePage({ onBack }) {
     if (!p.shsAttended.trim() || !p.shsProgram) return setMsg({ ok: '', err: 'SHS attended and the program you studied are required.' })
     setBusy(true)
     try {
-      if (p.phone.trim() !== (user.phone || '')) await api.saveAccount(user.id, { fullName: user.fullName, phone: p.phone.trim() })
+      if (p.phone.trim() !== (user.phone || '')) {
+        const ph = checkPhone(p.phone)
+        if (ph.error) return setMsg({ ok: '', err: ph.error })
+        await api.saveAccount(user.id, { fullName: user.fullName, phone: ph.value })
+      }
       await api.saveProfile(user.id, { ...p, shsAttended: p.shsAttended.trim() })
       await refresh()
       setMsg({ ok: 'Changes saved.', err: '' })
@@ -119,7 +124,7 @@ export function ProfilePage({ onBack }) {
         <Section>Personal information</Section>
         <Field label="Full name" hint="Cannot be changed. If it is wrong, contact support."><Input value={user.fullName || ''} editable={false} style={{ backgroundColor: '#f4f4f4', color: colors.muted }} /></Field>
         <Field label="Email" hint="Email cannot be changed."><Input value={user.email || ''} editable={false} style={{ backgroundColor: '#f4f4f4', color: colors.muted }} /></Field>
-        <Field label="Phone number"><Input value={p.phone} onChangeText={set('phone')} keyboardType="phone-pad" /></Field>
+        <Field label="Phone number" hint={PHONE_HINT}><Input value={p.phone} onChangeText={set('phone')} keyboardType="phone-pad" /></Field>
         <Field label="Date of birth" hint="Cannot be changed. If it is wrong, contact support."><Input value={user.dateOfBirth || ''} editable={false} style={{ backgroundColor: '#f4f4f4', color: colors.muted }} /></Field>
         <Field label="Gender" hint="Used only to match you to scholarships. Some are open to one gender only.">
           <SelectField title="Gender" placeholder="Select" value={p.gender} onChange={set('gender')} options={[{ value: '', label: 'Select' }, { value: 'female', label: 'Female' }, { value: 'male', label: 'Male' }]} />

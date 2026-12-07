@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Linking, Switch, Text, View } from 'react-native'
 import { useAuth } from './AuthContext'
 import * as api from './lib/api'
+import { PHONE_HINT, checkPhone } from './lib/phone'
 import { OTP_LENGTH, SITE, colors } from './lib/constants'
 import { PASSWORD_RULE, dobFromParts, isMinorFromDob, passwordProblem } from './lib/validation'
 import { Button, Card, CodeBoxes, ErrorText, Field, Input, Notice, PasswordInput, Screen, SelectField, TextLink, Title, styles } from './ui'
@@ -197,12 +198,16 @@ export function Signup({ goLogin }) {
     if (passwordProblem(f.password)) return setError(PASSWORD_RULE)
     if (!f.consent) return setError('Please accept the terms and the privacy notice to continue.')
     if (minor && (!f.parentName.trim() || !f.parentPhone.trim() || !f.parentEmail.trim())) return setError('A parent or guardian name, phone and email are required for under 18s.')
+    const ph = checkPhone(f.phone)
+    if (ph.error) return setError(ph.error)
+    const pp = minor ? checkPhone(f.parentPhone) : { value: '' }
+    if (pp.error) return setError('Parent or guardian phone: ' + pp.error)
     setBusy(true)
     try {
       const email = f.email.trim()
       const res = await api.signUp({
-        fullName: f.fullName.trim(), phone: f.phone.trim(), email, password: f.password, dateOfBirth,
-        parentName: f.parentName.trim(), parentPhone: f.parentPhone.trim(), parentEmail: f.parentEmail.trim(),
+        fullName: f.fullName.trim(), phone: ph.value, email, password: f.password, dateOfBirth,
+        parentName: f.parentName.trim(), parentPhone: pp.value, parentEmail: f.parentEmail.trim(),
       })
       if (res.alreadyRegistered) setExists(true)
       else if (res.needsConfirm) setSentTo(email)
@@ -222,7 +227,7 @@ export function Signup({ goLogin }) {
       <Title title="Create your account" sub="Your 24-hour free trial starts when you sign up. You can finish your profile later." />
       <Card>
         <Field label="Full name"><Input autoComplete="name" value={f.fullName} onChangeText={set('fullName')} /></Field>
-        <Field label="Phone"><Input keyboardType="phone-pad" autoComplete="tel" placeholder="024 000 0000" value={f.phone} onChangeText={set('phone')} /></Field>
+        <Field label="Phone" hint={PHONE_HINT}><Input keyboardType="phone-pad" autoComplete="tel" placeholder="024 123 4567" value={f.phone} onChangeText={set('phone')} /></Field>
         <Field label="Email"><Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={f.email} onChangeText={set('email')} /></Field>
         <Field label="Password" hint="At least 8 characters, with upper case, lower case and numbers.">
           <PasswordInput autoComplete="new-password" value={f.password} onChangeText={set('password')} />
@@ -238,7 +243,7 @@ export function Signup({ goLogin }) {
           <View style={{ borderWidth: 2, borderColor: colors.green, borderRadius: 12, padding: 12, gap: 14, backgroundColor: colors.greenSoft }}>
             <Text style={[styles.body, { fontWeight: '600' }]}>You are under 18. A parent or guardian must confirm your account. Your account stays limited until they do.</Text>
             <Field label="Parent or guardian name"><Input value={f.parentName} onChangeText={set('parentName')} /></Field>
-            <Field label="Parent or guardian phone"><Input keyboardType="phone-pad" value={f.parentPhone} onChangeText={set('parentPhone')} /></Field>
+            <Field label="Parent or guardian phone" hint={PHONE_HINT}><Input keyboardType="phone-pad" placeholder="024 123 4567" value={f.parentPhone} onChangeText={set('parentPhone')} /></Field>
             <Field label="Parent or guardian email"><Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.parentEmail} onChangeText={set('parentEmail')} /></Field>
           </View>
         )}

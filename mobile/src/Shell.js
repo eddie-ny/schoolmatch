@@ -17,7 +17,7 @@ import { SchoolDetail, SchoolsList } from './SchoolScreens'
 import SearchScreen from './SearchScreen'
 import { InShell, ShellActions, ScopeContext } from './ui'
 
-const PAGES = { profile: 'Profile', interested: 'Interested', invite: 'Invite friends', contact: 'Contact us', settings: 'Account Settings' }
+const PAGES = { profile: 'Profile', plan: 'My plan', interested: 'Interested', invite: 'Invite friends', contact: 'Contact us', settings: 'Account Settings' }
 
 // Five tabs along the bottom. Each tab keeps its own stack of screens, and every screen stays alive under the one on top,
 // so going back finds the search, filters and page as they were left. The Android back button pops one screen,

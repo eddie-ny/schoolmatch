@@ -192,9 +192,23 @@ export function Chips({ value, options, onChange }) {
 // The header shows it and switches it; the switch on Schools, Programs and Eligibility changes the same value.
 export const ScopeContext = createContext({ scope: 'local', setScope: () => {} })
 export const useScope = () => useContext(ScopeContext)
+// Drawn as one two-part toggle with a bright orange border, so people see it is a switch (tester, 7 Dec 2026).
 export function ScopeSwitch() {
   const { scope, setScope } = useScope()
-  return <Chips value={scope} onChange={setScope} options={[{ value: 'local', label: 'Local' }, { value: 'intl', label: 'International' }]} />
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel="Local or international schools"
+      style={{ flexDirection: 'row', alignSelf: 'flex-start', borderWidth: 2, borderColor: colors.orange, borderRadius: 999, backgroundColor: '#fff', padding: 3 }}>
+      {[['local', 'Local'], ['intl', 'International']].map(([value, label]) => {
+        const on = scope === value
+        return (
+          <Pressable key={value} onPress={() => !on && setScope(value)} accessibilityRole="radio" accessibilityState={{ selected: on }}
+            style={{ paddingHorizontal: 18, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? colors.green : 'transparent' }}>
+            <Text style={{ fontSize: 14, fontWeight: on ? '800' : '600', color: on ? colors.ink : colors.muted }}>{label}</Text>
+          </Pressable>
+        )
+      })}
+    </View>
+  )
 }
 
 export const BackLink = ({ label, onPress }) => (

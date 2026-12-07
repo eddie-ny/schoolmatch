@@ -33,7 +33,7 @@ export function Header({ user, scope = 'local', onScope, onHome, onPage, onSignO
           {/* Local (Ghana) or International (Abroad) for the whole app. Both choices are shown, so people can see they can switch.
               Short labels so it fits on 320 pt wide phones next to the search and profile buttons. */}
           <View accessibilityRole="radiogroup" accessibilityLabel="Schools in Ghana or abroad"
-            style={{ flexDirection: 'row', borderRadius: 999, borderWidth: 1, borderColor: colors.line, backgroundColor: '#fff', padding: 2 }}>
+            style={{ flexDirection: 'row', borderRadius: 999, borderWidth: 2, borderColor: colors.orange, backgroundColor: '#fff', padding: 2 }}>
             {[['local', 'Ghana'], ['intl', 'Abroad']].map(([value, label]) => {
               const on = scope === value
               return (

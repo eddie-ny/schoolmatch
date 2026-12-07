@@ -15,7 +15,7 @@ Jamba (jambaconsult.com) helps students, mainly from Ghana, find schools, progra
 - Contact shown on site and app: +233205658716 (also WhatsApp), info@inbox.jambaconsult.com.
 
 ## 2. Where things live
-- Repo: github.com/eddie-ny/schoolmatch (public). Web on `main` (Vercel team "Jamba", project "jamba", deploys `main` in 1 to 2 minutes). This is the ONLY Vercel project to use. The old "schoolmatch" project (Vercel team eddie-nys-projects, a separate login) should be gone: the owner deleted it on 7 Dec, but it still built a preview of PR 9 at 13:04 UTC that day, so check it is really deleted or disconnected from the GitHub repo. Mobile app in `mobile/` on branch `mobile`. SQL step files in `supabase/` on both.
+- Repo: github.com/eddie-ny/schoolmatch (public). Web on `main` (Vercel team "Jamba", project "jamba", deploys `main` in 1 to 2 minutes). This is the ONLY Vercel project to use. The old "schoolmatch" project (Vercel team eddie-nys-projects, a separate Vercel login by email, not jambaconsult@gmail.com) was deleted by the owner at 13:25 UTC on 7 Dec; PR 10 afterwards deployed only through jamba. Never remove the repo from the Vercel GitHub app: jamba deploys through it. Mobile app in `mobile/` on branch `mobile`. SQL step files in `supabase/` on both.
 - Supabase project "Pathfinder", id `zzuoqdeeegzmgtuvspgz`, eu-west-1, Postgres 17.
 - Expo: `@jambaconsult/jamba`, project id `dc69ab66-c16d-4dd2-8223-6b604b0e1ce9`, package `com.jambaconsult.app`.
 - Sentry: org `wemk` (region https://de.sentry.io), project `schoolmatch`.
@@ -86,7 +86,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-0. Security fix 1 (7 Dec): PR 8 merged and step298 applied. Still to do: set Email OTP Expiration to 1800 seconds (Authentication > Sign In / Providers > Email; NOT "Access token expiry time" under Sessions, which stays 3600) and paste the two changed email templates (confirm-signup, reset-password) into Supabase.
+0. Security (7 Dec): turn on 2FA for the jambaconsult Vercel login (owner: not now). Remove the unused Supabase service role key, JWT secret and Postgres password from Vercel env (not started).
 1. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
 
@@ -104,6 +104,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ## 9. Log (newest first; short entries)
 
 ### 7 Dec 2026, security audit (Claude Code)
+- Done: Email OTP Expiration 1800 s and both email templates pasted (owner). Sign-up note corrected (PR 10): users cannot change their name; phone is on Profile, password in Settings. App got the same note and 30-minute wording (PR 11 into mobile, preview published by the push).
 - PR 8 merged and deployed by Vercel project jamba (production). step298 applied by the owner (check: timestamp with time zone, true). Old Vercel project "schoolmatch" deleted by the owner, yet it still built a PR 9 preview at 13:04 UTC (see section 2).
 - Two Supabase settings look alike: "Email OTP Expiration" (Sign In / Providers > Email) is how long email codes and reset links work; "Access token expiry time" (Sessions) is how long a signed-in session token lasts before refresh. Supabase's 3600 recommendation is for the access token; for email OTP it only advises under 1 hour, so 1800 fits.
 - Read-only audit, report in project files `security/security-audit-2026-12-07.md`. Weekly (Mondays 09:30 UTC) and monthly (1st, 09:40 UTC) read-only security check scheduled tasks created with the owner's yes. No Supabase Pro, so leaked-password check and backup restore test are dropped. Vercel firewall stays in log mode until the logs are reviewed (owner).

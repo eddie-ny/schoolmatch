@@ -100,6 +100,8 @@ export const SHOW_INTERNATIONAL = true
 
 // Digits in the email code. Supabase sent 8 on 11 Nov, then the owner set Email OTP Length to 6. Keep this in step with that Supabase setting.
 export const OTP_LENGTH = 6
+// Matches Supabase Auth > Email > Email OTP Expiration = 1800 seconds (owner, 7 Dec 2026). Change both together.
+export const CODE_EXPIRY_TEXT = 'Each code works for 30 minutes after it is sent.'
 
 // How a new account confirms its email address.
 //   false = the email holds a link (works with Supabase's default email template).

@@ -9,13 +9,17 @@ Only free-licence images (Creative Commons or public domain) are kept, with thei
 Run (Windows PowerShell), in the same folder as before:
     python fetch_school_media_asia_retry.py
 Writes asia_retry_media.csv and asia_retry_media_report.txt.
+Other-language pass (images only):
+    python fetch_school_media_asia_retry.py other
+Writes asia_other_wiki_media.csv and asia_other_wiki_media_report.txt.
 """
-import csv, re, time
+import csv, re, sys, time
 import requests
 
 S = requests.Session()
 S.headers["User-Agent"] = "WEMK-school-media/1.0 (https://jambaconsult.com)"
 WP = "https://en.wikipedia.org/w/api.php"
+WIKI = lambda lang: f"https://{lang}.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 CM = "https://commons.wikimedia.org/w/api.php"
 FREE = re.compile(r"^(CC|Public domain|PD|Attribution|GFDL)", re.I)
@@ -71,6 +75,24 @@ SCHOOLS = [
     ("037690c9-2a52-478c-8fcb-b7e27b8b38ca", "Handong Global University", "Pohang", ["Handong Global University"]),
 ]
 
+# Run "python fetch_school_media_asia_retry.py other" to try other-language Wikipedia pages (7 Dec 2026).
+# Only images are taken from these pages. Titles marked (check) were not confirmed to exist; a missing page is just skipped.
+OTHER = [
+    ("3a3d8fcc-4149-4e97-8a5c-3e16f3257433", "SUNY Korea (Stony Brook University)", "Incheon", ["ko:한국뉴욕주립대학교"]),  # page confirmed 7 Dec
+    ("9212cdac-a243-4572-aee5-ae1f0dbf6a1c", "George Mason University Korea", "Incheon", ["ko:조지메이슨대학교 코리아", "ko:조지메이슨대학교 송도캠퍼스"]),  # (check)
+    ("b8c4d68c-816b-4c5b-a345-728a6bf0b9c2", "Ghent University Global Campus", "Incheon", ["ko:겐트대학교 글로벌캠퍼스"]),  # (check)
+    ("de82895a-2b40-45ba-92a6-0614658ae9ed", "The University of Utah Asia Campus", "Incheon", ["ko:유타대학교 아시아캠퍼스"]),  # (check)
+    ("be45c8eb-e50f-492e-a653-49eb274d2e0c", "Eikei University of Hiroshima", "Hiroshima", ["ja:叡啓大学"]),  # (check)
+    ("d20d7e96-21c7-47dc-8244-070bcf7b0744", "Gwangju Institute of Science and Technology (GIST)", "Gwangju", ["ko:광주과학기술원"]),  # (check)
+    ("421bcd98-650c-47b6-9c85-ee6102c8dd9f", "SolBridge International School of Business (Woosong University)", "Daejeon", ["ko:솔브릿지국제경영대학"]),  # (check)
+    ("28f977b8-aa7c-4162-9851-e06f2b16bb4c", "Korea University", "Seoul", ["ko:고려대학교"]),  # (check)
+    ("4aeaf998-aa54-4dd4-acd0-70c7f309aa19", "Ulsan National Institute of Science and Technology (UNIST)", "Ulsan", ["ko:울산과학기술원"]),  # (check)
+    ("e80aa57e-2fe3-43e8-a551-91b566508ef2", "Wenzhou-Kean University", "Wenzhou", ["zh:温州肯恩大学"]),  # (check)
+]
+OUT = "asia_retry_media"
+if len(sys.argv) > 1 and sys.argv[1] == "other":
+    SCHOOLS, OUT = OTHER, "asia_other_wiki_media"
+
 
 def get(url, **params):
     params["format"] = "json"
@@ -88,12 +110,15 @@ def get(url, **params):
 
 def page_for(titles):
     # Exact titles only. Redirects are followed; disambiguation and missing pages are skipped.
+    # A title written "ko:Title" or "ja:Title" is looked up on that language's Wikipedia (images only, no description).
     for t in titles:
-        d = get(WP, action="query", titles=t, prop="pageprops|extracts|pageimages", exintro=1, explaintext=1, exsentences=3,
+        lang, _, bare = t.partition(":") if re.match(r"^[a-z]{2}:", t) else ("en", "", t)
+        d = get(WIKI(lang), action="query", titles=bare, prop="pageprops|extracts|pageimages", exintro=1, explaintext=1, exsentences=3,
                 ppprop="wikibase_item|disambiguation", piprop="name", pilicense="free", redirects=1)
         for p in (d.get("query", {}).get("pages", {}) or {}).values():
             if "missing" in p or "disambiguation" in (p.get("pageprops") or {}):
                 continue
+            p["_lang"] = lang
             return p
     return None
 
@@ -132,7 +157,7 @@ for i, (sid, name, city, titles) in enumerate(SCHOOLS, 1):
     logo_file = None
     if p:
         rec["wikipedia"] = p.get("title", "")
-        text = re.sub(r"\s*\([^)]*\)", "", p.get("extract", "") or "").strip()
+        text = re.sub(r"\s*\([^)]*\)", "", p.get("extract", "") or "").strip() if p["_lang"] == "en" else ""
         if text:
             rec["description"], rec["description_credit"] = text, "Description: Wikipedia, CC BY-SA 4.0"
         qid = (p.get("pageprops") or {}).get("wikibase_item")
@@ -157,8 +182,8 @@ for i, (sid, name, city, titles) in enumerate(SCHOOLS, 1):
     print(f"{i}/{len(SCHOOLS)} {name}: page={rec['wikipedia'] or '-'} logo={'Y' if rec['logo_url'] else 'n'} photo={'Y' if rec['image_url'] else 'n'} text={'Y' if rec['description'] else 'n'}")
     time.sleep(0.3)
 
-with open("asia_retry_media.csv", "w", newline="", encoding="utf-8") as f:
+with open(OUT + ".csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
     w.writeheader(); w.writerows(out)
-open("asia_retry_media_report.txt", "w", encoding="utf-8").write("\n".join(report))
-print(f"Done. {len(out)} schools. {len(report)} still miss something, listed in asia_retry_media_report.txt.")
+open(OUT + "_report.txt", "w", encoding="utf-8").write("\n".join(report))
+print(f"Done. {len(out)} schools. {len(report)} still miss something, listed in {OUT}_report.txt.")

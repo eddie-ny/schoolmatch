@@ -49,7 +49,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 5. Current state (checked 7 Dec 2026)
 - Data: 1,115 schools, about 91,000 programmes, 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step295, EXCEPT step289 (Hubtel tables, not run). Next free number: step296. Duplicate numbers exist (214, 215, 223): always name the full file.
+- SQL applied up to step295, EXCEPT step289 (Hubtel tables, not run). step296 (5 descriptions) written 7 Dec, not run. Next free number: step297. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
 - Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
@@ -84,8 +84,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-1. Parent links: Claude advised leaving it as it is (7 Dec, see Log). Owner to confirm.
-2. Phone test in Expo Go: My plan (fixed 7 Dec), search tabs, phone rules on sign-up and Profile, 2-step code box.
+1. Run step296. Run the script with `other` and send asia_other_wiki_media.csv.
+2. Parent links: Claude advised leaving it as it is (7 Dec, see Log). Owner to confirm.
+3. Phone test in Expo Go: My plan (fixed 7 Dec), search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
 
 ### Claude can do
@@ -102,6 +103,8 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ## 9. Log (newest first; short entries)
 
 ### 7 Dec 2026, later (claude.ai)
+- step296 written (not run): descriptions for Mason Korea, Ghent Global Campus, Utah Asia Campus, SUNY Korea and Eikei, written in Claude's own words from each official site (facts the pages state only); credit "Description: Jamba, from the school's official website (...)". Fills empty only.
+- Asia script: `python fetch_school_media_asia_retry.py other` tries Korean, Japanese and Chinese Wikipedia titles (images only, no description) for 10 schools still missing a logo or photo; writes asia_other_wiki_media.csv. Only the SUNY Korea title was confirmed to exist.
 - step294 applied by the owner (2 `clean_phone` triggers present). step289 still not run (waits on Hubtel).
 - Asia retry run by the owner. step295 built (main) from asia_retry_media.csv, checked by hand: Eikei left out (title redirected to "Hiroshima Prefecture"), Harbin logo left out (it is a campus photo), Meiji Gakuin description cut at a whole sentence, logo credits start "Logo:". 4 Korean branch campuses have no Wikipedia page. Tested on local Postgres with the live empty-field flags: fills only empty fields.
 - 2-step code boxes (web MfaChallenge and MfaSettings, main 4f44813; app MfaChallenge, mobile 44bac15) now keep digits only, at most 6. Before, the box allowed 7 characters (so "123 456" with a space fits), which also let 7 digits in; Supabase then refused the code. The email sign-up code boxes were already limited to 6.

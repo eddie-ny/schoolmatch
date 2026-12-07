@@ -1,95 +1,133 @@
-# WEMK (SchoolMatch) project handoff, 3 Nov 2026
+# Jamba (WEMK, SchoolMatch) handoff
 
-Paste this into a fresh Claude session so it knows the project. No secrets are in this file. Verify anything marked "check" before acting on it.
+Last updated: 7 Dec 2026 by Claude (claude.ai project session).
+
+**This is the ONE current handoff.** Copies:
+- Repo: `docs/HANDOFF.md` on branch `main` (this file). Claude Code reads it through `CLAUDE.md`.
+- claude.ai project "School Match": doc `claude/handoff-2026-11-03.md` holds the same text.
+- `mobile/HANDOFF.md` on branch `mobile` is the old mobile build history (13 to 29 Nov). It points here.
+
+**Rule for every session (Claude Code or claude.ai):** read this file first. When you change, find or decide something, update this file on `main` in the same push, and (from claude.ai) write the same text to the project doc. Add new items under "Log" at the bottom with the date. Keep "Open work" current: remove items when they are done. No secrets in this file (the repo is public).
 
 ## 1. What it is
-WEMK (formerly SchoolMatch) is a school and programme matching platform. A student enters results and gets matched to schools, programmes and scholarships with an eligibility label. Two sides:
-- Local (Ghana, WASSCE aggregates): /local/*
-- International (SAT, WASSCE grades, English test): /international/*
-Paid plans through Paystack. Client is a business owner who wants a .com domain and email sending from the site. Developer and owner of the build: Edward Ayirebi Acquah (eaacquah3002@gmail.com).
+Jamba (jambaconsult.com) helps students, mainly from Ghana, find schools, programmes and scholarships and check if they qualify. Two sides: Local (Ghana public schools, WASSCE aggregates) and International (SAT, WASSCE grades, English tests; public and private schools outside Ghana). Paid plans on the website only (Paystack, live). Mobile app (Expo) on the same database; it never shows prices or payment links (store rules).
+- Developer: Edward Ayirebi Acquah (super_admin on the site). Client and owner role: Mary Alorh Tomodjei (founder). Caleb Bawa: admin.
+- Contact shown on site and app: +233205658716 (also WhatsApp), info@inbox.jambaconsult.com.
 
-## 2. Stack and where things live
-- Front end: Vite 8, React 19, Tailwind v4, react-router 7. Repo: https://github.com/eddie-ny/schoolmatch (branch main). Local clone in the Claude session: /home/claude/schoolmatch.
-- Backend: Supabase project "Pathfinder", id zzuoqdeeegzmgtuvspgz, region eu-west-1, Postgres 17. URL https://zzuoqdeeegzmgtuvspgz.supabase.co
-- Hosting: Vercel, team "eddie-ny's projects" (slug eddie-nys-projects, id team_fnN7XyLZG7CEZFQmXHMK4tuu), project "schoolmatch" (id prj_fzIX2FF2gC4YZUKEtMpz2c5tT44D). Live URL: https://schoolmatch-eddie-nys-projects.vercel.app. Deploys from GitHub main. The other three Vercel projects (multi-vendor-systems, book-collection, multi-vendor-platform) are unrelated old projects the owner wants gone.
-- Errors: Sentry org "wemk" (region URL https://de.sentry.io), project "schoolmatch", free plan. Sentry MCP calls need organizationSlug=wemk and regionUrl=https://de.sentry.io.
-- Payments: Paystack, test mode. Edge function supabase/functions/paystack/index.ts (webhook checks x-paystack-signature with HMAC SHA-512, settle() re-verifies with Paystack, then calls RPC activate_payment, which is idempotent).
-- Other edge functions: parent-confirm, staff-users.
-- Env vars (names only): VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_SENTRY_DSN, VITE_FORMSPREE_ID, SENTRY_AUTH_TOKEN (source map upload at build). Edge function secrets: PAYSTACK_SECRET_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY. Never put the service-role key in the front end.
-- vercel.json: SPA rewrite plus security headers and a CSP. If a new external service is added (new API host, image host, script), the CSP connect-src, img-src or script-src must be updated or the browser blocks it.
+## 2. Where things live
+- Repo: github.com/eddie-ny/schoolmatch (public). Web on `main` (Vercel team "Jamba", project "jamba", deploys `main` in 1 to 2 minutes). Mobile app in `mobile/` on branch `mobile`. SQL step files in `supabase/` on both.
+- Supabase project "Pathfinder", id `zzuoqdeeegzmgtuvspgz`, eu-west-1, Postgres 17.
+- Expo: `@jambaconsult/jamba`, project id `dc69ab66-c16d-4dd2-8223-6b604b0e1ce9`, package `com.jambaconsult.app`.
+- Sentry: org `wemk` (region https://de.sentry.io), project `schoolmatch`.
+- Email: Resend (site email, Supabase auth email, team inbox forwarding). Zoho is not used.
+- SMS: Hubtel (chosen 30 Nov), code in `supabase/functions/_shared/sms.ts`. OFF until the secrets exist.
+- Alerts: Telegram bot, see `docs/TELEGRAM-ALERTS.md`.
+- Staff area URL: jambaconsult.com/team-2ccc72aff0b7/admin.
+- Client docs (claude.ai Docs): proposal and contract 1C6sbVsij8zs2yHEZT73mX (individual version), company version Lq1NbNtXQs3fakTt4KQxCv (use only after the company is registered), documentation pack FcFRX7MXKtUkszngtCjbkr, talking points Pa43yqLgV9J5cUto9VvfpW.
 
-## 3. Code map (src)
-- App.jsx routes: / landing; /local, /local/schools(/:id), /local/programs(/:id), /local/scholarships(/:id), /local/eligibility; /international (same set) plus /international/sat and /international/sat-classes; /login /signup /forgot-password /reset-password /profile /settings /pricing /admin/* /support/* /complaints /interested /invite /privacy /terms /refunds /cookies /parent-confirm. Old paths /schools, /programs etc. redirect to /local.
-- src/lib/api.js: all Supabase calls. fail() reports server faults (codes 57, 58, XX, 42P, 42883, 53, 54, or timeout style messages) to Sentry then throws a friendly message. retrying() retries reads. saveProfile retries without study_level/study_field if a permission or column error appears.
-- src/lib/constants.js: label rules, ELECTIVE_SUBJECTS (includes Applied Electricity, Electronics, Technical Drawing).
-- src/lib/sentry.js: init only when VITE_SENTRY_DSN is set; no PII, no replay, tracesSampleRate 0.
-- src/pages/Eligibility.jsx (local), InternationalEligibility.jsx, ProgramDetail.jsx (shows cut-off facts, fallback to another variant's cut-off, "Not available yet" line), Pricing.jsx (redirects to Paystack authorization_url), Profile.jsx, StaffArea.jsx (admin), SatTest.jsx, SatClasses.jsx (data in src/data/satClasses.js).
-- public/banners: school banner images (University of Ghana banner added 3 Nov).
-- docs/: CLIENT-CHECKLIST.md, HANDOVER-CHECKLIST.md (private, account transfer and SMTP steps), SECURITY-CHECK-2026-10-16.md, STAFF-GUIDE.md.
-- scripts/: Python data fetchers (College Scorecard, UK Discover Uni, AU, US programme generators, school media).
+## 3. Working rules with the owner (Edward)
+- No em dashes. Direct, no flattery; say when something is wrong. Short replies.
+- Truthful data only, from official pages. Scholarship "Full" only when the official page says so. Delete wrong scholarship rows; keep out-of-date ones and update them.
+- Ghana: public schools only. Outside Ghana: public and private. Asia: English-taught degrees only.
+- SQL: give the owner a file AND paste the SQL in chat; he runs it in the Supabase SQL editor. Run SQL yourself only when he says so. Schema changes, grants, settings, DELETE and DROP need his approval. Read-only queries are fine.
+- Deploying an edge function needs his explicit yes for each new version.
+- Mobile: one step at a time; show him through Expo Go (section 6). No prices, "Subscribe", "renew" or website payment links anywhere in the app or store listing.
+- Contract and proposal hold only what the client needs; notes for Edward go in the talking points doc.
+- PDFs: never let a clause, paragraph or table split across pages.
+- Do not ask about Eden Softworks registration unless he brings it up.
+- Commit trailers: `Co-Authored-By: Claude <model> <noreply@anthropic.com>` plus the `Claude-Session:` line given to the session.
+- When adding a NEW file, `git add` it. `git commit -a` skips new files (this broke an Expo publish on 7 Dec).
 
-## 4. Database (public schema, counts on 3 Nov 2026)
-schools 961 (225 Ghana), programs 79,442 (3,043 Ghana), program_groups 79,099 (search table), program_cutoffs 19,080, program_requirements 3,601, scholarships 220, profiles 8, payments 9, subscriptions 4, plans 4, saved_programs 3, results 1, result_grades 7, audit_log 25, fx_rates 1, admin_users 1.
-- program_requirements columns: id, program_id, subject, min_grade, is_core, any_of_group smallint, any_of_need smallint. Pattern "need N of a group": rows share an any_of_group and any_of_need; plain rows have a null group and need 1.
-- RPCs: check_eligibility (label = student aggregate versus cut-off; no cut-off gives "Requirements met"), activate_payment (returns activated, already_activated or rejected). Labels: Strong match, Good chance, Worth a try, Long shot, Requirements met, No data yet, Not yet eligible.
-- profiles needs column-level UPDATE grants. Adding a new editable profile column requires `grant update (col) on public.profiles to authenticated;` or saves fail with "permission denied for table profiles".
-- RLS is on for all public tables. Six tables have RLS and no policies on purpose. Owner-only functions need aal2 (2-step login).
-- SQL steps live in supabase/stepNNN_*.sql (about 157 files). Convention: record every data or schema change as a step file. Small statements can be run through execute_sql; DDL through apply_migration may cancel, so give the file to the owner to run in the SQL editor.
-- Rule: data loads do not need approval; schema changes, settings changes, DELETE and DROP need the owner's approval.
+## 4. Deliverables (contract, renumbered 29 Nov)
+Contract: GHS 16,000, 4 months free maintenance after completion, one paid package GHS 4,000 a month after that, bank transfer only. The mobile app is not in the contract. Completion = client accepts D1 to D5.
+- D1 Premium booking: agreed as WhatsApp (student contacts Jamba). Done.
+- D2 Live payment test: client tests (with the refund test, 7-day refund window).
+- D3 Staff customer page and record refund: built (StaffPerson.jsx, step219, staff-users refund email). Client tests.
+- D4 New countries (private schools outside Ghana; China, Japan, South Korea): data loaded (files 1 to 6, steps 220 to 227). Logos for 46 Asian schools still missing (section 8).
+- D5 Documentation pack: keep updated as work is done.
+- D6 Phone confirmation by SMS: built, not live. Waits on the client's Hubtel account. Does not delay completion or payment (contract 6(d), 6(f)).
 
-## 5. Data status
-- Ghana cut-offs: KNUST 84 (official 2024/25), UG complete except one, UDS 12 (11 unofficial), UCC partial. Many technical universities publish none, so they show "Requirements met".
-- General entry limits (36 aggregate) were removed as cut-offs in October. supabase/step158_general_entry_limits.sql (GCTU 24, SDD-UBIDS 36) is written but NOT run; decision pending (label inflation risk).
-- Subject rules added: GCTU BSc Computer Engineering and BSc Telecommunications Engineering (step159, run); UDS BSc Nursing, BSc Midwifery, BDS (step160, run). Still to do: UDS Natural Resources and Environment, Health Information Management, BEd Business Studies, LLB; UG (about 35 programmes); UCC (about 22 BEd). Need official requirement pages or PDFs. Many top-up programmes legitimately have no WASSCE rules.
-- Known gap: UDS midwifery cut-off in DB is 10, owner's screenshot showed 9 male and 8 female.
-- International loaded: Ghana, US (Scorecard), Australia, UK (Discover Uni generator). Scholarships: bachelors rounds for US and AU, some unverified batches parked in docs/parked_scholarships_chatgpt_2026-11-01.md and the Project doc claude/parked-scholarships-2026-11-01.md (NOT loaded, unverified).
-- 2,975 of 3,043 Ghana programmes have no fee. Masters format column programs.masters_format mostly empty. UCC and KNUST fees missing.
+## 5. Current state (checked 7 Dec 2026)
+- Data: 1,115 schools, about 91,000 programmes, 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
+- SQL applied up to step293, EXCEPT step289 (Hubtel tables, not run). step294 written 7 Dec, not run. Next free number: step295. Duplicate numbers exist (214, 215, 223): always name the full file.
+- Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
+- Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
+- Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
+- Cron jobs: 1 catalogue refresh (every 30 min, only when programs or schools changed since step290), 2 plan reminders 08:00 UTC, 3 purge-trash hourly, telegram-alerts every 5 min.
+- Phone numbers stored: 17; 16 follow the rules, 1 does not (test student "Be" parent 7896541234, entered before the rule).
 
-## 6. Sentry status (checked 3 Nov 2026)
-One unresolved issue in the last 14 days: SCHOOLMATCH-2, "Supabase: canceling statement due to statement timeout" (Postgres code 57014).
-- Where: src/lib/api.js searchProgramsRaw (line about 807), page /international, one event, 0 users, first and last seen 2026-11-03 14:51 UTC, release 03bc45c, handled, assigned to Edward.
-- Meaning: the programme search query on the 79k-row table hit the anon statement timeout once. The app retries and shows "Could not load programs".
-- Update 3 Nov 22:00: root cause likely the triggers that rebuilt the program_groups view after every write (2,810 rebuilds, mean 8.6 s, max 44.6 s). Dropped by supabase/step170_stop_auto_refresh_program_groups.sql (applied). NEW RULE: after any data load that changes programs or schools, run `refresh materialized view concurrently public.program_groups;` or search results will be stale. Step numbers 161 to 169 are left free for the other Claude account.
-- Update 3 Nov 23:50: supabase/step171_program_groups_filter_index.sql applied (index program_groups_filter_idx on is_local, lower(school_country), lower(coalesce(level,'Undergraduate'))). Masters + United States search went from 2,826 ms to 35 ms (explain analyze). Also run `analyze public.program_groups;` after each refresh. Not done: search_programs_c still uses count(*) over(), which reads all matching rows (about 76k for an unfiltered international list, 776 ms before this index). Changing it affects front end paging, so it was left until measured again.
-- Seer's suggestion: rebuild program_groups without blocking reads and add indexes so search_programs_c stays under the timeout. Not yet done. Next step if it recurs: run `explain analyze` on search_programs_c with an international filter, check indexes on program_groups, and look at Supabase query logs (query_logs) for slow statements.
-- Earlier 30-day check (before this) found no issues. There is an earlier issue SCHOOLMATCH-1 (resolved or older; check).
-- Sentry workflow: search_issues (org wemk, region https://de.sentry.io), get_issue_details, fix, commit with `Fixes SCHOOLMATCH-N` in the message.
+## 6. Mobile app
+- Branch `mobile`, folder `mobile/`. Expo SDK 58, React Native 0.88, no router library (`src/Shell.js` runs its own screen stack and 5 bottom tabs). Old detailed history: `mobile/HANDOFF.md` on `mobile`.
+- Show the owner a change: push to `mobile`, get the FULL hash (`git rev-parse HEAD`), Expo tool `workflow_run` with appFullName `@jambaconsult/jamba`, fileName `preview-update.yml`, gitRef = full hash. Check with `workflow_info`; if FAILURE read `workflow_logs` (job key `update`, section CUSTOM). A run showing IN_PROGRESS with no logs may still publish: do not cancel it. Owner reopens Expo Go to see it.
+- Menu pages live in the `PAGES` map in `src/Shell.js`. A menu item missing from PAGES falls through to the current tab (that was the 7 Dec "My plan opens Find a school" bug).
+- Done: everything in the web student side, search (header magnifier, follows the Local/International switch, ranked by name match), My plan page (status only, no prices), document upload in Profile, new app icon (shows only in a real build, not Expo Go), Confirm email/phone card, phone rules on sign-up and Profile (7 Dec).
+- Not done by choice: QR picture for 2-step (a QR on the same phone cannot be scanned by that phone; the setup key and "Open in authenticator app" button work).
+- Before store builds: owner decides account deletion wording, target audience (13 to 17 or adults), a new Expo build budget, and the client's Google Play and Apple developer accounts. Apple 3.1.3(b) risk (website subscription unlocked in the app without In-App Purchase) is accepted by the client for now. Store listing draft: `mobile/STORE-LISTING.md`.
 
-## 7. Domain, hosting, email (decisions in progress)
-- Client wants jampa.com. jampa.com, jampa.org, jamba.com, jamba.org are all taken (checked 3 Nov 2026; jampa.com is an aftermarket premium, $7,500 on Namecheap). Names seen free: jampagh.com, getjampa.com, jampaapp.com, myjampa.com, jampaschools.com. Final name not chosen.
-- Hosting: Vercel Hobby is non-commercial, so a paid client site needs Vercel Pro ($20 per seat per month). Plan: a new Vercel team for the client (client as Billing, owner as Owner), import the repo as a new project there. A team named "Jampa" was being created. Project transfer exists in Vercel but is untested.
-- Vercel free first-year domain on Pro only for listed non-.com endings (.agency, .app, .co, .company, .dev, .digital, .info, .live, .online, .pro, .site, .space, .store, .studio, .tech, .website). Not .com, not premium names. Vercel .com price seen: about $12.03 a year.
-- Cloudflare Registrar is the cheaper alternative for the domain (about $10 to $11 a year, unconfirmed). Cloudflare Pages hosting was considered; its commercial-use position was only confirmed by an AI support reply, not binding.
-- Email: Resend chosen for sending (sign-up, reset, plan-granted emails). Supabase built-in email is limited to about 2 per hour, so custom SMTP is required before launch. Owner must check Supabase Authentication > SMTP Settings. HANDOVER-CHECKLIST.md lists everything to change when SMTP goes live.
-- Client document: Docs artifact "Website Hosting, Domain and Email Plan" (doc id 4584d41e-e6f2-4d86-be00-59e534eeca22). Needs update for Vercel and Cloudflare registrar options and free-domain conditions.
+## 7. Database notes
+- `admin_users.role`: owner, super_admin (rank 3, same powers), admin (rank 2), support (rank 1). `my_staff_rank()` is 0 unless signed in with 2-step (aal2). Owner role only via SQL.
+- `parent_contacts` has column-level SELECT grants: never `select('*')` on it.
+- `profiles` needs column-level UPDATE grants for new editable columns.
+- `program_groups`, `program_group_counts`, `program_field_counts` are materialized views. Since step290 cron refreshes them only when programs or schools changed. After a big load you can still run `refresh materialized view concurrently public.program_groups;` then `analyze public.program_groups;`.
+- `search_schools` and `search_programs_c` take scope `local` or `intl` only. `search_schools` also matches programme names.
+- `subscriptions.status` allows active, canceled, expired, refunded. Plans ended by hand ('canceled') DO get the "plan ended" email: the owner wants that.
+- Archive: "Delete permanently" (step293, owner and super_admin only, reason required) clears personal data but keeps payments.
+- The Supabase `execute_sql` tool returns only the last statement's result: run checks one at a time.
+- Local Postgres for testing SQL in the claude.ai sandbox: `/usr/lib/postgresql/16/bin`; initdb refuses root, so `useradd pgtest` and run as that user, port 5499, socket /tmp.
 
-## 8. Open work, in rough priority
-1. SCHOOLMATCH-2 search timeout (see section 6).
-2. Choose domain name and registrar; create the client Vercel team; set a low Vercel spend limit; point Supabase Auth Site URL and redirect URLs at the real domain.
-3. Resend setup (DNS records at the registrar), custom SMTP in Supabase, then: email the person when the admin grants a plan; receipt email only when activate_payment returns activated.
-4. Supabase Pro (backups, leaked password protection); confirm price.
-5. Paystack live mode after the client's business is approved; rotate the test key that was pasted in chat earlier; confirm 1-month USD price (read from handwriting) before running step134.
-6. Subject requirements for remaining Ghana programmes (section 5). Do not lead students astray: only load rules from official pages.
-7. Decide step158 (general entry limits) or notes only.
-8. Formspree ID, SAT classes details, Privacy page "Services we use", six public schools with no programmes, fees and durations.
-9. Security: re-run Supabase advisors, review security-definer summary views.
+## 8. Open work
 
-## 9. Working rules with this user
-- No em dashes. Be direct, do not flatter, say when something is wrong.
-- Truthful: cite sources, tag unofficial sources as unverified, do not invent data. Public schools only.
-- Owner asked for short, token-light replies (caveman style) in chat. Documents and commit messages stay in plain prose.
-- Commit trailers: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` and the Claude-Session line. Push before moving on.
-- The owner runs SQL step files in the Supabase SQL editor when the tool cannot apply them.
+### Waiting on the client
+1. Hubtel: account in Jamba's name, fund it, approved sender ID, then add Supabase secrets `HUBTEL_CLIENT_ID`, `HUBTEL_CLIENT_SECRET`, `HUBTEL_SENDER_ID`. Then the owner runs step289 and says deploy for contact-confirm, plan-reminders, welcome-email, parent-confirm. Test: sign up with a Ghana number and pick SMS, check `public.sms_log`, then Confirm email on Profile.
+2. Client tests D2 (live payment and refund) and D3, then signs the contract and accepts D1 to D5 in Schedule 4.
+3. Legal: Privacy and Terms bracket placeholders, lawyer review, accountant to confirm the VAT sentence, Data Protection Commission registration.
+4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
-## 10. Quick commands
-- Build check: `cd /home/claude/schoolmatch && npm run build`
-- Sentry: search_issues org wemk, region https://de.sentry.io, query is:unresolved
-- Supabase: project id zzuoqdeeegzmgtuvspgz; get_advisors for security and performance; query_logs for slow queries
-- Vercel: team id team_fnN7XyLZG7CEZFQmXHMK4tuu, project id prj_fzIX2FF2gC4YZUKEtMpz2c5tT44D; list_deployments, get_runtime_errors
+### Waiting on the owner (Edward)
+1. Run the Asia media retry script (`scripts/fetch_school_media_asia_retry.py`, now 46 schools) on his PC; send `asia_retry_media.csv` and the report. Claude then checks each Wikipedia match by hand and builds the SQL.
+2. Approve or not: step294 (server-side phone rules, `supabase/step294_phone_rules_server.sql`, tested on local Postgres 16). If approved he runs it. Optional: fix or delete the one bad test parent number.
+3. Decide: should a new parent email link stop cancelling earlier ones? What it would take is in the Log, 7 Dec.
+4. Phone test in Expo Go: My plan (fixed 7 Dec), search tabs, phone rules on sign-up and Profile.
+5. Supabase Pro or not (backups, more users).
 
-## 11. D10 staff person page and record refund (28 Nov 2026)
-- Spec: docs/D10-SPEC.md. SQL: supabase/step219_d10_staff_person_and_refund.sql (approved by the owner 28 Nov; the owner runs it in the SQL editor). Check it is applied before testing: `select to_regproc('public.admin_record_refund')` is not null.
-- Code: src/components/StaffPerson.jsx (route people/:id in src/pages/StaffArea.jsx, tabs kept in ?tab=). Names in People link to it. api.js: getPerson, recordRefund, staffDocumentUrl.
-- Record refund only records a refund already made in the Paystack dashboard. Owner or admin with 2-step. One refund per payment; full sets payment status 'refunded', part sets 'partially_refunded'. The plan ends (subscription status 'refunded', expires_at now) only if the refunded payment is the person's latest paid payment. Written to audit_log as refund_recorded.
-- Support see the page without payments, and History shows only their own actions (same as the audit_log policy). Admins can open uploaded files through a new storage policy.
-- Plan emails: plans ended by hand (status 'canceled') DO get the "plan ended" email at the next daily run, because plan-reminders only skips 'cancelled' (two l) and 'refunded'. The owner wants that (28 Nov), so do not "fix" it; the dead 'cancelled' check can go next time that function is deployed. Refunded plans get no plan emails. Refund email (owner approved 28 Nov): staff-users route refund-email, deployed as staff-users v10 on 28 Nov. The person page sends it right after Record refund; one email per payment, logged as refund_email_sent; "Send refund email" retries. Goes to the student's own email only (no parent copy). v10 also deployed the repo's gender field for staff-created students, which v9 had not.
+### Claude can do
+1. After the contract is signed: private-school scholarships (48 US left, then UK, Canada, Australia, Japan, Korea, China). Official pages only.
+2. More data when asked: Fudan, SJTU, KAIST, Keio master's; Yonsei UIC majors (robots blocked), CUHK-Shenzhen list (not on its page), Amherst aid (page would not load): these three were blocked before.
+3. Clean-up when approved: stale branches (ccr-c8ad9be8-z5uit6, merged feature branches), dev_ helper functions, Sentry issues, the dead 'cancelled' check in plan-reminders (on next deploy).
+4. Keep the documentation pack (D5) and this file current.
+
+### Not wanted
+- A site-wide search box on the website (owner, 7 Dec: no need).
+- Scholarship deadline emails (owner rejected 25 Nov).
+- Prices or payment links in the app.
+
+## 9. Log (newest first; short entries)
+
+### 7 Dec 2026 (claude.ai)
+- Handoffs merged into this one file; `CLAUDE.md` added on `main` and `mobile` so Claude Code reads it; project doc now holds the same text.
+- Mobile: My plan menu item opened the current tab (Schools) because `plan` was missing from `PAGES` in Shell.js. Fixed (mobile a9a53e5). Phone rules (`src/lib/phone.js`, copied from web) on sign-up (own and parent phone) and Profile. The first Expo run failed because phone.js was not committed; fixed in b9e8449 and republished.
+- Asia retry script extended with the 16 schools from step227 (main e7f2067). All 46 Asian schools still miss at least one of logo, photo, description.
+- step294 written (main 22be1b3), not run: `normalize_phone()` mirrors `src/lib/phone.js`; trigger `clean_phone` on profiles and parent_contacts cleans a new or changed number and refuses an invalid one. Covers sign-up, Profile, staff edits and staff-created students. Existing numbers untouched until changed.
+- Parent links, what it would take to stop new links cancelling old ones: one change in `issue_parent_token` (drop or narrow the `update public.parent_confirmations set expires_at = now()` line, for example only expire links of the same method, or keep the newest 3). `confirm_parent_token` must still refuse once the parent has confirmed (check before changing). No front-end change except the "expired" wording. It is a function change, so it needs the owner's approval. Trade-off: more live links at once means more ways in if an email is forwarded.
+- Telegram setup checked (section 5): working.
+
+### 1 to 4 Dec 2026 (Claude Code)
+- step290 (applied): faster catalogue. Programme counts stored per school, Ghana programmes fetched in one call, views refreshed only when data changed, school and scholarship lists paged past the 1000-row cap. Mobile 05ea494 loads the eligibility list in one call.
+- step291 and step292 (applied): Telegram alerts (database checks, staff role changes, Sentry errors, payments, failed builds, site down). Function `telegram-alerts`, verify_jwt off.
+- step293 (applied): Archive "Delete permanently" for owner and super_admin, payments kept, reason required; staff-users `/purge-archived` removes leftover document files.
+- `.claude/agents/incident-triage.md` added (incident triage agent).
+
+### 1 Dec 2026
+- App search follows the Local/International switch; results ranked by name match. My plan page (status only). Trial-ended notice by email and SMS in plan-reminders (not deployed). Store rule chosen: no prices or payment links in the app.
+
+### 30 Nov 2026
+- Hubtel chosen. D6 built: contact-confirm function (email OR phone confirms a new account; the other can be confirmed later on Profile), step289 (verify_codes, sms_log). SMS hooks in welcome-email, plan-reminders, parent-confirm, staff-users refund email. Field boxes are type-or-pick (ComboBox). Contract hardened (both versions).
+
+### 29 Nov 2026
+- Staff roles live (step286): Mary Alorh owner, Edward super_admin, Caleb admin; role alert emails. Scholarship check files 228 to 288 run (1,030 rows). Sign-in shows WhatsApp/email/call help for disabled accounts. Deliverables renumbered (D1 to D6 as in section 4).
+
+### 28 Nov 2026
+- D10/D3 staff person page and Record refund (step219), refund email. Parent emails for under-18s and the Reject button (step224, step226). Files 1 to 6 of new countries and media applied (steps 220 to 227). Phone rules in the website forms (src/lib/phone.js).
+
+### Before 28 Nov
+- See git history, `mobile/HANDOFF.md` on `mobile`, and the project docs `claude/mobile-app-handoff-2026-11-13.md` and `claude/d10-staff-customer-page-spec-2026-11-28.md`.

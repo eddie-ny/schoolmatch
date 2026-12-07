@@ -84,8 +84,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-1. Paste the updated `email-templates/confirm-signup.html` and `reset-password.html` into Supabase > Authentication > Emails.
-2. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
+1. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
 
 ### Claude can do
@@ -102,6 +101,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ## 9. Log (newest first; short entries)
 
 ### 7 Dec 2026, later (claude.ai)
+- Owner pasted the updated confirm-signup and reset-password templates into Supabase (12:16 UTC).
 - step297 applied by the owner (GIST and Korea University photos, check true).
 - Parent links: owner agreed to change nothing. Instead, every place a code or link can be sent again now says a new one cancels the one before and to use the newest: website sign-up code page, forgot password, Profile Confirm codes, staff Email parent / Create link (main 8e6e10d); app sign-up code, forgot password, Profile Confirm (mobile 829286d); Supabase email templates confirm-signup and reset-password (owner pastes them); parent-confirm email and SMS, contact-confirm SMS and email (not deployed). Supabase keeps one sign-up and one reset token per user, and verify_codes keeps one row per user and channel, so the wording is true.
 - Other-language Wikipedia run: only 2 usable photos (GIST, Korea University) -> step297. SUNY Korea and Eikei pages have no free images; 5 titles did not exist.

@@ -1,10 +1,19 @@
 name: Publish preview update
 
-# Publishes for Android and iOS (7 Dec 2026, owner): Android phones get the Android preview, iPhones the iOS one.
-# Keep platform: all. Never set android or ios here: a one-platform publish leaves testers on the other phone behind.
-# Run by hand only. Publishes the current code to Expo's servers so it can be opened in Expo Go.
+# Publishes the app to Expo Go for Android AND iOS (owner, 7 Dec 2026).
+# Keep platform: all below. Never set android or ios: a one-platform publish leaves testers on the other phone behind.
+# Runs by itself on every push to the `mobile` branch, so phones always show exactly what is in `mobile`.
+# Do NOT start it by hand from another branch or commit: that is how side-branch work reached phones and was then lost (7 Dec).
+# To publish again without a code change, push an empty commit to `mobile`.
 on:
-  workflow_dispatch: {}
+  push:
+    branches:
+      - mobile
+
+# A newer push cancels an older run that is still going, so the newest code always wins.
+concurrency:
+  group: preview-update
+  cancel_in_progress: true
 
 jobs:
   update:
@@ -15,6 +24,5 @@ jobs:
       EXPO_PUBLIC_SUPABASE_URL: https://zzuoqdeeegzmgtuvspgz.supabase.co
       EXPO_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6dW9xZGVlZWd6bWd0dXZzcGd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1ODc4MDksImV4cCI6MjEwNzE2MzgwOX0.jwEB1H67AfZ8lBURcL470MGmKhZAvfK2gqJyja3sc7E
     params:
-      platform: all
       branch: preview
       message: Preview for Expo Go

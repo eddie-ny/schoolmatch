@@ -25,16 +25,12 @@ Expo SDK 58 (expo ~58.0.24), React Native 0.88.1, React 19.3.0, @supabase/supaba
 Web: Vite 8, React 19, Tailwind v4, react-router 7, Vercel.
 
 ## 5. How to show the owner a new step (no build)
-Rule (owner, 7 Dec 2026): every preview publish goes to BOTH Android and iPhone. The only ways to publish are the two below, and both run the same workflow, which is set to `platform: all`. Never run `eas update` by hand and never change `platform` in the workflow. Some publishes before 7 Dec went out Android only and left the iPhone tester on the 4 Dec version.
-- On a computer: commit and push to `mobile`, then in `mobile/` run `npm run publish-preview`. It runs the workflow on the pushed `mobile` branch (not your unsaved files) and waits until it finishes. Check that the run it prints shows your latest commit (a branch name resolved to an old commit once, see step 2). Needs `npx eas-cli login` once with the jambaconsult account.
-- From a Claude session: the steps below.
-1. Commit and push to `mobile`.
-2. `git rev-parse HEAD` to get the FULL hash. (Passing the branch name resolved to an old commit once.)
-3. Expo tool `workflow_run`: appFullName `@jambaconsult/jamba`, fileName `preview-update.yml`, gitRef = full hash.
-4. `workflow_info` to check. Normal run is about 1 minute; it sometimes stalls for a long time. If stalled, cancel with `workflow_cancel` and rerun.
-5. Check Expo's update list for branch `preview` and confirm the new update shows both android and ios before telling anyone what testers have.
-6. Owner opens Expo Go and taps the project. If he sees the old screen: close Expo Go fully and reopen.
-The workflow is `mobile/.eas/workflows/preview-update.yml` (publishes to Expo branch `preview`, Android and iOS). Build budget: 2 APK builds, 1 used (usage budget 01a1ce63-560c-709e-9c4e-f6a139da4564). A new build needs that budget or a new cap approved by the owner.
+Rule (owner, 7 Dec 2026): every preview goes to BOTH Android and iPhone. Some publishes before 7 Dec went out Android only and left the iPhone tester on the 4 Dec version.
+1. Commit and push to `mobile`. That is all: `mobile/.eas/workflows/preview-update.yml` runs by itself on every push to `mobile` and publishes to Expo branch `preview` with `platform: all`. Never change `platform`, never run `eas update` or start the workflow by hand (see CLAUDE.md). To republish without a code change, push an empty commit to `mobile`.
+2. Expo tool `workflow_list` (appFullName `@jambaconsult/jamba`), then `workflow_info` to check the run for your commit. Normal run is about 1 minute.
+3. Check Expo's update list for branch `preview` and confirm the new update shows both android and ios before telling anyone what testers have.
+4. Owner opens Expo Go and taps the project. If he sees the old screen: close Expo Go fully and reopen.
+Build budget: 2 APK builds, 1 used (usage budget 01a1ce63-560c-709e-9c4e-f6a139da4564). A new build needs that budget or a new cap approved by the owner.
 
 ## 6. Access rule (important, same as web)
 `src/lib/access.js` `getAccess`: staff = full; under 18 without parent confirmation = summary; active subscription = full; free trial not ended = full; otherwise summary. `full` unlocks programs, school details and admission info. Summary shows a short version plus a Subscribe prompt (`Gate` component in `ui.js`). Locked accounts must never see a dead end like "No program found": they get the summary from `programs_summary`.

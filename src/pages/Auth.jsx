@@ -225,8 +225,8 @@ function KeptSignupNote({ until }) {
   return (
     <div role="status" className="rounded-xl border-2 border-brand-orange bg-brand-orange/10 p-4 mb-4 text-sm space-y-2">
       <p className="font-semibold">You started signing up with this email less than 30 minutes ago, so we kept that first try.</p>
-      <p>Your name, phone, date of birth and password are the ones from the first try. After you enter the code, you can change your name, phone and password in Settings.</p>
-      <p>Date of birth and parent or guardian details cannot be changed later. If they were wrong, do not enter the code: sign up again from {at}.</p>
+      <p>Your name, phone, date of birth and password are the ones from the first try. After you enter the code, you can change your phone on Profile and your password in Settings.</p>
+      <p>Your name, date of birth and parent or guardian details cannot be changed later. If any of them were wrong, do not enter the code: sign up again from {at}.</p>
     </div>
   )
 }

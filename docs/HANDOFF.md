@@ -49,7 +49,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 5. Current state (checked 7 Dec 2026)
 - Data: 1,115 schools, about 91,000 programmes, 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step295, EXCEPT step289 (Hubtel tables, not run). step296 (5 descriptions) written 7 Dec, not run. Next free number: step297. Duplicate numbers exist (214, 215, 223): always name the full file.
+- SQL applied up to step296, EXCEPT step289 (Hubtel tables, not run). Next free number: step297. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
 - Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
@@ -84,14 +84,14 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-1. Run step296. Run the script with `other` and send asia_other_wiki_media.csv.
+1. Run the Asia script with `other` (python fetch_school_media_asia_retry.py other) and send asia_other_wiki_media.csv. On 7 Dec 12:03 he sent the old asia_retry_media files again (same content), so the other-language pass has not run yet.
 2. Parent links: Claude advised leaving it as it is (7 Dec, see Log). Owner to confirm.
-3. Phone test in Expo Go: My plan (fixed 7 Dec), search tabs, phone rules on sign-up and Profile, 2-step code box.
+3. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
 
 ### Claude can do
 1. After the contract is signed: private-school scholarships (48 US left, then UK, Canada, Australia, Japan, Korea, China). Official pages only.
-2. More data when asked: Fudan, SJTU, KAIST, Keio master's; Yonsei UIC majors (robots blocked), CUHK-Shenzhen list (not on its page), Amherst aid (page would not load): these three were blocked before.
+2. More data when asked (last, owner 7 Dec): English-taught master's for Fudan, Shanghai Jiao Tong, KAIST and Keio, which have 0 master's loaded (Tokyo 19, Tsinghua 28, Waseda 14, Kyoto 15, Peking 4 already have some); Yonsei UIC majors (robots blocked), CUHK-Shenzhen list (not on its page), Amherst aid (page would not load): these three were blocked before.
 3. Clean-up when approved: stale branches (ccr-c8ad9be8-z5uit6, merged feature branches), dev_ helper functions, Sentry issues, the dead 'cancelled' check in plan-reminders (on next deploy).
 4. Keep the documentation pack (D5) and this file current.
 
@@ -103,6 +103,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ## 9. Log (newest first; short entries)
 
 ### 7 Dec 2026, later (claude.ai)
+- step296 applied by the owner (5 descriptions, check shows true). My plan confirmed working on his phone.
 - step296 written (not run): descriptions for Mason Korea, Ghent Global Campus, Utah Asia Campus, SUNY Korea and Eikei, written in Claude's own words from each official site (facts the pages state only); credit "Description: Jamba, from the school's official website (...)". Fills empty only.
 - Asia script: `python fetch_school_media_asia_retry.py other` tries Korean, Japanese and Chinese Wikipedia titles (images only, no description) for 10 schools still missing a logo or photo; writes asia_other_wiki_media.csv. Only the SUNY Korea title was confirmed to exist.
 - step294 applied by the owner (2 `clean_phone` triggers present). step289 still not run (waits on Hubtel).

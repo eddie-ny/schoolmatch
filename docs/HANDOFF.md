@@ -49,7 +49,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 5. Current state (checked 7 Dec 2026)
 - Data: 1,115 schools, about 91,000 programmes, 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step296, EXCEPT step289 (Hubtel tables, not run). step297 (2 Korean photos) written, not run. Next free number: step298. Duplicate numbers exist (214, 215, 223): always name the full file.
+- SQL applied up to step297, EXCEPT step289 (Hubtel tables, not run). Next free number: step298. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
 - Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS, plus the 7 Dec "use the newest link" wording). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
@@ -84,7 +84,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-1. Run step297. Paste the updated `email-templates/confirm-signup.html` and `reset-password.html` into Supabase > Authentication > Emails.
+1. Paste the updated `email-templates/confirm-signup.html` and `reset-password.html` into Supabase > Authentication > Emails.
 2. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
 
@@ -102,6 +102,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ## 9. Log (newest first; short entries)
 
 ### 7 Dec 2026, later (claude.ai)
+- step297 applied by the owner (GIST and Korea University photos, check true).
 - Parent links: owner agreed to change nothing. Instead, every place a code or link can be sent again now says a new one cancels the one before and to use the newest: website sign-up code page, forgot password, Profile Confirm codes, staff Email parent / Create link (main 8e6e10d); app sign-up code, forgot password, Profile Confirm (mobile 829286d); Supabase email templates confirm-signup and reset-password (owner pastes them); parent-confirm email and SMS, contact-confirm SMS and email (not deployed). Supabase keeps one sign-up and one reset token per user, and verify_codes keeps one row per user and channel, so the wording is true.
 - Other-language Wikipedia run: only 2 usable photos (GIST, Korea University) -> step297. SUNY Korea and Eikei pages have no free images; 5 titles did not exist.
 - step296 applied by the owner (5 descriptions, check shows true). My plan confirmed working on his phone.

@@ -1,3 +1,5 @@
+> **Out of date for current status (7 Dec 2026).** The one current handoff is `docs/HANDOFF.md` on branch `main` (`git show origin/main:docs/HANDOFF.md`). This file is kept as the mobile build history (13 to 29 Nov). Do not add new status here.
+
 # Jamba mobile app: full handoff (13 Nov 2026)
 
 Read this first. It replaces claude/mobile-app-handoff-2026-11-12.md, which is out of date (it stops at step 5). Older history: claude/mobile-app-2026-11-11.md (plan), claude/mobile-app-build-2026-11-12.md, claude/mobile-app-expo-go-preview-2026-11-12.md.

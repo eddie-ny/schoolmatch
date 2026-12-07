@@ -297,7 +297,7 @@ export function MfaChallenge() {
         <Field label="6-digit code">
           <Input
             keyboardType="number-pad" textContentType="oneTimeCode" maxLength={7}
-            value={code} onChangeText={(t) => setCode(t.replace(/[^\d ]/g, ''))}
+            value={code} onChangeText={(t) => setCode(t.replace(/\D/g, '').slice(0, 6))}
             style={{ fontSize: 26, letterSpacing: 8, textAlign: 'center', fontWeight: '600' }}
           />
         </Field>

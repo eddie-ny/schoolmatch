@@ -42,7 +42,7 @@ function ConfirmContact({ user, refresh }) {
     try {
       const r = await api.sendContactCode(ch)
       setOpen(ch)
-      setMsg(ch === 'phone' ? `We sent a code by SMS${r?.endsWith ? ` to the number ending ${r.endsWith}` : ''}.` : `We sent a code to ${user.email}. Check your spam folder too.`) + ' A new code cancels the one before, so use the newest.')
+      setMsg((ch === 'phone' ? `We sent a code by SMS${r?.endsWith ? ` to the number ending ${r.endsWith}` : ''}.` : `We sent a code to ${user.email}. Check your spam folder too.`) + ' A new code cancels the one before, so use the newest.')
     } catch (err) { setError(err.message) } finally { setBusy(false) }
   }
   const check = async () => {

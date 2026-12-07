@@ -1,5 +1,6 @@
 name: Publish preview update
 
+# Publishes for Android and iOS (7 Dec 2026, owner): Android phones get the Android preview, iPhones the iOS one.
 # Run by hand only. Publishes the current code to Expo's servers so it can be opened in Expo Go.
 on:
   workflow_dispatch: {}
@@ -13,6 +14,5 @@ jobs:
       EXPO_PUBLIC_SUPABASE_URL: https://zzuoqdeeegzmgtuvspgz.supabase.co
       EXPO_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6dW9xZGVlZWd6bWd0dXZzcGd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1ODc4MDksImV4cCI6MjEwNzE2MzgwOX0.jwEB1H67AfZ8lBURcL470MGmKhZAvfK2gqJyja3sc7E
     params:
-      platform: android
       branch: preview
       message: Preview for Expo Go

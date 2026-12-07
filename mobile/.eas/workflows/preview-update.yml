@@ -1,9 +1,18 @@
 name: Publish preview update
 
-# Publishes for Android and iOS (7 Dec 2026, owner): Android phones get the Android preview, iPhones the iOS one.
-# Run by hand only. Publishes the current code to Expo's servers so it can be opened in Expo Go.
+# Publishes the app to Expo Go for Android AND iOS (owner, 7 Dec 2026).
+# Runs by itself on every push to the `mobile` branch, so phones always show exactly what is in `mobile`.
+# Do NOT start it by hand from another branch or commit: that is how side-branch work reached phones and was then lost (7 Dec).
+# To publish again without a code change, push an empty commit to `mobile`.
 on:
-  workflow_dispatch: {}
+  push:
+    branches:
+      - mobile
+
+# A newer push cancels an older run that is still going, so the newest code always wins.
+concurrency:
+  group: preview-update
+  cancel_in_progress: true
 
 jobs:
   update:

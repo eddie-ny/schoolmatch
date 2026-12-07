@@ -69,7 +69,7 @@ async function checkCode(userId: string, channel: Channel, target: string, code:
 }
 
 const smsCode = (userId: string, phone: string) => (code: string) =>
-  sendSms(admin, { to: phone, kind: 'phone-code', userId, text: `${code} is your Jamba code. It expires in 10 minutes. Do not share it with anyone.` }).then((r) => r.ok)
+  sendSms(admin, { to: phone, kind: 'phone-code', userId, text: `${code} is your Jamba code. It expires in 10 minutes and cancels any earlier code. Do not share it with anyone.` }).then((r) => r.ok)
 
 const emailCode = (to: string) => async (code: string) => {
   const res = await fetch('https://api.resend.com/emails', {
@@ -77,10 +77,10 @@ const emailCode = (to: string) => async (code: string) => {
     headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: 'Jamba <info@inbox.jambaconsult.com>', to: [to], subject: `${code} is your Jamba code`,
-      text: `Your Jamba code is ${code}.\n\nEnter it on your Profile page to confirm this email address. It expires in 10 minutes.\n\nIf you did not ask for it, you can ignore this email.\n\nThe Jamba team`,
+      text: `Your Jamba code is ${code}.\n\nEnter it on your Profile page to confirm this email address. It expires in 10 minutes. If you asked more than once, use the newest code: each new code cancels the one before.\n\nIf you did not ask for it, you can ignore this email.\n\nThe Jamba team`,
       html: `<div style="font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#333;max-width:520px">
 <p>Your Jamba code is</p><p style="font-size:32px;font-weight:700;letter-spacing:6px;margin:8px 0 16px">${code}</p>
-<p>Enter it on your Profile page to confirm this email address. It expires in 10 minutes.</p>
+<p>Enter it on your Profile page to confirm this email address. It expires in 10 minutes. If you asked more than once, use the newest code: each new code cancels the one before.</p>
 <p style="color:#777;font-size:14px">If you did not ask for it, you can ignore this email.</p><p>The Jamba team</p></div>`,
     }),
   })

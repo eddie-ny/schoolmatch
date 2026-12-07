@@ -46,7 +46,7 @@ function parentEmail(parent: string, student: string, url: string, why: 'signup'
     reason,
     `Jamba helps students find the universities, programmes and scholarships their exam results can reach, in Ghana and abroad. Because ${student} is under 18, we need a parent or guardian to agree before their account is fully opened. Until then the account stays limited.`,
     'What we need from you: open the link below, read the short page, and press "I agree". It takes about a minute. You do not need to create an account or pay anything.',
-    'The link works once and expires in 7 days. If it expires, reply to this email or contact us and we will send a new one.',
+    'The link works once and expires in 7 days. If you got more than one email from us about this, use the newest one: each new link cancels the one before. If it expires, reply to this email or contact us and we will send a new one.',
     `What Jamba keeps about ${student}: their name, contact details, date of birth, exam results and the schools they save. You can read how we use it in our Privacy notice (${SITE}/privacy).`,
     `If you are not ${student}'s parent or guardian, or you did not expect this email, do not press the link. Please tell us at info@inbox.jambaconsult.com or on +233 20 565 8716 so we can check.`,
   ]
@@ -99,7 +99,7 @@ async function sendParentEmail(studentId: string, createdBy: string | null, why:
   }
   const sms = await sendSms(admin, {
     to: c.phone, kind: 'parent-link', userId: studentId,
-    text: `Jamba: ${student} listed you as their parent or guardian. Please confirm their account here (works once, for 7 days): ${url} Not you? Call 0205658716`,
+    text: `Jamba: ${student} listed you as their parent or guardian. Please confirm their account here (works once, for 7 days; use only the newest link we sent): ${url} Not you? Call 0205658716`,
   })
   if (!emailed && !sms.ok) return { error: 'send_failed' }
   return { sent: true, to: [emailed ? String(c.email) : '', sms.ok ? 'SMS to parent phone' : ''].filter(Boolean).join(' and ') }

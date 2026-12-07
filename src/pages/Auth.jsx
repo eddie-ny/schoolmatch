@@ -167,7 +167,7 @@ function VerifyCode({ email, firstWait = 60, trial = true }) {
       if (via === 'phone') {
         const r = await sendPhoneCode(email)
         setSmsTo(r?.endsWith || '')
-        setMsg('A new code is on its way by SMS. Use only the newest one.')
+        setMsg('A new code is on its way by SMS. Use only the newest one. Older codes stop working.')
       } else {
         await resendConfirmation(email)
         setMsg('A new code is on its way. Use only the newest email. Older codes stop working.')
@@ -207,7 +207,7 @@ function VerifyCode({ email, firstWait = 60, trial = true }) {
         {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
         {msg && <p role="status" className="text-sm">{msg}</p>}
         <button className="btn btn-orange w-full" disabled={busy}>{busy ? 'Checking...' : 'Confirm and continue'}</button>
-        <p className="text-sm text-neutral-600">{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'}</p>
+        <p className="text-sm text-neutral-600">{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'} A new code cancels the one before, so always use the newest.</p>
         <button type="button" className="btn btn-outline w-full" onClick={resend} disabled={busy || wait > 0}>
           {wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'}
         </button>
@@ -383,6 +383,7 @@ export function ForgotPassword() {
       {done ? (
         <div className="card space-y-3">
           <p>If an account exists for <b>{email}</b>, a reset link is on its way. The link can be used once and expires, so use it soon.</p>
+          <p className="text-sm text-neutral-600">Sending another link cancels the one before. If you get more than one email, use the newest.</p>
           <p className="text-sm text-neutral-600">Nothing arrived? Check your spam folder.</p>
           {error && <p className="text-red-700 text-sm">{error}</p>}
           <div className="flex flex-wrap gap-3">

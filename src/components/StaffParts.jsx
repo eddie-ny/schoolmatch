@@ -589,8 +589,8 @@ export function ParentsSection({ pending: allPending, canAccept, reload }) {
 
   const Buttons = ({ x, full }) => (
     <div className={`flex flex-wrap gap-2 ${full ? '' : 'justify-start'}`}>
-      {x.parentEmail && <button className={`btn btn-orange !min-h-11 !py-1 ${full ? 'flex-1' : '!w-32'}`} onClick={() => setEmailTarget(x)}>Email parent</button>}
-      <button className={`btn btn-outline !min-h-11 !py-1 ${full ? 'flex-1' : '!w-32'}`} onClick={() => makeLink(x)}>Create link</button>
+      {x.parentEmail && <button className={`btn btn-orange !min-h-11 !py-1 ${full ? 'flex-1' : '!w-32'}`} onClick={() => setEmailTarget(x)} title="Cancels any link sent before">Email parent</button>}
+      <button className={`btn btn-outline !min-h-11 !py-1 ${full ? 'flex-1' : '!w-32'}`} onClick={() => makeLink(x)} title="Cancels any link sent before">Create link</button>
       {canAccept && <button className={`btn btn-green !min-h-11 !py-1 ${full ? 'flex-1' : '!w-32'}`} onClick={() => setAcceptTarget(x)}>Accept</button>}
       {canAccept && <button className={`btn btn-outline !min-h-11 !py-1 !border-red-300 !text-red-700 ${full ? 'flex-1' : '!w-32'}`} onClick={() => setRejectTarget(x)}>Reject</button>}
     </div>
@@ -610,7 +610,7 @@ export function ParentsSection({ pending: allPending, canAccept, reload }) {
       <ConfirmDialog
         open={!!emailTarget}
         title="Email the parent?"
-        text={emailTarget ? `Jamba will email ${emailTarget.parentName || 'the parent'} at ${emailTarget.parentEmail}, explain that ${emailTarget.studentName} signed up and is under 18, and ask them to confirm with a new link. Any older link stops working. This is recorded in the activity log.` : ''}
+        text={emailTarget ? `Jamba will email ${emailTarget.parentName || 'the parent'} at ${emailTarget.parentEmail}, explain that ${emailTarget.studentName} signed up and is under 18, and ask them to confirm with a new link. Any older link stops working, so tell the parent to use only the newest email. This is recorded in the activity log.` : ''}
         confirmLabel="Send email"
         onConfirm={sendEmail}
         onCancel={() => setEmailTarget(null)}
@@ -641,7 +641,7 @@ export function ParentsSection({ pending: allPending, canAccept, reload }) {
               : <p className="text-sm text-red-700">No parent email on file, so the link cannot be sent. Copy it from the box above.</p>}
             <button className="btn btn-outline !min-h-11 !py-1" onClick={() => setLink(null)}>Hide</button>
           </div>
-          <p className="text-xs text-neutral-600">Send link opens your email app with the message ready. To send from Jamba's address instead, use Email parent. This link is shown only now. Do not post it anywhere public.</p>
+          <p className="text-xs text-neutral-600">Send link opens your email app with the message ready. To send from Jamba's address instead, use Email parent. This link is shown only now. Do not post it anywhere public. Any link made before this one has stopped working, so tell the parent to use only this newest one.</p>
         </div>
       )}
       <ul className="md:hidden space-y-3" aria-label="Waiting for a parent or guardian">

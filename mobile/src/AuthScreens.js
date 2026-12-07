@@ -51,7 +51,7 @@ export function Login({ goSignup }) {
             <Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={email} onChangeText={(v) => { setEmail(v); setSent(false) }} />
           </Field>
           <ErrorText>{error}</ErrorText>
-          {sent && <Notice>If an account uses that email, a reset link is on its way. Open it on this phone and choose a new password on the website, then come back and sign in.</Notice>}
+          {sent && <Notice>If an account uses that email, a reset link is on its way. Open it on this phone and choose a new password on the website, then come back and sign in. If you ask again, use only the newest email: each new link cancels the one before.</Notice>}
           <Button label={busy ? 'Sending...' : sent ? 'Send again' : 'Send reset link'} busy={busy} disabled={!email.trim()} onPress={sendReset} />
           <TextLink label="Back to sign in" onPress={() => { setReset(false); setSent(false); setError('') }} />
         </Card>
@@ -129,7 +129,7 @@ export function VerifyCode({ email, firstWait = 60, onBack }) {
       if (phone) {
         const r = await api.sendPhoneCode(email)
         setSmsTo(r?.endsWith || '')
-        setMsg('A new code is on its way by SMS. Use only the newest one.')
+        setMsg('A new code is on its way by SMS. Use only the newest one. Older codes stop working.')
       } else {
         await api.resendConfirmation(email)
         setMsg('A new code is on its way. Use only the newest email. Older codes stop working.')
@@ -170,7 +170,7 @@ export function VerifyCode({ email, firstWait = 60, onBack }) {
         <ErrorText>{error}</ErrorText>
         <Notice>{msg}</Notice>
         <Button label={busy ? 'Checking...' : 'Confirm and continue'} busy={busy} onPress={submit} />
-        <Text style={styles.hint}>{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'}</Text>
+        <Text style={styles.hint}>{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'} A new code cancels the one before, so always use the newest.</Text>
         <Button variant="outline" label={wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'} disabled={busy || wait > 0} onPress={resend} />
         {smsOn && !phone && <TextLink label="No email? Send the code to my phone by SMS" onPress={usePhone} />}
         {phone && <TextLink label="Use the code from the email instead" onPress={() => { setVia('email'); setCode(''); setError(''); setMsg('') }} />}

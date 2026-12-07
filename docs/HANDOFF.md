@@ -59,6 +59,8 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ## 6. Mobile app
 - Branch `mobile`, folder `mobile/`. Expo SDK 58, React Native 0.88, no router library (`src/Shell.js` runs its own screen stack and 5 bottom tabs). Old detailed history: `mobile/HANDOFF.md` on `mobile`.
 - Show the owner a change: push to `mobile`, get the FULL hash (`git rev-parse HEAD`), Expo tool `workflow_run` with appFullName `@jambaconsult/jamba`, fileName `preview-update.yml`, gitRef = full hash. Check with `workflow_info`; if FAILURE read `workflow_logs` (job key `update`, section CUSTOM). A run showing IN_PROGRESS with no logs may still publish: do not cancel it. Owner reopens Expo Go to see it.
+- BEFORE publishing to Expo Go, check for app work on other branches: `git log --oneline origin/<branch> --not origin/mobile` for every branch. Expo Go shows whatever was published last, from ANY branch, so publishing `mobile` drops work that only lives on a side branch (this happened on 7 Dec, see Log). Merge side-branch work into `mobile` first, or ask the owner.
+- Unmerged branches (7 Dec): `feat/mobile-scope-switch-ios` and `claude/project-thread-4t3c5j` hold db0c862 "set up iOS builds" (2 Dec: bundle id, eas.json profiles, preview workflow publishes iOS too). NOT merged: owner to decide. `ccr-c8ad9be8-z5uit6` holds older copies of the incident-triage agent and store-listing docs (main and mobile already have versions of both). Do not delete any branch without the owner's yes.
 - Menu pages live in the `PAGES` map in `src/Shell.js`. A menu item missing from PAGES falls through to the current tab (that was the 7 Dec "My plan opens Find a school" bug).
 - Done: everything in the web student side, search (header magnifier, follows the Local/International switch, ranked by name match), My plan page (status only, no prices), document upload in Profile, new app icon (shows only in a real build, not Expo Go), Confirm email/phone card, phone rules on sign-up and Profile (7 Dec).
 - Not done by choice: QR picture for 2-step (a QR on the same phone cannot be scanned by that phone; the setup key and "Open in authenticator app" button work).
@@ -90,7 +92,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ### Claude can do
 1. After the contract is signed: private-school scholarships (48 US left, then UK, Canada, Australia, Japan, Korea, China). Official pages only.
 2. More data when asked (last, owner 7 Dec): English-taught master's for Fudan, Shanghai Jiao Tong, KAIST and Keio, which have 0 master's loaded (Tokyo 19, Tsinghua 28, Waseda 14, Kyoto 15, Peking 4 already have some); Yonsei UIC majors (robots blocked), CUHK-Shenzhen list (not on its page), Amherst aid (page would not load): these three were blocked before.
-3. Clean-up when approved: stale branches (ccr-c8ad9be8-z5uit6, merged feature branches), dev_ helper functions, Sentry issues, the dead 'cancelled' check in plan-reminders (on next deploy).
+3. Clean-up when approved: dev_ helper functions, Sentry issues, the dead 'cancelled' check in plan-reminders (on next deploy).
 4. Keep the documentation pack (D5) and this file current.
 
 ### Not wanted
@@ -101,6 +103,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ## 9. Log (newest first; short entries)
 
 ### 7 Dec 2026, later (claude.ai)
+- MISTAKE, fixed: the Ghana / Abroad header switch, the "Studying abroad? / Studying in Ghana?" Home card, the one-time tip and the remembered choice (401aab2, Claude Code, 4 Dec) lived only on branch feat/mobile-scope-switch and had been published to Expo Go from there. It was never merged into `mobile` and not in any handoff. The 7 Dec publishes from `mobile` replaced it on the owner's phone. Merged into mobile (64030d9) and republished. The owner was not told beforehand because Claude did not check side branches; rule added in section 6.
 - Owner pasted the updated confirm-signup and reset-password templates into Supabase (12:16 UTC).
 - step297 applied by the owner (GIST and Korea University photos, check true).
 - Parent links: owner agreed to change nothing. Instead, every place a code or link can be sent again now says a new one cancels the one before and to use the newest: website sign-up code page, forgot password, Profile Confirm codes, staff Email parent / Create link (main 8e6e10d); app sign-up code, forgot password, Profile Confirm (mobile 829286d); Supabase email templates confirm-signup and reset-password (owner pastes them); parent-confirm email and SMS, contact-confirm SMS and email (not deployed). Supabase keeps one sign-up and one reset token per user, and verify_codes keeps one row per user and channel, so the wording is true.

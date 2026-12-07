@@ -103,6 +103,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 7 Dec 2026, Local / International switch (Claude Code)
+- Tester feedback: make the switch borders bright so people see it is a switch. App only (PR 13 into mobile, merged; the push publishes the preview): `ScopeSwitch` in `mobile/src/ui.js` is now one two-part toggle with a 2px brand orange border, chosen side green; header Ghana / Abroad pill border is 2px orange instead of 1px grey. Website not changed: it has no Local / International toggle in the header (side is picked on the start page).
+
 ### 7 Dec 2026, security audit (Claude Code)
 - Done: Email OTP Expiration 1800 s and both email templates pasted (owner). Sign-up note corrected (PR 10): users cannot change their name; phone is on Profile, password in Settings. App got the same note and 30-minute wording (PR 11 into mobile, preview published by the push).
 - PR 8 merged and deployed by Vercel project jamba (production). step298 applied by the owner (check: timestamp with time zone, true). Old Vercel project "schoolmatch" deleted by the owner, yet it still built a PR 9 preview at 13:04 UTC (see section 2).

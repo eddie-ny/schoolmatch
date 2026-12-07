@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { BackHandler, View } from 'react-native'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useAuth } from './AuthContext'
-import { ConfirmDialog, Header, TABS, TabBar, TrialBanner } from './Chrome'
+import { ConfirmDialog, Header, ScopeTip, TABS, TabBar, TrialBanner } from './Chrome'
 import HomeScreen from './HomeScreen'
 import { colors } from './lib/constants'
 import EligibilityTab from './IntlEligibilityScreen'
@@ -22,8 +23,27 @@ const PAGES = { profile: 'Profile', plan: 'My plan', interested: 'Interested', i
 // Five tabs along the bottom. Each tab keeps its own stack of screens, and every screen stays alive under the one on top,
 // so going back finds the search, filters and page as they were left. The Android back button pops one screen,
 // then goes to Home, then leaves the app.
+const SCOPE_KEY = 'jamba-scope' // last Ghana / Abroad choice, kept between app launches
+const TIP_KEY = 'jamba-scope-tip-seen' // the one-time tip about that switch
+
 export default function Shell() {
-  const [scope, setScope] = useState('local')
+  const [scope, setScopeState] = useState('local')
+  const [tip, setTip] = useState(false)
+  // Remember the choice so people who look abroad do not have to switch every time they open the app.
+  const setScope = useCallback((v) => {
+    setScopeState((cur) => {
+      const next = typeof v === 'function' ? v(cur) : v
+      if (next === 'local' || next === 'intl') AsyncStorage.setItem(SCOPE_KEY, next).catch(() => {})
+      return next === 'local' || next === 'intl' ? next : cur
+    })
+  }, [])
+  useEffect(() => {
+    AsyncStorage.multiGet([SCOPE_KEY, TIP_KEY]).then(([[, saved], [, seenTip]]) => {
+      if (saved === 'local' || saved === 'intl') setScopeState(saved)
+      if (!seenTip) setTip(true)
+    }).catch(() => {})
+  }, [])
+  const tipDone = () => { setTip(false); AsyncStorage.setItem(TIP_KEY, '1').catch(() => {}) }
   const { user, signOut } = useAuth()
   const counter = useRef(1)
   const mk = (s) => ({ key: counter.current++, ...s })
@@ -89,7 +109,8 @@ export default function Shell() {
     <InShell.Provider value>
       <ShellActions.Provider value={{ openPage, goTab, openSchool, openScholarship }}>
       <View style={{ flex: 1, backgroundColor: colors.page }}>
-        <Header user={user} scope={scope} onScope={() => setScope((s) => (s === 'local' ? 'intl' : 'local'))} onHome={() => { toRoot('home'); show('home') }} onPage={openPage} onSignOut={() => setConfirmOut(true)} onSearch={() => { if (stacks[tab][stacks[tab].length - 1].name !== 'search') push({ name: 'search' }) }} />
+        <Header user={user} scope={scope} onScope={(v) => { setScope(v); if (tip) tipDone() }} onHome={() => { toRoot('home'); show('home') }} onPage={openPage} onSignOut={() => setConfirmOut(true)} onSearch={() => { if (stacks[tab][stacks[tab].length - 1].name !== 'search') push({ name: 'search' }) }} />
+        {tip && <ScopeTip onDone={tipDone} />}
         <TrialBanner user={user} />
         <View style={{ flex: 1 }}>
           {TABS.filter((t) => seen[t.key]).map((t) => (

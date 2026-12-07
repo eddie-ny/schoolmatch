@@ -49,9 +49,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 5. Current state (checked 7 Dec 2026)
 - Data: 1,115 schools, about 91,000 programmes, 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step296, EXCEPT step289 (Hubtel tables, not run). Next free number: step297. Duplicate numbers exist (214, 215, 223): always name the full file.
+- SQL applied up to step296, EXCEPT step289 (Hubtel tables, not run). step297 (2 Korean photos) written, not run. Next free number: step298. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
-- Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
+- Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS, plus the 7 Dec "use the newest link" wording). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
 - Cron jobs: 1 catalogue refresh (every 30 min, only when programs or schools changed since step290), 2 plan reminders 08:00 UTC, 3 purge-trash hourly, telegram-alerts every 5 min.
 - Phone numbers: step294 (applied 7 Dec) cleans and checks every new or changed number in the database. 17 stored; 1 old test number breaks the rules (test student "Be" parent 7896541234) and stays until someone edits it.
@@ -84,9 +84,8 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-1. Run the Asia script with `other` (python fetch_school_media_asia_retry.py other) and send asia_other_wiki_media.csv. On 7 Dec 12:03 he sent the old asia_retry_media files again (same content), so the other-language pass has not run yet.
-2. Parent links: Claude advised leaving it as it is (7 Dec, see Log). Owner to confirm.
-3. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
+1. Run step297. Paste the updated `email-templates/confirm-signup.html` and `reset-password.html` into Supabase > Authentication > Emails.
+2. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
 
 ### Claude can do
@@ -103,6 +102,8 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ## 9. Log (newest first; short entries)
 
 ### 7 Dec 2026, later (claude.ai)
+- Parent links: owner agreed to change nothing. Instead, every place a code or link can be sent again now says a new one cancels the one before and to use the newest: website sign-up code page, forgot password, Profile Confirm codes, staff Email parent / Create link (main 8e6e10d); app sign-up code, forgot password, Profile Confirm (mobile 829286d); Supabase email templates confirm-signup and reset-password (owner pastes them); parent-confirm email and SMS, contact-confirm SMS and email (not deployed). Supabase keeps one sign-up and one reset token per user, and verify_codes keeps one row per user and channel, so the wording is true.
+- Other-language Wikipedia run: only 2 usable photos (GIST, Korea University) -> step297. SUNY Korea and Eikei pages have no free images; 5 titles did not exist.
 - step296 applied by the owner (5 descriptions, check shows true). My plan confirmed working on his phone.
 - step296 written (not run): descriptions for Mason Korea, Ghent Global Campus, Utah Asia Campus, SUNY Korea and Eikei, written in Claude's own words from each official site (facts the pages state only); credit "Description: Jamba, from the school's official website (...)". Fills empty only.
 - Asia script: `python fetch_school_media_asia_retry.py other` tries Korean, Japanese and Chinese Wikipedia titles (images only, no description) for 10 schools still missing a logo or photo; writes asia_other_wiki_media.csv. Only the SUNY Korea title was confirmed to exist.

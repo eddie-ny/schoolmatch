@@ -51,7 +51,7 @@ export function Login({ goSignup }) {
             <Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={email} onChangeText={(v) => { setEmail(v); setSent(false) }} />
           </Field>
           <ErrorText>{error}</ErrorText>
-          {sent && <Notice>If an account uses that email, a reset link is on its way. Open it on this phone and choose a new password on the website, then come back and sign in. If you ask again, use only the newest email: each new link cancels the one before.</Notice>}
+          {sent && <Notice>If an account uses that email, a reset link is on its way. Open it on this phone and choose a new password on the website, then come back and sign in. If you ask again, use only the newest email: each new link cancels the one before. The link works once, for 30 minutes after it is sent.</Notice>}
           <Button label={busy ? 'Sending...' : sent ? 'Send again' : 'Send reset link'} busy={busy} disabled={!email.trim()} onPress={sendReset} />
           <TextLink label="Back to sign in" onPress={() => { setReset(false); setSent(false); setError('') }} />
         </Card>
@@ -86,7 +86,7 @@ export function Login({ goSignup }) {
 
 // ---------- Step two of sign-up: the code from the email ----------
 // OTP_LENGTH must match Supabase, Authentication, Email, "Email OTP Length".
-export function VerifyCode({ email, firstWait = 60, onBack }) {
+export function VerifyCode({ email, firstWait = 60, onBack, keptUntil = null }) {
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const [msg, setMsg] = useState('')
@@ -163,6 +163,7 @@ export function VerifyCode({ email, firstWait = 60, onBack }) {
   return (
     <Screen>
       <Title title="Enter your code" sub={`We sent a code to ${sentTo}. Your 24-hour free trial starts when you sign up.`} />
+      {keptUntil && <KeptSignupNote until={keptUntil} />}
       <Card>
         <Field label={phone ? 'Code from the SMS' : 'Code from the email'}>
           <CodeBoxes value={code} onChange={setCode} length={OTP_LENGTH} autoFocus />
@@ -170,13 +171,26 @@ export function VerifyCode({ email, firstWait = 60, onBack }) {
         <ErrorText>{error}</ErrorText>
         <Notice>{msg}</Notice>
         <Button label={busy ? 'Checking...' : 'Confirm and continue'} busy={busy} onPress={submit} />
-        <Text style={styles.hint}>{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'} A new code cancels the one before, so always use the newest.</Text>
+        <Text style={styles.hint}>{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'} A new code cancels the one before, so always use the newest.{phone ? '' : ' Each code works for 30 minutes after it is sent.'}</Text>
         <Button variant="outline" label={wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'} disabled={busy || wait > 0} onPress={resend} />
         {smsOn && !phone && <TextLink label="No email? Send the code to my phone by SMS" onPress={usePhone} />}
         {phone && <TextLink label="Use the code from the email instead" onPress={() => { setVia('email'); setCode(''); setError(''); setMsg('') }} />}
         {onBack && <TextLink label="Back to sign in" onPress={onBack} />}
       </Card>
     </Screen>
+  )
+}
+
+// Shown when the same email started signing up less than 30 minutes ago (step298). Supabase keeps that first try as it was.
+function KeptSignupNote({ until }) {
+  const d = new Date(until)
+  const at = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  return (
+    <Card>
+      <Text style={[styles.hint, { fontWeight: '700', color: colors.ink }]}>You started signing up with this email less than 30 minutes ago, so we kept that first try.</Text>
+      <Text style={styles.hint}>Your name, phone, date of birth and password are the ones from the first try. After you enter the code, you can change your phone on Profile and your password in Account Settings.</Text>
+      <Text style={styles.hint}>Your name, date of birth and parent or guardian details cannot be changed later. If any of them were wrong, do not enter the code: sign up again from {at}.</Text>
+    </Card>
   )
 }
 
@@ -187,6 +201,7 @@ export function Signup({ goLogin }) {
   const [busy, setBusy] = useState(false)
   const [sentTo, setSentTo] = useState('')
   const [exists, setExists] = useState(false)
+  const [keptUntil, setKeptUntil] = useState(null)
   const set = (k) => (v) => setF((cur) => ({ ...cur, [k]: v }))
   const dateOfBirth = dobFromParts(f.day, f.month, f.year)
   const minor = isMinorFromDob(dateOfBirth)
@@ -210,7 +225,7 @@ export function Signup({ goLogin }) {
         parentName: f.parentName.trim(), parentPhone: pp.value, parentEmail: f.parentEmail.trim(),
       })
       if (res.alreadyRegistered) setExists(true)
-      else if (res.needsConfirm) setSentTo(email)
+      else if (res.needsConfirm) { setKeptUntil(res.keptUntil); setSentTo(email) }
     } catch (err) {
       setError(err.message)
     } finally {
@@ -218,7 +233,7 @@ export function Signup({ goLogin }) {
     }
   }
 
-  if (sentTo) return <VerifyCode email={sentTo} onBack={goLogin} />
+  if (sentTo) return <VerifyCode email={sentTo} onBack={goLogin} keptUntil={keptUntil} />
 
   const open = (path) => Linking.openURL(SITE + path)
   const ready = f.fullName.trim() && f.phone.trim() && f.email.trim() && f.password

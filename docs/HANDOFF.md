@@ -49,7 +49,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 5. Current state (checked 7 Dec 2026)
 - Data: 1,115 schools, about 91,000 programmes, 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step294, EXCEPT step289 (Hubtel tables, not run). step295 (Asia media) written 7 Dec, not run. Next free number: step296. Duplicate numbers exist (214, 215, 223): always name the full file.
+- SQL applied up to step295, EXCEPT step289 (Hubtel tables, not run). Next free number: step296. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
 - Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
@@ -84,9 +84,8 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-1. Run step295 (`supabase/step295_asia_media_retry.sql`, Asian logos, photos, descriptions; fills empty fields only). Expected gain: 8 logos, 19 photos, 18 descriptions.
-2. Parent links: Claude advised leaving it as it is (7 Dec, see Log). Owner to confirm.
-3. Phone test in Expo Go: My plan (fixed 7 Dec), search tabs, phone rules on sign-up and Profile, 2-step code box.
+1. Parent links: Claude advised leaving it as it is (7 Dec, see Log). Owner to confirm.
+2. Phone test in Expo Go: My plan (fixed 7 Dec), search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
 
 ### Claude can do
@@ -109,6 +108,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - Before 7 Dec the app saved phone numbers as typed (only trimmed); the website already checked them.
 - Parent links: advised NOT to change. The only case seen (28 Nov) was staff pressing Email parent twice; the expired page already says a newer link may have replaced it. One working link at a time is the safer default. The other one-time codes (sign-up email code, SMS and Confirm codes in verify_codes) also keep only the newest code.
 - Extra data (Fudan, SJTU, KAIST, Keio master's) waits until everything else is done (owner).
+- step295 applied by the owner; his check matches the expected numbers exactly: China 17 schools / 4 logos / 16 photos / 17 text, Japan 39 / 25 / 38 / 38, South Korea 12 / 7 / 4 / 8. Still missing: most Chinese logos (no free-licence file on Commons), 4 Incheon branch campuses (no English Wikipedia page; Korean Wikipedia has pages, e.g. SUNY Korea, not checked for free images), Eikei. Options given to owner: Korean Wikipedia pass via the script, descriptions written from official About pages, logos/photos only from official brand or press pages with permission.
 
 ### 7 Dec 2026 (claude.ai)
 - Handoffs merged into this one file; `CLAUDE.md` added on `main` and `mobile` so Claude Code reads it; project doc now holds the same text.

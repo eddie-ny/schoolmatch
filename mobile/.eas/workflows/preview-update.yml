@@ -1,6 +1,7 @@
 name: Publish preview update
 
 # Publishes the app to Expo Go for Android AND iOS (owner, 7 Dec 2026).
+# Keep platform: all below. Never set android or ios: a one-platform publish leaves testers on the other phone behind.
 # Runs by itself on every push to the `mobile` branch, so phones always show exactly what is in `mobile`.
 # Do NOT start it by hand from another branch or commit: that is how side-branch work reached phones and was then lost (7 Dec).
 # To publish again without a code change, push an empty commit to `mobile`.

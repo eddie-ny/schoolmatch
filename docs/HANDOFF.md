@@ -1,6 +1,6 @@
 # Jamba (WEMK, SchoolMatch) handoff
 
-Last updated: 7 Dec 2026 (about 12:55 UTC) by Claude (claude.ai project session).
+Last updated: 8 Dec 2026 (about 11:20 UTC) by Claude (Claude Code session).
 
 **This is the ONE handoff. There are no copies.**
 - It lives only here: `docs/HANDOFF.md` on branch `main` (public repo github.com/eddie-ny/schoolmatch).
@@ -16,6 +16,7 @@ Jamba (jambaconsult.com) helps students, mainly from Ghana, find schools, progra
 
 ## 2. Where things live
 - Repo: github.com/eddie-ny/schoolmatch (public). Web on `main` (Vercel team "Jamba", project "jamba", deploys `main` in 1 to 2 minutes). This is the ONLY Vercel project to use. The old "schoolmatch" project (Vercel team eddie-nys-projects, a separate Vercel login by email, not jambaconsult@gmail.com) was deleted by the owner at 13:25 UTC on 7 Dec; PR 10 afterwards deployed only through jamba. Never remove the repo from the Vercel GitHub app: jamba deploys through it. Mobile app in `mobile/` on branch `mobile`. SQL step files in `supabase/` on both.
+- Public lists and searches are served through `api/catalog.js` and `api/rpc.js` (Vercel functions, anon key only, CDN cache 10 minutes). Staff read the database directly. A staff edit shows on the public site within about 10 minutes. Only the four functions in the `ALLOWED` list in `api/rpc.js` go through the cache; a new public search function must be added there (and must not depend on who calls it).
 - Supabase project "Pathfinder", id `zzuoqdeeegzmgtuvspgz`, eu-west-1, Postgres 17.
 - Expo: `@jambaconsult/jamba`, project id `dc69ab66-c16d-4dd2-8223-6b604b0e1ce9`, package `com.jambaconsult.app`.
 - Sentry: org `wemk` (region https://de.sentry.io), project `schoolmatch`.
@@ -102,6 +103,12 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - Prices or payment links in the app.
 
 ## 9. Log (newest first; short entries)
+
+### 8 Dec 2026, outage fix: CDN cache (Claude Code)
+- Cause of the 7 Dec 19:24 to 19:54 UTC outage (and smaller ones on 2 to 3 Dec): 119 IPs made 9,418 Supabase requests in one hour (about 79 each), 303 failed with 5xx. The database is the smallest size (2 workers, 384 MB cache, 60 connections; Free plan = Nano per Supabase docs, owner to confirm). Each visit downloaded the whole catalogue (8 requests), each auth event reloaded the account (7 requests), program search costs 0.05 to 2.8 s of CPU even when idle, and the browser retried failures 3 times.
+- Fix (website only, no SQL, no edge functions): `api/catalog.js` and `api/rpc.js` serve schools_summary, scholarships_summary, search_schools, search_programs_c, program_fields and program_countries from Vercel's CDN (10 minutes, stale copy served while refreshing; errors not cached). Browser falls back to Supabase directly if the endpoint is missing. Visitors no longer request the full schools/scholarships tables (refused for anon anyway). No account reload on TOKEN_REFRESHED. claim_staff_invite once per tab after email confirmation. One retry after 1 to 2.5 s instead of 3 quick tries. vercel.json rewrite no longer catches /api/.
+- Checked on the branch preview: an anonymous visit to /local/schools made 3 requests (all /api, second request a CDN HIT) and 0 to Supabase; 1,115 schools and 1,030 scholarships returned. Signed-in and staff paths not tested in a browser (no test login).
+- Not done, owner decisions: Supabase compute upgrade (paid plans include a $10 compute credit, which covers Micro at about $10/month, per supabase.com/pricing); faster program search (SQL, needs approval); Vercel functions run in iad1 (US) while the database is in eu-west-1, so a cache miss crosses the Atlantic (could set the function region to dub1).
 
 ### 7 Dec 2026, evening, Sentry and database load (claude.ai)
 - Sentry D and H resolved by Claude at the owner's request; both came back within minutes (see next point).

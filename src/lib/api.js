@@ -200,7 +200,14 @@ export async function getCurrentUser() {
   if (!uid) return null
 
   // If a super admin invited this email as staff, this gives them the role (needs a confirmed email).
-  try { await supabase.rpc('claim_staff_invite') } catch { /* not an invited person */ }
+  // Once per signed-in person per tab, after the email is confirmed; it used to run on every account reload.
+  const claimKey = `wemk.claimed.${uid}`
+  let claimed = false
+  try { claimed = sessionStorage.getItem(claimKey) === '1' } catch { /* storage blocked */ }
+  if (!claimed) {
+    try { await supabase.rpc('claim_staff_invite') } catch { /* not an invited person */ }
+    if (sess.session.user.email_confirmed_at) { try { sessionStorage.setItem(claimKey, '1') } catch { /* storage blocked */ } }
+  }
 
   const [prof, parent, sub, docs, res, adm] = await Promise.all([
     supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
@@ -378,15 +385,47 @@ async function fetchAll(table, columns, filter = (q) => q) {
   return { data: rows, error: null }
 }
 
+// Public lists and searches go through the site's own endpoints (api/catalog.js, api/rpc.js), which Vercel's CDN
+// caches for 10 minutes, so the database is not asked the same thing once per visitor (7 Dec 2026 outage).
+// Staff read the database directly, so their own edits show at once.
+let freshReads = false
+export const setFreshReads = (on) => { freshReads = !!on }
+
+// { data, error } from the cached endpoint, or null when it cannot be used (local dev, endpoint missing,
+// connection dropped). On null the caller asks Supabase directly. A database error behind the endpoint is
+// returned as an error, not retried directly, so a slow database does not get every request twice.
+async function viaCdn(path) {
+  if (freshReads) return null
+  try {
+    const r = await fetch(path)
+    if (!(r.headers.get('content-type') || '').includes('application/json')) return null
+    const body = await r.json()
+    if (!r.ok) return { data: null, error: { message: body?.message || `HTTP ${r.status}`, code: body?.code || String(r.status), status: r.status } }
+    return { data: body, error: null }
+  } catch {
+    return null
+  }
+}
+
+// One of the public search functions, through the cache when possible. Same { data, error } as supabase.rpc.
+export async function publicRpc(fn, args) {
+  return (await viaCdn(`/api/rpc?fn=${fn}&a=${encodeURIComponent(JSON.stringify(args))}`)) || supabase.rpc(fn, args)
+}
+
 export async function loadCatalog() {
   const quiet = (q) => q.then((r) => (r.error ? { data: [] } : r)) // no access to the full tables is normal, not an error
+  // Full details are only for signed-in people with access; visitors are refused, so do not ask for them.
+  const { data: sess } = await supabase.auth.getSession()
+  const none = Promise.resolve({ data: [] })
+  const full = sess.session ? [quiet(fetchAll('schools', '*')), quiet(fetchAll('scholarships', '*'))] : [none, none]
   // Programmes are no longer downloaded here. Pages search them on the server, a page at a time.
+  const cdn = await viaCdn('/api/catalog')
+  if (cdn?.error) fail(cdn.error, 'Could not load the catalogue.')
   const [sS, sC, fS, fC] = await Promise.all([
     // Both lists are over 1000 rows, so they are read in pages.
-    fetchAll('schools_summary', '*'),
-    fetchAll('scholarships_summary', '*'),
-    quiet(fetchAll('schools', '*')),
-    quiet(fetchAll('scholarships', '*')),
+    cdn ? { data: cdn.data.schools, error: null } : fetchAll('schools_summary', '*'),
+    cdn ? { data: cdn.data.scholarships, error: null } : fetchAll('scholarships_summary', '*'),
+    ...full,
   ])
   fail(sS.error || sC.error, 'Could not load the catalogue.')
 
@@ -939,7 +978,7 @@ const mapSchool = (x) => x && ({ id: x.id, name: x.name, country: x.country, typ
 
 // One page of programmes (grouped by school, name and level). Returns { rows, total }.
 async function searchProgramsRaw({ scope, q = '', field = '', level = '', school = null, country = '', limit = 24, offset = 0 }) {
-  const { data, error } = await supabase.rpc('search_programs_c', { p_scope: toScope(scope), p_q: q, p_field: field, p_level: level, p_school: school, p_country: country, p_limit: limit, p_offset: offset })
+  const { data, error } = await publicRpc('search_programs_c', { p_scope: toScope(scope), p_q: q, p_field: field, p_level: level, p_school: school, p_country: country, p_limit: limit, p_offset: offset })
   fail(error, 'Could not load programs.')
   const rows = (data || []).map((r) => ({
     id: r.id, schoolId: r.school_id, name: r.name, level: r.level, field: r.field, variantCount: r.variants, modes: r.modes || [],
@@ -949,11 +988,12 @@ async function searchProgramsRaw({ scope, q = '', field = '', level = '', school
 }
 
 // Results are remembered for the visit, so going back to a list does not search again. Failures are not kept.
-// A search can fail for a moment (slow database, weak connection). Try again twice before giving up, so visitors do not see a blank list.
-export async function retrying(fn, tries = 3) {
+// A search can fail for a moment (slow database, weak connection). Try once more before giving up, so visitors do not see a blank list.
+// Only once, after a random 1 to 2.5 seconds: on 7 Dec 2026 three quick tries from every visitor tripled the load on a database that was already slow.
+export async function retrying(fn, tries = 2) {
   let last
   for (let i = 0; i < tries; i++) {
-    try { return await fn() } catch (e) { last = e; await new Promise((r) => setTimeout(r, 500 * (i + 1))) }
+    try { return await fn() } catch (e) { last = e; if (i < tries - 1) await new Promise((r) => setTimeout(r, 1000 + Math.random() * 1500)) }
   }
   throw last
 }
@@ -975,7 +1015,7 @@ export const clearSearchCache = () => searchCache.clear()
 
 // One page of schools from the server. Each comes with how many of its programs match the search and filters.
 async function searchSchoolsRaw({ scope, q = '', field = '', level = '', kind = '', country = '', limit = 12, offset = 0 }) {
-  const { data, error } = await supabase.rpc('search_schools', { p_scope: toScope(scope), p_q: q, p_field: field, p_level: level, p_kind: kind, p_country: country, p_limit: limit, p_offset: offset })
+  const { data, error } = await publicRpc('search_schools', { p_scope: toScope(scope), p_q: q, p_field: field, p_level: level, p_kind: kind, p_country: country, p_limit: limit, p_offset: offset })
   fail(error, 'Could not load schools.')
   const rows = (data || []).map((r) => ({
     school: { id: r.id, name: r.name, country: r.country, city: r.city, type: r.type, category: r.category || '', logoUrl: r.logo_url || logoFor(r.name), verified: r.verified, programCount: r.program_count },

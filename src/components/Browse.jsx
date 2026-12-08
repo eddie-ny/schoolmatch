@@ -5,8 +5,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Badge } from './ui'
 import { Monogram, HeartButton } from './Cards'
-import { searchPrograms } from '../lib/api'
-import { supabase } from '../lib/supabase'
+import { searchPrograms, publicRpc } from '../lib/api'
 
 export const PAGE_SIZE = 20
 
@@ -41,7 +40,7 @@ export function useFields(scope) {
   useEffect(() => {
     let live = true
     setFields(cached())
-    const load = (tries) => supabase.rpc('program_fields', { p_scope: scope === 'international' ? 'intl' : 'local' }).then(({ data, error }) => {
+    const load = (tries) => publicRpc('program_fields', { p_scope: scope === 'international' ? 'intl' : 'local' }).then(({ data, error }) => {
       if (!live) return
       if (!error && data?.length) {
         setFields(data)
@@ -59,7 +58,7 @@ export function useCountries(scope) {
   const [list, setList] = useState([])
   useEffect(() => {
     let live = true
-    supabase.rpc('program_countries', { p_scope: scope === 'international' ? 'intl' : 'local' }).then(({ data }) => live && setList(data || []))
+    publicRpc('program_countries', { p_scope: scope === 'international' ? 'intl' : 'local' }).then(({ data }) => live && setList(data || []))
     return () => { live = false }
   }, [scope])
   return list

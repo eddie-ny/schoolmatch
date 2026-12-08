@@ -27,7 +27,7 @@ export function AuthProvider({ children }) {
         return
       }
       if (u && !u.mfaPending) { const m = await api.mfaState(); if (gen === generation.current) setMfa(m) }
-      if (gen === generation.current) setUser(u)
+      if (gen === generation.current) { setUser(u); api.setFreshReads(!!u && u.role !== 'student') }
     } catch (e) {
       console.error(e)
       if (gen === generation.current) setUser(null)
@@ -45,9 +45,12 @@ export function AuthProvider({ children }) {
       }
       if (!session) {
         setUser(null)
+        api.setFreshReads(false)
         setLoading(false)
         return
       }
+      // A token refresh (about once an hour, and when a tab wakes up) does not change the account, so do not reload it (7 requests each time).
+      if (event === 'TOKEN_REFRESHED') return
       // Do not call Supabase directly inside this callback; defer to avoid a deadlock.
       setTimeout(refresh, 0)
     })

@@ -82,12 +82,15 @@ export default function ProgramDetail() {
   const [state, setState] = useState({ loading: true, data: null, error: '' })
   const [imgBad, setImgBad] = useState(false)
 
+  // Visitors who are not signed in only see the sign-in prompt, so the programme is not loaded for them (it made 4 database calls, 2 always refused).
+  const signedIn = !!user
   useEffect(() => {
+    if (!signedIn) return
     let live = true
     setState({ loading: true, data: null, error: '' })
     getProgramGroup(id).then((data) => live && setState({ loading: false, data, error: '' })).catch((e) => live && setState({ loading: false, data: null, error: e.message }))
     return () => { live = false }
-  }, [id])
+  }, [id, signedIn])
 
   if (!user) return <Gate />
   if (state.loading) return <Spinner />

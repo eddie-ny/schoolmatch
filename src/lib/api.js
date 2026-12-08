@@ -1026,9 +1026,11 @@ async function searchSchoolsRaw({ scope, q = '', field = '', level = '', kind = 
 
 // One school with its website (website needs full access, the summary view does not carry it).
 export async function getSchool(id) {
+  // Visitors who are not signed in are always refused the full table, so do not ask (8 Dec 2026: one wasted 401 per page).
+  const { data: sess } = await supabase.auth.getSession()
   const [s, f] = await Promise.all([
     supabase.from('schools_summary').select('*').eq('id', id).maybeSingle(),
-    supabase.from('schools').select('website, image_url, image_credit, logo_credit, description, description_credit, admission_info, admission_link, admission_checked').eq('id', id).maybeSingle(),
+    sess.session ? supabase.from('schools').select('website, image_url, image_credit, logo_credit, description, description_credit, admission_info, admission_link, admission_checked').eq('id', id).maybeSingle() : { data: null },
   ])
   fail(s.error, 'Could not load the school.')
   return s.data ? mapSchool({ ...s.data, ...(f.data || {}) }) : null

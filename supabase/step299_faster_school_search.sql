@@ -1,4 +1,4 @@
--- STEP 299 (NOT RUN YET. Needs the owner's approval. Run in the Supabase SQL editor, project "Pathfinder".)
+-- STEP 299 (APPLIED 8 Dec 2026 by Claude at the owner's request. Project "Pathfinder".)
 -- Faster school search (search_schools). Measured 8 Dec 2026 with the database idle.
 -- Problem: to count a school's matching programmes, the function joined program_groups to the school list in the
 -- same step, so Postgres read every programme of every school (about 87,000 rows) and tested each one, instead of

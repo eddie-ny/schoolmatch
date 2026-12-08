@@ -49,8 +49,8 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - D6 Phone confirmation by SMS: built, not live. Waits on the client's Hubtel account. Does not delay completion or payment (contract 6(d), 6(f)).
 
 ## 5. Current state (checked 7 Dec 2026)
-- Data (8 Dec): 1,115 schools, 92,075 programmes (Ghana 3,815 after the 8 Dec audit), 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step304, EXCEPT step289 (Hubtel tables, not run) and step305 (JHS subjects, given to the owner 8 Dec). Next free number: step306. Duplicate numbers exist (214, 215, 223): always name the full file.
+- Data (8 Dec): 1,115 schools, 92,099 programmes (Ghana 3,839 after the 8 Dec audit), 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
+- SQL applied up to step305, EXCEPT step289 (Hubtel tables, not run). Next free number: step306. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
 - Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS, plus the 7 Dec "use the newest link" wording). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
@@ -96,7 +96,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 2. More data when asked (last, owner 7 Dec): English-taught master's for Fudan, Shanghai Jiao Tong, KAIST and Keio, which have 0 master's loaded (Tokyo 19, Tsinghua 28, Waseda 14, Kyoto 15, Peking 4 already have some); Yonsei UIC majors (robots blocked), CUHK-Shenzhen list (not on its page), Amherst aid (page would not load): these three were blocked before.
 3. Clean-up when approved: dev_ helper functions, Sentry issues, the dead 'cancelled' check in plan-reminders (on next deploy).
 4. Keep the documentation pack (D5) and this file current.
-5. Ghana audit leftovers (8 Dec, details in the Log): step305 adds the 24 JHS subject programmes at Ada, Akatsi, Gambaga, N.J. Ahmadiyya and St. Francis (owner said yes; owner runs it). About 28 schools had no readable official source (23 colleges of education, 5 nursing colleges; Takoradi TU, Dr Hilla Limann TU and most nursing colleges are names only, no requirements): retry later. "Unconfirmed" items in `data/audit-2026-12-08/*.json` need an official page before loading.
+5. Ghana audit leftovers (8 Dec, details in the Log): About 28 schools had no readable official source (23 colleges of education, 5 nursing colleges; Takoradi TU, Dr Hilla Limann TU and most nursing colleges are names only, no requirements): retry later. "Unconfirmed" items in `data/audit-2026-12-08/*.json` need an official page before loading.
 
 ### Not wanted
 - A site-wide search box on the website (owner, 7 Dec: no need).
@@ -112,7 +112,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - step303 (applied by the owner): 719 programmes, 694 requirements, notes with JHS subject options on 8 colleges of education, Tamale TU 4 top-ups Regular to Weekend, GCTU 2 renames (BSc Accounting with Computing; BSc Business Administration (Banking and Finance)). step304 (applied by the owner): 15 KNUST Obuasi Campus programmes with "(Obuasi Campus)" in the name and campus Obuasi, plus 15 cut-offs (step303 skipped them because the names matched main-campus rows).
 - Owner decisions: non-tertiary (CTVET), professional and access courses go in at level Certificate (Kumasi TU non-tertiary diplomas carry "(CTVET)" in the name); colleges of education keep one "B.Ed. JHS Education" with subject options in its note; name-only programmes (no published requirements) are added anyway.
 - Left out on purpose: the "Public Nursing and Midwifery Training Colleges (MoH)" entry's 7 programmes (same as NMTS Korle-Bu's), 2 Kumasi TU BTech top-ups that may duplicate existing rows, all "unconfirmed" items, Masters.
-- step305 (not run yet): owner agreed to add the 24 JHS subject programmes the 5 colleges' own sites list (they already store each JHS subject as a programme).
+- step305 (applied by the owner, 24 added): owner agreed to add the 24 JHS subject programmes the 5 colleges' own sites list (they already store each JHS subject as a programme).
 - Flagged, not changed: CK Tedam "BSc Network Science" and some UCC/UEW/Kintampo rows are no longer on official lists (`not_in_source` in the JSON files). Kintampo's 6 diplomas stored as Regular appear only as Sandwich on its site.
 
 ### 8 Dec 2026, outage fix: CDN cache (Claude Code)

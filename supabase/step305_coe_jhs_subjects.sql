@@ -1,4 +1,4 @@
--- step305 (NOT RUN): JHS subject programmes at 5 colleges of education, from each college's own website (8 Dec 2026 audit).
+-- step305 (APPLIED by the owner, 8 Dec 2026, 24 added): JHS subject programmes at 5 colleges of education, from each college's own website (8 Dec 2026 audit).
 -- These colleges already store each JHS subject as its own programme; these are the subjects their sites list that were missing.
 -- Safe to run twice: skips a programme already at the college with the same name and mode.
 with src(school_id, name, duration_years, entry_note, internal_note) as (values

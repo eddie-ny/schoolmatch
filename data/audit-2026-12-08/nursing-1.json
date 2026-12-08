@@ -1,0 +1,1243 @@
+{
+  "batch": "nursing-1",
+  "schools": [
+    {
+      "school": "Adventist College of Health Sciences",
+      "school_id": "6abb9c4e-f09c-47d6-9a3a-48a1e9dcc1a1",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No row in the NMC accredited-institutions table matches this college; no official college website or MoH per-college list found. healthtraining.gov.gh (MoH portal) could not be fetched. NMC lists four SDA institutions (Kwadaso, Asamang, Barekese, Anyinasu) but none can be tied to this name; a 2026 GNA news item reports the SDA Church establishing a new College of Health Sciences.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Assinman Nursing and Midwifery Training College",
+      "school_id": "86bb3e91-ad5c-4118-8a92-77ee81b0a04d",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Assinman Nursing and Midwifery Training College' lists: RGN, RM. No college website found. DB had no programmes.",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RGN). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RM). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Bibiani College of Health Science",
+      "school_id": "d0503247-3f03-4b57-aae1-bbef715c3349",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Bibiani College of Health Science' lists: RPHN, RM. RPHN = DB's RCN (present).",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RM). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "College of Community Health Nursing, Nkanchina/Kpandai",
+      "school_id": "95b52de9-cdd4-4ecf-91f6-002266fa9edb",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'College of Community Health Nursing, Nkanchina/Kpandai' lists: NAP. Matches DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "College of Health and Well-Being, Kintampo",
+      "school_id": "e4998e02-fcea-4b9c-9a29-af2dbb468776",
+      "sources": [
+        "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+        "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+        "https://cohk.edu.gh/"
+      ],
+      "source_status": "ok",
+      "notes": "College site Programmes Offered page lists Direct/Regular degrees, 1 regular diploma, 2 certificates, and Sandwich/Modular degrees and diplomas; the 2025/26 Sandwich Admissions PDF confirms the 6 sandwich degrees and 6 matured diplomas. The DB's 12 programmes match the SANDWICH list but are stored as Regular: the 6 BPH/BSc ones are also offered Regular (kept as present), but the 6 diplomas appear only as sandwich, so the Regular diplomas are listed in not_in_source and the sandwich versions as missing. The admissions/regular page (entry requirements) could not be read (fetch rate limit). Not an NMC-listed institution.",
+      "missing": [
+        {
+          "name": "BSc Physician Assistantship (Medical)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Direct/Regular degree programmes on the college's Programmes Offered page; no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Physician Assistantship (Medical) (Post Basic)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Post-basic entry for practising health professionals; prior qualification not specified on the programmes page",
+          "entry_note": "Listed under Direct/Regular degree programmes on the college's Programmes Offered page; no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Physician Assistantship (Dental) (Post Basic)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Post-basic entry for practising health professionals; prior qualification not specified on the programmes page",
+          "entry_note": "Listed under Direct/Regular degree programmes on the college's Programmes Offered page; no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Community Mental Health",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Direct/Regular degree programmes on the college's Programmes Offered page; no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Community Mental Health (Post Basic)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Post-basic entry for practising health professionals; prior qualification not specified on the programmes page",
+          "entry_note": "Listed under Direct/Regular degree programmes on the college's Programmes Offered page; no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Registered Dental Surgery Assistantship (Post Basic)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Post-basic entry for practising health professionals; prior qualification not specified on the programmes page",
+          "entry_note": "Listed under Direct/Regular degree programmes on the college's Programmes Offered page; no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Diagnostic Radiological Technology",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as the Direct/Regular diploma programme; no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Disease Control (Field Technician)",
+          "level": "Certificate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Direct/Regular certificate programmes (also on home page 2024/2025 admissions); no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Health Records Management",
+          "level": "Certificate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Direct/Regular certificate programmes (also on home page 2024/2025 admissions); no duration or entry subjects given.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BPH Disease Control and Epidemiology",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Relevant health diploma or certificate",
+          "entry_note": "Sandwich/Modular degree. Entry: diploma holders CGPA>=2.0/CWA>=50 enter level 300 (4 modules), below that level 200 (6 modules); certificate holders CGPA>=2.0 enter level 200 (6 modules). No subjects given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BPH Health Information Management",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Relevant health diploma or certificate",
+          "entry_note": "Sandwich/Modular degree. Entry: diploma holders CGPA>=2.0/CWA>=50 enter level 300 (4 modules), below that level 200 (6 modules); certificate holders CGPA>=2.0 enter level 200 (6 modules). No subjects given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BPH Nutrition",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Relevant health diploma or certificate",
+          "entry_note": "Sandwich/Modular degree. Entry: diploma holders CGPA>=2.0/CWA>=50 enter level 300 (4 modules), below that level 200 (6 modules); certificate holders CGPA>=2.0 enter level 200 (6 modules). No subjects given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BPH Health Promotion",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Relevant health diploma or certificate",
+          "entry_note": "Sandwich/Modular degree. Entry: diploma holders CGPA>=2.0/CWA>=50 enter level 300 (4 modules), below that level 200 (6 modules); certificate holders CGPA>=2.0 enter level 200 (6 modules). No subjects given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Medical Laboratory Technology",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Relevant health diploma or certificate",
+          "entry_note": "Sandwich/Modular degree. Entry: diploma holders CGPA>=2.0/CWA>=50 enter level 300 (4 modules), below that level 200 (6 modules); certificate holders CGPA>=2.0 enter level 200 (6 modules). No subjects given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Registered Dental Surgery Assistantship",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Relevant health diploma or certificate",
+          "entry_note": "Sandwich/Modular degree. Entry: diploma holders CGPA>=2.0/CWA>=50 enter level 300 (4 modules), below that level 200 (6 modules); certificate holders CGPA>=2.0 enter level 200 (6 modules). No subjects given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Registered Dental Surgery Assistantship",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Sandwich/Modular 'Diploma (Matured)'. Certificate holders enter level 200; mature applicants (25+, relevant work experience, employer letter, entrance exam in English, Mathematics, General Knowledge) enter level 100 (6 modules). No subjects/grades given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Applied Epidemiology and Disease Control",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Sandwich/Modular 'Diploma (Matured)'. Certificate holders enter level 200; mature applicants (25+, relevant work experience, employer letter, entrance exam in English, Mathematics, General Knowledge) enter level 100 (6 modules). No subjects/grades given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Health Information Management",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Sandwich/Modular 'Diploma (Matured)'. Certificate holders enter level 200; mature applicants (25+, relevant work experience, employer letter, entrance exam in English, Mathematics, General Knowledge) enter level 100 (6 modules). No subjects/grades given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Medical Laboratory Technology",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Sandwich/Modular 'Diploma (Matured)'. Certificate holders enter level 200; mature applicants (25+, relevant work experience, employer letter, entrance exam in English, Mathematics, General Knowledge) enter level 100 (6 modules). No subjects/grades given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Nutrition",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Sandwich/Modular 'Diploma (Matured)'. Certificate holders enter level 200; mature applicants (25+, relevant work experience, employer letter, entrance exam in English, Mathematics, General Knowledge) enter level 100 (6 modules). No subjects/grades given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Health Promotion",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Sandwich/Modular 'Diploma (Matured)'. Certificate holders enter level 200; mature applicants (25+, relevant work experience, employer letter, entrance exam in English, Mathematics, General Knowledge) enter level 100 (6 modules). No subjects/grades given.",
+          "source_url": "https://cohk.edu.gh/wp-content/uploads/2025/06/Sandwich-Admissions-2025_2026.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Community Mental Health",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Sandwich/Modular diploma programmes on the Programmes Offered page (not in the 2025/26 sandwich PDF); no entry details.",
+          "source_url": "https://cohk.edu.gh/wordpress/index.php/programmes-offered/",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": [
+        "Diploma in Applied Epidemiology and Disease Control",
+        "Diploma in Health Information Management",
+        "Diploma in Health Promotion",
+        "Diploma in Medical Laboratory Technology",
+        "Diploma in Nutrition",
+        "Diploma in Registered Dental Surgery Assistantship"
+      ]
+    },
+    {
+      "school": "College of Health, Sefwi Asafo",
+      "school_id": "84ecae5d-5cf4-41a6-8966-e4f8f70e5d05",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'College of Health, Sefwi Asafo' lists: RGN, RM. The DB's only programme (RCN) is not listed by NMC for this college.",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RGN). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RM). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": [
+        "Registered Community Health Nursing (RCN)"
+      ]
+    },
+    {
+      "school": "College of Health, Yamfo",
+      "school_id": "3433487d-3b23-402c-952d-380fceb56593",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "Not in the NMC table (it is an allied-health college). No official college website found; only third-party (colemanpublication, ghstudents) and GNA news pages. DB programmes not verified.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "College of Nursing and Midwifery, Kubori",
+      "school_id": "607e0f20-aee8-4d1d-918b-b0d0b6db464a",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'College of Nursing and Midwifery, Kubori' lists: RGN, RM, RPHN.",
+      "missing": [
+        {
+          "name": "Registered Community Health Nursing (RCN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RPHN). NMC page gives no duration or entry subjects/grades. RPHN (Registered Public Health Nursing) is the NMC's 2021 renaming of Registered Community Nursing; named here as the DB already names it elsewhere.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "College of Nursing and Midwifery, Nalerigu",
+      "school_id": "2a96ab04-0522-4070-8ee8-65f96127896f",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'College of Nursing and Midwifery, Nalerigu' lists: RGN, RM, NAC, PNNM.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "College of Nursing and Midwifery, Tano Odumasi",
+      "school_id": "ea342867-fd51-412e-86c5-9086ee109730",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No row in the NMC accredited-institutions table matches this college; no official college website or MoH per-college list found. healthtraining.gov.gh (MoH portal) could not be fetched.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "College of Nursing and Midwifery, Walewale",
+      "school_id": "80be34d2-e18b-4d1e-a6a7-ffd49f875927",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No row in the NMC accredited-institutions table matches this college; no official college website or MoH per-college list found. healthtraining.gov.gh (MoH portal) could not be fetched.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "College of Nursing, Ntotroso",
+      "school_id": "c0a77caa-e968-45e8-9e2a-143ecbddc8d1",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'College of Nursing, Ntotroso' lists: RGN, RM.",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RM). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Community Health Nurses Training College, Esiama",
+      "school_id": "d4387244-2ff9-4a00-9ad0-d2548b5c0894",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "No NMC row under this name. The NMC row 'Nursing and Midwifery Training College, Esiama' lists RPHN, NAP, RGN, RM, PNNM; it is probably this college renamed (it carries the same RPHN and NAP programmes) but no official page confirms the identity, so RGN/RM/PNNM are put in unconfirmed. RCN and NAP in DB match.",
+      "missing": [],
+      "unconfirmed": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "evidence_url": "https://www.nmc.gov.gh/web/find-accredited-institutions"
+        },
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "evidence_url": "https://www.nmc.gov.gh/web/find-accredited-institutions"
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "evidence_url": "https://www.nmc.gov.gh/web/find-accredited-institutions"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "Community Health Nurses Training College, Navrongo",
+      "school_id": "ceedb41e-b21d-4e9d-9697-b62fc940c3f8",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Community Health Nurses Training College, Navrongo' lists: RPHN (BSc, Dip), NAP.",
+      "missing": [
+        {
+          "name": "BSc Public Health Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC lists 'RPHN (BSc, Dip)' for this college, i.e. a BSc version alongside the diploma. No duration, affiliate university or requirements given.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Community Health Nurses Training College, Winneba",
+      "school_id": "0a59a206-10f6-4870-bf15-96d97f1fed7b",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Community Health Nurses Training College, Winneba' lists: RPHN (BSc, Dip), NAP, RGN (BSc).",
+      "missing": [
+        {
+          "name": "BSc Public Health Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC lists 'RPHN (BSc, Dip)' for this college, i.e. a BSc version alongside the diploma. No duration, affiliate university or requirements given.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC lists 'RGN (BSc)' for this college. No duration, affiliate university or requirements given.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Community Health Nurses Training School, Akim Oda",
+      "school_id": "caf9e64f-91f0-4e40-ae4f-50818c56ed6e",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Community Health Nurses Training School, Akim Oda' lists: RPHN (BSc, Dip), NAP, PNNM.",
+      "missing": [
+        {
+          "name": "BSc Public Health Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC lists 'RPHN (BSc, Dip)' for this college, i.e. a BSc version alongside the diploma. No duration, affiliate university or requirements given.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Community Health Nurses Training School, Bole",
+      "school_id": "0ee74806-719e-4f51-8963-73c31e33b3b2",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Community Health Nurses Training School, Bole' lists: RPHN, RM, NAP, PNNM.",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RM). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Community Health Nurses Training School, Jirapa",
+      "school_id": "73fbee3d-b1e6-4c16-865a-7a0a2237fe04",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Community Health Nurses Training School, Jirapa' lists: RPHN, NAP. Matches DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Community Health Nurses Training School, Tamale",
+      "school_id": "3304d510-9b31-4166-8a1b-0da42e32773c",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Community Health Nurses Training School, Tamale' lists: RPHN (BSc, Dip), NAP.",
+      "missing": [
+        {
+          "name": "BSc Public Health Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC lists 'RPHN (BSc, Dip)' for this college, i.e. a BSc version alongside the diploma. No duration, affiliate university or requirements given.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Community Health Nurses Training School, Tanoso",
+      "school_id": "ec3b8987-803f-40e4-829b-89c412e9f717",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Community Health Nurses Training School, Tanoso' lists: RPHN, NAP, PNNM.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Critical Care Nursing and Peri-Operative Nursing School",
+      "school_id": "1b08015d-5e01-4377-b44a-5111015f1a97",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Critical Care Nursing & Peri Operative Nursing School' lists: CCN, PON. Matches DB. A 2026 MoH post-basic call (Critical Care, Emergency, Cardiology, Nephrology, Endocrinology, Oncology Nursing) reported by Graphic does not say which school runs which specialisation, so nothing added.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "ENT Nurses Training School",
+      "school_id": "dabe67b5-baf3-4e26-9942-890d0c822c55",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'ENT Nurses Training School, Kumasi' lists: ENT. Matches DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Holy Family Nurses Training College, Nkawkaw",
+      "school_id": "376a8d59-c0aa-4517-b2ef-8921d2baf087",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Holy Family Nurses Training College, Nkawkaw' lists: RGN, RM.",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RM). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Holy Family Nursing and Midwifery Training College, Berekum",
+      "school_id": "51995736-6a8b-4dd8-b8f8-ea9194e16910",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions",
+        "https://nmtcberekum.edu.gh/index.php/nursing",
+        "https://mail.nmtcberekum.edu.gh/index.php/midwifery"
+      ],
+      "source_status": "ok",
+      "notes": "NMC accredited-institutions table row 'Holy Family Nursing and Midwifery Training College ,Berekum' lists: RGN, RM, PNNM. College site describes RGN and RM diplomas (3 years, aggregate 24, cores A1-C6) - both already in DB; site does not mention PNNM.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Holy Family Nursing and Midwifery Training College, Techiman",
+      "school_id": "cf81b6a6-e519-42c1-9f10-f046b5613be1",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Holy Family NMTC, Kenten, Techiman' lists: RGN, RM, PNNM.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Bolgatanga",
+      "school_id": "6ed396b6-baae-4a5a-b1a1-139ad6c420fe",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School, Bolgatanga' lists: RM (BSc, Dip), PNNM.",
+      "missing": [
+        {
+          "name": "BSc Midwifery",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC lists 'RM (BSc, Dip)' for this college. No duration, affiliate university or requirements given.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Goaso",
+      "school_id": "10ebd0ef-e993-40b1-99fd-1747a2b91c75",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School, Goaso' lists: RGN, RM, PNNM.",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RGN). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Gushegu",
+      "school_id": "9addc426-f780-4a9e-a7c1-c653c932ef1d",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Nursing and Midwifery Training School, Gushegu' lists: RM, RGN, NAC. (NMC uses the name Nursing and Midwifery Training School.)",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RGN). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Hohoe",
+      "school_id": "5b77f7d4-a0ff-48c1-9396-28d656d1c46b",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions",
+        "https://mtshohoe.edu.gh/program_single.php?id=3",
+        "https://mtshohoe.edu.gh/program_single.php?id=17"
+      ],
+      "source_status": "ok",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School, Hohoe' lists: RM, RPHN (BSc, Dip), PNNM. College site (mtshohoe.edu.gh) has pages for Registered Midwifery and Post NAC-NAP Midwifery; its programme menu could not be read.",
+      "missing": [
+        {
+          "name": "Registered Community Health Nursing (RCN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RPHN). NMC page gives no duration or entry subjects/grades. RPHN (Registered Public Health Nursing) is the NMC's 2021 renaming of Registered Community Nursing; named here as the DB already names it elsewhere.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Public Health Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC lists 'RPHN (BSc, Dip)' for this college, i.e. a BSc version alongside the diploma. No duration, affiliate university or requirements given.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "College site lists POST NAC/NAP Midwifery (Regular/Full time, Hohoe campus; diploma and Post NAC/NAP affiliated to UCC); NMC also lists PNNM. Duration and entry details not stated on the page.",
+          "source_url": "https://mtshohoe.edu.gh/program_single.php?id=17",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Jaachie Pramso",
+      "school_id": "14005fd4-65d9-4611-b778-641ac9422a9d",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School Jaachie Pramso' lists: RGN, RM, PNNM.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Jirapa",
+      "school_id": "542704bf-d4ae-4eb8-802b-33fdf1079576",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School, Jirapa.' lists: RM, PNNM.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Kete Krachi",
+      "school_id": "433102e8-092e-4e86-9a69-ae3f15c43fae",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School, Kete Krachi' lists: RGN, RM, NAC, PNNM.",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RGN). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Nandom",
+      "school_id": "f3e5752e-f2a7-4584-906c-20c2d29f3f0f",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School, Nandom' lists: RM, PNNM, RGN.",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RGN). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Tarkwa",
+      "school_id": "53ac5afb-1928-455d-9176-d1c352618794",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School, Tarkwa' lists: RGN, RM, PNNM.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "NMC lists PNNM for this college. Programme meaning and 2-year diploma length taken from Tumu/Hohoe college sites (Post NAC/NAP Midwifery, affiliated to UCC). No subject grades stated.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Midwifery Training School, Tumu",
+      "school_id": "6e634218-34fc-4e4f-965d-e606ff212e34",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions",
+        "https://tumumidwifery.edu.gh/post-nac-nap-midwifery.php",
+        "https://tumumidwifery.edu.gh/entry-post-basic.php"
+      ],
+      "source_status": "ok",
+      "notes": "NMC accredited-institutions table row 'Midwifery Training School, Tumu' lists: RM, PNNM, RGN. College site (tumumidwifery.edu.gh) lists Registered Midwifery (Diploma) and Post NAC/NAP Midwifery (Diploma, 2 years); it does not mention RGN.",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed in the NMC accredited-institutions table for this college (programme code RGN). NMC page gives no duration or entry subjects/grades.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Registered Nurse Assistant Clinical or Preventive (NAC/NAP) with post-internship work experience",
+          "entry_note": "College site lists Post NAC/NAP Midwifery (Diploma), 2 years; applicants must be practising registered nurse assistants (NAC/NAP) with internship plus two years' experience. No subject grades stated.",
+          "source_url": "https://tumumidwifery.edu.gh/post-nac-nap-midwifery.php",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    }
+  ]
+}

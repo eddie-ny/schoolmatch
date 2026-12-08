@@ -1,0 +1,3979 @@
+{
+  "batch": "uni-d",
+  "schools": [
+    {
+      "school": "Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development",
+      "school_id": "491d03e2-f074-4fd8-a859-4e05adaa0926",
+      "sources": [
+        "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+        "https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf"
+      ],
+      "source_status": "ok",
+      "notes": "Read the full 2025/2026 undergraduate advert (latest official advert found; no 2026/2027 advert located) and the 2024 entry-requirements PDF. All 65 DB undergraduate programmes appear in the advert as Regular. Missing items are the Sandwich, Weekend and Evening versions the advert lists separately, plus all diplomas (none in DB). Diploma subject requirements come from the 2024 document; bachelor's electives are not stated per programme. Durations for bachelor's not stated. Campus for most Kumasi faculties is inferred from the advert layout (Mampong heading is explicit). Post-diploma/top-up entry exists only as an entry route (HND/diploma holders), not as separate programmes.",
+      "missing": [
+        {
+          "name": "BSc Construction Technology and Management with Education",
+          "level": "Undergraduate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Wood Technology with Education",
+          "level": "Undergraduate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated. Advert names it 'B.Sc. Wood Technology Education' under Sandwich.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Mechanical Engineering Technology with Education",
+          "level": "Undergraduate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Mechanical Engineering Technology",
+          "level": "Undergraduate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Automotive Engineering Technology with Education",
+          "level": "Undergraduate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Electrical and Electronics Engineering with Education",
+          "level": "Undergraduate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Fashion Design and Textiles Education",
+          "level": "Undergraduate",
+          "field": "Other",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Catering and Hospitality Education",
+          "level": "Undergraduate",
+          "field": "Other",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BEd Mathematics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Environmental Health and Sanitation",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Mampong",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Sandwich programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated. Listed as Full-Time/Sandwich at Mampong campus.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Information Technology",
+          "level": "Undergraduate",
+          "field": "Computing",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Weekend programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BEd Information Technology",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Weekend programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BEd Mathematics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Weekend programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Accounting",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Weekend programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Procurement and Supply Chain Management",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Weekend programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Banking and Finance",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Weekend programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BBA Management",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Weekend programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BBA Human Resource Management",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Weekend programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Information Technology",
+          "level": "Undergraduate",
+          "field": "Computing",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Evening programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Procurement and Supply Chain Management",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Evening programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Banking and Finance",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Evening programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BBA Management",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed in the 2025/2026 undergraduate advert as a Evening programme. General degree rule: six credits (WASSCE A1-C6) incl. English, Mathematics, Integrated Science/Social Studies plus three relevant electives, aggregate 36 or better. Programme electives not stated; duration not stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Construction Technology",
+          "level": "Diploma",
+          "field": "Engineering",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Core Mathematics and one other core subject, plus two electives from a technical/science list (e.g. Automotive Mechanics, Elective Mathematics, Physics, Engineering Science, Chemistry, Technical Drawing, Applied Electricity, Electronics, Metalwork, Welding); MET/MVT Part I holders also accepted. Source for requirements: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Architecture and Digital Construction",
+          "level": "Diploma",
+          "field": "Engineering",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Core Mathematics and one other core subject, plus two electives from a technical/science list (e.g. Automotive Mechanics, Elective Mathematics, Physics, Engineering Science, Chemistry, Technical Drawing, Applied Electricity, Electronics, Metalwork, Welding); MET/MVT Part I holders also accepted. Source for requirements: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Wood Technology",
+          "level": "Diploma",
+          "field": "Engineering",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Core Mathematics and one other core subject, plus two electives from a technical/science list (e.g. Automotive Mechanics, Elective Mathematics, Physics, Engineering Science, Chemistry, Technical Drawing, Applied Electricity, Electronics, Metalwork, Welding); MET/MVT Part I holders also accepted. Source for requirements: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Welding and Fabrication Technology",
+          "level": "Diploma",
+          "field": "Engineering",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Core Mathematics and one other core subject, plus two electives from a technical/science list (e.g. Automotive Mechanics, Elective Mathematics, Physics, Engineering Science, Chemistry, Technical Drawing, Applied Electricity, Electronics, Metalwork, Welding); MET/MVT Part I holders also accepted. Source for requirements: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Automotive Technology",
+          "level": "Diploma",
+          "field": "Engineering",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Core Mathematics and one other core subject, plus two electives from a technical/science list (e.g. Automotive Mechanics, Elective Mathematics, Physics, Engineering Science, Chemistry, Technical Drawing, Applied Electricity, Electronics, Metalwork, Welding); MET/MVT Part I holders also accepted. Source for requirements: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Mechanical Technology",
+          "level": "Diploma",
+          "field": "Engineering",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Core Mathematics and one other core subject, plus two electives from a technical/science list (e.g. Automotive Mechanics, Elective Mathematics, Physics, Engineering Science, Chemistry, Technical Drawing, Applied Electricity, Electronics, Metalwork, Welding); MET/MVT Part I holders also accepted. Source for requirements: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Electrical and Electronics Engineering",
+          "level": "Diploma",
+          "field": "Engineering",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Core Mathematics and one other core subject, plus two electives from a technical/science list (e.g. Automotive Mechanics, Elective Mathematics, Physics, Engineering Science, Chemistry, Technical Drawing, Applied Electricity, Electronics, Metalwork, Welding); MET/MVT Part I holders also accepted. Source for requirements: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Cyber Security and Digital Forensics",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Mathematics and Integrated Science, plus a pass in Elective Mathematics and any two other electives (grade for electives not stated). Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Elective Mathematics",
+              "min_grade": null,
+              "is_core": false,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Information Technology",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Mathematics and Integrated Science, plus a pass in Elective Mathematics and any two other electives (grade for electives not stated). Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Elective Mathematics",
+              "min_grade": null,
+              "is_core": false,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Business Administration (Accounting)",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Mathematics and Integrated Science/Social Studies, plus any two electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Business Administration (Management)",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Mathematics and Integrated Science/Social Studies, plus any two electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Economics",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Mathematics and Integrated Science/Social Studies, plus any two electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Human Resource Management",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Mathematics and Integrated Science/Social Studies, plus any two electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Office Management and Computer Applications",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Mathematics and Integrated Science/Social Studies, plus any two electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Economics",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": 2,
+          "mode": "Weekend",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "Listed under Weekend in the 2025/2026 advert. 2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-D7 in English, Mathematics and Integrated Science/Social Studies, plus any two electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Fashion Design and Textiles",
+          "level": "Diploma",
+          "field": "Other",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-C6 in three core subjects incl. English and Core Mathematics, plus two electives from a list (Clothing and Textiles/Textiles, Biology, Management in Living, General Knowledge in Art, Chemistry, and others; full list not captured). CTVET/NABPTEX routes also accepted. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Catering and Hospitality",
+          "level": "Diploma",
+          "field": "Other",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": "Kumasi",
+          "entry_qualification": null,
+          "entry_note": "2-year full-time diploma (2025/2026 advert). 2024 entry requirements: WASSCE A1-C6 in three core subjects incl. English and Core Mathematics, plus two electives from a list (Food and Nutrition, Biology, Management in Living, General Knowledge in Art, Chemistry, and others; full list not captured). CTVET/NABPTEX routes also accepted. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Early Grade",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a 2-year diploma under Faculty of Education and General Studies in the 2025/2026 advert (campus not clear). The 2024 requirements document listed it as Sandwich and required WASSCE A1-D7 in English, Mathematics and Integrated Science plus a pass in Elective Mathematics and any two other electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Elective Mathematics",
+              "min_grade": null,
+              "is_core": false,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Upper Primary",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a 2-year diploma under Faculty of Education and General Studies in the 2025/2026 advert (campus not clear). The 2024 requirements document listed it as Sandwich and required WASSCE A1-D7 in English, Mathematics and Integrated Science plus a pass in Elective Mathematics and any two other electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Elective Mathematics",
+              "min_grade": null,
+              "is_core": false,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Junior High",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a 2-year diploma under Faculty of Education and General Studies in the 2025/2026 advert (campus not clear). The 2024 requirements document listed it as Sandwich and required WASSCE A1-D7 in English, Mathematics and Integrated Science plus a pass in Elective Mathematics and any two other electives. Requirements source: https://aamusted.edu.gh/wp-content/uploads/2024/08/ENTRY-REQUIREMENTS-FOR-UNDERGRADUATE-PROGRAMMES-2024.pdf",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Elective Mathematics",
+              "min_grade": null,
+              "is_core": false,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Environmental Health and Sanitation",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Sandwich",
+          "campus": "Mampong",
+          "entry_qualification": null,
+          "entry_note": "Listed under Sandwich at Mampong campus in the 2025/2026 advert. No programme-specific requirements stated; general diploma rule: credit in an accredited certificate, or three relevant SHS electives plus D7 or better in English, Mathematics and Social Studies/Integrated Science.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Education (Competency-Based Training)",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Degree, HND or NTVETQF National Certificate II (or equivalent) with 2 years' work experience advantageous",
+          "entry_note": "Run by the Institute for Competency-Based Training and Research, Sandwich and Weekends. Admission at the institute's discretion; a degree, HND or NTVETQF National Certificate II with two years' work experience is an advantage. No subject requirements stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Education (Competency-Based Training)",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": null,
+          "entry_qualification": "Degree, HND or NTVETQF National Certificate II (or equivalent) with 2 years' work experience advantageous",
+          "entry_note": "Run by the Institute for Competency-Based Training and Research, Sandwich and Weekends. Admission at the institute's discretion; a degree, HND or NTVETQF National Certificate II with two years' work experience is an advantage. No subject requirements stated.",
+          "source_url": "https://aamusted.edu.gh/wp-content/uploads/2025/05/AAMUSTED-UNDERGRADUATE-ADVERT-FOR-2025-2026-Final-A.pdf",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Ghana Communication Technology University",
+      "school_id": "5a860e23-d784-4ac1-9cc6-0f3f28938b55",
+      "sources": [
+        "https://site.gctu.edu.gh/2026-2027-admissions",
+        "https://gbs.gctu.edu.gh/?p=249"
+      ],
+      "source_status": "ok",
+      "notes": "Read the 2026/2027 admissions page and GCTU Business School programme menu. Every degree and diploma listed is already in the DB. 'BSc Accounting with Computing' (official name) matches DB 'BSc Accounting Information Technology' and 'BSc Business Administration (Banking and Finance)' matches DB 'BSc Banking and Finance' (consider renaming). Morning/evening/weekend are general session options not tied to programmes, so degree evening/weekend variants were not added; top-up is an entry route to all degrees (Level 200/300), not separate programmes. Certificate/CPD short courses (phone repair, A+, etc.) are out of scope.",
+      "missing": [],
+      "unconfirmed": [
+        {
+          "name": "Certificate in Telecom Engineering",
+          "level": "Certificate",
+          "evidence_url": "https://site.gctu.edu.gh/?p=3198"
+        },
+        {
+          "name": "BSc (Hons) Business Information Technology (Staffordshire University)",
+          "level": "Undergraduate",
+          "evidence_url": "https://site.gctu.edu.gh/uncategorized/bsc-hons-business-information-technology.aspx"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "Simon Diedong Dombo University of Business and Integrated Development Studies",
+      "school_id": "b1443b85-72cf-4d22-bd9c-b788aa43133b",
+      "sources": [
+        "https://ubids.edu.gh/admissions/undergraduate-programmes",
+        "https://ubids.edu.gh/admissions/admissions-requirements",
+        "https://ubids.edu.gh/wp-content/uploads/2025/10/SDD_FEES-FRESHMEN-25-26.pdf",
+        "https://ubids.edu.gh/announcements/cmsir-weekend-postgraduate-and-undergraduate-programmes"
+      ],
+      "source_status": "ok",
+      "notes": "Read the official Undergraduate Programmes page (current), the admissions requirements page, the 2025/2026 freshers fees schedule and the CMSIR weekend page. DB had no diplomas, certificates, distance programmes or post-degree LLB. No programme-specific subject requirements are published; only general rules, recorded as core English/Mathematics. Equivalences treated as present: DB 'BSc Migration and Security' = official 'BSc Governance, Migration and Security'; DB 'BA Innovation and Entrepreneurship' = fees list 'BA Entrepreneurship'; DB 'BSc Geo-spatial Science' = fees list 'BSc Remote Sensing and GIS'.",
+      "missing": [
+        {
+          "name": "Diploma in Integrated Community Development",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Environment and Resource Management",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Environmental Sanitation, Health and Safety",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Social and Behaviour Change Communication",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Social and Development Administration",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Population and Family Health",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Social Statistics",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Peace, Conflict and Justice Administration",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Estate Agency",
+          "level": "Diploma",
+          "field": "Other",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Integrated Urban Planning",
+          "level": "Diploma",
+          "field": "Other",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Project Planning and Community Development",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Development Management",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Social Policy and Development",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Organisational Practice and Development",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Urban Governance",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Business Studies",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Business Education",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Social Science Education",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Basic Education",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Computer Science",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Informatics",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Business Informatics",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under FICT in the 2025/2026 freshers fees schedule (not on the programmes page). Duration assumed from the university's 2-year diploma pattern. 2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/wp-content/uploads/2025/10/SDD_FEES-FRESHMEN-25-26.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in IT Project Management",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under FICT in the 2025/2026 freshers fees schedule (not on the programmes page). Duration assumed from the university's 2-year diploma pattern. 2-year diploma. General diploma rule (https://ubids.edu.gh/admissions/admissions-requirements): three credits in the area of specialisation and D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://ubids.edu.gh/wp-content/uploads/2025/10/SDD_FEES-FRESHMEN-25-26.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Governance, Migration and Security",
+          "level": "Diploma",
+          "field": "Social Sciences",
+          "duration_years": 2,
+          "mode": "Weekend",
+          "campus": "Wa",
+          "entry_qualification": null,
+          "entry_note": "CMSIR weekend programme, 70% online / 30% face-to-face at Wa. Three credit passes in the elective specialisation and at least D7 in English, Mathematics and Integrated Science/Social Studies. Also on the main programmes page (2 years).",
+          "source_url": "https://ubids.edu.gh/announcements/cmsir-weekend-postgraduate-and-undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BEd Business Studies (Accounting/Management options)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Distance",
+          "campus": "Wa, Jirapa, Bole, Techiman",
+          "entry_qualification": null,
+          "entry_note": "Distance learning (centres Wa, Jirapa, Bole, Techiman), School of Education and Life-Long Learning. General degree rule: credits (A1-C6) in English, Mathematics, Integrated Science/Social Studies and three relevant electives.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BEd Social Sciences (Geography/Economics/History/Political Science options)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Distance",
+          "campus": "Wa, Jirapa, Bole, Techiman",
+          "entry_qualification": null,
+          "entry_note": "Distance learning (centres Wa, Jirapa, Bole, Techiman), School of Education and Life-Long Learning. General degree rule: credits (A1-C6) in English, Mathematics, Integrated Science/Social Studies and three relevant electives.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BEd Social Studies",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Distance",
+          "campus": "Wa, Jirapa, Bole, Techiman",
+          "entry_qualification": null,
+          "entry_note": "Distance learning (centres Wa, Jirapa, Bole, Techiman), School of Education and Life-Long Learning. General degree rule: credits (A1-C6) in English, Mathematics, Integrated Science/Social Studies and three relevant electives.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Business Education",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Distance",
+          "campus": "Wa, Jirapa, Bole, Techiman",
+          "entry_qualification": null,
+          "entry_note": "Distance learning (centres Wa, Jirapa, Bole, Techiman), School of Education and Life-Long Learning. Diploma rule: three credits in the area of specialisation and D7 or better in English and Mathematics.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Social Science Education",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Distance",
+          "campus": "Wa, Jirapa, Bole, Techiman",
+          "entry_qualification": null,
+          "entry_note": "Distance learning (centres Wa, Jirapa, Bole, Techiman), School of Education and Life-Long Learning. Diploma rule: three credits in the area of specialisation and D7 or better in English and Mathematics.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Child Protection",
+          "level": "Certificate",
+          "field": "Social Sciences",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "FIDS sandwich certificate. Certificate rule (https://ubids.edu.gh/admissions/admissions-requirements): a working individual in the public or private sector, or five passes including English and Mathematics.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Social and Behaviour Change Communication",
+          "level": "Certificate",
+          "field": "Social Sciences",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "FIDS sandwich certificate. Certificate rule (https://ubids.edu.gh/admissions/admissions-requirements): a working individual in the public or private sector, or five passes including English and Mathematics.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Data Management and Analysis",
+          "level": "Certificate",
+          "field": "Social Sciences",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "FSSA weekend certificate. Certificate rule (https://ubids.edu.gh/admissions/admissions-requirements): a working individual in the public or private sector, or five passes including English and Mathematics.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Migration and Security",
+          "level": "Certificate",
+          "field": "Social Sciences",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Wa",
+          "entry_qualification": null,
+          "entry_note": "Listed as Sandwich/Open Studies, 8 weeks (CMSIR page says 6-8 months, 70% online, Wa; at least four passes incl. English, Mathematics, Integrated Science/Social Studies). Certificate rule (https://ubids.edu.gh/admissions/admissions-requirements): a working individual in the public or private sector, or five passes including English and Mathematics.",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "LLB (Post-Degree)",
+          "level": "Undergraduate",
+          "field": "Law",
+          "duration_years": 3,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "First degree, at least Second Class (Lower Division)",
+          "entry_note": "3-year post-degree LLB. Requires a good first degree with at least Second Class (Lower Division).",
+          "source_url": "https://ubids.edu.gh/admissions/undergraduate-programmes",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "University of Energy and Natural Resources",
+      "school_id": "41174c6a-91e7-4f2f-a4ce-bae49ba79d16",
+      "sources": [
+        "https://uenr.edu.gh/wp-content/uploads/2026/09/2026_2027-Academic-Year-Admission-Requirements-for-Diploma-and-Undergratduate-Programmes-REVISED-EDITION-1.pdf",
+        "https://uenr.edu.gh/announcements/admission-to-diploma-and-undergraduate-programmes-for-the-2025-2026-academic-year/"
+      ],
+      "source_status": "ok",
+      "notes": "Read the 2026/2027 revised admission requirements PDF (42 BSc, 6 diplomas). Three BSc programmes missing. No weekend/evening/sandwich/top-up programmes listed (only a 'Weekend Programmes' phone contact); DB 'Diploma in Statistics' (Weekend) is not supported by this document but was not marked not_in_source because a weekend contact exists. Diploma in Information Technology appeared in the 2025/2026 announcement but not in the 2026/2027 document, so it is unconfirmed.",
+      "missing": [
+        {
+          "name": "BSc Resource and Development Planning",
+          "level": "Undergraduate",
+          "field": "Social Sciences",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2026/2027 UENR requirements (School of Mines and Built Environment): credits (A1-C6) in English, Mathematics, Integrated Science/Social Studies plus three electives from the listed arts/business subjects.",
+          "source_url": "https://uenr.edu.gh/wp-content/uploads/2026/09/2026_2027-Academic-Year-Admission-Requirements-for-Diploma-and-Undergratduate-Programmes-REVISED-EDITION-1.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Geography",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Economics",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Elective Mathematics",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Government",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "History",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Christian Religious Studies",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Islamic Religious Studies",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Literature in English",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "West African Traditional Religion",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Financial Accounting",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Cost Accounting",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Business Management",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Clerical Office Duties",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Typewriting",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Environmental Resources Management and Sustainability",
+          "level": "Undergraduate",
+          "field": "Science",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2026/2027 UENR requirements (School of Natural Resources): credits (A1-C6) in English, Mathematics, Integrated Science/Social Studies plus three electives from the list.",
+          "source_url": "https://uenr.edu.gh/wp-content/uploads/2026/09/2026_2027-Academic-Year-Admission-Requirements-for-Diploma-and-Undergratduate-Programmes-REVISED-EDITION-1.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Elective Mathematics",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Physics",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Chemistry",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Biology",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "General Agriculture",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Economics",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Geography",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Government",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            },
+            {
+              "subject": "Business Management",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 3
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Engineering Physics",
+          "level": "Undergraduate",
+          "field": "Science",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2026/2027 UENR requirements (School of Sciences): credits (A1-C6) in English, Mathematics, Integrated Science plus Physics, Chemistry and Elective Mathematics or Applied Electricity.",
+          "source_url": "https://uenr.edu.gh/wp-content/uploads/2026/09/2026_2027-Academic-Year-Admission-Requirements-for-Diploma-and-Undergratduate-Programmes-REVISED-EDITION-1.pdf",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Physics",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Chemistry",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Elective Mathematics",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Applied Electricity",
+              "min_grade": "C6",
+              "is_core": false,
+              "any_of_group": 1,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [
+        {
+          "name": "Diploma in Information Technology",
+          "level": "Diploma",
+          "evidence_url": "https://uenr.edu.gh/announcements/admission-to-diploma-and-undergraduate-programmes-for-the-2025-2026-academic-year/"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "C.K. Tedam University of Technology and Applied Sciences",
+      "school_id": "4f17a5f6-093e-4ba9-8bac-2b641b27b6a7",
+      "sources": [
+        "https://utas.edu.gh/adms26/",
+        "https://utas.edu.gh/undergraduate-entry-requirements/"
+      ],
+      "source_status": "ok",
+      "notes": "Read the 2026 admissions page (utas.edu.gh/adms26, programmes by school) and the undergraduate entry requirements page. Missing: 7 diplomas and 4 nursing/midwifery top-up or post-diploma routes. Diploma requirements only general (D7 English/Mathematics plus three specialisation credits). Nursing and Midwifery 4-year programmes carry a cut-off aggregate of 14 (already in DB; not re-reported). Nursing/Midwifery Access Programmes (preparatory, NAC/NAP holders) were skipped as not award programmes.",
+      "missing": [
+        {
+          "name": "Diploma in Mathematics Education",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule: three credit passes in the area of specialisation plus D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in ICT Education",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule: three credit passes in the area of specialisation plus D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Science Education",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule: three credit passes in the area of specialisation plus D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Computer Science",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule: three credit passes in the area of specialisation plus D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Information Technology",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule: three credit passes in the area of specialisation plus D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Software Engineering",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule: three credit passes in the area of specialisation plus D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Cyber Security",
+          "level": "Diploma",
+          "field": "Computing",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "2-year diploma. General diploma rule: three credit passes in the area of specialisation plus D7 or better in English and Mathematics; specific electives not stated.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "D7",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Sc. in Nursing (Top-Up)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in General Nursing (RGN) with N&MC registration",
+          "entry_note": "2-year top-up. Per the entry requirements page, registered general nurses with a post-diploma enter at Level 300.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Sc. in Midwifery (Post-Diploma Nursing)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": 3,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Nursing (RGN)",
+          "entry_note": "3-year B.Sc. Midwifery for Diploma Nursing holders (RGN post-diploma diversion, Level 200 per https://utas.edu.gh/undergraduate-entry-requirements/).",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Sc. in Midwifery (Top-Up)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Midwifery (Registered Midwife)",
+          "entry_note": "2-year top-up for diploma midwives (post-diploma top-up enters Level 300 per https://utas.edu.gh/undergraduate-entry-requirements/).",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Sc. in Paediatric Nursing (Top-Up)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "BSc Nursing or RGN/RM/RCN/PHN diploma with valid N&MC PIN",
+          "entry_note": "2-year top-up, entry at Level 300. Applicants must hold a BSc Nursing or an RGN, RM or RCN/PHN diploma and be registered with the N&MC with a valid PIN.",
+          "source_url": "https://utas.edu.gh/adms26/",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": [
+        "B.Sc. in Network Science"
+      ]
+    },
+    {
+      "school": "University of Mines and Technology",
+      "school_id": "cc0ca998-704f-4364-aa32-9f25f08625e8",
+      "sources": [
+        "https://www.umat.edu.gh/certificate-programmes",
+        "https://admissions.umat.edu.gh/entry-requirements-certificate-programmes",
+        "https://www.umat.edu.gh/media-press/events/126-arts-to-engineering-admissions-now-open-for-2025-2026-academic-year",
+        "https://admissions.umat.edu.gh/available-programmes-undergraduates/",
+        "https://admissions.umat.edu.gh/rsid/",
+        "https://admissions.umat.edu.gh/entry-requirements-diploma"
+      ],
+      "source_status": "partial",
+      "notes": "Read the official certificate programmes page (Tarkwa, Essikado, Bibiani), certificate entry requirements (2022/2023), available undergraduate programmes page, RSID page and Pre-Engineering advert. The Essikado BSc & Diploma page (umat.edu.gh/programmes-undergraduate-essikado-campus) could not be fetched. All BSc programmes on the official list are in the DB; DB also has BSc programmes not on any page I could read (Civil Engineering, Data Science and Analytics, Engineering Mathematics, Finance and Data Science, Mathematics with Finance, Robotics Engineering and AI, Spatial Planning, Telecommunication Engineering, Transport Planning and Management), probably from the unreadable Essikado page, so they are not marked not_in_source. Missing: 32 certificates (no certificates in DB) and the Pre-Engineering programme. Certificate mode set to Weekend from the certificate entry page; campus field lists all campuses offering each. Skipped: English and French language certificates for non-English speakers and Certificate in Engineering Technology (industry partners only).",
+      "missing": [
+        {
+          "name": "Certificate in Plant and Maintenance Engineering",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Electrical Technology",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa, Essikado (Sekondi-Takoradi)",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa, Essikado (Sekondi-Takoradi).",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Bioenergy",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Solar Photovoltaic and Solar Thermal Systems",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Applied Statistics",
+          "level": "Certificate",
+          "field": "Science",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Cyber Security",
+          "level": "Certificate",
+          "field": "Computing",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Data Analytics and Machine Learning",
+          "level": "Certificate",
+          "field": "Computing",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa, Essikado (Sekondi-Takoradi)",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa, Essikado (Sekondi-Takoradi).",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Information Systems and Technology",
+          "level": "Certificate",
+          "field": "Computing",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa, Essikado (Sekondi-Takoradi)",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa, Essikado (Sekondi-Takoradi).",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Network and Systems Administration",
+          "level": "Certificate",
+          "field": "Computing",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Software Development",
+          "level": "Certificate",
+          "field": "Computing",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Survey and Mapping",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa, Essikado (Sekondi-Takoradi), Bibiani",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa, Essikado (Sekondi-Takoradi), Bibiani.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Drone Operations and Applications",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Water Resources",
+          "level": "Certificate",
+          "field": "Science",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Geological Assistantship",
+          "level": "Certificate",
+          "field": "Science",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa, Essikado (Sekondi-Takoradi), Bibiani",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa, Essikado (Sekondi-Takoradi), Bibiani.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Environmental Studies",
+          "level": "Certificate",
+          "field": "Science",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Occupational Health and Safety",
+          "level": "Certificate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa, Essikado (Sekondi-Takoradi), Bibiani",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa, Essikado (Sekondi-Takoradi), Bibiani.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Surface and Underground Mining",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa, Bibiani",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa, Bibiani.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Minerals Technology",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa, Bibiani",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa, Bibiani.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Metal Smithing and Jewellery Technology",
+          "level": "Certificate",
+          "field": "Other",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Small Scale Mine and Quarry Administration",
+          "level": "Certificate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Drilling Fluids Technology",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Natural Gas Technology",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Oil Well Cementing Technology",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Basic Reservoir Management",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Process Safety and Engineering",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Chemical Technology",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Tarkwa.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Plant and Maintenance",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Essikado (Sekondi-Takoradi), Bibiani",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Essikado (Sekondi-Takoradi), Bibiani.",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Welding and Fabrication",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Essikado (Sekondi-Takoradi)",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Essikado (Sekondi-Takoradi).",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Locomotive Engineering",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Essikado (Sekondi-Takoradi)",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Essikado (Sekondi-Takoradi).",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Signalling and Telecommunication",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Essikado (Sekondi-Takoradi)",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Essikado (Sekondi-Takoradi).",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Railway Planning and Operations",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Essikado (Sekondi-Takoradi)",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Essikado (Sekondi-Takoradi).",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Geotechnical Technology",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Weekend",
+          "campus": "Essikado (Sekondi-Takoradi)",
+          "entry_qualification": null,
+          "entry_note": "Certificate entry (https://admissions.umat.edu.gh/entry-requirements-certificate-programmes, 2022/2023): five passes (A1-E8) incl. English, Mathematics and Integrated Science; or age 20+ with DBS/MSLC/NVTI/Technician Part I-II/BEC plus departmental interview. That page says certificates run at weekends; the programme list gives no mode or duration. Campuses listed: Essikado (Sekondi-Takoradi).",
+          "source_url": "https://www.umat.edu.gh/certificate-programmes",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "E8",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Pre-Engineering Programme",
+          "level": "Certificate",
+          "field": "Engineering",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": "Tarkwa",
+          "entry_qualification": null,
+          "entry_note": "Pre-Engineering (Arts to Engineering) programme at Tarkwa for Ghanaians: credits in English, Mathematics and Integrated Science plus credits in any two electives from Visual Arts, Business or General Arts. Award, duration and mode not stated; level recorded as Certificate as a bridging programme.",
+          "source_url": "https://www.umat.edu.gh/media-press/events/126-arts-to-engineering-admissions-now-open-for-2025-2026-academic-year",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [
+        {
+          "name": "Certificate in Permanent Way Engineering",
+          "level": "Certificate",
+          "evidence_url": "https://admissions.umat.edu.gh/rsid/"
+        }
+      ],
+      "not_in_source": []
+    }
+  ]
+}

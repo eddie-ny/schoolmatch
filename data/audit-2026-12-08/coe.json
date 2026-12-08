@@ -1,0 +1,2110 @@
+{
+  "batch": "coe",
+  "schools": [
+    {
+      "school": "Abetifi College of Education",
+      "school_id": "ace5fa0d-097b-4e69-a938-78693924297a",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Accra College of Education",
+      "school_id": "d8b03a11-bb85-4ee1-84ae-4ec58c4a56df",
+      "sources": [
+        "https://acce.edu.gh/departments/",
+        "https://acce.edu.gh/?p=964",
+        "https://acce.edu.gh/primary-education/",
+        "https://acce.edu.gh/bachelor-of-education-jhs-education/",
+        "https://acce.edu.gh/early-childhood/"
+      ],
+      "source_status": "ok",
+      "notes": "The college site lists three B.Ed. programmes: Early Grade (Early Childhood), Primary and JHS Education. The Primary page names UCC as the affiliate. The JHS page lists the subject areas taught but no fixed combinations. The general entry requirements page was read.",
+      "missing": [
+        {
+          "name": "B.Ed. Early Grade Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Four-year B.Ed. listed on the college's programmes and entry requirements pages. Entry by WASSCE: six credits A1-C6, three core subjects including English Language and Core Mathematics, plus three electives relevant to the course. The third core subject is not named on the page. Also called 'B.Ed Early Childhood' on the college menu.",
+          "source_url": "https://acce.edu.gh/?p=964",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Primary Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Four-year B.Ed. listed on the college's programmes and entry requirements pages. Entry by WASSCE: six credits A1-C6, three core subjects including English Language and Core Mathematics, plus three electives relevant to the course. The third core subject is not named on the page. Four-year programme (UCC and its affiliate colleges); the page says it can be taken full-time or part-time.",
+          "source_url": "https://acce.edu.gh/primary-education/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Four-year B.Ed. listed on the college's programmes and entry requirements pages. Entry by WASSCE: six credits A1-C6, three core subjects including English Language and Core Mathematics, plus three electives relevant to the course. The third core subject is not named on the page. Trains JHS specialist teachers in English, Mathematics, Science, French, Vocational Skills, Technical Skills, RME, Social Studies, ICT, PE, Agricultural Science, Ghanaian Language, and Music and Dance. No set combinations are listed.",
+          "source_url": "https://acce.edu.gh/bachelor-of-education-jhs-education/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Ada College of Education",
+      "school_id": "fd26b55f-93ec-4cb7-b2f3-b08b776087ca",
+      "sources": [
+        "https://adacoe.edu.gh/programme/"
+      ],
+      "source_status": "ok",
+      "notes": "The college programme page lists B.Ed Primary Education and these JHS options: Science with Mathematics, Technical Skills, Agricultural Science, Visual Arts and Home Economics. Only Home Economics is not already in the DB. The DB's 'Vocational Skills' and 'Mathematics with Science' are not named on the page, but they may overlap, so they are not flagged.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: Home Economics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS option listed on the college programme page. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://adacoe.edu.gh/programme/",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Agogo Presbyterian College of Education",
+      "school_id": "f249c7ac-4c51-49cd-b99d-29e120435eb7",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Akatsi College of Education",
+      "school_id": "036b5df4-470b-47f0-ad78-08b0c579def5",
+      "sources": [
+        "https://akatsico.edu.gh/academics/departments",
+        "https://akatsico.edu.gh/academics/departments/vocational-and-technical",
+        "https://akatsico.edu.gh/academics/departments/mathematics-ict",
+        "https://akatsico.edu.gh/academics/departments/science-physical-education",
+        "https://akatsico.edu.gh/academics/departments/social-sciences"
+      ],
+      "source_status": "partial",
+      "notes": "The college has no single programme list, so programmes come from the department pages. The Mathematics/ICT, Science and VOTECH pages list JHS major/minor combinations. Social Sciences mentions an Upper Primary track. The Languages page lists no combinations.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: Technical",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "B.Ed (JHS) programme listed by the VOTECH department. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://akatsico.edu.gh/academics/departments/vocational-and-technical",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Visual Arts",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "B.Ed (JHS) programme listed by the VOTECH department. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://akatsico.edu.gh/academics/departments/vocational-and-technical",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Agriculture and Home Economics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "B.Ed (JHS) 'Agric/Home Economics' listed by the VOTECH department. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://akatsico.edu.gh/academics/departments/vocational-and-technical",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Home Economics and Agriculture",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "B.Ed (JHS) 'Home Economics/Agric' listed by the VOTECH department, separate from Agric/Home Economics. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://akatsico.edu.gh/academics/departments/vocational-and-technical",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Science and Mathematics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "'Science & Mathematics' combination listed by the Science department, separate from 'Mathematics & Science'. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://akatsico.edu.gh/academics/departments/science-physical-education",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Science and ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "'Science & ICT' combination listed by the Science department, separate from 'ICT & Science'. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://akatsico.edu.gh/academics/departments/science-physical-education",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Upper Primary Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "The Social Sciences department page describes an Upper Primary programme within the 4-year B.Ed. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://akatsico.edu.gh/academics/departments/social-sciences",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Akrokerri College of Education",
+      "school_id": "398b935b-724f-4d4b-84f9-be07c3b0c7cc",
+      "sources": [
+        "https://fes.knust.edu.gh/akrokerri-college-education"
+      ],
+      "source_status": "unreachable",
+      "notes": "The KNUST FES page for Akrokerri (the affiliate) lists no programmes for it. No college website could be found. Only third-party lists name programmes, so they are recorded as unconfirmed.",
+      "missing": [],
+      "unconfirmed": [
+        {
+          "name": "B.Ed. Early Grade Education",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/akrokerri-college-of-education-courses/"
+        },
+        {
+          "name": "B.Ed. Primary Education",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/akrokerri-college-of-education-courses/"
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics and Science",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/akrokerri-college-of-education-courses/"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "Al-Faruq College of Education",
+      "school_id": "b2397514-b961-4a0e-b73a-3337ac30e908",
+      "sources": [
+        "https://uew.edu.gh/news/uew-signs-mou-al-faruq-college-education"
+      ],
+      "source_status": "unreachable",
+      "notes": "No college website was found. A UEW MoU news item (an older, diploma-era page) mentions only Diploma in Basic Education options (General, Early Childhood, Arabic). It is not a current programme list, so nothing is recorded.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Atebubu College of Education",
+      "school_id": "f04641c5-7523-4374-9a43-be4f1de1d79f",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Bagabaga College of Education",
+      "school_id": "8b57d9f9-782a-4f9b-a9a8-ea2918d3fd5f",
+      "sources": [
+        "https://bace.edu.gh"
+      ],
+      "source_status": "ok",
+      "notes": "The college site lists Early Grade Development Education, Upper Primary Education and JHS Education. All three match DB entries (the DB has Early Childhood Development Studies, Primary and JHS). The site names no JHS options, French, TVET or sandwich programmes.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Berekum College of Education",
+      "school_id": "484fd005-30ae-4578-869f-1c72d242ec90",
+      "sources": [
+        "https://becoled.edu.gh"
+      ],
+      "source_status": "unreachable",
+      "notes": "The college website (becoled.edu.gh) is an 'under construction' placeholder, and no other official source was found.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "BIA Lamplighter College of Education",
+      "school_id": "c635a2a8-cde7-4090-bba8-3a587e0015fe",
+      "sources": [
+        "https://blce.edu.gh/admissions.php"
+      ],
+      "source_status": "ok",
+      "notes": "The college admissions page lists Early Grade, Primary and JHS Education (2026/27 general requirements). All three are already in the DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Christ The Teacher College of Education",
+      "school_id": "052fcc02-b06d-4102-9d5c-400b49b22df3",
+      "sources": [
+        "https://ctce.edu.gh"
+      ],
+      "source_status": "unreachable",
+      "notes": "The probable college domain ctce.edu.gh shows 'Account Suspended', and no other official source was found.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Dambai College of Education",
+      "school_id": "45297231-dc53-42bb-8a0c-a3da4b43f98e",
+      "sources": [
+        "https://dace.edu.gh"
+      ],
+      "source_status": "partial",
+      "notes": "The college home page lists only the delivery modes (Regular; Sandwich and Distance) and six departments, with no programme titles. Programme subpages could not be read. The DB already has regular, sandwich and distance entries, so nothing new was found.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "E.P. College of Education, Amedzofe",
+      "school_id": "f647520b-75d3-483c-974b-be4117a53ed2",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "E.P. College of Education, Bimbilla",
+      "school_id": "185c02fb-4f1a-4308-b2e1-1ca04ca47c19",
+      "sources": [
+        "https://epcoebimbilla.edu.gh/",
+        "https://www.epcoebimbilla.edu.gh/courses"
+      ],
+      "source_status": "partial",
+      "notes": "The college site names only departments (Social Sciences, Pre-Vocational, Education, Mathematics/ICT) and refers generally to 'B.Ed programs and early grade specialization'. Its courses page lists individual courses, not programmes.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Enchi College of Education",
+      "school_id": "bf7f085b-cd36-4b59-80ca-ec7b6e6b8d79",
+      "sources": [
+        "https://enchicoe.edu.gh/programmes"
+      ],
+      "source_status": "ok",
+      "notes": "The college programmes page lists B.Ed Early Grade, Upper Primary and JHS Education, all already in the DB. The page does not list the DB's JHS subject specialisms, but it does not clearly exclude them either, so they are not flagged.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Fosu College of Education",
+      "school_id": "f9338a0a-0b51-4a10-bbd9-7a933a710775",
+      "sources": [
+        "https://fosco.edu.gh",
+        "https://fosco.edu.gh/?p=4239"
+      ],
+      "source_status": "partial",
+      "notes": "The college site (fosco.edu.gh) says it offers a 4-year B.Ed (formerly DBE under UCC). It lists six departments but no B.Ed specialisms.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Gambaga College of Education",
+      "school_id": "dd2cd97a-83e1-49f6-8b47-f578d0963103",
+      "sources": [
+        "https://gacoe.edu.gh/programs-2/"
+      ],
+      "source_status": "ok",
+      "notes": "The college 'Programs Offered' page lists Regular programmes: B.Ed Early Grade, B.Ed Primary (Upper Grade), and B.Ed JHS (Mathematics with ICT; Social Studies with RME; Social Studies with Music; Social Studies with Geography). Sandwich programmes: Certificate in Basic Education, DBE, and a 1-year top-up to B.Ed (Early Grade, Upper Grade, JHS). The DB has one combined 'Early Grade and Primary' entry, while the source lists two separate programmes.",
+      "missing": [
+        {
+          "name": "B.Ed. Early Grade Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Regular programme on the college page. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://gacoe.edu.gh/programs-2/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Primary Education (Upper Grade)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Regular programme on the college page. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://gacoe.edu.gh/programs-2/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies and Geography",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Regular JHS option 'Social Studies with Geography' on the college page. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://gacoe.edu.gh/programs-2/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Certificate in Basic Education (sandwich)",
+          "level": "Certificate",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Sandwich programmes. Duration not stated. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://gacoe.edu.gh/programs-2/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Basic Education (sandwich)",
+          "level": "Diploma",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "DBE listed under Sandwich programmes. Duration not stated. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://gacoe.edu.gh/programs-2/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Early Grade Education (1-year top-up, sandwich)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 1,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Diploma in Basic Education (top-up)",
+          "entry_note": "1-Year Top-Up to B.Ed, Early Grade option, under Sandwich programmes. No requirements stated.",
+          "source_url": "https://gacoe.edu.gh/programs-2/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Upper Grade Education (1-year top-up, sandwich)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 1,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Diploma in Basic Education (top-up)",
+          "entry_note": "1-Year Top-Up to B.Ed, Upper Grade option, under Sandwich programmes. No requirements stated.",
+          "source_url": "https://gacoe.edu.gh/programs-2/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education (1-year top-up, sandwich)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 1,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": "Diploma in Basic Education (top-up)",
+          "entry_note": "1-Year Top-Up to B.Ed, JHS option, under Sandwich programmes. No requirements stated.",
+          "source_url": "https://gacoe.edu.gh/programs-2/",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": [
+        "B.Ed. Early Grade and Primary Education"
+      ]
+    },
+    {
+      "school": "Gbewaa College of Education",
+      "school_id": "b7f1d9df-655b-4e25-b1a9-e8fdf5c4e2fa",
+      "sources": [
+        "https://ug.edu.gh/node/368"
+      ],
+      "source_status": "unreachable",
+      "notes": "No college website was found. The UG news item mentions only the 4-year B.Ed in general.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Holy Child College of Education",
+      "school_id": "b81d3df8-7789-4ee0-ba7d-6f451a7a4c23",
+      "sources": [
+        "https://hcce.edu.gh"
+      ],
+      "source_status": "unreachable",
+      "notes": "The college website (hcce.edu.gh) shows only a maintenance notice.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Jasikan College of Education",
+      "school_id": "799245a1-7be3-44e9-896f-256a3b6c2dc1",
+      "sources": [
+        "https://jace.edu.gh"
+      ],
+      "source_status": "partial",
+      "notes": "The college home page (UCC affiliate) lists Early Childhood/Early Grade, Primary and Junior High Education, all already in the DB. The separate programmes page was not read.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Kibi College of Education",
+      "school_id": "ee41cba7-671a-443e-8135-09c8080446e1",
+      "sources": [
+        "https://kpce.edu.gh/programs/"
+      ],
+      "source_status": "ok",
+      "notes": "The college programs page lists 10 B.Ed programmes: Primary, Early Childhood, and eight labelled 'JHS Education' (ICT & Mathematics, Mathematics & ICT, RME, Agricultural Sciences, Visual Arts, Social Studies, Home Economics, Science).",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: ICT and Mathematics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as 'B.Ed. ICT & Mathematics' (JHS Education). Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://kpce.edu.gh/programs/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics and ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as 'B.Ed. Mathematics & ICT' (JHS Education). Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://kpce.edu.gh/programs/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Religious and Moral Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as JHS Education. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://kpce.edu.gh/programs/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Agricultural Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as 'B.Ed. Agricultural Sciences' (JHS Education). Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://kpce.edu.gh/programs/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Visual Arts",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as JHS Education. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://kpce.edu.gh/programs/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as JHS Education. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://kpce.edu.gh/programs/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Home Economics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as JHS Education. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://kpce.edu.gh/programs/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as JHS Education. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://kpce.edu.gh/programs/",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Komenda College of Education",
+      "school_id": "d16fd103-fc47-411a-9b33-882b6e627740",
+      "sources": [
+        "https://komendacollege.edu.gh"
+      ],
+      "source_status": "ok",
+      "notes": "The college site lists Early Grade, Upper Primary, JHS, Mathematics and Science, Mathematics and ICT, Agriculture Science, Home Economics, Visual Arts and Technical Education. All are already in the DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Mampong Technical College of Education",
+      "school_id": "41204e58-00f5-4b97-9bd0-7e17e781f8b6",
+      "sources": [
+        "https://mtce.edu.gh"
+      ],
+      "source_status": "partial",
+      "notes": "The college home page lists only five departments. The programmes page failed to load.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "McCoy College of Education",
+      "school_id": "c3eb0050-e9a0-40f8-a2a5-e7d9c71a1997",
+      "sources": [
+        "https://mis.mccoycoe.edu.gh/pro/index.html",
+        "https://mccoycoe.edu.gh"
+      ],
+      "source_status": "ok",
+      "notes": "The college 'Our Programme' page lists B.Ed Social Studies, Music/Dance, English, Ghanaian Language (Twi), Ghanaian Language (Dagaare), Geography, and Maths/ICT (Major ICT; Major Maths). The home page (UDS affiliate) lists Early Grade Education and mentions sandwich courses only in testimonials, so sandwich is not recorded.",
+      "missing": [
+        {
+          "name": "B.Ed. Early Grade Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed among the college's services/programmes on the home page. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mccoycoe.edu.gh",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mis.mccoycoe.edu.gh/pro/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Music and Dance",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as 'B.Ed Music/Dance', 4 years. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mis.mccoycoe.edu.gh/pro/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: English",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "4 years. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mis.mccoycoe.edu.gh/pro/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Ghanaian Language (Twi)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mis.mccoycoe.edu.gh/pro/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Ghanaian Language (Dagaare)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mis.mccoycoe.edu.gh/pro/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Geography",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "4 years, full-time. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mis.mccoycoe.edu.gh/pro/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: ICT with Mathematics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as 'B.Ed Maths/ICT, Major in ICT'. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mis.mccoycoe.edu.gh/pro/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics with ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as 'B.Ed Maths/ICT, Major in Maths', 4 years, with an ICT minor. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mis.mccoycoe.edu.gh/pro/index.html",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Methodist College of Education, Asene-Oda",
+      "school_id": "e2dc9df1-2c14-4644-9c5f-8dee526d5a74",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Mount Mary College of Education",
+      "school_id": "de6dbaa4-8f0b-4207-a608-bf422ddd71e2",
+      "sources": [
+        "https://mmce.edu.gh"
+      ],
+      "source_status": "partial",
+      "notes": "The college home page shows five 4-year entries without programme names. The programmes page failed to load. Daily Graphic notes Mount Mary as a French-specialism college, but this was not confirmed on an official page.",
+      "missing": [],
+      "unconfirmed": [
+        {
+          "name": "B.Ed. JHS Education: French",
+          "level": "Undergraduate",
+          "evidence_url": "https://www.graphic.com.gh/news/education/how-to-apply-to-ghanas-46-public-colleges-of-education-for-the-2025-2026-academic-year.html"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "N. J. Ahmadiyya College of Education",
+      "school_id": "4efd5d70-f022-4cf3-9cce-f72e8ec741fb",
+      "sources": [
+        "https://mail.njace.edu.gh/e/3/index.html"
+      ],
+      "source_status": "ok",
+      "notes": "The college 'Programme Specialization' page lists B.Ed Home Economics, Social Studies, Mathematics, Science, RME, Technical, Language, ICT, Early Childhood, Primary and JHS Education. Technical, Early Childhood/Early Grade, Primary and JHS are already in the DB.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: Home Economics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mail.njace.edu.gh/e/3/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mail.njace.edu.gh/e/3/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Four-year programme. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mail.njace.edu.gh/e/3/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mail.njace.edu.gh/e/3/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Religious and Moral Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Part of the B.Ed JHS Specialism Programme. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mail.njace.edu.gh/e/3/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Languages",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as 'B.Ed Language', part of the JHS Specialism Programme (language and literacy). Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mail.njace.edu.gh/e/3/index.html",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://mail.njace.edu.gh/e/3/index.html",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Offinso College of Education",
+      "school_id": "ceb88250-74aa-4324-8712-20b417e1bf14",
+      "sources": [
+        "https://www.ofce.edu.gh/academic-programmes/",
+        "https://ofce.edu.gh"
+      ],
+      "source_status": "ok",
+      "notes": "The college academic programmes page (UCC affiliate) lists B.Ed Primary and JHS (Geography and History; RME and Music; English and Ghanaian Language). It also lists UCC-run sandwich programmes held at the college: 5-semester B.Ed Arts and B.Ed Home Economics, and a 3-semester B.Ed Arts.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: Geography and History",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://www.ofce.edu.gh/academic-programmes/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: RME and Music",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://www.ofce.edu.gh/academic-programmes/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: English and Ghanaian Language",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://www.ofce.edu.gh/academic-programmes/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Arts (5-semester sandwich, UCC)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Five-semester sandwich programme run by UCC at the college. Duration in years not stated. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://www.ofce.edu.gh/academic-programmes/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Home Economics (5-semester sandwich, UCC)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Five-semester sandwich programme run by UCC at the college. Duration in years not stated. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://www.ofce.edu.gh/academic-programmes/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Arts (3-semester sandwich, UCC)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Three-semester sandwich programme run by UCC at the college, probably a top-up for diploma holders. The page does not say. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://www.ofce.edu.gh/academic-programmes/",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "OLA College of Education",
+      "school_id": "0b34c466-8298-411b-8448-92349c2c153f",
+      "sources": [
+        "https://olacoe.edu.gh"
+      ],
+      "source_status": "unreachable",
+      "notes": "The college site (olacoe.edu.gh) renders client-side. Only the title and metadata could be read.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Peki College of Education",
+      "school_id": "7ac87eb3-513d-4349-b7ac-34890183434b",
+      "sources": [
+        "https://pekicoe.edu.gh"
+      ],
+      "source_status": "unreachable",
+      "notes": "The college home page lists no programmes, and the academics pages failed to load.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Presbyterian College of Education, Akropong-Akuapem",
+      "school_id": "d7cb8d13-8891-4b3d-8a2f-d0f7a927ad6c",
+      "sources": [
+        "https://pce.edu.gh/academics/primary"
+      ],
+      "source_status": "ok",
+      "notes": "The college academics menu lists 11 B.Ed programmes: RME, Upper Primary, Agric Science, Home Economics, History, ICT, Mathematics, Science, Social Studies, Technical Skills and Visual Arts. Upper Primary matches the DB's Primary entry. The other ten are JHS subject programmes.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: Religious and Moral Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/rme",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Agricultural Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/agric",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Home Economics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/homecons",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: History",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/history",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/ict",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/mathematics",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/science",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/social",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Technical Skills",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/technical",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Visual Arts",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://pce.edu.gh/academics/visualarts",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Presbyterian Women's College of Education, Aburi",
+      "school_id": "e9db9b69-9662-441a-a765-2e5d8271c04a",
+      "sources": [
+        "https://pwce.edu.gh/"
+      ],
+      "source_status": "ok",
+      "notes": "The college home page lists four programmes: Early Grade, Primary, JHS (Home Economics) and JHS (Maths & ICT). All four are already in the DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Savannah College of Education",
+      "school_id": "e481a7be-300f-4986-a7ee-9933d8b67506",
+      "sources": [
+        "https://uew.edu.gh/node/1798"
+      ],
+      "source_status": "partial",
+      "notes": "No college website was found. A UEW (affiliate) MoU article (2022) names the 4-year Basic Education degree with Early Grade, Upper Primary and JHS options, all already in the DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "SDA College of Education, Agona-Ashanti",
+      "school_id": "3669327c-24b1-45b4-982e-284bdbf24ccf",
+      "sources": [
+        "https://sdacoe.edu.gh/programs"
+      ],
+      "source_status": "ok",
+      "notes": "The college programs page (UCC affiliate) lists B.Ed Primary Education (with subject options) and B.Ed JHS Education. The JHS major areas are Social Studies, Performing Arts, RME and Agricultural Science. The minors are Social Studies, RME, Twi, English, PE, Performing Arts and ICT. The major areas are recorded as JHS specialisms.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: Social Studies",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS major area. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://sdacoe.edu.gh/programs",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Performing Arts",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS major area. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://sdacoe.edu.gh/programs",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Religious and Moral Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS major area. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://sdacoe.edu.gh/programs",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Agricultural Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS major area. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://sdacoe.edu.gh/programs",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "SDA College of Education, Asokore-Koforidua",
+      "school_id": "c0f91426-ea30-40ce-9ffd-0eb94c09aefb",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly. Note: sdacoe.edu.gh belongs to the Agona-Ashanti college, not this one.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "St. Ambrose College of Education",
+      "school_id": "8b76181a-8978-45ca-98f7-67f9ead719ce",
+      "sources": [
+        "https://sace.edu.gh"
+      ],
+      "source_status": "ok",
+      "notes": "The college home page (UCC affiliate) lists two 4-year B.Ed programmes, Primary and JHS Education, both already in the DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "St. Francis College of Education",
+      "school_id": "c43d5b71-3a1d-4f36-a129-fbfa25f72718",
+      "sources": [
+        "https://franco.edu.gh/faculties-department/",
+        "https://franco.edu.gh/llms.txt"
+      ],
+      "source_status": "ok",
+      "notes": "The college Faculties & Department page lists B.Ed Primary and B.Ed JHS with these specialisms: Science, Mathematics and ICT, ICT, Music, Social Studies, RME, English Language, Ghanaian Language (Twi and Ewe), Visual Art, Agriculture, PE and Home Economics. Science, Maths & ICT and Social Studies are treated as matching the DB's 'Science and Mathematics', 'Mathematics and ICT' and 'Social Science'. The DB's 'Vocational Studies' is not named, but it may cover the vocational subjects, so it is not flagged.",
+      "missing": [
+        {
+          "name": "B.Ed. ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Music",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Religious and Moral Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. English Language",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Ghanaian Language (Twi and Ewe)",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism, listed as Ghanaian Language (Twi and Ewe). Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Visual Art",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Agriculture",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Physical Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. Home Economics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "JHS specialism. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://franco.edu.gh/faculties-department/",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "St. John Bosco College of Education",
+      "school_id": "0451804d-c929-45dc-af62-2ff95b17f55a",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly. Daily Graphic names it as a TVET and French college, but no official programme list was found.",
+      "missing": [],
+      "unconfirmed": [
+        {
+          "name": "B.Ed. JHS Education: French",
+          "level": "Undergraduate",
+          "evidence_url": "https://www.graphic.com.gh/news/education/how-to-apply-to-ghanas-46-public-colleges-of-education-for-the-2025-2026-academic-year.html"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "St. Joseph's College of Education",
+      "school_id": "1b82993a-4529-456a-9aea-40d73a46b552",
+      "sources": [
+        "https://joscobechem.edu.gh/"
+      ],
+      "source_status": "ok",
+      "notes": "The college home page (linked from KNUST FES) lists 4-year B.Ed JHS and Primary with six specialisations: Agric, English & Ghanaian Language, History & Geography, Maths & ICT, Maths & Science, and RME & Music.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: Agriculture",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://joscobechem.edu.gh/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: English and Ghanaian Language",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://joscobechem.edu.gh/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: History and Geography",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://joscobechem.edu.gh/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics and ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://joscobechem.edu.gh/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics and Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://joscobechem.edu.gh/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: RME and Music",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://joscobechem.edu.gh/",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "St. Louis College of Education",
+      "school_id": "ef152f5f-41b7-45f8-bec7-344b9e322239",
+      "sources": [
+        "https://slce.edu.gh/programs"
+      ],
+      "source_status": "ok",
+      "notes": "The college programs page lists Early Grade, Upper Primary and JHS (Languages/Home Economics), all already in the DB.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "St. Monica's College of Education",
+      "school_id": "45e0563b-ec69-4dfd-a313-066510a5ed1b",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "St. Teresa's College of Education",
+      "school_id": "dbb47ba4-62c3-4a39-9095-d46607b1edbc",
+      "sources": [
+        "https://teresco.edu.gh/programs",
+        "https://teresco.edu.gh/programs/jhs-education"
+      ],
+      "source_status": "ok",
+      "notes": "The college programs page lists Early Childhood, Primary and JHS Education. These match the DB (Early Grade, Primary, and the JHS Home Economics/Maths-ICT entry). No JHS options are listed.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "St. Vincent College of Education",
+      "school_id": "fb5c85d6-bf90-4be9-a5ca-3825c73993f8",
+      "sources": [
+        "https://uew.edu.gh/news/uew-and-st-vincent-college-education-sign-pact"
+      ],
+      "source_status": "unreachable",
+      "notes": "No college website was found. The UEW pact article mentions only a past 3-year Diploma in Education, so nothing is recorded.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Tamale College of Education",
+      "school_id": "237d316b-599d-48e2-8c28-bef84accda22",
+      "sources": [
+        "https://tace.edu.gh/",
+        "https://tace.edu.gh/admissions"
+      ],
+      "source_status": "partial",
+      "notes": "The college website lists no programmes on its home page. Only the first page (10 of 632 records) of its admission list could be read. That page shows JHS options (English and Ghanaian Language, Social Studies and RME, Social Studies and Geography, Science & ICT, Art Related, Science and Agric, Mathematics & ICT) and Primary. Further options may exist.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: English and Ghanaian Language",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Option shown on the college admission list. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://tace.edu.gh/admissions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies and RME",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Option shown on the college admission list. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://tace.edu.gh/admissions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies and Geography",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Option shown on the college admission list. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://tace.edu.gh/admissions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Science and ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Option shown on the college admission list. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://tace.edu.gh/admissions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Art Related",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "'Art Related option' shown on the college admission list. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://tace.edu.gh/admissions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Science and Agriculture",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Option shown on the college admission list. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://tace.edu.gh/admissions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics and ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Option shown on the college admission list. Listed by the college. The source does not state entry requirements; none recorded.",
+          "source_url": "https://tace.edu.gh/admissions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Tumu College of Education",
+      "school_id": "f5d243fb-467a-43cf-9e6a-49a8f61dbb5f",
+      "sources": [
+        "https://tuce.edu.gh"
+      ],
+      "source_status": "partial",
+      "notes": "The college home page lists B.Ed Primary and B.Ed Early Grade, both already in the DB. The programmes page failed to load.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Wesley College of Education",
+      "school_id": "c00b99a0-c41a-4538-bad4-e5fc815b81b8",
+      "sources": [
+        "https://www.wesco.edu.gh/academics/academic-programmes/",
+        "https://fes.knust.edu.gh/wesley-college-education",
+        "https://www.wesco.edu.gh/?p=757"
+      ],
+      "source_status": "ok",
+      "notes": "The college Academic Programmes page and the KNUST FES page both list B.Ed Primary and B.Ed JHS with 12 options. The college also mentions special programmes for visually impaired students, which are not named and so not recorded.",
+      "missing": [
+        {
+          "name": "B.Ed. JHS Education: Mathematics and Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Mathematics and ICT",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Agriculture and Science",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies and RME",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies and Geography",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies and Home Economics",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Social Studies and Physical Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Music and Physical Education",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: French and English Language",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: French and Ghanaian Language",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: English Language and Ghanaian Language",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "B.Ed. JHS Education: Visual Arts",
+          "level": "Undergraduate",
+          "field": "Education",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed as a B.Ed. JHS Education option on the college Academic Programmes page and on the KNUST FES (affiliate) page. Entry for WASSCE holders: six credits A1-C6, three core subjects including English and Core Mathematics, plus three relevant electives (college entry requirements page).",
+          "source_url": "https://www.wesco.edu.gh/academics/academic-programmes/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Wiawso College of Education",
+      "school_id": "b115af9e-5990-4a1f-962a-a592765694a9",
+      "sources": [],
+      "source_status": "unreachable",
+      "notes": "No official college website, affiliated-university page or GTEC/Ministry page listing this college's programmes could be found or read. The central CoE admission portal (admission.coeportal.edu.gh) needs a login and lists no programmes publicly. The probable domain wiawso.edu.gh could not be fetched.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    }
+  ]
+}

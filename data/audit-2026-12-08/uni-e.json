@@ -1,0 +1,433 @@
+{
+  "batch": "uni-e",
+  "schools": [
+    {
+      "school": "University of Environment and Sustainable Development",
+      "school_id": "b411b853-2be1-4e86-afc0-5669d3b9e3f0",
+      "sources": [
+        "https://uesd.edu.gh/?p=15946",
+        "https://www.uesd.edu.gh/?p=13432",
+        "https://www.uesd.edu.gh/?p=7509",
+        "https://www.uesd.edu.gh/?p=10815"
+      ],
+      "source_status": "partial",
+      "notes": "Official site lists 27 BSc programmes, all already in the DB ('Physics and Mathematics' = DB 'BSc Physics and Mathematical Sciences'). No official 2026/2027 admissions list found. A 2022 official notice advertises Top-Up Sandwich programmes (2-year diploma to Level 200, 3-year diploma/HND to Level 300) but does not say which programmes, so nothing added. GNA (Nov 2026) reports three new Public Health BSc programmes; not found on the UESD site.",
+      "missing": [],
+      "unconfirmed": [
+        {
+          "name": "BSc Public Health (Disease Control)",
+          "level": "Undergraduate",
+          "evidence_url": "https://gna.org.gh/2026/11/uesd-admits-446-students-introduces-three-new-public-health-programmes/"
+        },
+        {
+          "name": "BSc Public Health (Health Promotion)",
+          "level": "Undergraduate",
+          "evidence_url": "https://gna.org.gh/2026/11/uesd-admits-446-students-introduces-three-new-public-health-programmes/"
+        },
+        {
+          "name": "BSc Public Health (Nutrition)",
+          "level": "Undergraduate",
+          "evidence_url": "https://gna.org.gh/2026/11/uesd-admits-446-students-introduces-three-new-public-health-programmes/"
+        },
+        {
+          "name": "Top-Up Sandwich programmes (programmes not named)",
+          "level": "Undergraduate",
+          "evidence_url": "https://www.uesd.edu.gh/?p=10815"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "University of Professional Studies, Accra",
+      "school_id": "7d6ca635-5282-4387-a978-ba3076a63a88",
+      "sources": [
+        "https://admissions.upsa.edu.gh/admissions/undergraduate/undergraduate-programmes/",
+        "https://admissions.upsa.edu.gh/admissions/undergrad-entry-requirements/",
+        "https://admissions.upsa.edu.gh/admissions/bachelor-of-laws/",
+        "https://upsa.edu.gh/academics/schools-and-faculties/evening-school/",
+        "https://upsa.edu.gh/programmes/",
+        "https://admissions.upsa.edu.gh/admissions/distance-learning-blended-online-learning/"
+      ],
+      "source_status": "ok",
+      "notes": "Official list has 17 degrees and 5 diplomas; all Regular versions are in the DB (official 'BSc Applied Marketing' = DB 'Bachelor of Science in Marketing'). Evening School page lists BSc Marketing, Accounting, Banking and Finance, Business Administration and Diplomas in Accounting, Marketing, Public Relations, Management; DB lacks the evening BBA and the four evening diplomas. LLB page lists a separate 3-year post-first-degree evening LLB. Entry page says regular, evening and weekend sessions exist but no official page names weekend programmes, so none added. Level 200/300 top-up entry (HND, diploma, ACCA/ICAG etc.) is an entry route into existing degrees, not separate programmes. Distance learning is MBA-only. A YEN.com.gh 2026 cut-off list names many titles not on any UPSA page (e.g. BSc Auditing, Forensic Accounting, Cyber Security, Maritime Studies); it looks unreliable and was not used.",
+      "missing": [
+        {
+          "name": "Bachelor of Business Administration",
+          "level": "Undergraduate",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Evening School Programmes. General entry: credit passes in English, Mathematics, Integrated Science or Social Studies plus three electives; no programme-specific electives given.",
+          "source_url": "https://upsa.edu.gh/academics/schools-and-faculties/evening-school/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Accounting",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Evening School Programmes. Diploma entry: passes in three core and three electives with at least three credits, including a credit in the relevant elective; subjects/grades not itemised.",
+          "source_url": "https://upsa.edu.gh/academics/schools-and-faculties/evening-school/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Marketing",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Evening School Programmes. Diploma entry: passes in three core and three electives with at least three credits, including a credit in the relevant elective; subjects/grades not itemised.",
+          "source_url": "https://upsa.edu.gh/academics/schools-and-faculties/evening-school/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Public Relations",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Evening School Programmes as 'Diploma in Public Relations Management'. Diploma entry: passes in three core and three electives with at least three credits; subjects/grades not itemised.",
+          "source_url": "https://upsa.edu.gh/academics/schools-and-faculties/evening-school/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Diploma in Management",
+          "level": "Diploma",
+          "field": "Business",
+          "duration_years": null,
+          "mode": "Evening",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "Listed under Evening School Programmes. Diploma entry: passes in three core and three electives with at least three credits; subjects/grades not itemised.",
+          "source_url": "https://upsa.edu.gh/academics/schools-and-faculties/evening-school/",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Bachelor of Laws (LLB) - Post First Degree",
+          "level": "Undergraduate",
+          "field": "Law",
+          "duration_years": 3,
+          "mode": "Evening",
+          "campus": null,
+          "entry_qualification": "First degree in a relevant discipline, at least Second Class Lower",
+          "entry_note": "3-year post-first-degree LLB, lectures Monday-Friday evenings and Saturday mornings. Also needs WASSCE/SSSCE credits in three core and three electives (or O/A Level equivalent). Shortlisted applicants sit an entrance exam and interview.",
+          "source_url": "https://admissions.upsa.edu.gh/admissions/bachelor-of-laws/",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "University of Health and Allied Sciences",
+      "school_id": "f8ad2dd8-4d96-4a83-a1fb-d511b22d0c35",
+      "sources": [
+        "https://uhas.edu.gh/uhas/admission/programme/undergraduate",
+        "https://uhas.edu.gh/uhas/admission/programme/undergraduate?page=1",
+        "https://uhas.edu.gh/uhas/admission/undergraduate-entry-requirements"
+      ],
+      "source_status": "ok",
+      "notes": "All regular programmes on the official list and entry-requirements page are in the DB. Page 2 of the programme list shows two Public Health options 'offered only on Sandwich' that the DB lacks. The Combined Bachelor and Master of Psychology is listed with Clinical, Counselling and Neuropsychology options (Neuropsychology needs three of Chemistry, Biology, Physics, Elective Maths; the others any three electives); DB has one combined row, so options were not added as separate programmes. Psychology also has top-up entry at Level 200/300/500 for diploma/degree holders (entry routes, not separate programmes). Third-party pages describe sandwich versions of nursing, midwifery, allied health and other public health programmes; not confirmed on uhas.edu.gh.",
+      "missing": [
+        {
+          "name": "Bachelor of Public Health (Environmental Health)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Hohoe",
+          "entry_qualification": null,
+          "entry_note": "Listed by F. N. Binka School of Public Health as offered only on Sandwich. Official page gives no specific entry requirements for this option.",
+          "source_url": "https://uhas.edu.gh/uhas/admission/programme/undergraduate?page=1",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Bachelor of Public Health (Mental Health)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Sandwich",
+          "campus": "Hohoe",
+          "entry_qualification": null,
+          "entry_note": "Listed by F. N. Binka School of Public Health as offered only on Sandwich. Official page gives no specific entry requirements for this option.",
+          "source_url": "https://uhas.edu.gh/uhas/admission/programme/undergraduate?page=1",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [
+        {
+          "name": "Bachelor of Nursing (Sandwich)",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/uhas-sandwich-admission-forms/"
+        },
+        {
+          "name": "Bachelor of Midwifery (Sandwich)",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/uhas-sandwich-admission-forms/"
+        },
+        {
+          "name": "Bachelor of Public Health Nursing (Sandwich)",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/uhas-sandwich-admission-forms/"
+        },
+        {
+          "name": "Bachelor of Dietetics (Sandwich)",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/uhas-sandwich-admission-forms/"
+        },
+        {
+          "name": "Medical Laboratory Sciences (Sandwich)",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/uhas-sandwich-admission-forms/"
+        },
+        {
+          "name": "Bachelor of Physiotherapy (Sandwich)",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/uhas-sandwich-admission-forms/"
+        },
+        {
+          "name": "Bachelor of Public Health - Disease Control / Health Information / Health Promotion / Nutrition (Sandwich)",
+          "level": "Undergraduate",
+          "evidence_url": "https://ghstudents.com/uhas-sandwich-admission-forms/"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "University of Engineering and Agricultural Sciences",
+      "school_id": "6e6f83bf-5304-4939-8a84-0ad5802fc1b4",
+      "sources": [
+        "https://www.ueas.edu.gh/academics/programmes/",
+        "https://www.ueas.edu.gh/admissions/"
+      ],
+      "source_status": "ok",
+      "notes": "Official programme page lists 8 four-year BSc programmes, all in the DB. Admissions page mentions HND/diploma advanced-standing and mature entry routes but no separate top-up, diploma or other-mode programmes.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Ghana Armed Forces College of Nursing and Midwifery",
+      "school_id": "5094b77e-31b7-49ba-997f-09d0f3d6a229",
+      "sources": [
+        "https://www.gafonline.mil.gh/publication/news/disclaimer-on-online-sales-of-2024-admission-vouchers-for-ghana-armed-forcesnursing-and-midwifery-college"
+      ],
+      "source_status": "unreachable",
+      "notes": "No official college website or programme list found; the only official GAF page is a voucher notice with no programmes. News (Graphic, GhanaWeb) confirm BSc Nursing and BSc Midwifery (UCC-affiliated), already in the DB. Graphic also says the college runs KNUST-affiliated Diplomas in Registered General Nursing and Registered Midwifery; not confirmed officially.",
+      "missing": [],
+      "unconfirmed": [
+        {
+          "name": "Diploma in Registered General Nursing",
+          "level": "Diploma",
+          "evidence_url": "https://graphiconline.com/news/education/ghana-news-gafconm-admits-first-batch-of-bsc-nursing-and-bsc-midwifery-students.html"
+        },
+        {
+          "name": "Diploma in Registered Midwifery",
+          "level": "Diploma",
+          "evidence_url": "https://graphiconline.com/news/education/ghana-news-gafconm-admits-first-batch-of-bsc-nursing-and-bsc-midwifery-students.html"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "Public Nursing and Midwifery Training Colleges (Ministry of Health)",
+      "school_id": "c685898e-14ba-4caf-93c3-767ac87ffc3c",
+      "sources": [
+        "https://nmtckb.edu.gh/admissions/requirements.php",
+        "https://nmtckb.edu.gh/academics/bsc-nursing.php",
+        "https://nmtckb.edu.gh/academics/post-basic.php",
+        "https://nmtckb.edu.gh/",
+        "https://www.isd.gov.gh/?p=18498",
+        "https://nmc.gov.gh/web/faqs",
+        "https://nmc.gov.gh/web/phocadownloadpap/ENTRY REQUIREMENT2016.pdf"
+      ],
+      "source_status": "partial",
+      "notes": "The MoH portal (healthtraining.gov.gh, incl. Entry_Requirements_3.pdf) could not be fetched (robots unreachable), and register.healthtraining.gov.gh shows no programme list. Used NMTC Korle Bu (an MoH college) official pages, the Information Services Department (gov) report of the 2026 HTI conference, and NMC pages. ISD confirms new post-basic BSc specialisations in Critical Care, Emergency, Cardiology, Endocrinology, Nephrology and Oncology Nursing (Critical Care already in DB). News (Graphic/Ghana Report) adds that these run four semesters with a UCC BSc award; duration left null. ISD says BSc programmes were introduced in 14 nursing colleges but names none; NMTC Korle Bu lists BSc Nursing (4-year and 2-year top-up). Diplomas RGN/RM and auxiliary NAC/NAP already in DB.",
+      "missing": [
+        {
+          "name": "BSc Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMTC Korle Bu: 4-year full-time BSc Nursing. Credits A1-C6 in English, Mathematics, Integrated Science and three electives; aggregate 20 for science and 18 for non-science applicants (two figures, so no single cut-off stored). Age 16-35. Offered at selected MoH colleges only.",
+          "source_url": "https://nmtckb.edu.gh/academics/bsc-nursing.php",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Nursing (Top-Up)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing",
+          "entry_note": "NMTC Korle Bu: 2-year top-up for holders of the Diploma in Registered General Nursing.",
+          "source_url": "https://nmtckb.edu.gh/admissions/requirements.php",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Nephrology Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing, Registered Midwifery or Registered Mental Health Nursing; one-year rotation/internship or national service; two years' work experience; valid NMC PIN; age 40 or below",
+          "entry_note": "Post-basic specialist degree listed by NMTC Korle Bu; post-basic entry rules from its admission requirements page.",
+          "source_url": "https://nmtckb.edu.gh/academics/post-basic.php",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Oncology Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing, Registered Midwifery or Registered Mental Health Nursing; one-year rotation/internship or national service; two years' work experience; valid NMC PIN; age 40 or below",
+          "entry_note": "Post-basic specialist degree listed by NMTC Korle Bu; post-basic entry rules from its admission requirements page.",
+          "source_url": "https://nmtckb.edu.gh/academics/post-basic.php",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Endocrinology Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing, Registered Midwifery or Registered Mental Health Nursing; one-year rotation/internship or national service; two years' work experience; valid NMC PIN; age 40 or below",
+          "entry_note": "Post-basic specialist degree listed by NMTC Korle Bu; post-basic entry rules from its admission requirements page.",
+          "source_url": "https://nmtckb.edu.gh/academics/post-basic.php",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Emergency Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing, Registered Midwifery or Registered Mental Health Nursing; one-year rotation/internship or national service; two years' work experience; valid NMC PIN; age 40 or below",
+          "entry_note": "New post-basic specialist nursing programme named by the Ministry of Health (ISD report, 2026). Entry rules taken from the MoH post-basic criteria as published by NMTC Korle Bu.",
+          "source_url": "https://www.isd.gov.gh/?p=18498",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Cardiology Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing, Registered Midwifery or Registered Mental Health Nursing; one-year rotation/internship or national service; two years' work experience; valid NMC PIN; age 40 or below",
+          "entry_note": "New post-basic specialist nursing programme named by the Ministry of Health (ISD report, 2026). Entry rules taken from the MoH post-basic criteria as published by NMTC Korle Bu.",
+          "source_url": "https://www.isd.gov.gh/?p=18498",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [
+        {
+          "name": "Post-Basic E.N.T Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://nmc.gov.gh/web/phocadownloadpap/ENTRY REQUIREMENT2016.pdf"
+        },
+        {
+          "name": "Post-Basic Paediatric Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://nmc.gov.gh/web/phocadownloadpap/ENTRY REQUIREMENT2016.pdf"
+        },
+        {
+          "name": "Post-Basic Midwifery (for CHN/NAC holders)",
+          "level": "Diploma",
+          "evidence_url": "https://nmc.gov.gh/web/phocadownloadpap/ENTRY REQUIREMENT2016.pdf"
+        },
+        {
+          "name": "BSc Midwifery (at MoH nursing colleges)",
+          "level": "Undergraduate",
+          "evidence_url": "https://www.isd.gov.gh/?p=18498"
+        }
+      ],
+      "not_in_source": []
+    }
+  ]
+}

@@ -1,0 +1,4225 @@
+{
+ "batch": "uni-a",
+ "schools": [
+  {
+   "school": "Kwame Nkrumah University of Science and Technology",
+   "school_id": "f601b799-2448-4eed-bbfd-c5efdd72c137",
+   "sources": [
+    "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+    "https://idl.knust.edu.gh/node/826",
+    "https://idl.knust.edu.gh/sites/idl.knust.edu.gh/files/2026-07/IDL%20BROCHURE%202026%202027-1.pdf",
+    "https://www.knust.edu.gh/node/5856"
+   ],
+   "source_status": "ok",
+   "notes": "Read KNUST's April 2026 'Entry Requirements and Guidelines for Selecting an Undergraduate Programme' (linked from the 2026/2027 admissions notice) and the IDL (distance) programme page and 2026/2027 IDL brochure. Regular/fee-paying main-campus list is almost fully in the DB. Gaps: 15 Obuasi Campus programmes (separate codes and cut-offs; DB has no campus set for any KNUST row), 4 new B.Ed programmes, BSc Science Laboratory Technology, PharmD top-up, graduate-entry LLB, and the whole IDL distance catalogue (top-ups and diplomas). Brochure 'BSc Information Technology (1634)' is treated as the DB's 'BSc Information and Communication Technology' (cut-off table calls it BSc ICT); 'BA Metal Product Design Technology' = DB 'BSc Metal Product Design Technology'; 'B.Ed Junior High School Education' = DB 'B.Ed Junior High School Specialism'. Brochure shows fee-paying only for BDS; DB has fee-paying rows for nearly all programmes (from the fee schedule) - not flagged. DB nursing/midwifery/public-health top-ups are not in the SHS brochure but come from a separate top-up advert, so not flagged. Obuasi requirements left empty because the brochure gives none separately. IDL web page lists IDL entry requirements only in prose; no WASSCE subject lists recorded for distance programmes.",
+   "missing": [
+    {
+     "name": "BSc Civil Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 11
+     }
+    },
+    {
+     "name": "BSc Geological Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 14
+     }
+    },
+    {
+     "name": "BSc Geomatic (Geodetic) Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 15
+     }
+    },
+    {
+     "name": "BSc Electrical/Electronic Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 10
+     }
+    },
+    {
+     "name": "BSc Metallurgical Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 16
+     }
+    },
+    {
+     "name": "BSc Materials Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 15
+     }
+    },
+    {
+     "name": "BSc Mechanical Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 12
+     }
+    },
+    {
+     "name": "BSc Medical Laboratory Science",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 9
+     }
+    },
+    {
+     "name": "BSc Nursing",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 12
+     }
+    },
+    {
+     "name": "BSc Midwifery",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table. Females only (as for main-campus Midwifery).",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 13
+     }
+    },
+    {
+     "name": "BSc Environmental Sciences",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 19
+     }
+    },
+    {
+     "name": "BSc Business Administration (Human Resource Management)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 15
+     }
+    },
+    {
+     "name": "BSc Business Administration (Marketing/International Business)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 16
+     }
+    },
+    {
+     "name": "BSc Business Administration (Accounting/Banking and Finance)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 12
+     }
+    },
+    {
+     "name": "BSc Business Administration (Logistics and Supply Chain Management/Business Information Technology)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": "Obuasi Campus",
+     "entry_qualification": null,
+     "entry_note": "Obuasi Campus version, listed with its own programme code in KNUST's April 2026 entry-requirements brochure. The brochure gives no separate subject requirements for Obuasi programmes (main-campus requirements presumably apply, not stated). Cut-off is from the brochure's 2024/2025 guide table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": {
+      "year": 2024,
+      "aggregate": 15
+     }
+    },
+    {
+     "name": "B.Ed STEM (Robotics)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Electives: Mathematics, Physics and one of Chemistry, ICT or Electronics. No cut-off listed.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Physics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Chemistry",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Information and Communication Technology",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Electronics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed STEM (Biomedical Science)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Electives: Biology, Chemistry and either Physics or Mathematics. No cut-off listed.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Biology",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Chemistry",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Physics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed Art and Design Technology",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Electives: any three subjects from Visual Arts, Vocational, Science, Technical or General Arts programmes. No cut-off listed.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed ICT",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Electives: Elective Mathematics plus any two subjects from General Science, General Arts, Business, Visual Art, Technical or Home Economics. No cut-off listed.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Science Laboratory Technology",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Electives: Chemistry, Biology or Agricultural Science, and Physics or Mathematics. Listed in the programme list without a code; not in the cut-off table.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Chemistry",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Biology",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      },
+      {
+       "subject": "General Agriculture",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Physics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 2,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 2,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Doctor of Pharmacy (Pharm D) (Top-up)",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 2,
+     "mode": "Fee-paying",
+     "campus": null,
+     "entry_qualification": "Pharmacy degree plus 3 years post-registration experience",
+     "entry_note": "2-year top-up for practising pharmacists only (code 1277): a Pharmacy degree with at least three years' post-registration experience, plus interview. Fee-paying only.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "LLB (Graduate Entry)",
+     "level": "Undergraduate",
+     "field": "Law",
+     "duration_years": 3,
+     "mode": "Fee-paying",
+     "campus": null,
+     "entry_qualification": "First degree in any discipline",
+     "entry_note": "Category II LLB for holders of a first or higher degree in any discipline (code 747): entrance exam and interview; three years, parallel/fee-paying.",
+     "source_url": "https://webapps.knust.edu.gh/check/forms/Admission_Requirement.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Business Administration (Human Resource Management) (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in a related business field",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Requires an HND in a related business field; non-business HND and sub-HND diploma holders enter at year two.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Business Administration (Management) (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in a related business field",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Requires an HND in a related business field; non-business HND and sub-HND diploma holders enter at year two.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Business Administration (Accounting) (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in a related business field",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Requires an HND in a related business field; non-business HND and sub-HND diploma holders enter at year two.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Business Administration (Banking and Finance) (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in a related business field",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Requires an HND in a related business field; non-business HND and sub-HND diploma holders enter at year two.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Business Administration (Marketing) (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in a related business field",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Requires an HND in a related business field; non-business HND and sub-HND diploma holders enter at year two.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Business Administration (Hospitality Management) (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in a related business field",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Requires an HND in a related business field; non-business HND and sub-HND diploma holders enter at year two.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Business Administration (Logistics and Supply Chain Management) (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in a related business field",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Requires an HND in a related business field; non-business HND and sub-HND diploma holders enter at year two.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Quantity Surveying and Construction Economics (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in Building Technology or equivalent",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Construction Technology and Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in Building Technology or equivalent",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BA Social Work (Top-up)",
+     "level": "Undergraduate",
+     "field": "Social Sciences",
+     "duration_years": 3,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "Diploma in Social Work, education/teacher/nursing diploma, HND in Management or HRM, or theology degree/diploma",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Duration given as three years though listed under the two-year heading.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BA Sociology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Social Sciences",
+     "duration_years": 3,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "Diploma/HND in a social, education, theology or nursing field, a social science first degree, or HND in business",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Duration given as three years though listed under the two-year heading.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Information Technology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Computing",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND or equivalent in computing or related field, or a first degree in physical sciences/engineering",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Statistics (Top-up)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in Statistics or equivalent",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Agriculture (Top-up)",
+     "level": "Undergraduate",
+     "field": "Agriculture",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "Diploma in Agriculture or Horticulture, HND in Agriculture or related science",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). A 2.5-year variant exists for Certificate in Agriculture holders.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Actuarial Science (Top-up)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND or diploma in a related field, or BSc in Mathematics, Engineering, Physical Science or Statistics",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Computer Science (Top-up)",
+     "level": "Undergraduate",
+     "field": "Computing",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND or equivalent in a computing-related field",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Civil Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2.5,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in Civil Engineering or equivalent diploma",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Computer Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2.5,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online). Listed in the 2026/2027 IDL brochure; entry qualification not stated there.",
+     "source_url": "https://idl.knust.edu.gh/sites/idl.knust.edu.gh/files/2026-07/IDL%20BROCHURE%202026%202027-1.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Electrical/Electronic Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2.5,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND or diploma in Electrical/Electronic, Computer or Telecommunication Engineering",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Geomatic Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2.5,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in Surveying and Mapping or Geodetic/Geomatic diploma",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Mechanical Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2.5,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND or diploma in Production, Plant, Automobile, Refrigeration/Air-Conditioning or Foundry Technology",
+     "entry_note": "IDL distance top-up (weekend face-to-face plus online).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Petroleum Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2.5,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in Chemical, Mechanical, Electrical or Civil Engineering, or first degree in Engineering, Mathematics, Physics or Chemistry",
+     "entry_note": "IDL top-up, online only.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Chemical Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2.5,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "HND in Chemical Engineering or equivalent",
+     "entry_note": "IDL top-up, online only.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Architectural Technology",
+     "level": "Diploma",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance diploma. WASSCE/SSSCE passes, O-Level, Proficiency Certificate in Architectural Draughtsmanship or Construction Technician Certificate.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Business Administration",
+     "level": "Diploma",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance diploma. GBCE/RSA Stage II, ABCE/RSA Stage III, or DBS with additional passes (as listed by IDL).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Information Technology",
+     "level": "Diploma",
+     "field": "Computing",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance diploma. WASSCE/SSSCE passes (Mathematics and ICT preferred), A-Level, or O-Level plus two A-Level passes.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in French for Profession(s)",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance diploma. French plus core subjects, A-Level with French, or mature entry with French and English exams. Listed on the IDL web page (not in the brochure summary).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Food Manufacturing",
+     "level": "Diploma",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance diploma. Core subjects plus science electives, aggregate 36 or better, or mature entry (age 25, O-Level passes).",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Health Communication",
+     "level": "Diploma",
+     "field": "Health",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance diploma. WASSCE/SSSCE credits with aggregate 24 or better, GCE/IGCSE, GBCE/ABCE, or mature entry with experience.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Medical Laboratory Science",
+     "level": "Diploma",
+     "field": "Health",
+     "duration_years": 3,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance diploma. WASSCE/SSSCE credits in core and elective science subjects, GCE/IGCSE or mature entry; certificate holders need 3 years' work experience and AHPC registration.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Health Information Management",
+     "level": "Diploma",
+     "field": "Health",
+     "duration_years": 3,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "IDL distance diploma. SSCE aggregate 24 or WASSCE aggregate 36 or better with core and elective credits; mature and Health Records certificate holders may qualify.",
+     "source_url": "https://idl.knust.edu.gh/node/826",
+     "requirements": [],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [],
+   "not_in_source": []
+  },
+  {
+   "school": "University of Ghana",
+   "school_id": "4722eaaa-ec08-41e4-a145-70eea4f5db48",
+   "sources": [
+    "https://admissions.ug.edu.gh/undergraduate/cut-off",
+    "https://admissions.ug.edu.gh/undergraduate/overview",
+    "https://admissions.ug.edu.gh/undergraduate/distance",
+    "https://admissions.ug.edu.gh/undergraduate/diploma-hnd-degree",
+    "https://admissions.ug.edu.gh/node/25",
+    "https://ug.edu.gh/programme-catalogue"
+   ],
+   "source_status": "ok",
+   "notes": "Compared against the 2026/2027 cut-off page (all colleges, distance, Accra City Campus, fee-paying column), the first-choice list, distance page, diploma admissions page and the programme catalogue. The DB already covers every programme and fee-paying/distance/city-campus variant on the cut-off page and all six current distance diplomas. UG admits Diploma/HND holders at Level 200/300 into existing programmes (not separate top-up programmes), so none recorded. Only gap: Certificate in English Proficiency (catalogue). A legacy official page (admission.ug.edu.gh/diploma.php, year not stated) lists older diplomas/certificates (Archives Administration, General Agriculture, General Music, Medical Laboratory Technology, Social Administration, Statistics) that the current diploma page does not list - put in unconfirmed. 'Bachelor of Education in Engineering' is in the DB but on neither the 2026/2027 cut-off page nor the catalogue.",
+   "missing": [
+    {
+     "name": "Certificate in English Proficiency",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Language Centre proficiency course for foreign students for whom English is not a first or second language (two semesters, per the older UG certificate page). No WASSCE requirements apply.",
+     "source_url": "https://ug.edu.gh/programme-catalogue",
+     "requirements": [],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [
+    {
+     "name": "Diploma in Archives Administration",
+     "level": "Diploma",
+     "evidence_url": "https://admission.ug.edu.gh/diploma.php"
+    },
+    {
+     "name": "Diploma in General Agriculture",
+     "level": "Diploma",
+     "evidence_url": "https://admission.ug.edu.gh/diploma.php"
+    },
+    {
+     "name": "Diploma in General Music",
+     "level": "Diploma",
+     "evidence_url": "https://admission.ug.edu.gh/diploma.php"
+    },
+    {
+     "name": "Diploma in Medical Laboratory Technology",
+     "level": "Diploma",
+     "evidence_url": "https://admission.ug.edu.gh/diploma.php"
+    },
+    {
+     "name": "Diploma in Social Administration",
+     "level": "Diploma",
+     "evidence_url": "https://admission.ug.edu.gh/diploma.php"
+    },
+    {
+     "name": "Diploma in Statistics",
+     "level": "Diploma",
+     "evidence_url": "https://admission.ug.edu.gh/diploma.php"
+    },
+    {
+     "name": "Certificate in Statistics",
+     "level": "Certificate",
+     "evidence_url": "https://admission.ug.edu.gh/diploma.php"
+    }
+   ],
+   "not_in_source": [
+    "Bachelor of Education in Engineering"
+   ]
+  },
+  {
+   "school": "University of Cape Coast",
+   "school_id": "e038bbc8-1b44-4651-a646-4deab0e5ec97",
+   "sources": [
+    "https://admissions.ucc.edu.gh/programmes/undergraduate",
+    "https://admissions.ucc.edu.gh/catalogue",
+    "https://admissions.ucc.edu.gh/announcement/admission-of-sandwich-students-college-of-education-studies-20262027",
+    "https://code.ucc.edu.gh/undergraduate",
+    "https://admissions.ucc.edu.gh/announcement/admission-of-regular-first-degree-students-20262027"
+   ],
+   "source_status": "partial",
+   "notes": "The 2026/2027 regular first-degree notice says 107 programmes are open but its programme table is rendered by script and came back empty, so the exact 2026/2027 list could not be read. Instead used the official online catalogue (all 15 pages of undergraduate listings read) plus each new programme's catalogue page, the 2026/2027 CoES sandwich notice (the CANS/CoHAS sandwich notice table was also empty), and the CoDE undergraduate page (headed 2022/2023). 'Missing' holds catalogue programmes shown with Regular mode and a 4-year duration (or in the catalogue's main detailed list), sandwich programmes from the 2026/2027 notice, and CoDE distance programmes. Catalogue entries with no mode/duration (possibly legacy or not yet running) are in 'unconfirmed'; BSc Physician Assistant Studies is marked 'Not available now'. Affiliation-only programmes (run at affiliated colleges: BBA options, BA Theology, BA Missional Leadership, BA Pastoral Care and Counselling, BSc Computer Science with Management, BSc Operation and Project Management, BSc Statistics and Actuarial Science/Computer/Mathematics, PDip Statistics) were skipped. Treated as equivalent renames: OD Optometry = DB BSc Optometry; BA Theatre and Drama = DB BA Theatre Studies; BSc Geography and Regional Planning = DB BA Geography and Regional Planning; BSc Conservation Biology and Entomology = DB BSc Entomology and Wildlife; B.Ed Construction Technology Education = DB BEd Construction and Woodwork Technology; B.Ed Information Technology = DB BEd ICT. Consider renaming those DB rows. Core requirement: UCC accepts Integrated Science OR Social Studies; stored as Integrated Science per DB convention. Requirements left at cores only where the page names no electives. No programme-specific cut-offs were published (cut-off page shows 'awaiting').",
+   "missing": [
+    {
+     "name": "BSc Economics",
+     "level": "Undergraduate",
+     "field": "Social Sciences",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Economic Studies. Electives: Economics plus any two other subjects. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-economics",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Economics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Economics with Finance",
+     "level": "Undergraduate",
+     "field": "Social Sciences",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Applied Economics. Three relevant electives including Economics or Physics (page also says Economics plus any two others). Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-economics-with-finance",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Economics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Physics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Applied Economics",
+     "level": "Undergraduate",
+     "field": "Social Sciences",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Applied Economics; first cohort 2025/2026. Three electives from Economics, Elective Mathematics, History, Geography, Government, French, Physics or any business subject. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-applied-economics",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Computer Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Computer and Systems Engineering. Three science-based or technical electives (not named). Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-computer-engineering",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Chemical Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Chemical and Renewable Energy Engineering. Three electives from Chemistry, Physics, Elective Mathematics, Biology. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-chemical-engineering",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Chemistry",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Physics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Biology",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Agricultural Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Agri-Food Systems and Technology. Either three science electives (Physics, Chemistry, Elective Mathematics, Biology, Crop Husbandry and Horticulture, Animal Husbandry) or Elective Mathematics plus two of Physics, Woodwork, Metalwork, Technical Drawing, Applied Electricity, Building Construction. Requirements left empty because the options are not expressible as one any-of set.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-agricultural-engineering",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Agricultural Economics",
+     "level": "Undergraduate",
+     "field": "Agriculture",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Three elective passes from one of seven options (General Agriculture, Biology, Chemistry, Physics, Mathematics, ICT, technical, visual art, home economics, general arts or business combinations). Diploma in Agriculture holders may enter Level 200/300 after interview. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-agricultural-economics",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Horticulture",
+     "level": "Undergraduate",
+     "field": "Agriculture",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Crop Science. Page states programme-specific requirements are not currently available; general rule: three relevant electives, aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-horticulture",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Primary Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Basic Education. Three electives from one group: Literature in English/Ghanaian Language/Religious Studies/History/French; or Elective Mathematics/Geography/Economics; or Elective Mathematics/Physics/Chemistry/Biology. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bed-primary-education",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Fine Arts",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Vocational and Technical Education. Electives: General Knowledge in Art plus two of Graphic Design, Picture Making, Sculpture, Ceramics, Leatherwork, Jewellery, Basketry, Textile Design. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bed-fine-arts",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Doctor of Pharmacy (PharmD)",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 6,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "School of Pharmacy and Pharmaceutical Sciences, 6 years. Three of Physics, Chemistry, Biology, Elective Mathematics; interview required. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/pharmd-pharmacy",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Physics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Chemistry",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Biology",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "LLB",
+     "level": "Undergraduate",
+     "field": "Law",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Law, Level 100 entry for SHS leavers: passes in three electives and/or core subjects (six subjects, aggregate 36 or better) plus interview. 2026/2027 LLB admission notice also published. Graduate-entry students join at Level 200 (3 years) per the page's history section.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/llb-law",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Health Information Management",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Medical Education, 4-year Level 100 entry (DB only has the sandwich top-up). Three electives from Science (Biology, Chemistry, Physics, Elective Mathematics), Business (Economics, Accounting, Costing, Management) or Arts (Geography, Economics, Elective Mathematics). Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-health-information-management",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Diagnostic Imaging Technology",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Medical Imaging. Any three of Physics, Chemistry, Biology, Elective Mathematics. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-diagnostic-imaging-technology",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Physics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Chemistry",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Biology",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 3
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BSc Diagnostic Medical Sonography",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Medical Imaging. Electives: Chemistry, Physics and either Biology or Elective Mathematics. Aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/bsc-diagnostic-medical-sonography",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Chemistry",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Physics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Biology",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": 1,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BA Chinese",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Confucius Institute. No programme-specific electives listed; general rule: three relevant electives, aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/ba-chinese",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BA Information Science",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Dept of Information Science. No programme-specific electives listed; general rule: three relevant electives, aggregate 36 or better.",
+     "source_url": "https://admissions.ucc.edu.gh/catalogue/programme/ba-information-science",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Early Childhood Education",
+     "level": "Diploma",
+     "field": "Education",
+     "duration_years": 3,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Three long-vacation sessions. Post-SHS passes in five subjects (aggregate 24 SSCE / 36 WASSCE), or Teacher's Certificate 'A'/ECE certificate with GPA 2.5+, or entry by examination. DB has only the distance version.",
+     "source_url": "https://admissions.ucc.edu.gh/announcement/admission-of-sandwich-students-college-of-education-studies-20262027",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma Transport and Road Safety Management",
+     "level": "Diploma",
+     "field": "Social Sciences",
+     "duration_years": 3,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Three long-vacation semesters. Credit passes in English, Core Mathematics, Integrated Science or Social Studies, Geography and one other elective; road safety/fleet management certificates also accepted. DB lists this diploma as Regular; source lists it only as sandwich.",
+     "source_url": "https://admissions.ucc.edu.gh/announcement/admission-of-sandwich-students-college-of-education-studies-20262027",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Geography",
+       "min_grade": "C6",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma Social Behaviour and Conflict Management",
+     "level": "Diploma",
+     "field": "Social Sciences",
+     "duration_years": 3,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Three long-vacation semesters. Routes include UCC certificate in the field, SSCE/WASSCE with core subjects, GCE A/O Level, or Teacher's Certificate 'A'. DB lists this diploma as Regular; source lists it only as sandwich.",
+     "source_url": "https://admissions.ucc.edu.gh/announcement/admission-of-sandwich-students-college-of-education-studies-20262027",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate Health Information (Access Course)",
+     "level": "Certificate",
+     "field": "Health",
+     "duration_years": 1,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": "Short Health Information certificate",
+     "entry_note": "School of Allied Health Sciences access course, two long vacations. Requires a six-week or six-month Health Information certificate, D/C6 in English and Mathematics, entrance exam and interview.",
+     "source_url": "https://admissions.ucc.edu.gh/announcement/admission-of-sandwich-students-college-of-education-studies-20262027",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Basic Education (Post-Diploma)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "Diploma",
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Science (Post-Diploma)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "Diploma",
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Mathematics (Post-Diploma)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "Diploma",
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Educational Psychology (Post-Diploma)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": "Diploma",
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Junior High School Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Primary Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Early Childhood Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Mathematics",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Science",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Accounting",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Management",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Social Studies",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BEd Arts",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. Post-WASSCE/SSSCE entry.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Bachelor of Commerce (Accounting)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. 4 years post-WASSCE; also 2- and 3-year post-diploma entry routes.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Bachelor of Commerce (Finance)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. 4 years post-WASSCE; also 2- and 3-year post-diploma entry routes.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Bachelor of Commerce (Management)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. 4 years post-WASSCE; also 2- and 3-year post-diploma entry routes.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Bachelor of Commerce (Human Resource Management)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. 4 years post-WASSCE; also 2- and 3-year post-diploma entry routes.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Bachelor of Commerce (Marketing)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. 4 years post-WASSCE; also 2- and 3-year post-diploma entry routes.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Bachelor of Commerce (Procurement and Supply Chain Management)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given. 4 years post-WASSCE; also 2- and 3-year post-diploma entry routes.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Commerce (Accounting)",
+     "level": "Diploma",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Commerce (Management)",
+     "level": "Diploma",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "College of Distance Education programme; CoDE undergraduate page is headed 2022/2023 (most recent official list found). No entry requirements given.",
+     "source_url": "https://code.ucc.edu.gh/undergraduate",
+     "requirements": [],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [
+    {
+     "name": "BEd Mathematics with Economics",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Sport Science",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Medical Laboratory Science",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Water and Public Health Engineering",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Dietetics",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Nutrition",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Dispensing Opticianry",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Midwifery",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Food Chemistry",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Livestock Science and Meat Technology",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Sport and Exercise Science",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Tourism and Hospitality",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BMus General Studies",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Arabic",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Religious and Moral Studies",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Robotics and Intelligent Systems",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Painting and Sculpture",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Accounting with ICT",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Accounting with Mathematics",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Management with ICT",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Management with Mathematics",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Automobile and Metal Technology",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BEd Building and Wood Technology",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BCom Entrepreneurship with Graphic Design",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BCom Entrepreneurship with International Business",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    },
+    {
+     "name": "BSc Physician Assistant Studies",
+     "level": "Undergraduate",
+     "evidence_url": "https://admissions.ucc.edu.gh/programmes/undergraduate"
+    }
+   ],
+   "not_in_source": []
+  },
+  {
+   "school": "University of Education, Winneba",
+   "school_id": "7b2b6433-70a8-417a-a00f-0ec3456d379a",
+   "sources": [
+    "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+    "https://uew.edu.gh/admissions/apply/academic-programmes",
+    "https://www.uew.edu.gh/node/28117"
+   ],
+   "source_status": "partial",
+   "notes": "No 2026/2027 brochure found; used UEW's official 2025/2026 undergraduate handbill (Regular, Sandwich, Distance/CODeL), faculty by faculty. The online programme list (uew.edu.gh/admissions/apply/academic-programmes, 9 pages) only returned page 1 (pagination is script-driven), which matches the DB's existing rows. The handbill gives only the general entry rule, so only the three cores are recorded for regular degrees, none for diplomas/certificates/distance/post-diploma; no cut-offs. Equivalences assumed: B.A. English Education = DB 'B.A. English Language (Winneba/Ajumako Campus)'; B.Ed. Basic Education (JHS Option) = DB 'B.Ed. Basic Education (JHS)'; DB 'Economics/Geography Education with (...)' rows cover the handbill's separate 'with Geography/History/...' entries, and the same grouped style is used for the new History/Political Science/Social Studies 'with' rows. 'Bsc. Physical Education' appears under two faculties in the handbill; recorded once. Campus not stated per programme (Ajumako list is study centres), so campus left null. DB '4-Year Bachelor Of Education In Early Childhood Education' is not in the handbill (it lists Early Grade Education instead).",
+   "missing": [
+    {
+     "name": "B.Ed. Basic Education (Upper Primary: P4-P6)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Basic Education (Upper Primary: P4-P6) (Post-Diploma)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": "Diploma in Basic Education or equivalent",
+     "entry_note": "Sandwich post-diploma. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Basic Education",
+     "level": "Certificate",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. German Education with (English, French, Applied Linguistics)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A Linguistics and Dagaare Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A Linguistics and Dagbani Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A Linguistics and Kasem Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in French Education",
+     "level": "Diploma",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Community-Based Rehabilitation and Disability Studies",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Counselling Psychology",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Psychology",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Special Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Special Education with (ICT Education, Integrated Home Economics Education, Clothing and Textiles Education, Social Studies Education, French Education, English Education, HPERS)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Community-Based Rehabilitation and Disability Studies",
+     "level": "Diploma",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Early Grade Education (Post-Diploma)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": "Diploma",
+     "entry_note": "Sandwich post-diploma. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Counselling Psychology (Post-Diploma)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": "Diploma",
+     "entry_note": "Sandwich post-diploma. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Special Education (Post-Diploma)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": "Diploma",
+     "entry_note": "Sandwich post-diploma. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Early Grade Education",
+     "level": "Diploma",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Preschool Education (Early Grade Education)",
+     "level": "Certificate",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Kasem Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Kusaal Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Likpakpaanl Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Nzema Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Sisaali Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Twi Education with (English,French,German,Linguistics)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Basic Education (Upper Primary)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Basic Education (JHS)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Early Grade Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. English Language Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Mathematics Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Social Studies Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B. B. A. (Accounting)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B. B. A. (Human Resource Management)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Early Grade Education",
+     "level": "Diploma",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Management Studies",
+     "level": "Diploma",
+     "field": "Business",
+     "duration_years": null,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Education",
+     "level": "Diploma",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Distance",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "CODeL distance programme. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B. B. A. (Business Information Systems)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. B. A. (Human Resource Management)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. B. A. (Marketing and Entrepreneurship)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Accounting Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Management Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Insurance and Risk Management)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Strategic Communication (Public Relations and Advertising)",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Journalism and Media Studies",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Creative Arts and Design Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Music",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Ed. Performing Arts",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.F.A. Animation",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Art",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": null,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "The programme list page also shows '2-Year Diploma (Art Education)', mature entry. Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Graphic Design",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": null,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Music",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": null,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Textiles and Fashion",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": null,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Theatre Arts",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": null,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Economics Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. History Education with (Economics,Geography,Political Science,Social Studies)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Political Science Education with (Economics,Geography,History,Social Studies)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Social Studies Education with (Economics,Geography,History,Political Science)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.A. Religions and Moral Studies Education",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Clothing and Textiles Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Family Life Management Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Food and Nutrition Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Integrated Home Economics Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Environmental Health and Sanitation)",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Health Administration and Education)",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Physical Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Agriculture Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Biology Education)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Environmental Science)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B.Sc. Mathematics Education with Economics",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "B. Sc. (Sports Coaching)",
+     "level": "Undergraduate",
+     "field": "Education",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Coaching",
+     "level": "Diploma",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Coaching",
+     "level": "Diploma",
+     "field": "Education",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Environmental Health and Sanitation",
+     "level": "Certificate",
+     "field": "Health",
+     "duration_years": null,
+     "mode": "Sandwich",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed in UEW's 'Undergraduate Programmes for 2025/2026 Academic Year' handbill. Handbill gives only the general rule (six WASSCE credits A1-C6 incl. three cores and three electives; or GCE O/A Level; or diploma/HND); no programme electives, aggregates or durations.",
+     "source_url": "https://www.uew.edu.gh/sites/default/files/2025-05/2025_undergraduate_handbill.pdf",
+     "requirements": [],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [],
+   "not_in_source": [
+    "4-Year Bachelor Of Education In Early Childhood Education"
+   ]
+  }
+ ]
+}

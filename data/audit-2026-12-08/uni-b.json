@@ -1,0 +1,2275 @@
+{
+ "batch": "uni-b",
+ "schools": [
+  {
+   "school": "Koforidua Technical University",
+   "school_id": "e55e5a0b-076d-4202-bf73-e8fd02243c8f",
+   "sources": [
+    "https://ktu.edu.gh/programmes",
+    "https://ktu.edu.gh/programmes?page=2",
+    "https://ktu.edu.gh/programmes?page=3",
+    "https://ktu.edu.gh/programmes?page=4",
+    "https://ktu.edu.gh/programmes?page=5",
+    "https://ktu.edu.gh/programmes?page=6",
+    "https://ktu.edu.gh/programmes?page=7",
+    "https://ktu.edu.gh/programmes?page=8",
+    "https://ktu.edu.gh/programmes?page=9",
+    "https://ktu.edu.gh/programmes?page=10",
+    "https://ktu.edu.gh/programmes?page=11",
+    "https://ktu.edu.gh/programmes?level=certificate",
+    "https://ktu.edu.gh/programmes?level=business_diploma",
+    "https://ktu.edu.gh/programmes?level=university_diploma"
+   ],
+   "source_status": "ok",
+   "notes": "Read all 11 pages of the official programmes catalogue (129 programmes) plus the certificate, DBS and university-diploma filters. Catalogue shows level and duration only, not mode (Regular/Weekend) or subject requirements, so missing items are recorded as Regular with no requirements and the DB's Weekend rows could not be checked. 'BTech Telecom & Network Engineering' treated as the DB's 'BTech Telecommunication Engineering'; 'BTech Building Techno. (Real Estate Mgt.)' as 'BTech Real Estate Management'. A generic 'Dip Business Studies' University Diploma is also listed; not added because the DB already holds the DBS options.",
+   "missing": [
+    {
+     "name": "BSc Computer Science (Top-up)",
+     "level": "Undergraduate",
+     "field": "Computing",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements. Listed separately from BTech Computer Science (Top-up).",
+     "source_url": "https://ktu.edu.gh/programmes",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Construction Technology and Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU programmes page as 'BTech Building Techno. (... - Top-up)'; page shows 4 years (likely an error for a top-up); no mode or requirements shown.",
+     "source_url": "https://ktu.edu.gh/programmes?page=2",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Commercial Practice and Quantity Surveying (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU programmes page as 'BTech Building Techno. (... - Top-up)'; page shows 4 years (likely an error for a top-up); no mode or requirements shown.",
+     "source_url": "https://ktu.edu.gh/programmes?page=2",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Civil Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements.",
+     "source_url": "https://ktu.edu.gh/programmes?page=3",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Electricals/Electronic Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements.",
+     "source_url": "https://ktu.edu.gh/programmes?page=3",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Environmental Management and Technology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements.",
+     "source_url": "https://ktu.edu.gh/programmes?page=3",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Fashion Design and Textiles (Top-up)",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements.",
+     "source_url": "https://ktu.edu.gh/programmes?page=3",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Hospitality and Tourism Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements.",
+     "source_url": "https://ktu.edu.gh/programmes?page=4",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Marketing (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements.",
+     "source_url": "https://ktu.edu.gh/programmes?page=4",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Mechanical Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements.",
+     "source_url": "https://ktu.edu.gh/programmes?page=4",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Renewable Energy Systems Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Top-up: prior HND/diploma in a related field (details not stated on listing)",
+     "entry_note": "Listed on KTU official programmes page (2 years); page does not show mode or entry requirements.",
+     "source_url": "https://ktu.edu.gh/programmes?page=5",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Banking Technology and Accounting",
+     "level": "Diploma",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "University Diploma (2 years) listed on KTU programmes page; no mode or entry requirements shown.",
+     "source_url": "https://ktu.edu.gh/programmes?level=university_diploma",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Business Administration",
+     "level": "Diploma",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "University Diploma (2 years) listed on KTU programmes page; no mode or entry requirements shown.",
+     "source_url": "https://ktu.edu.gh/programmes?level=university_diploma",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Fashion Design and Textiles",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "University Diploma (2 years) listed on KTU programmes page; no mode or entry requirements shown.",
+     "source_url": "https://ktu.edu.gh/programmes?level=university_diploma",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Public Administration",
+     "level": "Diploma",
+     "field": "Social Sciences",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "University Diploma (2 years) listed on KTU programmes page; no mode or entry requirements shown.",
+     "source_url": "https://ktu.edu.gh/programmes?level=university_diploma",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Public Relations",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "University Diploma (2 years) listed on KTU programmes page; no mode or entry requirements shown.",
+     "source_url": "https://ktu.edu.gh/programmes?level=university_diploma",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "HND Graphic Design",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 3,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "HND (3 years) listed on KTU programmes page; no mode or entry requirements shown.",
+     "source_url": "https://ktu.edu.gh/programmes?page=9",
+     "requirements": [],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [],
+   "not_in_source": []
+  },
+  {
+   "school": "Tamale Technical University",
+   "school_id": "9b295d90-9bb0-4d81-9a4c-8015cfc8c77b",
+   "sources": [
+    "https://tatu.edu.gh/undergraduate-programmes/",
+    "https://tatu.edu.gh/hnd-programmes/",
+    "https://tatu.edu.gh/tertiary-diploma-programmes/",
+    "https://tatu.edu.gh/non-tertiary-programmes/",
+    "https://tatu.edu.gh/admission-entry-requirement/",
+    "https://fast.tatu.edu.gh/programmes/",
+    "https://fast.tatu.edu.gh/programmes/page/2/"
+   ],
+   "source_status": "ok",
+   "notes": "Read the official undergraduate (49), HND (33), tertiary diploma (26) and non-tertiary lists, the entry-requirement page and the FAST faculty programme pages. All diplomas and other HNDs/BTechs already in DB. Top-ups for Agricultural Eng, Mechanical Eng, Statistics and Hospitality are officially Weekend, but the DB holds them as Regular (Regular rows listed in not_in_source, which fixes the mode). Non-tertiary table jumps from row 30 to row 80; rows 80-106 are mostly cohort variants (WLS/YLC/WLC) of the same certificates, which were not added separately. No programme-specific subject requirements found; certificate rows carry only the stated E8 English/Maths rule.",
+   "missing": [
+    {
+     "name": "BTech Agricultural Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND or Diploma in a related programme (Second Class Lower or better enters Level 200/300; Third Class/Pass enters Level 100)",
+     "entry_note": "Official undergraduate list names this top-up as Weekend; the database has it only as Regular.",
+     "source_url": "https://tatu.edu.gh/undergraduate-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Mechanical Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND or Diploma in a related programme (Second Class Lower or better enters Level 200/300; Third Class/Pass enters Level 100)",
+     "entry_note": "Official undergraduate list names this top-up as Weekend; the database has it only as Regular.",
+     "source_url": "https://tatu.edu.gh/undergraduate-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Statistics (Top-up)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND or Diploma in a related programme (Second Class Lower or better enters Level 200/300; Third Class/Pass enters Level 100)",
+     "entry_note": "Official undergraduate list names this top-up as Weekend; the database has it only as Regular.",
+     "source_url": "https://tatu.edu.gh/undergraduate-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Hospitality and Tourism Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND or Diploma in a related programme (Second Class Lower or better enters Level 200/300; Third Class/Pass enters Level 100)",
+     "entry_note": "Official undergraduate list names this top-up as Weekend; the database has it only as Regular.",
+     "source_url": "https://tatu.edu.gh/undergraduate-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Food Science and Technology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "HND or Diploma in a related programme (Second Class Lower or better enters Level 200/300; Third Class/Pass enters Level 100)",
+     "entry_note": "FAST faculty programmes page lists 'BTech in Food Science and Technology (4 years / Top-Up)'; mode not stated.",
+     "source_url": "https://fast.tatu.edu.gh/programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Allied Health Degree Programmes Access Course",
+     "level": "Certificate",
+     "field": "Health",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed on official undergraduate programmes page; duration and requirements not stated.",
+     "source_url": "https://tatu.edu.gh/undergraduate-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "HND Industrial Art (Ceramics Option)",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 3,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed as a separate HND entry on the official HND programmes page; the database has only a generic 'HND Industrial Art'. No requirements on page.",
+     "source_url": "https://tatu.edu.gh/hnd-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "HND Industrial Art (Graphic Design Option)",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 3,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed as a separate HND entry on the official HND programmes page; the database has only a generic 'HND Industrial Art'. No requirements on page.",
+     "source_url": "https://tatu.edu.gh/hnd-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "HND Industrial Art (Leatherwork Option)",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 3,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed as a separate HND entry on the official HND programmes page; the database has only a generic 'HND Industrial Art'. No requirements on page.",
+     "source_url": "https://tatu.edu.gh/hnd-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "HND Industrial Art (Painting Option)",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 3,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed as a separate HND entry on the official HND programmes page; the database has only a generic 'HND Industrial Art'. No requirements on page.",
+     "source_url": "https://tatu.edu.gh/hnd-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "HND Industrial Art (Textiles Option)",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 3,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed as a separate HND entry on the official HND programmes page; the database has only a generic 'HND Industrial Art'. No requirements on page.",
+     "source_url": "https://tatu.edu.gh/hnd-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "HND Industrial Art (Sculpture Option)",
+     "level": "Diploma",
+     "field": "Arts",
+     "duration_years": 3,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed as a separate HND entry on the official HND programmes page; the database has only a generic 'HND Industrial Art'. No requirements on page.",
+     "source_url": "https://tatu.edu.gh/hnd-programmes/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "HND Food Science and Technology",
+     "level": "Diploma",
+     "field": "Science",
+     "duration_years": 3,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "FAST faculty page lists 'HND Food Science and Technology (Regular/Weekend)'; the database has HND Food Technology (Regular) only. No requirements on page.",
+     "source_url": "https://fast.tatu.edu.gh/programmes/page/2/",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Applied Accounting",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Art and Design Innovation",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Wood Technology",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Business Studies (Accounting)",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Hotel, Catering and Hospitality Management",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Foundation Studies for Allied Health Sciences",
+     "level": "Certificate",
+     "field": "Health",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Fashion Design and Textile Studies",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Food Processing Technology",
+     "level": "Certificate",
+     "field": "Science",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Graphic Communication Design",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Logistics and Procurement Management",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Natural Resource Management",
+     "level": "Certificate",
+     "field": "Agriculture",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Statistical and Actuarial Sciences",
+     "level": "Certificate",
+     "field": "Science",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Agribusiness",
+     "level": "Certificate",
+     "field": "Agriculture",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Building Technology",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Geographic Information Systems",
+     "level": "Certificate",
+     "field": "Science",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Hotel Management",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Information Technology",
+     "level": "Certificate",
+     "field": "Computing",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Journalism",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Entrepreneurship and Innovation Management",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Textiles Design and Production Technology",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in General Agriculture",
+     "level": "Certificate",
+     "field": "Agriculture",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in General Engineering",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Basic Forestry",
+     "level": "Certificate",
+     "field": "Agriculture",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Information Science",
+     "level": "Certificate",
+     "field": "Computing",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Marketing",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Multimedia Computing",
+     "level": "Certificate",
+     "field": "Computing",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Networking and Fiber Optics",
+     "level": "Certificate",
+     "field": "Computing",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Office Management",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Statistics",
+     "level": "Certificate",
+     "field": "Science",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Textiles Studies",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate of Technology in Textiles and Fashion Accessories",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme on official list. Entry (tatu.edu.gh/admission-entry-requirement): WASSCE A1-E8 in Core English, Core Mathematics and any three electives relevant to the area (electives not named). Duration not stated per programme.",
+     "source_url": "https://tatu.edu.gh/non-tertiary-programmes/",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "E8",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [
+    {
+     "name": "Diploma of Technology in Travel and Tourism Management",
+     "level": "Diploma",
+     "evidence_url": "https://fast.tatu.edu.gh/programmes/page/2/"
+    },
+    {
+     "name": "Diploma of Technology in Hotel, Catering and Events Management",
+     "level": "Diploma",
+     "evidence_url": "https://fast.tatu.edu.gh/programmes/page/2/"
+    },
+    {
+     "name": "Diploma of Technology in Catering and Hospitality Management",
+     "level": "Diploma",
+     "evidence_url": "https://fast.tatu.edu.gh/programmes/page/2/"
+    }
+   ],
+   "not_in_source": [
+    "BTech Agricultural Engineering (Top-up) [Regular; source says Weekend]",
+    "BTech Mechanical Engineering (Top-up) [Regular; source says Weekend]",
+    "BTech Statistics (Top-up) [Regular; source says Weekend]",
+    "BTech Hospitality and Tourism Management (Top-up) [Regular; source says Weekend]"
+   ]
+  },
+  {
+   "school": "Sunyani Technical University",
+   "school_id": "308071ad-e282-427d-ac85-b85c860dbbf9",
+   "sources": [
+    "https://www.stu.edu.gh/admissions",
+    "https://www.stu.edu.gh/images/documents/admissions/STU_Admissions_2025-2026.pdf"
+   ],
+   "source_status": "ok",
+   "notes": "The 2025/26 admissions PDF matches the DB fully: all BTech/BSc, HND (incl. Weekend/Evening business and HCIM), diplomas, DBS options and CTVET NP I/NC I craft certificates are present. The 2026/27 admissions page adds 5 new degrees (recorded as missing). It also shows EEE/Mechanical options, and 'B-Tech Office Technology', which was treated as the DB's BTech Office Management. That page no longer shows BTech Sustainable Energy Materials and Systems Engineering, the two top-ups (Accounting Technology, Management Studies), most diplomas or the DBS options. This looks like a shortened page rather than a withdrawal, so none were put in not_in_source. Not added: proficiency short courses (languages, customer service, draughtmanship etc.) and the CIMG professional marketing pathway.",
+   "missing": [
+    {
+     "name": "BSc Climate Change and Smart Agriculture",
+     "level": "Undergraduate",
+     "field": "Agriculture",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed among 4-year BTech/BSc programmes on STU admissions page (2026/2027 intake). General entry (STU 2025/26 admissions PDF): WASSCE A1-C6 in English, Mathematics and Integrated Science plus three relevant electives (not named).",
+     "source_url": "https://www.stu.edu.gh/admissions",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Renewable Energy Engineering",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed among 4-year BTech/BSc programmes on STU admissions page (2026/2027 intake). General entry (STU 2025/26 admissions PDF): WASSCE A1-C6 in English, Mathematics and Integrated Science plus three relevant electives (not named).",
+     "source_url": "https://www.stu.edu.gh/admissions",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Medical Laboratory",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed among 4-year BTech/BSc programmes on STU admissions page (2026/2027 intake). General entry (STU 2025/26 admissions PDF): WASSCE A1-C6 in English, Mathematics and Integrated Science plus three relevant electives (not named).",
+     "source_url": "https://www.stu.edu.gh/admissions",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Architecture Technology",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed among 4-year BTech/BSc programmes on STU admissions page (2026/2027 intake). General entry (STU 2025/26 admissions PDF): WASSCE A1-C6 in English, Mathematics and Integrated Science plus three relevant electives (not named).",
+     "source_url": "https://www.stu.edu.gh/admissions",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Media and Communication Studies",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Listed among 4-year BTech/BSc programmes on STU admissions page (2026/2027 intake). General entry (STU 2025/26 admissions PDF): WASSCE A1-C6 in English, Mathematics and Integrated Science plus three relevant electives (not named).",
+     "source_url": "https://www.stu.edu.gh/admissions",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [],
+   "not_in_source": []
+  },
+  {
+   "school": "Accra Technical University",
+   "school_id": "4a04281e-2e67-48ba-b315-239f9e21bf8b",
+   "sources": [
+    "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+    "https://atu.edu.gh/gradsch/wp-content/uploads/2026/05/ADMISSION-AD-2026-2027-ACADEMIC-YEAR.pdf"
+   ],
+   "source_status": "ok",
+   "notes": "Read both versions of the official 2026/2027 admission advert in full. All 4-year BTech/BSc, HND (Morning/Evening) and diploma programmes are already in the DB ('BTech Biomedical Equipment Technology' in one advert = DB 'BTech Biomedical Engineering Technology'). Missing: all 2-year top-up BTechs (Evening/Weekend), the ATU-NUIST China special BTechs, non-tertiary technician certificates, the access course and the CILT/DILT/ADILT/biomedical professional programmes. Language proficiency courses were not added. The adverts give only general requirements, not programme-specific electives.",
+   "missing": [
+    {
+     "name": "BTech Mechanical Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Automobile Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Electrical and Electronic Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification). Options: Power and Automation Engineering; Telecommunications Engineering.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Electrical and Electronic Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification). Options: Power and Automation Engineering; Telecommunications Engineering.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Civil Engineering (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Building Technology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Building Technology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Interior Design and Technology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Medical Laboratory Science (Top-up)",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification). Entry to Level 200 or Level 300 (Evening).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Medical Laboratory Science (Top-up)",
+     "level": "Undergraduate",
+     "field": "Health",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification). Entry to Level 300 (Weekend).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Science Laboratory Technology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification). Options: Analytical Chemistry; Environmental Technology; Industrial Biochemistry; Food Analysis.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Science Laboratory Technology (Top-up)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification). Options: Analytical Chemistry; Environmental Technology; Industrial Biochemistry; Food Analysis.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Computer Science (Top-up)",
+     "level": "Undergraduate",
+     "field": "Computing",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Statistics (Top-up)",
+     "level": "Undergraduate",
+     "field": "Science",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Fashion Design and Textiles (Top-up)",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Fashion Design and Textiles (Top-up)",
+     "level": "Undergraduate",
+     "field": "Arts",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Hospitality Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Hospitality Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Procurement and Supply Chain Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Procurement and Supply Chain Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Marketing (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Marketing (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Secretaryship and Management Studies (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Secretaryship and Management Studies (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Accounting (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Accounting (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Banking and Finance (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Logistics and Transport Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Logistics and Transport Management (Top-up)",
+     "level": "Undergraduate",
+     "field": "Business",
+     "duration_years": 2,
+     "mode": "Weekend",
+     "campus": null,
+     "entry_qualification": "HND (min. Second Class Lower) in a relevant field, or a relevant Diploma, ICA Ghana Level I, or a relevant first degree",
+     "entry_note": "2-year top-up BTech listed in ATU 2026/2027 admission advert; no subject requirements (entry by prior qualification).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Electrical and Electronic Engineering (ATU-NUIST China)",
+     "level": "Undergraduate",
+     "field": "Engineering",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Special 4-year programme with Nanjing University of Information Science and Technology (NUIST), China: 2 years at ATU, Chinese language training, then 2 years at NUIST. Needs at least B3 in Elective Mathematics; general BTech rules C6 in core subjects plus 3 relevant electives, aggregate 36 or better (other electives not named).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "B3",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "BTech Computer Science (ATU-NUIST China)",
+     "level": "Undergraduate",
+     "field": "Computing",
+     "duration_years": 4,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Special 4-year programme with Nanjing University of Information Science and Technology (NUIST), China: 2 years at ATU, Chinese language training, then 2 years at NUIST. Needs at least B3 in Elective Mathematics; general BTech rules C6 in core subjects plus 3 relevant electives, aggregate 36 or better (other electives not named).",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [
+      {
+       "subject": "English Language",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Core Mathematics",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Integrated Science",
+       "min_grade": "C6",
+       "is_core": true,
+       "any_of_group": null,
+       "any_of_need": 1
+      },
+      {
+       "subject": "Elective Mathematics",
+       "min_grade": "B3",
+       "is_core": false,
+       "any_of_group": null,
+       "any_of_need": 1
+      }
+     ],
+     "cutoff": null
+    },
+    {
+     "name": "Construction Technician Course Part I",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme listed in ATU 2026/2027 advert. Source: requirements vary by course; e.g. Part I generally needs four SSSCE/WASSCE passes incl. English and Maths. No grades stored.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Construction Technician Course Part II",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Construction Technician Course Part I or equivalent",
+     "entry_note": "Non-tertiary Part II listed in ATU 2026/2027 advert; follows Part I. No subject requirements stated.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Mechanical Engineering Technician Part I",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme listed in ATU 2026/2027 advert. Source: requirements vary by course; e.g. Part I generally needs four SSSCE/WASSCE passes incl. English and Maths. No grades stored.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Mechanical Engineering Technician Part II",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Mechanical Engineering Technician Part I or equivalent",
+     "entry_note": "Non-tertiary Part II listed in ATU 2026/2027 advert; follows Part I. No subject requirements stated.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Motor Vehicle Technician Part I",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme listed in ATU 2026/2027 advert. Source: requirements vary by course; e.g. Part I generally needs four SSSCE/WASSCE passes incl. English and Maths. No grades stored.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Motor Vehicle Technician Part II",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Motor Vehicle Technician Part I or equivalent",
+     "entry_note": "Non-tertiary Part II listed in ATU 2026/2027 advert; follows Part I. No subject requirements stated.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Electrical Engineering Technician Part I",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme listed in ATU 2026/2027 advert. Source: requirements vary by course; e.g. Part I generally needs four SSSCE/WASSCE passes incl. English and Maths. No grades stored.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Electrical Engineering Technician Part II",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Electrical Engineering Technician Part I or equivalent",
+     "entry_note": "Non-tertiary Part II listed in ATU 2026/2027 advert; follows Part I. No subject requirements stated.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Refrigeration Technician Part I",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme listed in ATU 2026/2027 advert. Source: requirements vary by course; e.g. Part I generally needs four SSSCE/WASSCE passes incl. English and Maths. No grades stored.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Refrigeration Technician Part II",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": "Refrigeration Technician Part I or equivalent",
+     "entry_note": "Non-tertiary Part II listed in ATU 2026/2027 advert; follows Part I. No subject requirements stated.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Science Laboratory Technician Part I",
+     "level": "Certificate",
+     "field": "Science",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme listed in ATU 2026/2027 advert. Source: requirements vary by course; e.g. Part I generally needs four SSSCE/WASSCE passes incl. English and Maths. No grades stored.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Advanced Fashion",
+     "level": "Certificate",
+     "field": "Arts",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Non-tertiary programme listed in ATU 2026/2027 advert; duration and requirements not stated.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Access Course (CTVET Certificate II) to HND Science and Engineering",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "One academic year (two 16-week semesters); leads to HND Interior Design, Furniture Design, Mechanical, Electrical, Civil, Building Technology, Hotel Catering and Fashion Design. No subject grades stated.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Certificate in Logistics and Transport (CILT)",
+     "level": "Certificate",
+     "field": "Business",
+     "duration_years": null,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "Professional programme, four modules, one trimester (~16 weeks), lectures twice weekly 5-8pm. Entry: SHS graduates with four passes incl. English and Core Maths, or O/A Level equivalents.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Diploma in Logistics and Transport (DILT)",
+     "level": "Diploma",
+     "field": "Business",
+     "duration_years": 1,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "International Certificate in Logistics and Transport, or HND/degree, or equivalent professional qualification",
+     "entry_note": "Professional programme, six modules, two 14-week semesters, lectures twice weekly 5-8pm.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Advanced Diploma in Logistics and Transport (ADILT)",
+     "level": "Diploma",
+     "field": "Business",
+     "duration_years": null,
+     "mode": "Evening",
+     "campus": null,
+     "entry_qualification": "Diploma in Logistics and Transport (DILT), or a degree/Master's in logistics, supply chain or procurement",
+     "entry_note": "Professional programme, five modules, one trimester (~16 weeks), lectures twice weekly 5-8pm.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Biomedical Equipment Maintenance Technician",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "One-year hands-on programme with Ghana Technician Examinations Unit / NSQF. Entry: four passes incl. English, Maths and two science subjects, or relevant certificates; no grades stated.",
+     "source_url": "https://atu.edu.gh/gradsch/wp-content/uploads/2026/06/ATU-ADMISSION-2026-2027-ACADEMIC-YEAR.pdf",
+     "requirements": [],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [],
+   "not_in_source": []
+  },
+  {
+   "school": "Bolgatanga Technical University",
+   "school_id": "0912cbe0-73de-4f3b-a3c9-2fd24bd09262",
+   "sources": [
+    "https://bolgatu.edu.gh/under-graduate-programmes",
+    "https://bolgatu.edu.gh/degree-programmes/",
+    "https://bolgatu.edu.gh/diploma-programmes/",
+    "https://bolgatu.edu.gh/?p=11863"
+   ],
+   "source_status": "ok",
+   "notes": "All 4-year BSc/BTech, Weekend top-ups, HND (full-time and Evening) and 21 diplomas on the official undergraduate page are already in the DB. Missing: only the one-year pre-engineering and access courses. The 2023 entry-requirements page says diplomas run 'Evening and Regular' but does not say which ones, so no Evening diploma rows were added. It also mentions a one-year Certificate in Medical Laboratory Technology, but that text is garbled (unconfirmed).",
+   "missing": [
+    {
+     "name": "Pre-Engineering Course",
+     "level": "Certificate",
+     "field": "Engineering",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "One-year course for students without a science background who want a 4-year engineering degree. No requirements stated.",
+     "source_url": "https://bolgatu.edu.gh/under-graduate-programmes",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Pre-4-Year Medical Laboratory Technology (Access)",
+     "level": "Certificate",
+     "field": "Health",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "One-year CTVET access course in English, Mathematics and Science; min 50% in each subject in the final exam. Applicants need a minimum Intermediate/Craft Certificate; technical/vocational SSSCE/WASSCE science graduates only.",
+     "source_url": "https://bolgatu.edu.gh/under-graduate-programmes",
+     "requirements": [],
+     "cutoff": null
+    },
+    {
+     "name": "Pre-HND (Access)",
+     "level": "Certificate",
+     "field": "Other",
+     "duration_years": 1,
+     "mode": "Regular",
+     "campus": null,
+     "entry_qualification": null,
+     "entry_note": "One-year CTVET access course in English, Mathematics and Science; min 50% in each subject to enter listed HND science/engineering programmes. Applicants need a minimum Intermediate/Craft Certificate; technical/vocational SSSCE/WASSCE science graduates only.",
+     "source_url": "https://bolgatu.edu.gh/under-graduate-programmes",
+     "requirements": [],
+     "cutoff": null
+    }
+   ],
+   "unconfirmed": [
+    {
+     "name": "Certificate in Medical Laboratory Technology",
+     "level": "Certificate",
+     "evidence_url": "https://bolgatu.edu.gh/?p=11863"
+    }
+   ],
+   "not_in_source": []
+  }
+ ]
+}

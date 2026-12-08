@@ -1,0 +1,1344 @@
+{
+  "batch": "nursing-2",
+  "schools": [
+    {
+      "school": "New Life College, Tamale",
+      "school_id": "43c15918-db20-43b3-af72-569fa2297517",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 108: RM. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Ankaful, Cape Coast",
+      "school_id": "723499aa-0744-4ce9-95d1-7f12f7351ba7",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 88: RMN, RCMN. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Bolgatanga",
+      "school_id": "b25eedb0-5834-49e2-9bf1-0c1e91555a7f",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 114: RGN. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Damongo",
+      "school_id": "215aed3c-4126-4ec8-8a36-2441ae1a7aa5",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 113: RGN, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Ho",
+      "school_id": "155fc7f3-b579-42ac-b105-0bf45b2badec",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 80: RGN, RPHN (BSc, Dip), NAP. DB has RGN, RCN (=RPHN Dip), NAP; BSc level of RPHN missing. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "BSc Public Health Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RPHN (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Jirapa",
+      "school_id": "51e19146-e70d-4b91-b32d-1579b56749cc",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 119: RGN. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Keta",
+      "school_id": "2d7e7830-cb59-4476-98e7-a98b64b2511a",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 82: RGN, RM, RPHN, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RM' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Registered Community Health Nursing (RCN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RPHN' for this college; it gives no duration or entry requirements. RPHN (Registered Public Health Nurse) is the current name of the RCN diploma.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Kokofu",
+      "school_id": "9e133143-1094-45e6-9d17-841c662d3ad1",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 40: RGN, RM, PNNM. NAC is not listed for this college. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RM' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": [
+        "Nurse Assistant Clinical (NAC)"
+      ]
+    },
+    {
+      "school": "Nurses Training College, Lawra",
+      "school_id": "e09e7506-033c-4300-945a-476839b573b6",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 125: RGN, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Osiem",
+      "school_id": "5e189982-34f6-48d8-b6f5-c9f818202c4d",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 73: RGN, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Pantang",
+      "school_id": "eabadff5-4c49-4901-8c79-24b381517daf",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 12: RMN, RCMN. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Sampa",
+      "school_id": "809a2628-f997-45dd-aee0-4d566fc22bf6",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 58: RGN. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Seikwa",
+      "school_id": "afeea205-ef3f-4fb4-b9a8-79980e779063",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 57: RGN, RM, NAC. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RM' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Techiman Krobo",
+      "school_id": "cc3ffb85-6c26-44ab-8923-04a1f4397280",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 59: RGN, RM, RPHN, PNNM, NAP. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RM' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Registered Community Health Nursing (RCN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RPHN' for this college; it gives no duration or entry requirements. RPHN (Registered Public Health Nurse) is the current name of the RCN diploma.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nurses Training College, Wa",
+      "school_id": "ce65295d-6b7a-4ac2-8cb0-e6c463a10fc9",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 124: RGN (BSc, Dip), NAC. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "BSc Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RGN (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Asakrangwa",
+      "school_id": "54569a54-3d34-451e-9bf3-51ebb0b286f9",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 96: RGN, RM, NAC, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Asanta",
+      "school_id": "d01f59bb-1259-4e9b-82dc-8eb88d0ce7e4",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 98: RGN, RM, NAC, PNNM. A third-party site also mentions Public Health Nursing; not on the NMC list. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [
+        {
+          "name": "Registered Community Health Nursing (RCN) / Public Health Nursing",
+          "level": "Diploma",
+          "evidence_url": "https://educationghana.org/nursing-and-midwifery-council-lists-accredited-colleges-in-ghanas-western-region-for-2025-26/?amp"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Ashanti Mampong",
+      "school_id": "a9271328-2309-4acd-ae41-1cbc0e4a6402",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 35: RGN (BSc, Dip), RM, NAC, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "BSc Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RGN (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Cape Coast",
+      "school_id": "2ca188e0-224e-427b-84ca-a3323c44a6dd",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 87: RGN, RM. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Dadiesoaba",
+      "school_id": "13d92c69-1ab3-4d8c-8075-cdda737274a7",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 67: RGN, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Dunkwa-on-Offin",
+      "school_id": "db18db19-8f0f-4019-805d-db344ef514e8",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 91: RGN (BSc, Dip), RM (BSc, Dip), NAC, PNNM. DB has only NAC. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RGN' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RM' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RGN (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Midwifery",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RM (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Koforidua",
+      "school_id": "fcec8f61-595e-43a0-85e4-bf270d425498",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 69: RGN, RM, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Kpembe",
+      "school_id": "98807d24-6494-4a6a-9f06-b58bdcf51c4e",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 112: RGN (BSc, Dip), RM, NAC, NAP, RPHN (BSc). RPHN is listed at BSc level only. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "BSc Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RGN (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Public Health Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RPHN (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Kumasi",
+      "school_id": "9f21a74d-dc9e-45e2-85d3-173037b72195",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions",
+        "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 32: RGN, RM, PNNM. GTEC (Feb 2026) names NMTC Kumasi among five institutions to run six post-basic BSc specialisations, but does not say which of the six each institution runs; listed as unconfirmed. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [
+        {
+          "name": "BSc Emergency Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Cardiology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Critical Care Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Endocrinology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Nephrology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Oncology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Maase Offinso",
+      "school_id": "f37d29ac-7c6d-45b7-a77e-4788805635a0",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 36: RGN, RM, RMN. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Mental Health Nursing (RMN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RMN' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Odumase-Krobo",
+      "school_id": "2e8e36ff-a343-489f-a3a8-563a8c5f1892",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 78: RPHN, RM, NAP. DB has only NAP. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Community Health Nursing (RCN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RPHN' for this college; it gives no duration or entry requirements. RPHN (Registered Public Health Nurse) is the current name of the RCN diploma.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RM' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Pantang",
+      "school_id": "7387c2c6-c159-4df8-b1f6-f09acb6bc978",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 13: RM, NAC, RGN. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Sefwi Wiawso",
+      "school_id": "a1376d16-9de9-4c4a-a9b6-ca711165e4c6",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 101: RGN, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Sekondi",
+      "school_id": "394fbf7a-bd75-4c14-aece-b35730924c88",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 94: RGN, RM. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Sunyani",
+      "school_id": "6d6418d3-02bb-4c95-a6b6-99d45bf1ae7f",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 54: RGN, RM, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Tepa",
+      "school_id": "a11d73de-50ea-41c6-b5ac-e6864b0714a9",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 41: RGN, RM, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Teshie",
+      "school_id": "9417572b-6f2f-402c-8ffd-a64efc713173",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 14: RGN, RM, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Twifo Praso",
+      "school_id": "62aebc42-b674-4634-a0ed-621d63079cb5",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 90: RGN, RPHN, RM, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Yeji",
+      "school_id": "e1288765-f222-4dfa-9df0-cf534d41bf90",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 62: RGN, RM. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Yendi",
+      "school_id": "b4dbb59c-8d0f-43d9-9e66-68f97efc82b1",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 109: RGN, RMN, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training College, Zuarungu",
+      "school_id": "db838ee1-9e52-4d82-9b90-3d72029c9316",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 116: RGN, RM, NAC, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Midwifery (RM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RM' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training School, Atibie",
+      "school_id": "a18524ed-c953-43b6-8527-b80be0027160",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 71: RGN, RM, RPHN. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Community Health Nursing (RCN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RPHN' for this college; it gives no duration or entry requirements. RPHN (Registered Public Health Nurse) is the current name of the RCN diploma.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training School, Dormaa Ahenkro",
+      "school_id": "da93c830-5fdb-4024-9a42-d58c4d7261f0",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 56: RGN, RM, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training School, Korle-Bu",
+      "school_id": "a8ef3f29-3c40-4ee8-8df0-3177b3f6bc74",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions",
+        "https://nmtckb.edu.gh/",
+        "https://nmtckb.edu.gh/academics/bsc-nursing.php",
+        "https://nmtckb.edu.gh/academics/post-basic.php",
+        "https://nmtckb.edu.gh/admissions/requirements.php",
+        "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+      ],
+      "source_status": "ok",
+      "notes": "College site (academics, post-basic and admission requirements pages) read; lists BSc Nursing, Diploma RGN, Diploma RM, post-basic BSc Nephrology/Oncology/Endocrinology Nursing; requirements page also describes a 2-year top-up for Diploma RGN holders. NMC row 7: RGN (BSc, Dip), RM (Dip). GTEC names NMTC Korle-Bu among institutions for six post-basic specialisations; the three not on the college page are unconfirmed. In the BSc Nursing requirements, 'Integrated Science/Biology' was stored as Integrated Science.",
+      "missing": [
+        {
+          "name": "BSc Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": 4,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "College site: Bachelor of Science in Nursing, 4 years full-time for WASSCE/SSSCE entrants. Aggregate 20 (science) or 18 (non-science); credits A1-C6 in English, Mathematics, Integrated Science/Biology and three electives (electives not named). Age 16-35. NMC also lists RGN (BSc).",
+          "source_url": "https://nmtckb.edu.gh/academics/bsc-nursing.php",
+          "requirements": [
+            {
+              "subject": "English Language",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Core Mathematics",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            },
+            {
+              "subject": "Integrated Science",
+              "min_grade": "C6",
+              "is_core": true,
+              "any_of_group": null,
+              "any_of_need": 1
+            }
+          ],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Nursing (Top-up)",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": 2,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing",
+          "entry_note": "College admission requirements: two-year top-up for holders of a Diploma in Registered General Nursing.",
+          "source_url": "https://nmtckb.edu.gh/admissions/requirements.php",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Nephrology Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing, Diploma in Registered Midwifery or Registered Mental Health Nursing; one-year rotation/internship/national service; two years' work experience; valid NMC PIN; age 40 or below",
+          "entry_note": "College post-basic page lists this BSc; open to qualified RGNs and RMs. Duration not stated on the college site.",
+          "source_url": "https://nmtckb.edu.gh/academics/post-basic.php",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Oncology Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing, Diploma in Registered Midwifery or Registered Mental Health Nursing; one-year rotation/internship/national service; two years' work experience; valid NMC PIN; age 40 or below",
+          "entry_note": "College post-basic page lists this BSc; open to qualified RGNs and RMs. Duration not stated on the college site.",
+          "source_url": "https://nmtckb.edu.gh/academics/post-basic.php",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Endocrinology Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Diploma in Registered General Nursing, Diploma in Registered Midwifery or Registered Mental Health Nursing; one-year rotation/internship/national service; two years' work experience; valid NMC PIN; age 40 or below",
+          "entry_note": "College post-basic page lists this BSc; open to qualified RGNs and RMs. Duration not stated on the college site.",
+          "source_url": "https://nmtckb.edu.gh/academics/post-basic.php",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [
+        {
+          "name": "BSc Emergency Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Cardiology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Critical Care Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing and Midwifery Training School, Tamale",
+      "school_id": "6c6a091c-c5c1-4910-8ed5-60efd58e7a22",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions",
+        "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 104: RGN (BSc, Dip), RM, PNNM. GTEC (Feb 2026) names NMTC Tamale among five institutions for six post-basic BSc specialisations, without a per-institution breakdown; listed as unconfirmed. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "BSc Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RGN (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [
+        {
+          "name": "BSc Emergency Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Cardiology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Critical Care Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Endocrinology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Nephrology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        },
+        {
+          "name": "BSc Oncology Nursing",
+          "level": "Undergraduate",
+          "evidence_url": "https://gtec.edu.gh/news/EDFFFE9-0B4F-45"
+        }
+      ],
+      "not_in_source": []
+    },
+    {
+      "school": "Nursing Training College, Kwapong",
+      "school_id": "dc1703e7-7f79-454a-b895-fa1c38f665d9",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 66: RGN, NAC. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Ophthalmic Nursing School, Korle-Bu",
+      "school_id": "5d8820f9-1ba8-4e08-bd76-b83480cec101",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 19: OPN. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Presbyterian Midwifery Training College, Duayaw-Nkwanta",
+      "school_id": "567ae038-64c4-45b8-89de-a137c05f75d9",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 68: RGN, RM, PNNM. DB has only RM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered General Nursing (RGN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RGN' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Presbyterian Nurses Training College, Bawku",
+      "school_id": "72cf7012-67ff-4bab-b275-aaf926a05150",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 115: RGN, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Presbyterian Nursing and Midwifery Training College, Agogo",
+      "school_id": "a841b528-8668-40bd-a5a6-af838120f8bc",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 31: RGN, RM, PNNM. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "Public Health Nurses Training School, Korle-Bu",
+      "school_id": "0a060310-916c-499d-95db-51a6d906b70e",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 21: RPHN (BSc, Dip), PHN. DB has only PHN (the post-basic Public Health Nursing). Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Registered Community Health Nursing (RCN)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RPHN' for this college; it gives no duration or entry requirements. RPHN (Registered Public Health Nurse) is the current name of the RCN diploma.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        },
+        {
+          "name": "BSc Public Health Nursing",
+          "level": "Undergraduate",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": null,
+          "entry_note": "NMC accredited-institutions list shows 'RPHN (BSc)' for this college; it gives no duration or entry requirements.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "SDA Midwifery Training College, Asamang",
+      "school_id": "491fe774-3a02-46b1-a80f-bbf96ba743b6",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions",
+        "https://sdanmtcasamang.edu.gh/"
+      ],
+      "source_status": "partial",
+      "notes": "College site lists only Diploma in Nursing and Diploma in Midwifery (3 years each; WASSCE aggregate 36 or better). NMC list row 47: RGN, RM, PNNM; PNNM recorded from NMC only. Source is the NMC list (programme codes only, no durations/requirements); college website read (lists only the two diplomas); MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [
+        {
+          "name": "Post NAC/NAP Midwifery (PNNM)",
+          "level": "Diploma",
+          "field": "Health",
+          "duration_years": null,
+          "mode": "Regular",
+          "campus": null,
+          "entry_qualification": "Nurse Assistant Clinical (NAC) or Nurse Assistant Preventive (NAP) certificate",
+          "entry_note": "NMC accredited-institutions list shows 'PNNM' for this college; it gives no duration or entry requirements. Code taken to be the post-NAC/NAP midwifery programme; the NMC page does not expand it.",
+          "source_url": "https://www.nmc.gov.gh/web/find-accredited-institutions",
+          "requirements": [],
+          "cutoff": null
+        }
+      ],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "SDA Nurses Training College, Kwadaso",
+      "school_id": "b6163185-f528-4a60-946d-cfc25535a4d8",
+      "sources": [
+        "https://www.nmc.gov.gh/web/find-accredited-institutions"
+      ],
+      "source_status": "partial",
+      "notes": "NMC list row 33: RGN, RM. Matches DB. Source is the NMC list (programme codes only, no durations/requirements); college has no website found; MoH per-college admissions list (healthtraining.gov.gh) could not be reached.",
+      "missing": [],
+      "unconfirmed": [],
+      "not_in_source": []
+    },
+    {
+      "school": "St. John of God College of Health, Duayaw Nkwanta",
+      "school_id": "3d68cf50-1459-49cb-b265-8f345b5a3008",
+      "sources": [
+        "https://www.knust.edu.gh/sites/default/files/2026-02/MINISTRY%20OF%20HEALTH%20TRAINING%20INSTITUTIONS%20AFFILIATED%20TO%20KNUST.pdf"
+      ],
+      "source_status": "unreachable",
+      "notes": "Not on the NMC accredited-institutions list (likely not a nursing school). Named on KNUST's list of MoH training institutions affiliated to KNUST, which gives no programmes. No official website found. A 2019 student blog mentions physiotherapy and orthopaedic technician courses (third-party only).",
+      "missing": [],
+      "unconfirmed": [
+        {
+          "name": "Diploma in Physiotherapy",
+          "level": "Diploma",
+          "evidence_url": "https://physiocon3.blogspot.com/2019/11/st-john-of-god-college-of-health-in.html"
+        },
+        {
+          "name": "Orthopaedic Technician",
+          "level": "Certificate",
+          "evidence_url": "https://physiocon3.blogspot.com/2019/11/st-john-of-god-college-of-health-in.html"
+        }
+      ],
+      "not_in_source": []
+    }
+  ]
+}

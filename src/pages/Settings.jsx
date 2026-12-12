@@ -79,19 +79,19 @@ function SettingsInner() {
         <h2 className="text-xs font-bold tracking-widest uppercase text-red-700 border-b border-red-200 pb-2">Danger zone</h2>
         <div className="rounded-2xl bg-red-50 border border-red-200 p-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
           <div>
-            <p className="font-semibold">Close account</p>
-            <p className="text-sm text-neutral-700">Signs you out and blocks sign-in. We keep your records for legal and security reasons; they are not erased.</p>
+            <p className="font-semibold">Delete account</p>
+            <p className="text-sm text-neutral-700">Signs you out everywhere. After 7 days your account, details, results and documents are erased. Payment records are kept. Changed your mind? Contact us within the 7 days. <Link to="/delete-account" className="underline">What is kept</Link></p>
           </div>
-          <button className="btn btn-outline !border-red-300 text-red-700 shrink-0" onClick={() => setConfirmClose(true)}>Close account</button>
+          <button className="btn btn-outline !border-red-300 text-red-700 shrink-0" onClick={() => setConfirmClose(true)}>Delete account</button>
         </div>
         {closeErr && <p className="text-red-700 text-sm" role="alert">{closeErr}</p>}
       </section>
 
       <ConfirmDialog
         open={confirmClose}
-        title="Close your account?"
-        text="You will be signed out and will not be able to sign in again until support reopens the account. Your records are kept."
-        confirmLabel="Close account"
+        title="Delete your account?"
+        text="You will be signed out at once. After 7 days your account and your data are erased for good. Payment records are kept."
+        confirmLabel="Delete account"
         cancelLabel="Keep my account"
         onConfirm={close}
         onCancel={() => setConfirmClose(false)}

@@ -226,6 +226,7 @@ export default function Layout() {
             <Link to="/acceptable-use" className="underline inline-flex items-center min-h-11">Acceptable use</Link>
             <Link to="/refunds" className="underline inline-flex items-center min-h-11">Refunds</Link>
             <Link to="/cookies" className="underline inline-flex items-center min-h-11">Cookies</Link>
+            <Link to="/delete-account" className="underline inline-flex items-center min-h-11">Delete account</Link>
             <Link to="/contact" className="underline inline-flex items-center min-h-11">Contact us</Link>
             <Link to="/complaints" className="underline inline-flex items-center min-h-11">Complaints</Link>
             {user?.role === 'admin' && <Link to={ADMIN_PATH} className="underline inline-flex items-center min-h-11">Admin</Link>}

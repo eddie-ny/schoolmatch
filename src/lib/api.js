@@ -293,7 +293,7 @@ export async function saveAccount(userId, { fullName, phone }) {
 // Accounts are never deleted. This disables the account and keeps the records.
 export async function closeMyAccount() {
   const { error } = await supabase.rpc('close_my_account')
-  fail(error, 'Could not close your account.')
+  fail(error, 'Could not delete your account.')
 }
 
 export async function setAccountDisabled(userId, disabled, reason) {

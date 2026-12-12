@@ -3,7 +3,7 @@ import { PageTitle } from '../components/ui'
 // Draft wording written for this site and checked against Ghanaian law on 6 November 2026 (see docs/GHANA-LEGAL-CHECK.md for
 // each law, section and source). Nothing here is copied from another company. Items in [square brackets] are facts or
 // decisions the business owner must supply. A Ghanaian lawyer must review all of it before launch.
-export const LAST_UPDATED = '23 November 2026'
+export const LAST_UPDATED = '12 December 2026'
 export const OWNER_NOTE = 'Draft checked against Ghana law on 6 November 2026: the Data Protection Act 2012 (Act 843), the Electronic Transactions Act 2008 (Act 772), the Children\'s Act 1998 (Act 560) and the Education Regulatory Bodies Act 2020 (Act 1023). It is not legal advice. The business owner must fill the items in [square brackets], and a Ghanaian lawyer must review it before launch.'
 
 export const PAGES = {

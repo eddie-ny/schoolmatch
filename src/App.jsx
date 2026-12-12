@@ -50,6 +50,7 @@ const Invite = lazy(() => import('./pages/Invite'))
 const ProgramDetail = lazy(() => import('./pages/ProgramDetail'))
 const Programs = lazy(() => import('./pages/Programs'))
 const Privacy = lazy(() => import('./pages/Privacy'))
+const DeleteAccount = lazy(() => import('./pages/DeleteAccount'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Legal = lazy(() => import('./pages/Legal'))
 const ParentConfirm = lazy(() => import('./pages/ParentConfirm'))
@@ -140,6 +141,7 @@ export default function App() {
         <Route path="/interested" element={<Interested />} />
         <Route path="/invite" element={<Invite />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/delete-account" element={<DeleteAccount />} />
         <Route path="/parent-confirm" element={<ParentConfirm />} />
         <Route path="/terms" element={<Legal page="terms" />} />
         <Route path="/acceptable-use" element={<Legal page="acceptable-use" />} />

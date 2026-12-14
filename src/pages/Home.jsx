@@ -149,7 +149,7 @@ export default function Home() {
             <Segmented
               value={where}
               onChange={setWhere}
-              options={[{ value: 'all', label: 'All' }, { value: 'local', label: 'Local' }, { value: 'intl', label: 'International' }]}
+              options={[ { value: 'local', label: 'Local' }]}
             />
           )}
           <Segmented value={browse} onChange={setBrowse} options={[{ value: 'schools', label: 'Schools' }, { value: 'scholarships', label: 'Scholarships' }]} />

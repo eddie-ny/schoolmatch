@@ -105,6 +105,10 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 14 Dec 2026, Ghana home Browse shows Ghana only (claude.ai)
+- Web `/local` Home: the Browse section had an All / Local / International switch that started on All, so the Ghana page listed schools abroad (998 results). Owner wants each page to show only its own side. Removed the switch; Browse now shows only Ghana schools and scholarships, and its school-type chips come from Ghana schools only (so "Institutes and TAFE", an Australian-style category, no longer shows there). Same as the app and the web Schools page.
+- App Home (`mobile` branch): the Ghana school-type chips included "Institutes and TAFE"; now left out, as the app's Schools tab already did.
+
 ### 12 Dec 2026, store readiness (claude.ai)
 - Audit: not ready for the stores. Owner chose to fix account deletion, screenshots, feature graphic, iOS setup and builds; Privacy page waits on the lawyer; iPhone only.
 - step306 (NOT applied): the student's own Close account becomes Delete account: 7-day Trash (step223), then erased by purge-trash, and the Archive copy is cut down at once with the step293 core (payments kept). Supabase tool test timed out (confirmation never reaches the owner), so the owner runs `step306_self_delete_account_DRYRUN.sql` (ends with "TEST PASSED, rolled back") then the apply file.

@@ -79,24 +79,26 @@ export default function Home() {
   const nav = useNavigate()
   const { schools, scholarships, loading, error } = useCatalog()
   const progCount = useMemo(() => Object.fromEntries(schools.map((x) => [x.id, x.programCount || 0])), [schools])
-  const [where, setWhere] = useState('all')
   const [funding, setFunding] = useState('all')
   const [browse, setBrowse] = useState('schools')
   const [kind, setKind] = useState('')
+
+  // This is the Ghana page, so Browse only shows Ghana schools and scholarships. International has its own page.
+  const localSchools = useMemo(() => schools.filter((x) => isLocal(x.country) && (progCount[x.id] || 0) > 0), [schools, progCount])
 
   // One summary card per result: either schools (filtered by kind of school) or scholarships (filtered by how much they pay).
   const results = useMemo(() => {
     const out = []
     if (browse === 'schools') {
-      schools.filter((x) => (progCount[x.id] || 0) > 0 && (!kind || schoolCategory(x) === kind)).forEach((x) => out.push({ kind: 'school', id: x.id, local: isLocal(x.country), item: x }))
+      localSchools.filter((x) => !kind || schoolCategory(x) === kind).forEach((x) => out.push({ kind: 'school', id: x.id, item: x }))
     } else {
       scholarships.forEach((x) => {
         const ft = x.fundingType === 'Full' ? 'full' : 'partial'
-        if (funding === 'all' || funding === ft) out.push({ kind: 'scholarship', id: x.id, local: isLocal(x.country), item: x })
+        if (isLocal(x.country) && (funding === 'all' || funding === ft)) out.push({ kind: 'scholarship', id: x.id, item: x })
       })
     }
-    return out.filter((r) => where === 'all' || (where === 'local' ? r.local : !r.local))
-  }, [schools, scholarships, where, funding, browse, kind, progCount])
+    return out
+  }, [localSchools, scholarships, funding, browse, kind])
 
   const full = access.level === 'full'
 
@@ -145,17 +147,10 @@ export default function Home() {
       <section className="space-y-4">
         <h2 className="text-2xl font-bold">Browse</h2>
         <div className="space-y-3">
-          {SHOW_INTERNATIONAL && (
-            <Segmented
-              value={where}
-              onChange={setWhere}
-              options={[{ value: 'all', label: 'All' }, { value: 'local', label: 'Local' }, { value: 'intl', label: 'International' }]}
-            />
-          )}
           <Segmented value={browse} onChange={setBrowse} options={[{ value: 'schools', label: 'Schools' }, { value: 'scholarships', label: 'Scholarships' }]} />
           <div>
             {browse === 'schools' ? (
-              <Segmented tone="sub" value={kind} onChange={setKind} options={[{ value: '', label: 'All schools' }, ...SCHOOL_CATEGORIES.filter((c) => schools.some((x) => progCount[x.id] > 0 && schoolCategory(x) === c.id)).map((c) => ({ value: c.id, label: c.label }))]} />
+              <Segmented tone="sub" value={kind} onChange={setKind} options={[{ value: '', label: 'All schools' }, ...SCHOOL_CATEGORIES.filter((c) => localSchools.some((x) => schoolCategory(x) === c.id)).map((c) => ({ value: c.id, label: c.label }))]} />
             ) : (
               <Segmented tone="sub" value={funding} onChange={setFunding} options={[{ value: 'all', label: 'Any scholarship' }, { value: 'partial', label: 'Covers part of the cost' }, { value: 'full', label: 'Covers all of the cost' }]} />
             )}

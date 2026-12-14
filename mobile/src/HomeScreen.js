@@ -13,7 +13,7 @@ const FIELDS = [
   ['Science', 'flask-outline'], ['Arts', 'color-palette-outline'], ['Law', 'scale-outline'], ['Education', 'school-outline'],
   ['Agriculture', 'leaf-outline'], ['Social Sciences', 'people-outline'],
 ]
-const KINDS = [{ value: '', label: 'All schools' }, ...SCHOOL_CATEGORIES.map((c) => ({ value: c.id, label: c.label }))]
+const KINDS = [{ value: '', label: 'All schools' }, ...SCHOOL_CATEGORIES.filter((c) => c.id !== 'Institute').map((c) => ({ value: c.id, label: c.label }))]
 const H2 = { fontSize: 19, fontWeight: '700', color: colors.ink }
 const press = ({ pressed }) => ({ opacity: pressed ? 0.7 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] })
 

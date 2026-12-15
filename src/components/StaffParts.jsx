@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { SUPPORT_PATH } from '../lib/staffPaths'
 import { Link } from 'react-router-dom'
-import { acceptParent, rejectParent, createParentLink, emailParentLink, cancelInvite, deleteAccount, listArchive, listTrash, purgeArchived, restoreAccount, trashAccount, listPlans, getRate, ownerSetRate, ownerGrantPlan, ownerEndPlan, getAccessBreakdown, getStudyInterest, getAdminStats, getAdminChart, getAdminInterest, inviteStaff, listInvites, listStaff, setStaffRole, staffCreateStudent, staffUpdateProfile } from '../lib/api'
+import { acceptParent, rejectParent, createParentLink, emailParentLink, cancelInvite, deleteAccount, listArchive, listTrash, purgeArchived, restoreAccount, trashAccount, listPlans, getRate, ownerSetRate, ownerGrantPlan, ownerEndPlan, getAccessBreakdown, getAgeGender, getStudyInterest, getAdminStats, getAdminChart, getAdminInterest, inviteStaff, listInvites, listStaff, setStaffRole, staffCreateStudent, staffUpdateProfile } from '../lib/api'
 import { Badge, ConfirmDialog, Field, Spinner } from './ui'
 import { checkPhone } from '../lib/phone'
 
@@ -181,6 +181,7 @@ function ChartPanel() {
   const [interest, setInterest] = useState(null)
   const [study, setStudy] = useState(null)
   const [access, setAccess] = useState(null)
+  const [people, setPeople] = useState(null)
   const [err, setErr] = useState('')
   useEffect(() => {
     let live = true
@@ -199,6 +200,7 @@ function ChartPanel() {
     let live = true
     getStudyInterest().then((d) => live && setStudy(d)).catch(() => live && setStudy(null))
     getAccessBreakdown().then((d) => live && setAccess(d)).catch(() => live && setAccess(null))
+    getAgeGender().then((d) => live && setPeople(d)).catch(() => live && setPeople(null))
     return () => { live = false }
   }, [])
   const A = MEASURES.find((x) => x.id === metric)
@@ -243,6 +245,12 @@ function ChartPanel() {
           { label: 'No trial', n: access.none, color: '#B8892B' },
         ]} />}
       </div>
+      {people && (
+        <div className="grid md:grid-cols-[1fr_18rem] gap-3">
+          <Bars title="People by age (from date of birth)" rows={people.byAge} />
+          <Ring title="People by gender (from profiles)" parts={people.byGender.map((r) => ({ ...r, color: { Female: '#C0392B', Male: '#2F6FB5' }[r.label] || '#B8B8B8' }))} />
+        </div>
+      )}
       <div className="grid md:grid-cols-2 gap-3">
         {study ? <Bars title="What students want to study (from profiles), by level" rows={allLevels(study.byLevel)} /> : <p className="text-sm text-neutral-600">The profile question is not switched on in the database yet.</p>}
         {study && <Bars title="What students want to study (from profiles), by field" rows={study.byField} />}

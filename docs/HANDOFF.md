@@ -50,7 +50,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 5. Current state (checked 7 Dec 2026)
 - Data (8 Dec): 1,115 schools, 92,099 programmes (Ghana 3,839 after the 8 Dec audit), 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step305, EXCEPT step289 (Hubtel tables, not run). step306 (self delete) written 12 Dec, NOT applied. Next free number: step307. Duplicate numbers exist (214, 215, 223): always name the full file.
+- SQL applied up to step305, EXCEPT step289 (Hubtel tables, not run). step306 (self delete) written 12 Dec, NOT applied. step307 (admin age and gender numbers) written and tested (rolled back) 15 Dec, NOT applied. Next free number: step308. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
 - Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS, plus the 7 Dec "use the newest link" wording). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
@@ -104,6 +104,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - Prices or payment links in the app.
 
 ## 9. Log (newest first; short entries)
+
+### 15 Dec 2026, age and gender on the admin numbers (claude.ai)
+- Client asked for age and gender in the admin analytics. Website only: the app has no admin area. New `supabase/step307_admin_age_gender.sql` adds staff-only `admin_age_gender()` (accounts not in the trash, by age group from date of birth and by gender). `step307_admin_age_gender_TEST.sql` passed on the live database and rolled back (45 accounts; gender known for 13, because sign-up does not ask it and only Profile does). Admin page shows "People by age" bars and a "People by gender" ring; they stay hidden until step307 is applied.
 
 ### 14 Dec 2026, Ghana home Browse shows Ghana only (claude.ai)
 - Web `/local` Home: the Browse section had an All / Local / International switch that started on All, so the Ghana page listed schools abroad (998 results). Owner wants each page to show only its own side. Removed the switch; Browse now shows only Ghana schools and scholarships, and its school-type chips come from Ghana schools only (so "Institutes and TAFE", an Australian-style category, no longer shows there). Same as the app and the web Schools page.

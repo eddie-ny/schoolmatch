@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
-import { ActivityIndicator, Linking, Pressable, Text, View } from 'react-native'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ActivityIndicator, Linking, Modal, Pressable, Text, View } from 'react-native'
+import { WebView } from 'react-native-webview'
 import * as DocumentPicker from 'expo-document-picker'
 import { useAuth } from './AuthContext'
 import { ConfirmDialog } from './Chrome'
@@ -8,7 +9,7 @@ import { usePull } from './SchoolParts'
 import * as api from './lib/api'
 import { getAccess, timeLeft } from './lib/access'
 import { PHONE_HINT, checkPhone } from './lib/phone'
-import { FIELDS, SHS_PROGRAMS, colors } from './lib/constants'
+import { FIELDS, PAYMENTS, SHS_PROGRAMS, SITE, colors } from './lib/constants'
 import { PASSWORD_RULE, passwordProblem } from './lib/validation'
 import { groupPrograms } from './lib/variants'
 import { ShellActions } from './ui'
@@ -166,6 +167,8 @@ export function ProfilePage({ onBack }) {
 // No prices, no buy or renew buttons and no links to the website: Apple and Google do not allow an app to point people
 // to another way of paying (outside the US). People learn about plans from the website, the welcome email/SMS and
 // the trial-ended and plan-ending emails/SMS, which the stores allow because they are outside the app.
+// EXCEPTION (owner, 15 Dec 2026): when PAYMENTS is on (website APK and Expo Go preview only, never a store build),
+// PayCard below shows the plans and opens Paystack's checkout inside the app.
 const FULL = ['Full school and program details', 'Your eligibility results', 'Scholarship details and links', 'Saving programs to Interested']
 export function MyPlanPage({ onBack }) {
   const { user, refresh } = useAuth()
@@ -217,8 +220,105 @@ export function MyPlanPage({ onBack }) {
           </Card>
         </View>
       )}
+      {PAYMENTS && !a.staff && <PayCard subActive={subActive} refresh={refresh} />}
       <Text style={[styles.hint, { marginTop: 12 }]}>Pull down to refresh. A plan you get on your Jamba account shows here as soon as you sign in.</Text>
     </Screen>
+  )
+}
+
+// ---------- Pay with Paystack inside the app (PAYMENTS only) ----------
+// Same plans, prices and server checks as the website's Pricing page. The price comes from the server, never the phone.
+// Paystack's page opens in a WebView. When Paystack sends the person back to SITE/pricing, the app catches it,
+// closes the page and asks the server to confirm. The paystack webhook also activates the plan if the app is closed.
+const usd = (cents) => `USD ${(cents / 100).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`
+const money = (minor, currency) => `${currency} ${(minor / 100).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`
+const RETURN = SITE + '/pricing'
+
+function PayCard({ subActive, refresh }) {
+  const [plans, setPlans] = useState(null)
+  const [plan, setPlan] = useState('3m')
+  const [agreed, setAgreed] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const [msg, setMsg] = useState('')
+  const [checkout, setCheckout] = useState(null) // { url, reference }
+  const done = useRef(false) // the return address can fire more than once; confirm only once per payment
+  useEffect(() => { api.listPlans().then(setPlans).catch((e) => { setPlans([]); setErr(e.message) }) }, [])
+  const chosen = plans?.find((p) => p.id === plan)
+
+  const pay = async () => {
+    setErr(''); setMsg(''); setBusy(true)
+    try { const c = await api.startCheckout(plan); done.current = false; setCheckout(c) } catch (e) { setErr(e.message) }
+    setBusy(false)
+  }
+
+  // Called when Paystack sends the person back, or when they close the page themselves.
+  const finish = async (reference) => {
+    if (done.current) return
+    done.current = true
+    setCheckout(null)
+    setMsg('Confirming your payment...')
+    try {
+      const status = await api.verifyPayment(reference)
+      await refresh()
+      if (status === 'activated' || status === 'already_activated') setMsg('Payment received. Your plan is active.')
+      else if (status === 'not_paid') setMsg('Paystack has not confirmed a payment. If you were charged, wait a minute and pull down to refresh.')
+      else setMsg('We could not match this payment. Contact us with your payment reference: ' + reference)
+    } catch (e) { setMsg(''); setErr(e.message) }
+  }
+
+  const onNav = (req) => {
+    if (req.url.startsWith(RETURN)) { finish(checkout.reference); return false }
+    if (!/^https?:/i.test(req.url)) { Linking.openURL(req.url).catch(() => {}); return false } // bank or Mobile Money apps
+    return true
+  }
+
+  if (!plans) return <View style={{ marginTop: 12 }}><Card><ActivityIndicator color={colors.orangeInk} /></Card></View>
+  return (
+    <View style={{ marginTop: 12 }}>
+      <Card>
+        <Section>{subActive ? 'Add more time' : 'Get full access'}</Section>
+        {plans.map((p) => {
+          const hasUsd = p.price_usd_cents > 0
+          const main = hasUsd ? p.price_usd_cents : p.price_minor
+          const on = plan === p.id
+          return (
+            <Pressable key={p.id} onPress={() => setPlan(p.id)} accessibilityRole="radio" accessibilityState={{ selected: on }}
+              style={{ borderWidth: 2, borderColor: on ? colors.orange : colors.line, backgroundColor: on ? colors.orangeSoft : '#fff', borderRadius: 12, padding: 12, marginTop: 8 }}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{p.label}</Text>
+              <Text style={styles.body}>{main ? (hasUsd ? usd(main) : money(main, p.currency)) : 'Price to be set'}{hasUsd && p.price_minor > 0 ? `  (about ${money(p.price_minor, p.currency)})` : ''}</Text>
+            </Pressable>
+          )
+        })}
+        <Pressable onPress={() => setAgreed(!agreed)} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }} style={{ flexDirection: 'row', gap: 10, marginTop: 12, alignItems: 'flex-start' }}>
+          <View style={{ width: 22, height: 22, borderRadius: 4, borderWidth: 2, borderColor: colors.ink, backgroundColor: agreed ? colors.green : '#fff', alignItems: 'center', justifyContent: 'center' }}>
+            {agreed && <Text style={{ fontWeight: '700' }}>{'\u2713'}</Text>}
+          </View>
+          <Text style={[styles.body, { flex: 1 }]}>I have read the Terms of use and the Refund policy. I agree that my plan starts as soon as Paystack confirms my payment, and I understand this may end my 7-day right to cancel.</Text>
+        </Pressable>
+        <View style={{ flexDirection: 'row', gap: 16 }}>
+          <Text style={[styles.hint, { textDecorationLine: 'underline' }]} onPress={() => Linking.openURL(SITE + '/terms')}>Terms of use</Text>
+          <Text style={[styles.hint, { textDecorationLine: 'underline' }]} onPress={() => Linking.openURL(SITE + '/refunds')}>Refund policy</Text>
+        </View>
+        <ErrorText>{err}</ErrorText>
+        <Notice>{msg}</Notice>
+        <Button busy={busy} disabled={!agreed || !chosen?.price_minor}
+          label={chosen?.price_minor ? `Pay ${money(chosen.price_minor, chosen.currency)} with Paystack` : 'This plan has no price yet'} onPress={pay} />
+        <Text style={styles.hint}>You pay on Paystack's secure page by card or Mobile Money. Never share your PIN or OTP with anyone, including us. If you pay again before your plan ends, the new time is added to the end of it.</Text>
+      </Card>
+      <Modal visible={!!checkout} animationType="slide" onRequestClose={() => finish(checkout.reference)}>
+        <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: 40 }}>
+          <Pressable onPress={() => finish(checkout.reference)} accessibilityRole="button" style={{ padding: 14, borderBottomWidth: 1, borderColor: colors.line }}>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{'\u2715'}  Close payment</Text>
+          </Pressable>
+          {!!checkout && (
+            <WebView source={{ uri: checkout.url }} onShouldStartLoadWithRequest={onNav} startInLoadingState
+              onNavigationStateChange={(n) => { if (n.url?.startsWith(RETURN)) finish(checkout.reference) }}
+              originWhitelist={['*']} setSupportMultipleWindows={false} />
+          )}
+        </View>
+      </Modal>
+    </View>
   )
 }
 

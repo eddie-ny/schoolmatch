@@ -43,3 +43,7 @@ export const DISCLAIMER = 'This is guidance, not a guarantee of admission. Alway
 export const SHS_PROGRAMS = ['General Science', 'General Arts', 'Business', 'Visual Arts', 'Home Economics', 'Agriculture', 'Technical']
 
 export const DEGREE_CLASSES = ['First Class', 'Second Class Upper', 'Second Class Lower', 'Third Class', 'Pass']
+
+// Paystack checkout inside the app. On only in the website APK (eas.json profile "website") and the Expo Go preview,
+// never in a store build (Google Play and Apple do not allow outside payment in store apps). Owner, 15 Dec 2026.
+export const PAYMENTS = process.env.EXPO_PUBLIC_PAYMENTS === '1'

@@ -580,3 +580,27 @@ export async function saveResults(userId, { mode, grades, electives, sat }) {
   const rows = Object.entries(grades).map(([subject, grade]) => ({ result_id: row.id, subject, subject_type: CORE_SUBJECTS.includes(subject) ? 'core' : 'elective', grade }))
   if (rows.length) fail((await supabase.from('result_grades').insert(rows)).error, 'Could not save your grades.')
 }
+
+// ---------- Payments (only used when PAYMENTS is on, see constants.js) ----------
+// Same paystack edge function as the website. It needs an Origin to build Paystack's return address,
+// which a phone does not send, so the app sends the website's. The app catches that return address
+// in its own checkout screen (PayScreen in AccountPages.js) and never opens the website.
+export async function listPlans() {
+  const { data, error } = await supabase.from('plans').select('id, label, months, price_minor, currency, price_usd_cents').order('sort')
+  if (error) throw new Error('Could not load plans.')
+  return data || []
+}
+export async function startCheckout(plan) {
+  const { data, error } = await supabase.functions.invoke('paystack/init', { body: { plan }, headers: { Origin: SITE } })
+  if (error) {
+    let msg = ''
+    try { msg = (await error.context.json()).error } catch { /* not JSON */ }
+    throw new Error(msg || 'Could not start the payment. Please try again.')
+  }
+  return data // { url, reference }
+}
+export async function verifyPayment(reference) {
+  const { data, error } = await supabase.functions.invoke('paystack/verify', { body: { reference } })
+  if (error) throw new Error('Could not confirm the payment yet. If you were charged, it will show here shortly.')
+  return data.status // activated | already_activated | not_paid | rejected
+}

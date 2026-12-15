@@ -728,6 +728,12 @@ export async function getAccessBreakdown() {
   fail(error, 'Could not load the access numbers.')
   return data
 }
+// Staff: accounts by age group and by gender. Throws if step307 is not in the database yet.
+export async function getAgeGender() {
+  const { data, error } = await supabase.rpc('admin_age_gender')
+  fail(error, 'Could not load the age and gender numbers.')
+  return data
+}
 export async function getStudyInterest() {
   const { data, error } = await supabase.rpc('admin_study_interest')
   fail(error, 'Could not load what students want to study.')

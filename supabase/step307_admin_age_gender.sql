@@ -1,4 +1,4 @@
--- STEP 307 (written 15 Dec 2026, NOT applied): age and gender numbers for the admin page.
+-- STEP 307 (APPLIED 2026-12-15): age and gender numbers for the admin page.
 -- Adds one read-only function, admin_age_gender(). Staff only. Changes no table and no data.
 -- Counts every account that is not in the trash (same people as the Sign-ups list).
 -- Age comes from date_of_birth (asked at sign-up). Gender is only known if the student set it on Profile,

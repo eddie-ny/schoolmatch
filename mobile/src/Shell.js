@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { BackHandler, View } from 'react-native'
+import { BackHandler, Linking, Pressable, Text, View } from 'react-native'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useAuth } from './AuthContext'
 import { ConfirmDialog, Header, ScopeTip, TABS, TabBar, TrialBanner } from './Chrome'
 import HomeScreen from './HomeScreen'
-import { colors } from './lib/constants'
+import { APP_BUILD, PAYMENTS, SITE, colors } from './lib/constants'
 import EligibilityTab from './IntlEligibilityScreen'
 import { InterestedPage, MyPlanPage, ProfilePage, SettingsPage } from './AccountPages'
 import { InvitePage } from './MorePages'
@@ -17,6 +17,23 @@ import { ScholarshipDetail, ScholarshipsList } from './ScholarshipScreens'
 import { SchoolDetail, SchoolsList } from './SchoolScreens'
 import SearchScreen from './SearchScreen'
 import { InShell, ShellActions, ScopeContext } from './ui'
+
+// Website APK only (PAYMENTS is on only there and in the preview). Store apps are updated by the store.
+function NewVersionBanner() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    if (!PAYMENTS) return
+    fetch(SITE + '/app-version.json', { headers: { 'Cache-Control': 'no-cache' } })
+      .then((r) => r.json()).then((v) => setShow(Number(v.build) > APP_BUILD)).catch(() => {})
+  }, [])
+  if (!show) return null
+  return (
+    <Pressable onPress={() => Linking.openURL(SITE + '/app')} accessibilityRole="link"
+      style={{ backgroundColor: colors.green, paddingVertical: 10, paddingHorizontal: 16 }}>
+      <Text style={{ fontSize: 15, fontWeight: '700', color: '#1f1f1f' }}>A new version of Jamba is ready. Tap to download it.</Text>
+    </Pressable>
+  )
+}
 
 const PAGES = { profile: 'Profile', plan: 'My plan', interested: 'Interested', invite: 'Invite friends', contact: 'Contact us', settings: 'Account Settings' }
 
@@ -111,6 +128,7 @@ export default function Shell() {
       <View style={{ flex: 1, backgroundColor: colors.page }}>
         <Header user={user} scope={scope} onScope={(v) => { setScope(v); if (tip) tipDone() }} onHome={() => { toRoot('home'); show('home') }} onPage={openPage} onSignOut={() => setConfirmOut(true)} onSearch={() => { if (stacks[tab][stacks[tab].length - 1].name !== 'search') push({ name: 'search' }) }} />
         {tip && <ScopeTip onDone={tipDone} />}
+        <NewVersionBanner />
         <TrialBanner user={user} />
         <View style={{ flex: 1 }}>
           {TABS.filter((t) => seen[t.key]).map((t) => (

@@ -47,3 +47,9 @@ export const DEGREE_CLASSES = ['First Class', 'Second Class Upper', 'Second Clas
 // Paystack checkout inside the app. On only in the website APK (eas.json profile "website") and the Expo Go preview,
 // never in a store build (Google Play and Apple do not allow outside payment in store apps). Owner, 15 Dec 2026.
 export const PAYMENTS = process.env.EXPO_PUBLIC_PAYMENTS === '1'
+
+// Number of the website APK this code is built into. The website APK cannot update itself, so the app reads
+// SITE/app-version.json and shows "New version available" when the site has a higher number.
+// Before each new website APK build: raise this by one, and raise "build" in public/app-version.json on main
+// once that APK is uploaded. (Build 2 of 15 Dec 2026 had no check; build 3 is the first with it.)
+export const APP_BUILD = 3

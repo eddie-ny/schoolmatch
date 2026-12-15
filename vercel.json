@@ -1,5 +1,8 @@
 {
   "regions": ["dub1"],
+  "redirects": [
+    { "source": "/download/jamba.apk", "destination": "https://github.com/eddie-ny/schoolmatch/releases/latest/download/jamba.apk", "permanent": false }
+  ],
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
   "headers": [
     {

@@ -280,7 +280,7 @@ export function Signup() {
   const { signUp, user } = useAuth()
   const nav = useNavigate()
   const [f, setF] = useState({
-    fullName: '', phone: '', email: '', password: '', dateOfBirth: '',
+    fullName: '', phone: '', email: '', password: '', dateOfBirth: '', gender: '',
     parentName: '', parentPhone: '', parentEmail: '', consent: false,
   })
   const [error, setError] = useState('')
@@ -332,6 +332,13 @@ export function Signup() {
         <Field label="Email"><input className="input" type="email" required autoComplete="email" value={f.email} onChange={set('email')} /></Field>
         <Field label="Password" hint="At least 8 characters, with upper case, lower case and numbers."><PasswordInput required autoComplete="new-password" value={f.password} onChange={set('password')} /></Field>
         <Field label="Date of birth" hint="We ask so we can get a parent or guardian to confirm accounts for under 18s."><DobPicker value={f.dateOfBirth} onChange={(v) => { setF((cur) => ({ ...cur, dateOfBirth: v })); setError('') }} /></Field>
+        <Field label="Gender (optional)" hint="Some scholarships are open to one gender only. You can skip this and add it on Profile later.">
+          <select className="input" value={f.gender} onChange={set('gender')}>
+            <option value="">Prefer not to say</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+        </Field>
 
         {minor && (
           <div className="rounded-xl border-2 border-brand-green p-4 space-y-4 bg-brand-green/10">

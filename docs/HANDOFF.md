@@ -109,6 +109,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 ### 16 Dec 2026, Android app download on the website (Claude Code)
 - Owner asked for an APK download for Android (iOS not possible) with Paystack inside the app, as a stopgap until the store accounts exist. Website: /app page, footer link, redirect, app-version.json, release workflow (PR 18). App (mobile 434945, f80813d, 308dfa4): `website` build profile, PayCard on My plan (react-native-webview 14.0.1; app sends Origin https://jambaconsult.com to paystack/init, no edge function change), new-version banner. EAS builds: 2 (testing, no banner) and 3 (website). Payment in the app not yet tested on a phone.
 
+### 16 Dec 2026, optional gender at sign-up (claude.ai)
+- Owner chose to ask gender at sign-up, optional ("Prefer not to say" is the default), so the admin gender chart fills in. Website `/signup` and the app sign-up both send `gender` in the sign-up metadata; the existing `handle_new_user` trigger (step17) already saves it, so no SQL. Checked with a rolled-back insert on the live database: female saved, skipped stays null.
+
 ### 15 Dec 2026, age and gender on the admin numbers (claude.ai)
 - Client asked for age and gender in the admin analytics. Website only: the app has no admin area. New `supabase/step307_admin_age_gender.sql` adds staff-only `admin_age_gender()` (accounts not in the trash, by age group from date of birth and by gender). `step307_admin_age_gender_TEST.sql` passed on the live database and rolled back (45 accounts; gender known for 13, because sign-up does not ask it and only Profile does). Admin page shows "People by age" bars and a "People by gender" ring. step307 applied 15 Dec with the owner's yes.
 

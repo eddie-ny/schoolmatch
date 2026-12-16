@@ -1,15 +1,9 @@
 import { PageTitle } from '../components/ui'
+import { isIphone } from '../lib/device'
 
 // Android app download from the website (owner, 15 Dec 2026). Android only: iPhones cannot install apps from a website.
 // /download/jamba.apk is a redirect in vercel.json to the newest APK on the repo's GitHub Releases.
 const APK = '/download/jamba.apk'
-
-function isIphone() {
-  if (typeof navigator === 'undefined') return false
-  const ua = navigator.userAgent || ''
-  // iPads on iPadOS 13+ report "Macintosh" but have touch.
-  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
-}
 
 export default function GetApp() {
   const iphone = isIphone()

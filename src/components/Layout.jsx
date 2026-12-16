@@ -220,6 +220,7 @@ export default function Layout() {
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <Link to="/" className="underline inline-flex items-center min-h-11">Switch Local or International</Link>
             <Link to="/pricing" className="underline inline-flex items-center min-h-11">Pricing</Link>
+            <Link to="/app" className="underline inline-flex items-center min-h-11">Android app</Link>
             <Link to="/invite" className="underline inline-flex items-center min-h-11">Invite friends</Link>
             <Link to="/privacy" className="underline inline-flex items-center min-h-11">Privacy</Link>
             <Link to="/terms" className="underline inline-flex items-center min-h-11">Terms</Link>

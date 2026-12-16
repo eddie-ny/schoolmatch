@@ -42,6 +42,7 @@ export async function signUp(form) {
     phone: form.phone,
     date_of_birth: form.dateOfBirth,
   }
+  if (form.gender === 'female' || form.gender === 'male') meta.gender = form.gender
   if (isMinorFromDob(form.dateOfBirth)) {
     meta.parent_name = form.parentName
     meta.parent_phone = form.parentPhone

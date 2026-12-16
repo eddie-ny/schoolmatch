@@ -196,7 +196,7 @@ function KeptSignupNote({ until }) {
 
 // ---------- Sign up ----------
 export function Signup({ goLogin }) {
-  const [f, setF] = useState({ fullName: '', phone: '', email: '', password: '', day: '', month: '', year: '', parentName: '', parentPhone: '', parentEmail: '', consent: false })
+  const [f, setF] = useState({ fullName: '', phone: '', email: '', password: '', day: '', month: '', year: '', gender: '', parentName: '', parentPhone: '', parentEmail: '', consent: false })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [sentTo, setSentTo] = useState('')
@@ -221,7 +221,7 @@ export function Signup({ goLogin }) {
     try {
       const email = f.email.trim()
       const res = await api.signUp({
-        fullName: f.fullName.trim(), phone: ph.value, email, password: f.password, dateOfBirth,
+        fullName: f.fullName.trim(), phone: ph.value, email, password: f.password, dateOfBirth, gender: f.gender,
         parentName: f.parentName.trim(), parentPhone: pp.value, parentEmail: f.parentEmail.trim(),
       })
       if (res.alreadyRegistered) setExists(true)
@@ -253,6 +253,9 @@ export function Signup({ goLogin }) {
             <View style={{ flex: 2 }}><SelectField title="Month of birth" placeholder="Month" value={f.month} onChange={set('month')} options={MONTHS.map((m, i) => ({ value: String(i + 1), label: m }))} /></View>
             <Input style={{ flex: 1.6, textAlign: 'center' }} keyboardType="number-pad" placeholder="Year" maxLength={4} value={f.year} onChangeText={set('year')} />
           </View>
+        </Field>
+        <Field label="Gender (optional)" hint="Some scholarships are open to one gender only. You can skip this and add it on Profile later.">
+          <SelectField title="Gender" placeholder="Prefer not to say" value={f.gender} onChange={set('gender')} options={[{ value: '', label: 'Prefer not to say' }, { value: 'female', label: 'Female' }, { value: 'male', label: 'Male' }]} />
         </Field>
         {minor && (
           <View style={{ borderWidth: 2, borderColor: colors.green, borderRadius: 12, padding: 12, gap: 14, backgroundColor: colors.greenSoft }}>

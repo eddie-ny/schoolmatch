@@ -52,4 +52,4 @@ export const PAYMENTS = process.env.EXPO_PUBLIC_PAYMENTS === '1'
 // SITE/app-version.json and shows "New version available" when the site has a higher number.
 // Before each new website APK build: raise this by one, and raise "build" in public/app-version.json on main
 // once that APK is uploaded. (Build 2 of 15 Dec 2026 had no check; build 3 is the first with it.)
-export const APP_BUILD = 3
+export const APP_BUILD = 4

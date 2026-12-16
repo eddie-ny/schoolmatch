@@ -230,8 +230,50 @@ export function MyPlanPage({ onBack }) {
 // Same plans, prices and server checks as the website's Pricing page. The price comes from the server, never the phone.
 // Paystack's page opens in a WebView. When Paystack sends the person back to SITE/pricing, the app catches it,
 // closes the page and asks the server to confirm. The paystack webhook also activates the plan if the app is closed.
-const usd = (cents) => `USD ${(cents / 100).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`
-const money = (minor, currency) => `${currency} ${(minor / 100).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`
+// Same look and numbers as the website's Pricing page: grid of plans, Best value, Save %, a month, Premium on its own card.
+const digits = (minor) => (minor % 100 ? 2 : 0)
+const usd = (cents) => `USD ${(cents / 100).toLocaleString('en-GB', { minimumFractionDigits: digits(cents), maximumFractionDigits: 2 })}`
+const money = (minor, currency) => `${currency} ${(minor / 100).toLocaleString('en-GB', { minimumFractionDigits: digits(minor), maximumFractionDigits: 2 })}`
+const PREMIUM = 'premium5'
+const PERKS = [
+  'Full access to everything on Jamba for 5 months',
+  'We help you apply to up to 5 fully funded scholarships',
+  '1-on-1 counselling and guidance consultation',
+  'Message your Jamba counsellor on WhatsApp at any time',
+]
+const Pill = ({ children, bg, color = '#fff' }) => (
+  <View style={{ position: 'absolute', top: -11, left: 12, backgroundColor: bg, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2 }}>
+    <Text style={{ fontSize: 12, fontWeight: '700', color }}>{children}</Text>
+  </View>
+)
+const priceOf = (p) => (p.price_usd_cents > 0 ? usd(p.price_usd_cents) : p.price_minor ? money(p.price_minor, p.currency) : 'Price to be set')
+
+function PlanCard({ p, regular, on, onPress }) {
+  const base = regular.find((x) => x.months === 1)
+  const hasUsd = p.price_usd_cents > 0
+  const main = hasUsd ? p.price_usd_cents : p.price_minor
+  const baseMain = hasUsd ? base?.price_usd_cents : base?.price_minor
+  const perMonth = main / p.months
+  const save = baseMain && p.months > 1 ? Math.round((1 - perMonth / baseMain) * 100) : 0
+  const best = p.months === Math.max(...regular.map((x) => x.months))
+  return (
+    <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ selected: on }}
+      style={{ width: '48%', marginTop: 16, borderWidth: 2, borderColor: on ? colors.orange : '#e5e5e5', backgroundColor: on ? colors.orangeSoft : '#fff', borderRadius: 16, padding: 12, paddingTop: 18,
+        shadowColor: '#000', shadowOpacity: on ? 0.12 : 0, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: on ? 4 : 0 }}>
+      {best && <Pill bg={colors.orange}>Best value</Pill>}
+      <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{p.label}</Text>
+      <Text style={{ fontSize: 22, fontWeight: '800', color: colors.ink, marginTop: 4 }}>{priceOf(p)}</Text>
+      {main > 0 && <Text style={{ fontSize: 11, fontWeight: '700', color: colors.muted, marginTop: 2 }}>Includes 20% VAT and levies</Text>}
+      {hasUsd && p.price_minor > 0 && <Text style={styles.hint}>{money(p.price_minor, p.currency)} at checkout</Text>}
+      {main > 0 && p.months > 1 && <Text style={styles.hint}>{hasUsd ? usd(Math.round(perMonth)) : money(Math.round(perMonth), p.currency)} a month</Text>}
+      {save > 0 && (
+        <View style={{ alignSelf: 'flex-start', marginTop: 6, backgroundColor: colors.greenSoft, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2 }}>
+          <Text style={{ fontSize: 12, fontWeight: '700', color: colors.ink }}>Save {save}%</Text>
+        </View>
+      )}
+    </Pressable>
+  )
+}
 const RETURN = SITE + '/pricing'
 
 function PayCard({ subActive, refresh }) {
@@ -245,6 +287,8 @@ function PayCard({ subActive, refresh }) {
   const done = useRef(false) // the return address can fire more than once; confirm only once per payment
   useEffect(() => { api.listPlans().then(setPlans).catch((e) => { setPlans([]); setErr(e.message) }) }, [])
   const chosen = plans?.find((p) => p.id === plan)
+  const regular = (plans || []).filter((p) => p.id !== PREMIUM)
+  const premium = plans?.find((p) => p.id === PREMIUM)
 
   const pay = async () => {
     setErr(''); setMsg(''); setBusy(true)
@@ -278,18 +322,23 @@ function PayCard({ subActive, refresh }) {
     <View style={{ marginTop: 12 }}>
       <Card>
         <Section>{subActive ? 'Add more time' : 'Get full access'}</Section>
-        {plans.map((p) => {
-          const hasUsd = p.price_usd_cents > 0
-          const main = hasUsd ? p.price_usd_cents : p.price_minor
-          const on = plan === p.id
-          return (
-            <Pressable key={p.id} onPress={() => setPlan(p.id)} accessibilityRole="radio" accessibilityState={{ selected: on }}
-              style={{ borderWidth: 2, borderColor: on ? colors.orange : colors.line, backgroundColor: on ? colors.orangeSoft : '#fff', borderRadius: 12, padding: 12, marginTop: 8 }}>
-              <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{p.label}</Text>
-              <Text style={styles.body}>{main ? (hasUsd ? usd(main) : money(main, p.currency)) : 'Price to be set'}{hasUsd && p.price_minor > 0 ? `  (about ${money(p.price_minor, p.currency)})` : ''}</Text>
-            </Pressable>
-          )
-        })}
+        <Text style={[styles.hint, { marginTop: 4 }]}>Pick a plan. Pay by card or Mobile Money.</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+          {regular.map((p) => <PlanCard key={p.id} p={p} regular={regular} on={plan === p.id} onPress={() => setPlan(p.id)} />)}
+        </View>
+        {!!premium && (
+          <Pressable onPress={() => setPlan(premium.id)} accessibilityRole="radio" accessibilityState={{ selected: plan === premium.id }}
+            style={{ marginTop: 18, borderWidth: 2, borderColor: plan === premium.id ? colors.orange : '#e5e5e5', backgroundColor: plan === premium.id ? colors.orangeSoft : '#fff', borderRadius: 16, padding: 14, paddingTop: 18 }}>
+            <Pill bg="#1f1f1f">Premium</Pill>
+            <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{premium.label}</Text>
+            <Text style={{ fontSize: 26, fontWeight: '800', color: colors.ink, marginTop: 4 }}>{priceOf(premium)}</Text>
+            {premium.price_minor > 0 && <Text style={{ fontSize: 11, fontWeight: '700', color: colors.muted }}>Includes 20% VAT and levies</Text>}
+            {premium.price_usd_cents > 0 && premium.price_minor > 0 && <Text style={styles.hint}>{money(premium.price_minor, premium.currency)} at checkout</Text>}
+            <Text style={[styles.body, { marginTop: 8 }]}>Personal help from the Jamba team, for 5 months.</Text>
+            {PERKS.map((t) => <Text key={t} style={styles.body}><Text style={{ color: colors.orangeInk, fontWeight: '700' }}>{'\u2713'}  </Text>{t}</Text>)}
+            <Text style={[styles.hint, { marginTop: 6 }]}>We help with your applications, but no one can promise that a scholarship will be awarded: the funder decides.</Text>
+          </Pressable>
+        )}
         <Pressable onPress={() => setAgreed(!agreed)} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }} style={{ flexDirection: 'row', gap: 10, marginTop: 12, alignItems: 'flex-start' }}>
           <View style={{ width: 22, height: 22, borderRadius: 4, borderWidth: 2, borderColor: colors.ink, backgroundColor: agreed ? colors.green : '#fff', alignItems: 'center', justifyContent: 'center' }}>
             {agreed && <Text style={{ fontWeight: '700' }}>{'\u2713'}</Text>}

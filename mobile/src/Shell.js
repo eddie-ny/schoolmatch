@@ -4,7 +4,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useAuth } from './AuthContext'
 import { ConfirmDialog, Header, ScopeTip, TABS, TabBar, TrialBanner } from './Chrome'
 import HomeScreen from './HomeScreen'
-import { APP_BUILD, PAYMENTS, SITE, colors } from './lib/constants'
+import * as Application from 'expo-application'
+import { PAYMENTS, SITE, colors } from './lib/constants'
 import EligibilityTab from './IntlEligibilityScreen'
 import { InterestedPage, MyPlanPage, ProfilePage, SettingsPage } from './AccountPages'
 import { InvitePage } from './MorePages'
@@ -19,12 +20,14 @@ import SearchScreen from './SearchScreen'
 import { InShell, ShellActions, ScopeContext } from './ui'
 
 // Website APK only (PAYMENTS is on only there and in the preview). Store apps are updated by the store.
+// Compares the installed APK's build number (Android versionCode) with "build" in SITE/app-version.json.
+// Quick fixes (expo-updates) change only the code, not this number, so the banner means a new APK to download.
 function NewVersionBanner() {
   const [show, setShow] = useState(false)
   useEffect(() => {
     if (!PAYMENTS) return
     fetch(SITE + '/app-version.json', { headers: { 'Cache-Control': 'no-cache' } })
-      .then((r) => r.json()).then((v) => setShow(Number(v.build) > APP_BUILD)).catch(() => {})
+      .then((r) => r.json()).then((v) => { const mine = Number(Application.nativeBuildVersion); if (mine) setShow(Number(v.build) > mine) }).catch(() => {})
   }, [])
   if (!show) return null
   return (

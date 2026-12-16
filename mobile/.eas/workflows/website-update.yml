@@ -1,0 +1,28 @@
+name: Publish quick fix to the website app
+
+# Sends a quick fix (code only, no new APK) to phones that installed the app from jambaconsult.com/app
+# (build profile "website", channel "website"). Phones get it the next time the app is opened and reopened.
+# Runs ONLY on a push to the branch `app-release`. To release: test on `mobile` in Expo Go first, then, with the
+# owner's yes, push the tested `mobile` commit to `app-release` (git push origin mobile:app-release).
+# Never push untested work there: it goes straight to the public. Counts towards Expo's 1,000 update users a month (Free).
+# If the change adds or updates a native package, this is not enough: raise "version" in app.json and build a new APK.
+on:
+  push:
+    branches:
+      - app-release
+
+concurrency:
+  group: website-update
+  cancel_in_progress: true
+
+jobs:
+  update:
+    name: Publish update
+    type: update
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: https://zzuoqdeeegzmgtuvspgz.supabase.co
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6dW9xZGVlZWd6bWd0dXZzcGd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1ODc4MDksImV4cCI6MjEwNzE2MzgwOX0.jwEB1H67AfZ8lBURcL470MGmKhZAvfK2gqJyja3sc7E
+      EXPO_PUBLIC_PAYMENTS: '1'
+    params:
+      branch: website
+      message: Website app quick fix

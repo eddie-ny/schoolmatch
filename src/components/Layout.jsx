@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { isIphone } from '../lib/device'
 import { ADMIN_PATH, SUPPORT_PATH } from '../lib/staffPaths'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
@@ -56,6 +57,7 @@ function UserMenu({ user, onSignOut }) {
           <Link role="menuitem" to="/interested" className={item}>Interested</Link>
           <Link role="menuitem" to="/pricing" className={item}>Pricing</Link>
           <Link role="menuitem" to="/invite" className={item}>Invite friends</Link>
+          <Link role="menuitem" to="/app" className={item}>Get the Android app</Link>
           <Link role="menuitem" to="/contact" className={item}>Contact us</Link>
           <Link role="menuitem" to="/settings" className={item}>Account Settings</Link>
           {user.role === 'admin' && <Link role="menuitem" to={ADMIN_PATH} className={item}>Admin</Link>}
@@ -146,6 +148,9 @@ export default function Layout() {
             {navLinks.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className="py-3 font-medium">{l.label}</NavLink>
             ))}
+            {!isIphone() && (
+              <Link to="/app" className="my-1 rounded-xl bg-brand-orange-soft border border-brand-orange px-3 py-3 font-semibold">Get the Android app</Link>
+            )}
             {user ? (
               <>
                 <Link to="/profile" className="py-3 font-medium">Profile</Link>

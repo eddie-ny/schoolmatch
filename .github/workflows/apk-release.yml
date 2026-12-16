@@ -1,0 +1,35 @@
+name: Publish Android APK
+
+# Puts a website APK (EAS build, profile "website") on GitHub Releases as jamba.apk.
+# jambaconsult.com/download/jamba.apk redirects to releases/latest/download/jamba.apk.
+# To publish a new APK: put its build number (versionCode) and EAS artifact URL in .github/apk-release.json
+# and push. Then raise "build" in public/app-version.json so older apps show "New version available".
+on:
+  push:
+    paths:
+      - .github/apk-release.json
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BUILD=$(jq -r .build .github/apk-release.json)
+          URL=$(jq -r .url .github/apk-release.json)
+          case "$URL" in https://expo.dev/artifacts/eas/*.apk) ;; *) echo "URL must be an EAS .apk artifact"; exit 1 ;; esac
+          TAG="android-build-$BUILD"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already published"; exit 0; fi
+          curl -fsSL -o jamba.apk "$URL"
+          unzip -l jamba.apk AndroidManifest.xml classes.dex >/dev/null
+          ls -l jamba.apk
+          sha256sum jamba.apk | tee jamba.apk.sha256
+          gh release create "$TAG" jamba.apk --target "$GITHUB_SHA" --latest \
+            --title "Jamba for Android (build $BUILD)" \
+            --notes "Android app for jambaconsult.com/app. Build $BUILD. SHA-256: $(cut -d' ' -f1 jamba.apk.sha256)"

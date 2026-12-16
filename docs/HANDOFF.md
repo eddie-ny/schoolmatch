@@ -105,6 +105,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 16 Dec 2026, optional gender at sign-up (claude.ai)
+- Owner chose to ask gender at sign-up, optional ("Prefer not to say" is the default), so the admin gender chart fills in. Website `/signup` and the app sign-up both send `gender` in the sign-up metadata; the existing `handle_new_user` trigger (step17) already saves it, so no SQL. Checked with a rolled-back insert on the live database: female saved, skipped stays null.
+
 ### 15 Dec 2026, age and gender on the admin numbers (claude.ai)
 - Client asked for age and gender in the admin analytics. Website only: the app has no admin area. New `supabase/step307_admin_age_gender.sql` adds staff-only `admin_age_gender()` (accounts not in the trash, by age group from date of birth and by gender). `step307_admin_age_gender_TEST.sql` passed on the live database and rolled back (45 accounts; gender known for 13, because sign-up does not ask it and only Profile does). Admin page shows "People by age" bars and a "People by gender" ring. step307 applied 15 Dec with the owner's yes.
 

@@ -179,7 +179,9 @@ function EligibilityInner() {
   const [grades, setGrades] = useState(draft.grades || saved?.grades || {})
   const [electives, setElectives] = useState(draft.electives || saved?.electives || ['', '', ''])
   const [sat, setSat] = useState(draft.sat || saved?.sat || '')
-  const [scope, setScope] = useState(SHOW_INTERNATIONAL ? (draft.scope || 'both') : 'local')
+  // This page checks Ghana programmes only. International and Both made the database go through about 63,000
+  // programmes and always ran past the 8 second limit (19 Dec, Sentry SCHOOLMATCH-R). /international/eligibility covers abroad.
+  const scope = 'local'
   const [field, setField] = useState(fromName ? '' : (draft.field || ''))
   const [programName, setProgramName] = useState(fromName ? '' : (draft.programName || ''))
   useEffect(() => {
@@ -385,7 +387,6 @@ function EligibilityInner() {
 
         <div className="card space-y-4">
           <h2 className="font-bold text-lg">2. What do you want to study?</h2>
-          {SHOW_INTERNATIONAL && <Segmented value={scope} onChange={(v) => { setScope(v); setProgramName('') }} options={[{ value: 'local', label: 'Local' }, { value: 'intl', label: 'International' }, { value: 'both', label: 'Both' }]} />}
           <Field label="Field" hint="Pick a field to see your chances across all its programs, or pick a program below for a precise answer. One is enough.">
             <ComboBox ariaLabel="Field" allLabel="All fields" value={field} onChange={(v) => { setField(v); setProgramName('') }}
               options={FIELDS.map((f) => ({ value: f.id, label: f.id, note: f.blurb }))} />

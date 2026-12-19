@@ -107,6 +107,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 19 Dec 2026, International eligibility page faster (claude.ai)
+- Owner found /international/eligibility slow. The database parts are fast (search 0.06 to 1 s, details 0.06 to 0.13 s). The waits were in the browser: (1) every signed-in visit downloaded the full `schools` and `scholarships` tables (`*`, about 3.3 MB) to use a few columns; now only those columns (schools 2.3 MB to 0.12 MB, scholarships 1.0 to 0.8 MB). This helps every page. (2) Programme details were fetched in parts one after another; now at the same time. (3) Programmes at the about 440 abroad schools with a scholarship were asked for in one 16 KB address; now in groups of 100 at once. (4) The check started before the catalogue had loaded and then ran again; now it waits once. No database change. Could not load the live site from Claude's sandbox (network blocked), so not timed in a browser.
+
 ### 19 Dec 2026, eligibility check timeouts (claude.ai)
 - Sentry SCHOOLMATCH-R: a student in Ghana got "Could not check eligibility." twice (Postgres 57014, both calls stopped at the 8 s limit). Two causes. (1) `check_eligibility` built its result lists with `jsonb || item` in the loop, which copies the list for every programme: 2.5 s for the 1,515 Ghana programmes, of which 0.08 s is table reads. step308 collects into `jsonb[]` instead: 0.22 to 0.24 s, output identical on live data (3 grade sets). Not applied yet. (2) /local/eligibility defaulted to scope Both (about 63,500 programmes, 62,000 of them abroad), which can never finish in 8 s. The website PR makes that page Ghana only (removes the Local / International / Both switch); /international/eligibility covers abroad. The app always sends `local`, so only step308 matters there.
 

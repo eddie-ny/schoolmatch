@@ -50,7 +50,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 5. Current state (checked 7 Dec 2026)
 - Data (8 Dec): 1,115 schools, 92,099 programmes (Ghana 3,839 after the 8 Dec audit), 1,030 scholarships (3 unverified on purpose: Northern State 9813d266, GETFund 1dbb901f and 0ff9f4f5).
-- SQL applied up to step307, EXCEPT step289 (Hubtel tables, not run) and step306 (self delete, written 12 Dec, NOT applied). step307 (admin age and gender numbers) applied 15 Dec. step308 (eligibility speed) written 19 Dec, NOT applied. Next free number: step309. Duplicate numbers exist (214, 215, 223): always name the full file.
+- SQL applied up to step307, EXCEPT step289 (Hubtel tables, not run) and step306 (self delete, written 12 Dec, NOT applied). step307 (admin age and gender numbers) applied 15 Dec. step308 (eligibility speed) written 19 Dec, NOT applied. step309 (17 Irish schools, no programmes) written 19 Dec, NOT applied. Next free number: step310. Duplicate numbers exist (214, 215, 223): always name the full file.
 - Edge functions live (Supabase version numbers): paystack 16, parent-confirm 17 (29 Nov), staff-users 19 (4 Dec, purge-archived), role-alerts 8, resend-inbox-forwarder 16, welcome-email 8 (18 Nov), plan-reminders 8 (about 25 Nov), purge-trash 8, telegram-alerts 8 (1 Dec).
 - Built but NOT deployed (need the owner's yes, best done together with Hubtel): contact-confirm (new), plan-reminders (trial-ended notice from 1 Dec, SMS), welcome-email (SMS), parent-confirm (SMS, plus the 7 Dec "use the newest link" wording). Check whether staff-users 19 includes the refund SMS hook (it was deployed from main on 4 Dec, so probably yes; SMS stays off without secrets).
 - Telegram alerts (checked 7 Dec): working. Outbox has database checks (10), Sentry errors (2), a Sentry alert (1) and the test (1), all sent. Sentry alert rules "Telegram: site down" and "Telegram: repeated errors" exist with the webhook action. Payment trigger `telegram_payment_alert` is on `payments` (step292). Not verifiable from Claude: the GitHub build-failure webhook (no build has failed since 1 Dec, so no message yet; the GitHub hooks API is blocked for Claude).
@@ -88,6 +88,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
+- step309 (Ireland schools, written 19 Dec): run `supabase/step309_ireland_schools_TEST.sql` (should end with TEST PASSED, rolled back), then `supabase/step309_ireland_schools.sql` after the owner says yes.
 - step308 (eligibility check about 10 times faster, written 19 Dec): run `supabase/step308_eligibility_speed.sql` in the SQL editor after the owner says yes. Not applied yet.
 0. Security (7 Dec): turn on 2FA for the jambaconsult Vercel login (owner: not now). Remove the unused Supabase service role key, JWT secret and Postgres password from Vercel env (not started).
 1. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
@@ -106,6 +107,12 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - Prices or payment links in the app.
 
 ## 9. Log (newest first; short entries)
+
+### 19 Dec 2026, Europe: Ireland first (claude.ai)
+- Client wants more European schools. Compared sources: Ireland (all English-taught, ~17 public HEIs, no bulk programme file, CAO lists are PDF only), Netherlands (DUO "Erkenningenoverzicht ho" CSV, public, daily, but no teaching-language or website column), Germany (Hochschulkompass downloads personal use only, commercial needs HRK approval; DAAD no export), France (mostly French-taught). Owner chose Ireland.
+- step309 written, NOT applied: 17 schools from the HEA institutions list (Royal Irish Academy left out), websites from each HEA page, multi-campus TUs list their campus towns. Tested on local Postgres (17 rows, rerun adds nothing).
+- WASSCE: TCD, UCD and UCC do NOT take WASSCE alone for undergraduate entry (foundation year, or WASSCE plus one year at university for UCC; official country pages checked 19 Dec). Programme rows must say so.
+- Programmes not loaded yet: the Irish university sites are blocked from the default cloud network. A personal cloud environment "schoolmatch (Irish universities)" was created with the sites allowed; it is missing www.rcsi.ie, www.iadt.ie and www.dkit.ie (has www.rcsi.com by mistake).
 
 ### 19 Dec 2026, eligibility check timeouts (claude.ai)
 - Sentry SCHOOLMATCH-R: a student in Ghana got "Could not check eligibility." twice (Postgres 57014, both calls stopped at the 8 s limit). Two causes. (1) `check_eligibility` built its result lists with `jsonb || item` in the loop, which copies the list for every programme: 2.5 s for the 1,515 Ghana programmes, of which 0.08 s is table reads. step308 collects into `jsonb[]` instead: 0.22 to 0.24 s, output identical on live data (3 grade sets). Not applied yet. (2) /local/eligibility defaulted to scope Both (about 63,500 programmes, 62,000 of them abroad), which can never finish in 8 s. The website PR makes that page Ghana only (removes the Local / International / Both switch); /international/eligibility covers abroad. The app always sends `local`, so only step308 matters there.

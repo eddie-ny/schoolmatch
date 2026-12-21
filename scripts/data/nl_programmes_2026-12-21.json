@@ -1,0 +1,6356 @@
+{
+"Delft University of Technology": [
+[
+"Undergraduate",
+"BSc Aerospace Engineering",
+"https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/ae/bsc-aerospace-engineering"
+],
+[
+"Undergraduate",
+"BSc Computer Science and Engineering",
+"https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/computer-science-and-engineering/bachelor-of-computer-science-and-engineering"
+],
+[
+"Undergraduate",
+"BSc Earth, Climate and Technology",
+"https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/ect/bsc-earth-climate-and-technology"
+],
+[
+"Undergraduate",
+"BSc Nanobiology",
+"https://www.tudelft.nl/en/education/programmes/bachelors/nb/bsc-nanobiology"
+],
+[
+"Masters",
+"MSc Aerospace Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/ae/msc-aerospace-engineering"
+],
+[
+"Masters",
+"MSc Applied Geophysics",
+"https://www.tudelft.nl/en/education/programmes/masters/agp/msc-applied-geophysics"
+],
+[
+"Masters",
+"MSc Applied Mathematics",
+"https://www.tudelft.nl/en/education/programmes/masters/am/msc-applied-mathematics"
+],
+[
+"Masters",
+"MSc Applied Physics",
+"https://www.tudelft.nl/en/education/programmes/masters/ap/msc-applied-physics"
+],
+[
+"Masters",
+"MSc Architecture, Urbanism and Building Sciences",
+"https://www.tudelft.nl/en/education/programmes/masters/aubs/msc-architecture-urbanism-and-building-sciences"
+],
+[
+"Masters",
+"MSc BioMedical Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/bme/msc-biomedical-engineering"
+],
+[
+"Masters",
+"MSc Chemical Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/cheme/msc-chemical-engineering"
+],
+[
+"Masters",
+"MSc Civil Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/cie/msc-civil-engineering"
+],
+[
+"Masters",
+"MSc Complex Systems Engineering and Management",
+"https://www.tudelft.nl/en/education/programmes/masters/cosem/msc-complex-systems-engineering-and-management"
+],
+[
+"Masters",
+"MSc Computer & Embedded Systems Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/cese/msc-computer-embedded-systems-engineering"
+],
+[
+"Masters",
+"MSc Computer Science",
+"https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science"
+],
+[
+"Masters",
+"MSc Construction Management and Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/cme/msc-construction-management-and-engineering"
+],
+[
+"Masters",
+"MSc Data Science and Artificial Intelligence Technology",
+"https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology"
+],
+[
+"Masters",
+"MSc Design for Interaction",
+"https://www.tudelft.nl/en/education/programmes/masters/dfi/msc-design-for-interaction"
+],
+[
+"Masters",
+"MSc Earth, Climate and Technology",
+"https://www.tudelft.nl/en/education/programmes/masters/ect/msc-earth-climate-and-technology"
+],
+[
+"Masters",
+"MSc Electrical Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/ee/msc-electrical-engineering"
+],
+[
+"Masters",
+"MSc Engineering and Policy Analysis",
+"https://www.tudelft.nl/en/education/programmes/masters/epa/msc-engineering-and-policy-analysis"
+],
+[
+"Masters",
+"MSc Environmental Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/env/msc-environmental-engineering"
+],
+[
+"Masters",
+"MSc Geographical Information Management and Applications",
+"https://www.tudelft.nl/en/education/programmes/masters/sgim/msc-geographical-information-management-and-applications"
+],
+[
+"Masters",
+"MSc Geomatics for the Built Environment",
+"https://www.tudelft.nl/en/education/programmes/masters/gm/msc-geomatics"
+],
+[
+"Masters",
+"MSc Industrial Ecology",
+"https://www.tudelft.nl/en/education/programmes/masters/ie/msc-industrial-ecology"
+],
+[
+"Masters",
+"MSc Integrated Product Design",
+"https://www.tudelft.nl/en/education/programmes/masters/ipd/msc-integrated-product-design"
+],
+[
+"Masters",
+"MSc Life Science and Technology",
+"https://www.tudelft.nl/en/education/programmes/masters/lst/msc-life-science-and-technology"
+],
+[
+"Masters",
+"MSc Management of Technology",
+"https://www.tudelft.nl/en/education/programmes/masters/mot/mot"
+],
+[
+"Masters",
+"MSc Marine Technology",
+"https://www.tudelft.nl/en/education/programmes/masters/mt/msc-marine-technology"
+],
+[
+"Masters",
+"MSc Materials Science & Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/mse/msc-materials-science-engineering"
+],
+[
+"Masters",
+"MSc Mechanical Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/me/msc-mechanical-engineering"
+],
+[
+"Masters",
+"MSc Metropolitan Analysis, Design and Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/made/msc-metropolitan-analysis-design-and-engineering"
+],
+[
+"Masters",
+"MSc Nanobiology",
+"https://www.tudelft.nl/en/education/programmes/masters/nb/msc-nanobiology"
+],
+[
+"Masters",
+"MSc Offshore & Dredging Engineering",
+"https://www.tudelft.nl/en/education/programmes/masters/ode/msc-offshore-dredging-engineering"
+],
+[
+"Masters",
+"MSc Quantum Information Science & Technology",
+"https://www.tudelft.nl/en/education/programmes/masters/qist/msc-quantum-information-science-technology"
+],
+[
+"Masters",
+"MSc Robotics",
+"https://www.tudelft.nl/en/education/programmes/masters/robotics/msc-robotics"
+],
+[
+"Masters",
+"MSc Science Education",
+"https://www.tudelft.nl/en/education/programmes/masters/lo/msc-science-education"
+],
+[
+"Masters",
+"MSc Strategic Product Design",
+"https://www.tudelft.nl/en/education/programmes/masters/spd/msc-strategic-product-design"
+],
+[
+"Masters",
+"MSc Sustainable Energy Technology",
+"https://www.tudelft.nl/en/education/programmes/masters/set/msc-sustainable-energy-technology"
+],
+[
+"Masters",
+"MSc Systems & Control",
+"https://www.tudelft.nl/en/education/programmes/masters/sc/msc-systems-control"
+],
+[
+"Masters",
+"MSc Transport, Infrastructure and Logistics",
+"https://www.tudelft.nl/en/education/programmes/masters/til/msc-transport-infrastructure-and-logistics"
+]
+],
+"Eindhoven University of Technology": [
+[
+"Undergraduate",
+"BSc Applied Mathematics",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-applied-mathematics"
+],
+[
+"Undergraduate",
+"BSc Applied Physics",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-applied-physics"
+],
+[
+"Undergraduate",
+"BSc Architecture, Urbanism and Building Sciences",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-architecture-urbanism-and-building-sciences"
+],
+[
+"Undergraduate",
+"BSc Automotive Technology",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-automotive-technology"
+],
+[
+"Undergraduate",
+"BSc Chemical Engineering and Chemistry",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-chemical-engineering-and-chemistry"
+],
+[
+"Undergraduate",
+"BSc Computer Science and Engineering",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-computer-science-and-engineering"
+],
+[
+"Undergraduate",
+"BSc Data Science",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-data-science"
+],
+[
+"Undergraduate",
+"BSc Electrical Engineering",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-electrical-engineering"
+],
+[
+"Undergraduate",
+"BSc Industrial Design",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-industrial-design"
+],
+[
+"Undergraduate",
+"BSc Industrial Engineering",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-industrial-engineering"
+],
+[
+"Undergraduate",
+"BSc Mechanical Engineering",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-mechanical-engineering"
+],
+[
+"Undergraduate",
+"BSc Psychology & Technology",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-psychology-technology"
+],
+[
+"Undergraduate",
+"BSc Sustainable Innovation",
+"https://www.tue.nl/en/education/bachelor-college/bachelor-sustainable-innovation"
+],
+[
+"Masters",
+"MSc Applied Physics",
+"https://www.tue.nl/en/education/graduate-school/master-applied-physics"
+],
+[
+"Masters",
+"MSc Architecture, Building and Planning",
+"https://www.tue.nl/en/education/graduate-school/master-architecture-building-and-planning"
+],
+[
+"Masters",
+"MSc Artificial Intelligence and Engineering Systems",
+"https://www.tue.nl/en/education/graduate-school/master-artificial-intelligence-and-engineering-systems"
+],
+[
+"Masters",
+"MSc Automotive Technology",
+"https://www.tue.nl/en/education/graduate-school/master-automotive-technology"
+],
+[
+"Masters",
+"MSc Biomedical Engineering",
+"https://www.tue.nl/en/education/graduate-school/master-biomedical-engineering"
+],
+[
+"Masters",
+"MSc Chemical Engineering",
+"https://www.tue.nl/en/education/graduate-school/master-chemical-engineering"
+],
+[
+"Masters",
+"MSc Computer Science and Engineering",
+"https://www.tue.nl/en/education/graduate-school/master-computer-science-and-engineering"
+],
+[
+"Masters",
+"MSc Construction Management and Engineering",
+"https://www.tue.nl/en/education/graduate-school/master-construction-management-and-engineering"
+],
+[
+"Masters",
+"MSc Data Science and Artificial Intelligence",
+"https://www.tue.nl/en/education/graduate-school/master-data-science-and-artificial-intelligence"
+],
+[
+"Masters",
+"MSc Data Science in Business and Entrepreneurship",
+"https://www.tue.nl/en/education/graduate-school/master-data-science-in-business-and-entrepreneurship"
+],
+[
+"Masters",
+"MSc Electrical Engineering",
+"https://www.tue.nl/en/education/graduate-school/master-electrical-engineering"
+],
+[
+"Masters",
+"MSc Embedded Systems",
+"https://www.tue.nl/en/education/graduate-school/master-embedded-systems"
+],
+[
+"Masters",
+"MSc Human-Technology Interaction",
+"https://www.tue.nl/en/education/graduate-school/master-human-technology-interaction"
+],
+[
+"Masters",
+"MSc Industrial and Applied Mathematics",
+"https://www.tue.nl/en/education/graduate-school/master-industrial-and-applied-mathematics"
+],
+[
+"Masters",
+"MSc Industrial Design",
+"https://www.tue.nl/en/education/graduate-school/master-industrial-design"
+],
+[
+"Masters",
+"MSc Innovation Management",
+"https://www.tue.nl/en/education/graduate-school/master-innovation-management"
+],
+[
+"Masters",
+"MSc Innovation Sciences",
+"https://www.tue.nl/en/education/graduate-school/master-innovation-sciences"
+],
+[
+"Masters",
+"MSc Mechanical Engineering",
+"https://www.tue.nl/en/education/graduate-school/master-mechanical-engineering"
+],
+[
+"Masters",
+"MSc Operations Management and Logistics",
+"https://www.tue.nl/en/education/graduate-school/master-operations-management-and-logistics"
+],
+[
+"Masters",
+"MSc Science and Technology of Nuclear Fusion",
+"https://www.tue.nl/en/education/graduate-school/master-science-and-technology-of-nuclear-fusion"
+],
+[
+"Masters",
+"MSc Sustainable Energy Technology",
+"https://www.tue.nl/en/education/graduate-school/master-sustainable-energy-technology"
+],
+[
+"Masters",
+"MSc Systems and Control",
+"https://www.tue.nl/en/education/graduate-school/master-systems-and-control"
+]
+],
+"Erasmus University Rotterdam": [
+[
+"Undergraduate",
+"Bachelor International Business Administration",
+"https://www.eur.nl/en/bachelor/bachelor-international-business-administration"
+],
+[
+"Undergraduate",
+"Bachelor in Philosophy of a Specific Discipline",
+"https://www.eur.nl/en/bachelor/bachelor-philosophy-specific-discipline"
+],
+[
+"Undergraduate",
+"Double bachelor BSc² in Econometrics and Economics",
+"https://www.eur.nl/en/bachelor/double-bachelor-bsc2-econometrics-and-economics"
+],
+[
+"Undergraduate",
+"Double bachelor in Econometrics and Philosophy of Econometrics",
+"https://www.eur.nl/en/bachelor/double-bachelor-econometrics-and-philosophy-econometrics"
+],
+[
+"Undergraduate",
+"Double bachelor in Economics and Philosophy of Economics",
+"https://www.eur.nl/en/bachelor/double-bachelor-economics-and-philosophy-economics"
+],
+[
+"Undergraduate",
+"Dual Degree in Arts and Sciences",
+"https://www.eur.nl/en/bachelor/dual-degree-arts-and-sciences"
+],
+[
+"Undergraduate",
+"International Bachelor Arts and Culture Studies",
+"https://www.eur.nl/en/bachelor/international-bachelor-arts-and-culture-studies"
+],
+[
+"Undergraduate",
+"International Bachelor Communication and Media",
+"https://www.eur.nl/en/bachelor/international-bachelor-communication-and-media"
+],
+[
+"Undergraduate",
+"International Bachelor Econometrics and Operations Research",
+"https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research"
+],
+[
+"Undergraduate",
+"International Bachelor Economics and Business Economics",
+"https://www.eur.nl/en/bachelor/international-bachelor-economics-and-business-economics"
+],
+[
+"Undergraduate",
+"International Bachelor History",
+"https://www.eur.nl/en/bachelor/international-bachelor-history"
+],
+[
+"Undergraduate",
+"International Bachelor in Psychology",
+"https://www.eur.nl/en/bachelor/international-bachelor-psychology"
+],
+[
+"Undergraduate",
+"Liberal Arts and Sciences",
+"https://www.eur.nl/en/bachelor/liberal-arts-and-sciences"
+],
+[
+"Undergraduate",
+"Management of International Social Challenges",
+"https://www.eur.nl/en/bachelor/management-international-social-challenges"
+],
+[
+"Undergraduate",
+"Nanobiology",
+"https://www.eur.nl/en/bachelor/nanobiology"
+],
+[
+"Masters",
+"Accounting, Auditing and Control",
+"https://www.eur.nl/en/master/accounting-auditing-and-control"
+],
+[
+"Masters",
+"Accounting & Financial Management",
+"https://www.eur.nl/en/master/accounting-financial-management"
+],
+[
+"Masters",
+"Analytics and Operations Research In Logistics",
+"https://www.eur.nl/en/master/analytics-and-operations-research-logistics"
+],
+[
+"Masters",
+"Applied History",
+"https://www.eur.nl/en/master/applied-history"
+],
+[
+"Masters",
+"Arts, Culture and Society",
+"https://www.eur.nl/en/master/arts-culture-and-society"
+],
+[
+"Masters",
+"Behavioural Economics",
+"https://www.eur.nl/en/master/behavioural-economics"
+],
+[
+"Masters",
+"Business Analytics & Management",
+"https://www.eur.nl/en/master/business-analytics-management"
+],
+[
+"Masters",
+"Business Information Management",
+"https://www.eur.nl/en/master/business-information-management"
+],
+[
+"Masters",
+"Commercial and Company Law",
+"https://www.eur.nl/en/master/commercial-and-company-law"
+],
+[
+"Masters",
+"Cultural Economics and Entrepreneurship",
+"https://www.eur.nl/en/master/cultural-economics-and-entrepreneurship"
+],
+[
+"Masters",
+"Data Science and Marketing Analytics",
+"https://www.eur.nl/en/master/data-science-and-marketing-analytics"
+],
+[
+"Masters",
+"Data Science for Econometrics",
+"https://www.eur.nl/en/master/data-science-econometrics"
+],
+[
+"Masters",
+"Development Studies",
+"https://www.eur.nl/en/master/development-studies"
+],
+[
+"Masters",
+"Digital Technology, Governance & Society",
+"https://www.eur.nl/en/master/digital-technology-governance-society"
+],
+[
+"Masters",
+"Econometrics",
+"https://www.eur.nl/en/master/econometrics"
+],
+[
+"Masters",
+"Economics of Markets and Organisations",
+"https://www.eur.nl/en/master/economics-markets-and-organisations"
+],
+[
+"Masters",
+"Economics of Sustainability",
+"https://www.eur.nl/en/master/economics-sustainability"
+],
+[
+"Masters",
+"European Master in Health Economics and Management",
+"https://www.eur.nl/en/master/european-master-health-economics-and-management"
+],
+[
+"Masters",
+"Finance and Investments",
+"https://www.eur.nl/en/master/finance-and-investments"
+],
+[
+"Masters",
+"Financial Economics",
+"https://www.eur.nl/en/master/financial-economics"
+],
+[
+"Masters",
+"Forensic and Legal Psychology",
+"https://www.eur.nl/en/master/forensic-and-legal-psychology"
+],
+[
+"Masters",
+"Global Business & Sustainability",
+"https://www.eur.nl/en/master/global-business-sustainability"
+],
+[
+"Masters",
+"Global History and International Relations",
+"https://www.eur.nl/en/master/global-history-and-international-relations"
+],
+[
+"Masters",
+"Global Markets, Local Creativities (GLOCAL)",
+"https://www.eur.nl/en/master/global-markets-local-creativities-glocal"
+],
+[
+"Masters",
+"Governance of Migration and Diversity - Public Administration",
+"https://www.eur.nl/en/master/governance-migration-and-diversity-public-administration"
+],
+[
+"Masters",
+"Governance of Migration and Diversity - Sociology",
+"https://www.eur.nl/en/master/governance-migration-and-diversity-sociology"
+],
+[
+"Masters",
+"Health Care Management",
+"https://www.eur.nl/en/master/health-care-management"
+],
+[
+"Masters",
+"Health Economics",
+"https://www.eur.nl/en/master/health-economics"
+],
+[
+"Masters",
+"Health Economics, Policy & Law",
+"https://www.eur.nl/en/master/health-economics-policy-law"
+],
+[
+"Masters",
+"Health Psychology",
+"https://www.eur.nl/en/master/health-psychology"
+],
+[
+"Masters",
+"International and European Union Law",
+"https://www.eur.nl/en/master/international-and-european-union-law"
+],
+[
+"Masters",
+"International Arbitration",
+"https://www.eur.nl/en/master/international-arbitration"
+],
+[
+"Masters",
+"International Business Law",
+"https://www.eur.nl/en/master/international-business-law"
+],
+[
+"Masters",
+"International Economics",
+"https://www.eur.nl/en/master/international-economics"
+],
+[
+"Masters",
+"International Management / CEMS",
+"https://www.eur.nl/en/master/international-management-cems"
+],
+[
+"Masters",
+"International Master’s in Advanced Research in Criminology (IMARC)",
+"https://www.eur.nl/en/master/international-masters-advanced-research-criminology-imarc"
+],
+[
+"Masters",
+"International Public Management and Public Policy",
+"https://www.eur.nl/en/master/international-public-management-and-public-policy"
+],
+[
+"Masters",
+"Law and Technology",
+"https://www.eur.nl/en/master/law-and-technology"
+],
+[
+"Masters",
+"Management of Innovation",
+"https://www.eur.nl/en/master/management-innovation"
+],
+[
+"Masters",
+"Managing Art and Cultural Heritage in Global Markets (MAGMa)",
+"https://www.eur.nl/en/master/managing-art-and-cultural-heritage-global-markets-magma"
+],
+[
+"Masters",
+"Maritime & Transport Law",
+"https://www.eur.nl/en/master/maritime-transport-law"
+],
+[
+"Masters",
+"Marketing",
+"https://www.eur.nl/en/master/marketing"
+],
+[
+"Masters",
+"Marketing Management",
+"https://www.eur.nl/en/master/marketing-management"
+],
+[
+"Masters",
+"Master in Management",
+"https://www.eur.nl/en/master/master-management"
+],
+[
+"Masters",
+"Media & Business",
+"https://www.eur.nl/en/master/media-business"
+],
+[
+"Masters",
+"Media & Creative Industries",
+"https://www.eur.nl/en/master/media-creative-industries"
+],
+[
+"Masters",
+"Media, Digitalisation & Society",
+"https://www.eur.nl/en/master/media-digitalisation-society"
+],
+[
+"Masters",
+"Medical Business and Innovation",
+"https://www.eur.nl/en/master/medical-business-and-innovation"
+],
+[
+"Masters",
+"Mundus Master in Public Policy",
+"https://www.eur.nl/en/master/mundus-master-public-policy"
+],
+[
+"Masters",
+"Nanobiology",
+"https://www.eur.nl/en/master/nanobiology"
+],
+[
+"Masters",
+"Online MSc Sustainability Management",
+"https://www.eur.nl/en/master/online-msc-sustainability-management"
+],
+[
+"Masters",
+"People, Organisations & Change",
+"https://www.eur.nl/en/master/people-organisations-change"
+],
+[
+"Masters",
+"Philosophy",
+"https://www.eur.nl/en/master/philosophy"
+],
+[
+"Masters",
+"Policy Economics",
+"https://www.eur.nl/en/master/policy-economics"
+],
+[
+"Masters",
+"Power, Publics and Engagement",
+"https://www.eur.nl/en/master/power-publics-and-engagement"
+],
+[
+"Masters",
+"Psychology of the Digital Media",
+"https://www.eur.nl/en/master/psychology-digital-media"
+],
+[
+"Masters",
+"Public Governance, Management and Policy (online master)",
+"https://www.eur.nl/en/master/public-governance-management-and-policy-online-master"
+],
+[
+"Masters",
+"Quantitative Finance",
+"https://www.eur.nl/en/master/quantitative-finance"
+],
+[
+"Masters",
+"Redesigning the Post-Industrial City",
+"https://www.eur.nl/en/master/redesigning-post-industrial-city"
+],
+[
+"Masters",
+"Social Inequalities and Change",
+"https://www.eur.nl/en/master/social-inequalities-and-change"
+],
+[
+"Masters",
+"Societal Transitions",
+"https://www.eur.nl/en/master/societal-transitions"
+],
+[
+"Masters",
+"Societies in Crisis: Humanitarian Action and Policy Responses",
+"https://www.eur.nl/en/master/societies-crisis-humanitarian-action-and-policy-responses"
+],
+[
+"Masters",
+"Strategic Entrepreneurship",
+"https://www.eur.nl/en/master/strategic-entrepreneurship"
+],
+[
+"Masters",
+"Strategic Management",
+"https://www.eur.nl/en/master/strategic-management"
+],
+[
+"Masters",
+"Strategy Economics",
+"https://www.eur.nl/en/master/strategy-economics"
+],
+[
+"Masters",
+"Supply Chain Management",
+"https://www.eur.nl/en/master/supply-chain-management"
+],
+[
+"Masters",
+"Technical Medicine",
+"https://www.eur.nl/en/master/technical-medicine"
+],
+[
+"Masters",
+"Urban Governance of Inclusive Sustainable Cities",
+"https://www.eur.nl/en/master/urban-governance-inclusive-sustainable-cities"
+],
+[
+"Masters",
+"Urban, Port and Transport Economics",
+"https://www.eur.nl/en/master/urban-port-and-transport-economics"
+]
+],
+"Leiden University": [
+[
+"Masters",
+"Advanced Computing and Systems (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/advanced-computing-and-systems"
+],
+[
+"Undergraduate",
+"African Studies (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/african-studies"
+],
+[
+"Masters",
+"African Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/african-studies"
+],
+[
+"Masters",
+"Air and Space Law (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/air-and-space-law"
+],
+[
+"Masters",
+"Algebra, Geometry and Number Theory (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/mathematics/algebra-geometry-and-number-theory"
+],
+[
+"Masters",
+"Ancient History: Empires, Societies and Cultures (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/history/ancient-history-empires-societies-and-cultures"
+],
+[
+"Masters",
+"Applied Archaeology (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/archaeology/applied-archaeology"
+],
+[
+"Masters",
+"Applied Mathematics (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/mathematics/applied-mathematics"
+],
+[
+"Masters",
+"Archaeological Science (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/archaeology/archaeological-science"
+],
+[
+"Undergraduate",
+"Archaeology (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/archaeology"
+],
+[
+"Masters",
+"Archaeology (MA/MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/archaeology"
+],
+[
+"Masters",
+"Archaeology (Research MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/archaeology-research"
+],
+[
+"Masters",
+"Art History (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/arts-and-culture/art-history"
+],
+[
+"Masters",
+"Artificial Intelligence (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/artificial-intelligence"
+],
+[
+"Masters",
+"Arts, Literature and Media (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/arts-literature-and-media-research"
+],
+[
+"Undergraduate",
+"Arts, Media and Society (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/arts-media-and-society"
+],
+[
+"Masters",
+"Asian Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies"
+],
+[
+"Masters",
+"Asian Studies (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies-research"
+],
+[
+"Masters",
+"Assyriology (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations/assyriology"
+],
+[
+"Masters",
+"Assyriology (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations-research/assyriology-research"
+],
+[
+"Masters",
+"Astronomy (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy"
+],
+[
+"Masters",
+"Astronomy and Business Studies (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy/astronomy-and-science-based-business"
+],
+[
+"Masters",
+"Astronomy and Cosmology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy/astronomy-and-cosmology"
+],
+[
+"Masters",
+"Astronomy and Data Science (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy/astronomy-and-data-science"
+],
+[
+"Masters",
+"Astronomy and Education (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy/astronomy-and-education"
+],
+[
+"Masters",
+"Astronomy and High-Tech Innovation",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy/astronomy-and-high-tech-innovation"
+],
+[
+"Masters",
+"Astronomy and Instrumentation (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy/astronomy-and-instrumentation"
+],
+[
+"Masters",
+"Astronomy and Science Communication and Society (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy/astronomy-and-science-communication-and-society"
+],
+[
+"Masters",
+"Astronomy Research (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/astronomy/astronomy-research"
+],
+[
+"Masters",
+"Beyond Borders: Global and European History (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/history/beyond-borders-global-and-european-history"
+],
+[
+"Masters",
+"Bio-Pharmaceutical Sciences (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/bio-pharmaceutical-sciences"
+],
+[
+"Masters",
+"Bio-Pharmaceutical Sciences and Business Studies (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/bio-pharmaceutical-sciences/bio-pharmaceutical-sciences-and-science-based-business"
+],
+[
+"Masters",
+"Bio-Pharmaceutical Sciences and Science Communication and Society (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/bio-pharmaceutical-sciences/bio-pharmaceutical-sciences-and-science-communication-and-society"
+],
+[
+"Masters",
+"Biodiversity and Sustainability (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biology/biodiversity-and-sustainability"
+],
+[
+"Masters",
+"Biology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biology"
+],
+[
+"Masters",
+"Biology and Business Studies (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biology/biology-and-science-based-business"
+],
+[
+"Masters",
+"Biology and Education (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biology/biology-and-education"
+],
+[
+"Masters",
+"Biology and Science Communication and Society (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biology/biology-and-science-communication-and-society"
+],
+[
+"Masters",
+"Biomedical Sciences (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biomedical-sciences"
+],
+[
+"Masters",
+"Book and Digital Media Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/media-studies/book-and-digital-media-studies"
+],
+[
+"Masters",
+"Chemistry (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/chemistry"
+],
+[
+"Masters",
+"Chinese Studies (MA) (120EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies/chinese-studies"
+],
+[
+"Masters",
+"Classics (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations/classics"
+],
+[
+"Masters",
+"Classics (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations-research/classics-research"
+],
+[
+"Masters",
+"Classics and Ancient Civilizations (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations"
+],
+[
+"Masters",
+"Classics and Ancient Civilizations (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations-research"
+],
+[
+"Masters",
+"Comparative Criminal Justice (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/crime-and-criminal-justice/comparative-criminal-justice"
+],
+[
+"Masters",
+"Computer Science (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science"
+],
+[
+"Masters",
+"Computer Science and Business Studies (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/computer-science-and-business-studies"
+],
+[
+"Masters",
+"Computer Science and Education (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/computer-science-and-education"
+],
+[
+"Masters",
+"Computer Science and High-Tech Innovation (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/computer-science-and-high-tech-innovation"
+],
+[
+"Masters",
+"Computer Science and Science Communication & Society (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/computer-science-and-science-communication-and-society"
+],
+[
+"Masters",
+"Creative Intelligence & Technology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/creative-intelligence--technology"
+],
+[
+"Masters",
+"Crisis and Security Management (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/crisis-and-security-management"
+],
+[
+"Masters",
+"Cultural Analysis: Literature and Theory (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/media-studies/cultural-analysis-literature-and-theory"
+],
+[
+"Undergraduate",
+"Cultural Anthropology and Development Sociology (BSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/cultural-anthropology-and-development-sociology"
+],
+[
+"Masters",
+"Cultural Anthropology and Development Sociology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/cultural-anthropology-and-development-sociology"
+],
+[
+"Masters",
+"Culture and Politics (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-relations/culture-and-politics"
+],
+[
+"Masters",
+"Cyber Security and Intelligence (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/cyber-security-and-intelligence"
+],
+[
+"Undergraduate",
+"Data Science and Artificial Intelligence (BSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/data-science-and-artificial-intelligence"
+],
+[
+"Masters",
+"Data Science: Computer Science (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/data-science-computer-science"
+],
+[
+"Masters",
+"Democracy and Representation (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/political-science/democracy-and-representation"
+],
+[
+"Masters",
+"East Asian Studies (MA) (60EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies/east-asian-studies"
+],
+[
+"Masters",
+"Economics and Governance (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/public-administration/economics-and-governance"
+],
+[
+"Masters",
+"Egyptology (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations/egyptology"
+],
+[
+"Masters",
+"Egyptology (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations-research/egyptology-research"
+],
+[
+"Undergraduate",
+"English Language and Culture (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/english-language-and-culture"
+],
+[
+"Masters",
+"English Literature and Culture (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/literary-studies/english-literature-and-culture"
+],
+[
+"Masters",
+"European and International Business Law (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/european-and-international-business-law"
+],
+[
+"Masters",
+"European and International Human Rights Law (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/european-and-international-human-rights-law"
+],
+[
+"Masters",
+"European Politics and Society (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/european-politics-and-society"
+],
+[
+"Masters",
+"European Union Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-relations/european-union-studies"
+],
+[
+"Masters",
+"Evolutionary Biology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biology/evolutionary-biology"
+],
+[
+"Masters",
+"Film and Photographic Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/media-studies/film-and-photographic-studies"
+],
+[
+"Masters",
+"Foundations of Computing (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/foundations-of-computing"
+],
+[
+"Masters",
+"Global and Comparative Philosophy (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/philosophy-60ec/global-and-comparative-philosophy"
+],
+[
+"Masters",
+"Global Archaeology (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/archaeology/global-archaeology"
+],
+[
+"Masters",
+"Global Asian Studies (MA) (60EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies/global-asian-studies"
+],
+[
+"Masters",
+"Global Conflict in the Modern Era (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-relations/global-conflict-in-the-modern-era"
+],
+[
+"Masters",
+"Global Ethnography (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/cultural-anthropology-and-development-sociology/global-ethnography"
+],
+[
+"Masters",
+"Global Order in Historical Perspective (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-relations/global-order-in-historical-perspective"
+],
+[
+"Masters",
+"Global Political Economy (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-relations/global-political-economy"
+],
+[
+"Masters",
+"Governance of Migration and Diversity (History) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/history/governance-of-migration-and-diversity"
+],
+[
+"Masters",
+"Governance of Sustainability (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/governance-of-sustainability"
+],
+[
+"Masters",
+"Health, Ageing and Society (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/health-ageing-and-society"
+],
+[
+"Masters",
+"Hebrew and Aramaic Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations/hebrew-and-aramaic-studies"
+],
+[
+"Masters",
+"Hebrew and Aramaic Studies (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/classics-and-ancient-civilizations-research/hebrew-and-aramaic-studies-research"
+],
+[
+"Masters",
+"Heritage and Museum Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/archaeology/heritage-and-museum-studies"
+],
+[
+"Masters",
+"History (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/history"
+],
+[
+"Masters",
+"History (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/history-research"
+],
+[
+"Masters",
+"History of Inequality and Power (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/history/history-of-inequality-and-power"
+],
+[
+"Masters",
+"ICT in Business and the Public Sector (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/ict-in-business-and-the-public-sector"
+],
+[
+"Masters",
+"Industrial Ecology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/industrial-ecology"
+],
+[
+"Masters",
+"International and European Governance (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/public-administration/international-and-european-governance"
+],
+[
+"Masters",
+"International Children’s Rights (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-childrens-rights"
+],
+[
+"Masters",
+"International Civil and Commercial Law (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-civil-and-commercial-law"
+],
+[
+"Masters",
+"International Criminal Law (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/public-international-law/international-criminal-law"
+],
+[
+"Masters",
+"International Dispute Settlement and Arbitration (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-dispute-settlement-and-arbitration"
+],
+[
+"Masters",
+"International Financial Law (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-financial-law"
+],
+[
+"Masters",
+"International Organisation (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/political-science/international-organisation"
+],
+[
+"Masters",
+"International Politics (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/political-science/international-politics"
+],
+[
+"Masters",
+"International Relations (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-relations"
+],
+[
+"Masters",
+"International Relations and Diplomacy (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/international-relations-and-diplomacy"
+],
+[
+"Undergraduate",
+"International Relations and Organisations (BSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/political-science/international-relations-and-organisations"
+],
+[
+"Undergraduate",
+"International Studies (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/international-studies"
+],
+[
+"Masters",
+"Japanese Studies (MA) (120EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies/japanese-studies"
+],
+[
+"Masters",
+"Korean Studies (MA) (120EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies/korean-studies"
+],
+[
+"Masters",
+"Latin American Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/latin-american-studies"
+],
+[
+"Masters",
+"Law and Digital Technologies (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/law-and-digital-technologies"
+],
+[
+"Undergraduate",
+"Liberal Arts and Sciences: Global Challenges (BA/BSc) - Leiden University College",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/liberal-arts-and-sciences-global-challenges-leiden-university-college"
+],
+[
+"Masters",
+"Life Science & Technology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/life-science-and-technology"
+],
+[
+"Undergraduate",
+"Linguistics (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/linguistics"
+],
+[
+"Masters",
+"Linguistics (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/linguistics"
+],
+[
+"Masters",
+"Linguistics (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/linguistics-research"
+],
+[
+"Masters",
+"Linguistics (specialisation) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/linguistics/linguistics-specialisation"
+],
+[
+"Masters",
+"Literary Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/literary-studies"
+],
+[
+"Masters",
+"Literature in Society. Europe and Beyond (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/literary-studies/literature-in-society-europe-and-beyond"
+],
+[
+"Masters",
+"Mathematics (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/mathematics"
+],
+[
+"Masters",
+"Mathematics and Business Studies (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/mathematics/mathematics-and-science-based-business"
+],
+[
+"Masters",
+"Mathematics and High-Tech Innovation",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/mathematics/mathematics-and-high-tech-innovation"
+],
+[
+"Masters",
+"Mathematics and Science Communication and Society (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/mathematics/mathematics-and-science-communication-and-society"
+],
+[
+"Masters",
+"Media Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/media-studies"
+],
+[
+"Masters",
+"Middle Eastern Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/middle-eastern-studies"
+],
+[
+"Masters",
+"Middle Eastern Studies (research) (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/middle-eastern-studies-research"
+],
+[
+"Masters",
+"Modern European Philosophy (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/philosophy-60ec/philosophical-anthropology-and-philosophy-of-culture"
+],
+[
+"Masters",
+"Modern Languages (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/linguistics/modern-languages"
+],
+[
+"Masters",
+"Molecular Genetics and Biotechnology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biology/molecular-genetics-and-biotechnology"
+],
+[
+"Masters",
+"Molecular, Cellular and Organismal Biology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/biology/molecular-cellular-and-organismal-biology"
+],
+[
+"Masters",
+"Museum Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/arts-and-culture/museum-studies"
+],
+[
+"Masters",
+"Nationalism, Ethnic Conflict and Development (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/political-science/nationalism-ethnic-conflict-and-development"
+],
+[
+"Masters",
+"North American Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/north-american-studies"
+],
+[
+"Masters",
+"Parenting and Child Development (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/education-and-child-studies/parenting-and-child-development"
+],
+[
+"Masters",
+"Philosophical Perspectives on Politics and the Economy (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/philosophy-60ec/philosophical-perspectives-on-politics-and-the-economy"
+],
+[
+"Masters",
+"Philosophy (MA) (120EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/philosophy-120ec"
+],
+[
+"Masters",
+"Philosophy (MA) (60EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/philosophy-60ec"
+],
+[
+"Masters",
+"Philosophy of Law, Governance and Politics (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/philosophy-120ec/philosophy-of-law-governance-and-politics"
+],
+[
+"Masters",
+"Philosophy of the Arts (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/philosophy-120ec/philosophy-of-the-arts"
+],
+[
+"Undergraduate",
+"Philosophy: Global and Comparative Perspectives (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/philosophy-global-and-comparative-perspectives"
+],
+[
+"Masters",
+"Physics (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics"
+],
+[
+"Masters",
+"Physics and Business Studies (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics/physics-and-science-based-business"
+],
+[
+"Masters",
+"Physics and High-Tech Innovation",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics/physics-and-high-tech-innovation"
+],
+[
+"Masters",
+"Physics and Science Communication and Society (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics/physics-and-science-communication-and-society"
+],
+[
+"Masters",
+"Political Theory: Legitimacy and Justice (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/political-science/political-theory-legitimacy-and-justice"
+],
+[
+"Masters",
+"Population Health Management (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/population-health-management"
+],
+[
+"Undergraduate",
+"Psychology (BSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/psychology"
+],
+[
+"Masters",
+"Public Administration (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/public-administration"
+],
+[
+"Masters",
+"Public International Law (Advanced LL.M.)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/public-international-law"
+],
+[
+"Masters",
+"Public Management and Leadership (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/public-administration/public-management-and-leadership"
+],
+[
+"Masters",
+"Quantum Information Science & Technology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/quantum-information-science--technology"
+],
+[
+"Masters",
+"Religious Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/religious-studies"
+],
+[
+"Masters",
+"Research in Bio-Pharmaceutical Sciences (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/bio-pharmaceutical-sciences/research-in-bio-pharmaceutical-sciences"
+],
+[
+"Masters",
+"Research in Physics, Biological and Soft Matter Physics (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics/research-in-physics-biological-and-soft-matter-physics"
+],
+[
+"Masters",
+"Research in Physics, Classical/Quantum Information (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics/research-in-physics-classical-quantum-information"
+],
+[
+"Masters",
+"Research in Physics, Cosmology (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics/research-in-physics-cosmology"
+],
+[
+"Masters",
+"Research in Physics, Quantum Matter and Optics (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics/research-in-physics-quantum-matter-and-optics"
+],
+[
+"Masters",
+"Research in Physics, theoretical (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/physics/research-in-physics-theoretical"
+],
+[
+"Masters",
+"Russian and Eurasian Studies (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/russian-and-eurasian-studies"
+],
+[
+"Undergraduate",
+"Science for Sustainable Societies (BSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/science-for-sustainable-societies"
+],
+[
+"Undergraduate",
+"Security Studies (BSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/security-studies"
+],
+[
+"Masters",
+"Sociology of Policy in Practice (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/cultural-anthropology-and-development-sociology/sociology-of-policy-in-practice"
+],
+[
+"Undergraduate",
+"South and Southeast Asian Studies (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/south-and-southeast-asian-studies"
+],
+[
+"Masters",
+"South Asian Studies (MA) (60EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies/south-asian-studies"
+],
+[
+"Masters",
+"Southeast Asian Studies (MA) (60EC)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/asian-studies/southeast-asian-studies"
+],
+[
+"Masters",
+"Statistics and Data Science (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/statistics--data-science"
+],
+[
+"Masters",
+"The Politics of Artificial Intelligence (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/political-science/politics-of-ai"
+],
+[
+"Masters",
+"Theoretical Philosophy (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/philosophy-60ec/theoretical-philosophy-ma"
+],
+[
+"Masters",
+"Transfusion Medicine and Cellular and Tissue Therapies (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/transfusion-medicine-and-cellular-and-tissue-therapies"
+],
+[
+"Masters",
+"Translation (MA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/linguistics/translation"
+],
+[
+"Undergraduate",
+"Urban Studies (BA)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/urban-studies"
+],
+[
+"Masters",
+"Visual Ethnography (MSc)",
+"https://www.universiteitleiden.nl/en/education/study-programmes/master/cultural-anthropology-and-development-sociology/visual-ethnography"
+]
+],
+"Maastricht University": [
+[
+"Undergraduate",
+"Arts and Culture",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/arts-and-culture"
+],
+[
+"Undergraduate",
+"Biomedical Sciences",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/biomedical-sciences"
+],
+[
+"Undergraduate",
+"Brain Science",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/brain-science"
+],
+[
+"Undergraduate",
+"Business Analytics",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/business-analytics"
+],
+[
+"Undergraduate",
+"Business Engineering",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/business-engineering"
+],
+[
+"Undergraduate",
+"Circular Engineering",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/circular-engineering"
+],
+[
+"Undergraduate",
+"Computer Science",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/computer-science"
+],
+[
+"Undergraduate",
+"Data Science and Artificial Intelligence",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/data-science-and-artificial-intelligence"
+],
+[
+"Undergraduate",
+"Digital Society",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/digital-society"
+],
+[
+"Undergraduate",
+"Econometrics & Operations Research",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/econometrics-operations-research"
+],
+[
+"Undergraduate",
+"Economics and Business Economics",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/economics-and-business-economics"
+],
+[
+"Undergraduate",
+"European Law School",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/european-law-school"
+],
+[
+"Undergraduate",
+"European Public Health",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/european-public-health"
+],
+[
+"Undergraduate",
+"European Studies",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/european-studies"
+],
+[
+"Undergraduate",
+"Global Studies",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/global-studies"
+],
+[
+"Undergraduate",
+"International Business",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/international-business"
+],
+[
+"Undergraduate",
+"Maastricht Science Programme",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/maastricht-science-programme"
+],
+[
+"Undergraduate",
+"Regenerative Medicine and Technology",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/regenerative-medicine-and-technology"
+],
+[
+"Undergraduate",
+"Sustainable Bioscience",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/sustainable-bioscience"
+],
+[
+"Undergraduate",
+"University College Maastricht",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/university-college-maastricht"
+],
+[
+"Undergraduate",
+"University College Venlo",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/university-college-venlo"
+],
+[
+"Undergraduate",
+"Urban Sustainability Studies",
+"https://www.maastrichtuniversity.nl/education/bachelor/programmes/urban-sustainability-studies"
+],
+[
+"Masters",
+"Advanced Master Intellectual Property Law and Knowledge Management (LLM)",
+"https://www.maastrichtuniversity.nl/education/master/programmes/advanced-master-intellectual-property-law-and-knowledge-management-llm"
+],
+[
+"Masters",
+"Advanced Master Intellectual Property Law and Knowledge Management (MSc)",
+"https://www.maastrichtuniversity.nl/education/master/programmes/advanced-master-intellectual-property-law-and-knowledge-management-msc"
+],
+[
+"Masters",
+"Artificial Intelligence",
+"https://www.maastrichtuniversity.nl/education/master/programmes/artificial-intelligence"
+],
+[
+"Masters",
+"Arts and Culture: Arts and Heritage: Policy, Management and Education",
+"https://www.maastrichtuniversity.nl/education/master/programmes/arts-and-culture-arts-and-heritage-policy-management-and-education"
+],
+[
+"Masters",
+"Arts and Culture: Contemporary Literature and Arts: Cultural Interventions and Social Justice",
+"https://www.maastrichtuniversity.nl/education/master/programmes/arts-and-culture-contemporary-literature-and-arts-cultural"
+],
+[
+"Masters",
+"Arts and Culture: Modern Political Culture: Ideas and Discourses in Context",
+"https://www.maastrichtuniversity.nl/education/master/programmes/arts-and-culture-modern-political-culture-ideas-and-discourses-context"
+],
+[
+"Masters",
+"Biobased Materials",
+"https://www.maastrichtuniversity.nl/education/master/programmes/biobased-materials"
+],
+[
+"Masters",
+"Biomedical Sciences",
+"https://www.maastrichtuniversity.nl/education/master/programmes/biomedical-sciences"
+],
+[
+"Masters",
+"Business Intelligence and Smart Services",
+"https://www.maastrichtuniversity.nl/education/master/programmes/business-intelligence-and-smart-services"
+],
+[
+"Masters",
+"Crop Biotechnology and Engineering",
+"https://www.maastrichtuniversity.nl/education/master/programmes/crop-biotechnology-and-engineering"
+],
+[
+"Masters",
+"Data Science for Decision Making",
+"https://www.maastrichtuniversity.nl/education/master/programmes/data-science-decision-making"
+],
+[
+"Masters",
+"Digital Business and Economics",
+"https://www.maastrichtuniversity.nl/education/master/programmes/digital-business-and-economics"
+],
+[
+"Masters",
+"Econometrics & Operations Research",
+"https://www.maastrichtuniversity.nl/education/master/programmes/econometrics-operations-research"
+],
+[
+"Masters",
+"Economics",
+"https://www.maastrichtuniversity.nl/education/master/programmes/economics"
+],
+[
+"Masters",
+"Economics and Strategy in Emerging Markets",
+"https://www.maastrichtuniversity.nl/education/master/programmes/economics-and-strategy-emerging-markets"
+],
+[
+"Masters",
+"Epidemiology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/epidemiology"
+],
+[
+"Masters",
+"European Law School: European Business Law",
+"https://www.maastrichtuniversity.nl/education/master/programmes/european-law-school-european-business-law"
+],
+[
+"Masters",
+"European Law School: European Public Law",
+"https://www.maastrichtuniversity.nl/education/master/programmes/european-law-school-european-public-law"
+],
+[
+"Masters",
+"European Law School: General Programme",
+"https://www.maastrichtuniversity.nl/education/master/programmes/european-law-school-general-programme"
+],
+[
+"Masters",
+"European Law School: Law & AI",
+"https://www.maastrichtuniversity.nl/education/master/programmes/european-law-school-law-ai"
+],
+[
+"Masters",
+"European Law School: Law for a Sustainable Europe",
+"https://www.maastrichtuniversity.nl/education/master/programmes/european-law-school-law-sustainable-europe"
+],
+[
+"Masters",
+"European Public Affairs",
+"https://www.maastrichtuniversity.nl/education/master/programmes/european-public-affairs"
+],
+[
+"Masters",
+"European Studies",
+"https://www.maastrichtuniversity.nl/education/master/programmes/european-studies"
+],
+[
+"Masters",
+"European Studies on Society, Science and Technology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/european-studies-society-science-and-technology"
+],
+[
+"Masters",
+"Financial Economics",
+"https://www.maastrichtuniversity.nl/education/master/programmes/financial-economics"
+],
+[
+"Masters",
+"Forensic Psychology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/forensic-psychology"
+],
+[
+"Masters",
+"Forensics, Criminology and Law",
+"https://www.maastrichtuniversity.nl/education/master/programmes/forensics-criminology-and-law"
+],
+[
+"Masters",
+"Global Health",
+"https://www.maastrichtuniversity.nl/education/master/programmes/global-health"
+],
+[
+"Masters",
+"Global Supply Chain Management and Change",
+"https://www.maastrichtuniversity.nl/education/master/programmes/global-supply-chain-management-and-change"
+],
+[
+"Masters",
+"Globalisation and Development Studies",
+"https://www.maastrichtuniversity.nl/education/master/programmes/globalisation-and-development-studies"
+],
+[
+"Masters",
+"Globalisation and Law: Corporate and Commercial Law",
+"https://www.maastrichtuniversity.nl/education/master/programmes/globalisation-and-law-corporate-and-commercial-law"
+],
+[
+"Masters",
+"Globalisation and Law: General Programme",
+"https://www.maastrichtuniversity.nl/education/master/programmes/globalisation-and-law-general-programme"
+],
+[
+"Masters",
+"Globalisation and Law: Human Rights",
+"https://www.maastrichtuniversity.nl/education/master/programmes/globalisation-and-law-human-rights"
+],
+[
+"Masters",
+"Globalisation and Law: International Trade and Investment Law",
+"https://www.maastrichtuniversity.nl/education/master/programmes/globalisation-and-law-international-trade-and-investment-law"
+],
+[
+"Masters",
+"Governance and Leadership in European Public Health",
+"https://www.maastrichtuniversity.nl/education/master/programmes/governance-and-leadership-european-public-health"
+],
+[
+"Masters",
+"Health and Digital Transformation",
+"https://www.maastrichtuniversity.nl/education/master/programmes/health-and-digital-transformation"
+],
+[
+"Masters",
+"Health Food Innovation Management",
+"https://www.maastrichtuniversity.nl/education/master/programmes/health-food-innovation-management"
+],
+[
+"Masters",
+"Health Promotion",
+"https://www.maastrichtuniversity.nl/education/master/programmes/health-promotion"
+],
+[
+"Masters",
+"Healthcare Policy, Innovation and Management",
+"https://www.maastrichtuniversity.nl/education/master/programmes/healthcare-policy-innovation-and-management"
+],
+[
+"Masters",
+"Human Decision Science",
+"https://www.maastrichtuniversity.nl/education/master/programmes/human-decision-science"
+],
+[
+"Masters",
+"Human Movement Sciences",
+"https://www.maastrichtuniversity.nl/education/master/programmes/human-movement-sciences"
+],
+[
+"Masters",
+"Imaging Engineering",
+"https://www.maastrichtuniversity.nl/education/master/programmes/imaging-engineering"
+],
+[
+"Masters",
+"International and European Tax Law: Customs and International Supply Chain Taxation",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-and-european-tax-law-customs-and-international-supply"
+],
+[
+"Masters",
+"International and European Tax Law: General Programme",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-and-european-tax-law-general-programme"
+],
+[
+"Masters",
+"International and European Tax Law: Tax and Technology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-and-european-tax-law-tax-and-technology"
+],
+[
+"Masters",
+"International Business - Accounting and Financial Analysis",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-accounting-and-financial-analysis"
+],
+[
+"Masters",
+"International Business - Entrepreneurship & Business Development",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-entrepreneurship-business-development"
+],
+[
+"Masters",
+"International Business - Information Management and Business Intelligence",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-information-management-and-business-intelligence"
+],
+[
+"Masters",
+"International Business - Managerial Decision-Making and Control",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-managerial-decision-making-and-control"
+],
+[
+"Masters",
+"International Business - Marketing-Finance",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-marketing-finance"
+],
+[
+"Masters",
+"International Business - Organisation: Management, Change and Consultancy",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-organisation-management-change-and-consultancy"
+],
+[
+"Masters",
+"International Business - Strategic Corporate Finance",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-strategic-corporate-finance"
+],
+[
+"Masters",
+"International Business - Strategic Marketing",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-strategic-marketing"
+],
+[
+"Masters",
+"International Business - Strategy and Innovation",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-strategy-and-innovation"
+],
+[
+"Masters",
+"International Business - Supply Chain Management",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-supply-chain-management"
+],
+[
+"Masters",
+"International Business - Sustainable Finance",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-business-sustainable-finance"
+],
+[
+"Masters",
+"International Joint Master of Research in Work and Organizational Psychology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-joint-master-research-work-and-organizational-psychology"
+],
+[
+"Masters",
+"International Laws",
+"https://www.maastrichtuniversity.nl/education/master/programmes/international-laws"
+],
+[
+"Masters",
+"Learning and Development in Organisations",
+"https://www.maastrichtuniversity.nl/education/master/programmes/learning-and-development-organisations"
+],
+[
+"Masters",
+"Media Studies: Digital Cultures",
+"https://www.maastrichtuniversity.nl/education/master/programmes/media-studies-digital-cultures"
+],
+[
+"Masters",
+"Psychology | Cognitive Neuroscience",
+"https://www.maastrichtuniversity.nl/education/master/programmes/psychology-cognitive-neuroscience"
+],
+[
+"Masters",
+"Psychology | Developmental Psychology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/psychology-developmental-psychology"
+],
+[
+"Masters",
+"Psychology | Health and Social Psychology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/psychology-health-and-social-psychology"
+],
+[
+"Masters",
+"Psychology | Legal Psychology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/psychology-legal-psychology"
+],
+[
+"Masters",
+"Psychology | Neuropsychology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/psychology-neuropsychology"
+],
+[
+"Masters",
+"Psychology | Work and Organisational Psychology",
+"https://www.maastrichtuniversity.nl/education/master/programmes/psychology-work-and-organisational-psychology"
+],
+[
+"Masters",
+"Public Policy and Human Development",
+"https://www.maastrichtuniversity.nl/education/master/programmes/public-policy-and-human-development"
+],
+[
+"Masters",
+"Responsible Data Science",
+"https://www.maastrichtuniversity.nl/education/master/programmes/responsible-data-science"
+],
+[
+"Masters",
+"Sustainability Science in Transforming Societies",
+"https://www.maastrichtuniversity.nl/education/master/programmes/sustainability-science-transforming-societies"
+],
+[
+"Masters",
+"Systems Biology and Bioinformatics",
+"https://www.maastrichtuniversity.nl/education/master/programmes/systems-biology-and-bioinformatics"
+]
+],
+"Radboud University": [
+[
+"Undergraduate",
+"American Studies",
+"https://www.ru.nl/en/education/bachelors/american-studies"
+],
+[
+"Undergraduate",
+"Artificial Intelligence",
+"https://www.ru.nl/en/education/bachelors/artificial-intelligence"
+],
+[
+"Undergraduate",
+"Arts and Culture Studies",
+"https://www.ru.nl/en/education/bachelors/arts-and-culture-studies"
+],
+[
+"Undergraduate",
+"Biology",
+"https://www.ru.nl/en/education/bachelors/biology"
+],
+[
+"Undergraduate",
+"Chemistry",
+"https://www.ru.nl/en/education/bachelors/chemistry"
+],
+[
+"Undergraduate",
+"Computing Science",
+"https://www.ru.nl/en/education/bachelors/computing-science"
+],
+[
+"Undergraduate",
+"Economics and Business Economics",
+"https://www.ru.nl/en/education/bachelors/economics-and-business-economics"
+],
+[
+"Undergraduate",
+"English Language and Culture",
+"https://www.ru.nl/en/education/bachelors/english-language-and-culture"
+],
+[
+"Undergraduate",
+"International Business Administration",
+"https://www.ru.nl/en/education/bachelors/international-business-administration"
+],
+[
+"Undergraduate",
+"International Business Communication",
+"https://www.ru.nl/en/education/bachelors/international-business-communication"
+],
+[
+"Undergraduate",
+"Molecular Life Sciences",
+"https://www.ru.nl/en/education/bachelors/molecular-life-sciences"
+],
+[
+"Undergraduate",
+"Natural Sciences",
+"https://www.ru.nl/en/education/bachelors/natural-sciences"
+],
+[
+"Undergraduate",
+"Philosophy, Politics and Society",
+"https://www.ru.nl/en/education/bachelors/philosophy-politics-and-society"
+],
+[
+"Undergraduate",
+"Psychology",
+"https://www.ru.nl/en/education/bachelors/psychology"
+],
+[
+"Masters",
+"Anthropology and Development Studies",
+"https://www.ru.nl/en/education/masters/anthropology-and-development-studies"
+],
+[
+"Masters",
+"Artificial Intelligence: Human Centered Intelligent Systems",
+"https://www.ru.nl/en/education/masters/human-centered-intelligent-systems"
+],
+[
+"Masters",
+"Artificial Intelligence: Machine Learning and Neural Computing",
+"https://www.ru.nl/en/education/masters/machine-learning-and-neural-computing"
+],
+[
+"Masters",
+"Arts and Culture: Creative Industries and Cultural Management",
+"https://www.ru.nl/en/education/masters/creative-industries-and-cultural-management"
+],
+[
+"Masters",
+"Arts and Culture: Tourism and Heritage",
+"https://www.ru.nl/en/education/masters/tourism-and-heritage"
+],
+[
+"Masters",
+"Arts and Culture: Education in Museums and Heritage (double degree programme)",
+"https://www.ru.nl/en/education/masters/education-in-museums-and-heritage-double-degree-programme"
+],
+[
+"Masters",
+"Research Master Behavioural Science (research)",
+"https://www.ru.nl/en/education/masters/behavioural-science-research"
+],
+[
+"Masters",
+"Biology: Conservation and Restoration Ecology",
+"https://www.ru.nl/en/education/masters/conservation-and-restoration-ecology"
+],
+[
+"Masters",
+"Biology: Environment & Sustainability",
+"https://www.ru.nl/en/education/masters/environment-sustainability"
+],
+[
+"Masters",
+"Biology: Microbiology",
+"https://www.ru.nl/en/education/masters/microbiology"
+],
+[
+"Masters",
+"Biology: Plant and Animal Molecular Physiology",
+"https://www.ru.nl/en/education/masters/plant-and-animal-molecular-physiology"
+],
+[
+"Masters",
+"Science, Management and Innovation",
+"https://www.ru.nl/en/education/masters/science-management-and-innovation"
+],
+[
+"Masters",
+"Science in Society",
+"https://www.ru.nl/en/education/masters/science-in-society"
+],
+[
+"Masters",
+"Biomedical Sciences: Clinical Movement Sciences",
+"https://www.ru.nl/en/education/masters/clinical-movement-sciences"
+],
+[
+"Masters",
+"Biomedical Sciences: Drug Safety and Toxicology",
+"https://www.ru.nl/en/education/masters/drug-safety-and-toxicology"
+],
+[
+"Masters",
+"Biomedical Sciences: Epidemiology",
+"https://www.ru.nl/en/education/masters/epidemiology"
+],
+[
+"Masters",
+"Biomedical Sciences: Health Technology Assessment",
+"https://www.ru.nl/en/education/masters/health-technology-assessment"
+],
+[
+"Masters",
+"Biomedical Sciences: Immunology",
+"https://www.ru.nl/en/education/masters/immunology"
+],
+[
+"Masters",
+"Biomedical Sciences: Medical Neuroscience",
+"https://www.ru.nl/en/education/masters/medical-neuroscience"
+],
+[
+"Masters",
+"Biomedical Sciences: Molecular Medicine",
+"https://www.ru.nl/en/education/masters/molecular-medicine"
+],
+[
+"Masters",
+"Biomedical Sciences: Development of Cell, Drug and Gene Therapies",
+"https://www.ru.nl/en/education/masters/development-of-cell-drug-and-gene-therapies"
+],
+[
+"Masters",
+"Business Administration: Digital Management",
+"https://www.ru.nl/en/education/masters/digital-management"
+],
+[
+"Masters",
+"Business Administration: Innovation and Entrepreneurship",
+"https://www.ru.nl/en/education/masters/innovation-and-entrepreneurship"
+],
+[
+"Masters",
+"Business Administration: International Business",
+"https://www.ru.nl/en/education/masters/international-business"
+],
+[
+"Masters",
+"Business Administration: Marketing",
+"https://www.ru.nl/en/education/masters/marketing"
+],
+[
+"Masters",
+"Business Administration: Organisation Design and Change Management",
+"https://www.ru.nl/en/education/masters/organisation-design-and-change-management"
+],
+[
+"Masters",
+"Business Administration: Strategic Human Resources Leadership",
+"https://www.ru.nl/en/education/masters/strategic-human-resources-leadership"
+],
+[
+"Masters",
+"Business Administration: Strategic Management",
+"https://www.ru.nl/en/education/masters/strategic-management"
+],
+[
+"Masters",
+"Research Master Cognitive Neuroscience (research)",
+"https://www.ru.nl/en/education/masters/cognitive-neuroscience-research"
+],
+[
+"Masters",
+"Communication and Information Studies: Global Communication and Diversity",
+"https://www.ru.nl/en/education/masters/global-communication-and-diversity"
+],
+[
+"Masters",
+"Computing Science: Cyber Security",
+"https://www.ru.nl/en/education/masters/cyber-security"
+],
+[
+"Masters",
+"Computing Science: Cyber Security and AI",
+"https://www.ru.nl/en/education/masters/cyber-security-and-ai"
+],
+[
+"Masters",
+"Computing Science: Data Science and AI",
+"https://www.ru.nl/en/education/masters/data-science-and-ai"
+],
+[
+"Masters",
+"Computing Science: Mathematical Foundations of Computing Science",
+"https://www.ru.nl/en/education/masters/mathematical-foundations-of-computing-science"
+],
+[
+"Masters",
+"Computing Science: Software Science",
+"https://www.ru.nl/en/education/masters/software-science"
+],
+[
+"Masters",
+"Crop Biotechnology and Engineering",
+"https://www.ru.nl/en/education/masters/crop-biotechnology-and-engineering"
+],
+[
+"Masters",
+"Economics: Accounting and Control",
+"https://www.ru.nl/en/education/masters/accounting-and-control"
+],
+[
+"Masters",
+"Economics: Corporate Finance and Control",
+"https://www.ru.nl/en/education/masters/corporate-finance-and-control"
+],
+[
+"Masters",
+"Economics: Economics, Behaviour and Policy",
+"https://www.ru.nl/en/education/masters/economics-behaviour-and-policy"
+],
+[
+"Masters",
+"Economics: Financial Economics",
+"https://www.ru.nl/en/education/masters/financial-economics"
+],
+[
+"Masters",
+"Economics: International Economics & Development",
+"https://www.ru.nl/en/education/masters/international-economics-development"
+],
+[
+"Masters",
+"Economics: International Political Economy",
+"https://www.ru.nl/en/education/masters/international-political-economy"
+],
+[
+"Masters",
+"Environment and Society Studies: Environmental Justice and Governance",
+"https://www.ru.nl/en/education/masters/environmental-justice-and-governance"
+],
+[
+"Masters",
+"Environment and Society Studies: Governing Sustainability Transformations",
+"https://www.ru.nl/en/education/masters/governing-sustainability-transformations"
+],
+[
+"Masters",
+"Environment and Society Studies: Corporate Sustainability and Rethinking Economies",
+"https://www.ru.nl/en/education/masters/corporate-sustainability-and-rethinking-economies"
+],
+[
+"Masters",
+"European Master in Neurotechnology",
+"https://www.ru.nl/en/education/masters/european-master-in-neurotechnology"
+],
+[
+"Masters",
+"Historical, Literary and Cultural Studies (research): Art and Visual Culture",
+"https://www.ru.nl/en/education/masters/art-and-visual-culture"
+],
+[
+"Masters",
+"Historical, Literary and Cultural Studies (research): Historical Studies",
+"https://www.ru.nl/en/education/masters/historical-studies"
+],
+[
+"Masters",
+"Historical, Literary and Cultural Studies (research): Literary Studies",
+"https://www.ru.nl/en/education/masters/literary-studies"
+],
+[
+"Masters",
+"History: Ancient and Medieval Mediterranean Worlds",
+"https://www.ru.nl/en/education/masters/ancient-and-medieval-mediterranean-worlds"
+],
+[
+"Masters",
+"Human Geography: Borders, Migration and Justice",
+"https://www.ru.nl/en/education/masters/borders-migration-and-justice"
+],
+[
+"Masters",
+"Human Geography: Capital, Labour and Extraction",
+"https://www.ru.nl/en/education/masters/capital-labour-and-extraction"
+],
+[
+"Masters",
+"Human Geography: Cities, Culture and Inequality",
+"https://www.ru.nl/en/education/masters/cities-culture-and-inequality"
+],
+[
+"Masters",
+"Human Geography: Conflict, Territories and Identities",
+"https://www.ru.nl/en/education/masters/conflict-territories-and-identities"
+],
+[
+"Masters",
+"Information Sciences",
+"https://www.ru.nl/en/education/masters/information-sciences"
+],
+[
+"Masters",
+"International and European Law: International and EU Legal Orders",
+"https://www.ru.nl/en/education/masters/international-and-eu-legal-orders"
+],
+[
+"Masters",
+"International and European Law: Business Law",
+"https://www.ru.nl/en/education/masters/business-law"
+],
+[
+"Masters",
+"International and European Law: Human Rights and Migration",
+"https://www.ru.nl/en/education/masters/human-rights-and-migration"
+],
+[
+"Masters",
+"International and European Law: European Law and Global Affairs",
+"https://www.ru.nl/en/education/masters/european-law-and-global-affairs"
+],
+[
+"Masters",
+"Intersectional Gender Studies",
+"https://www.ru.nl/en/education/masters/intersectional-gender-studies"
+],
+[
+"Masters",
+"Linguistics: Language Variation and Multilingualism",
+"https://www.ru.nl/en/education/masters/language-variation-and-multilingualism"
+],
+[
+"Masters",
+"Linguistics: Language and Communication Technologies",
+"https://www.ru.nl/en/education/masters/language-and-communication-technologies"
+],
+[
+"Masters",
+"Research Master Linguistics and Communication Sciences (research)",
+"https://www.ru.nl/en/education/masters/linguistics-and-communication-sciences-research"
+],
+[
+"Masters",
+"Mathematics",
+"https://www.ru.nl/en/education/masters/mathematics"
+],
+[
+"Masters",
+"Medical Biology: Human Biology",
+"https://www.ru.nl/en/education/masters/human-biology"
+],
+[
+"Masters",
+"Medical Biology: Medical Epigenomics",
+"https://www.ru.nl/en/education/masters/medical-epigenomics"
+],
+[
+"Masters",
+"Medical Biology: Neurobiology",
+"https://www.ru.nl/en/education/masters/neurobiology"
+],
+[
+"Masters",
+"Medical Data Science",
+"https://www.ru.nl/en/education/masters/medical-data-science"
+],
+[
+"Masters",
+"Research Master Molecular Mechanisms of Disease (research)",
+"https://www.ru.nl/en/education/masters/molecular-mechanisms-of-disease-research"
+],
+[
+"Masters",
+"Molecular Sciences: Chemical Biology",
+"https://www.ru.nl/en/education/masters/chemical-biology"
+],
+[
+"Masters",
+"Molecular Sciences: Medicinal Chemistry",
+"https://www.ru.nl/en/education/masters/medicinal-chemistry"
+],
+[
+"Masters",
+"Molecular Sciences: Molecular Chemistry",
+"https://www.ru.nl/en/education/masters/molecular-chemistry"
+],
+[
+"Masters",
+"Molecular Sciences: Physical Chemistry",
+"https://www.ru.nl/en/education/masters/physical-chemistry"
+],
+[
+"Masters",
+"North American Studies: Transatlantic Studies: History, Culture and Politics",
+"https://www.ru.nl/en/education/masters/transatlantic-studies-history-culture-and-politics"
+],
+[
+"Masters",
+"Philosophy: Philosophy, Politics and Society",
+"https://www.ru.nl/en/education/masters/philosophy-politics-and-society"
+],
+[
+"Masters",
+"Physics and Astronomy: Neurophysics",
+"https://www.ru.nl/en/education/masters/neurophysics"
+],
+[
+"Masters",
+"Physics and Astronomy: Particle and Astrophysics",
+"https://www.ru.nl/en/education/masters/particle-and-astrophysics"
+],
+[
+"Masters",
+"Physics and Astronomy: Quantum Matter",
+"https://www.ru.nl/en/education/masters/quantum-matter"
+],
+[
+"Masters",
+"Political Science: Applied Political Theory",
+"https://www.ru.nl/en/education/masters/applied-political-theory"
+],
+[
+"Masters",
+"Political Science: Comparative Politics: Democracies and Autocracies",
+"https://www.ru.nl/en/education/masters/comparative-politics-democracies-and-autocracies"
+],
+[
+"Masters",
+"Political Science: Conflict, Power and Politics",
+"https://www.ru.nl/en/education/masters/conflict-power-and-politics"
+],
+[
+"Masters",
+"Political Science: Diversity and Inequality in Politics",
+"https://www.ru.nl/en/education/masters/diversity-and-inequality-in-politics"
+],
+[
+"Masters",
+"Political Science: European Union Politics and Governance",
+"https://www.ru.nl/en/education/masters/european-union-politics-and-governance"
+],
+[
+"Masters",
+"Political Science: Global Political Economy",
+"https://www.ru.nl/en/education/masters/global-political-economy"
+],
+[
+"Masters",
+"Political Science: International Relations",
+"https://www.ru.nl/en/education/masters/international-relations"
+],
+[
+"Masters",
+"Psychology: Behaviour Change",
+"https://www.ru.nl/en/education/masters/behaviour-change"
+],
+[
+"Masters",
+"Psychology: Work, Organisation and Health",
+"https://www.ru.nl/en/education/masters/work-organisation-and-health"
+],
+[
+"Masters",
+"Public Administration: European Union Governance and Politics",
+"https://www.ru.nl/en/education/masters/european-union-governance-and-politics"
+],
+[
+"Masters",
+"Research Master in Philosophy: Metaphysics and Philosophical Anthropology",
+"https://www.ru.nl/en/education/masters/metaphysics-and-philosophical-anthropology"
+],
+[
+"Masters",
+"Research Master in Philosophy: Ethics and Political Philosophy",
+"https://www.ru.nl/en/education/masters/ethics-and-political-philosophy"
+],
+[
+"Masters",
+"Research Master in Philosophy: The Human Mind and its Complexities",
+"https://www.ru.nl/en/education/masters/the-human-mind-and-its-complexities"
+],
+[
+"Masters",
+"Research Master in Philosophy: History of Philosophical and Scientific Thought",
+"https://www.ru.nl/en/education/masters/history-of-philosophical-and-scientific-thought"
+],
+[
+"Masters",
+"Science for Sustainability",
+"https://www.ru.nl/en/education/masters/science-for-sustainability"
+],
+[
+"Masters",
+"Research Master Social and Cultural Science: Comparative Research on Societies (research)",
+"https://www.ru.nl/en/education/masters/social-and-cultural-science-comparative-research-on-societies-research"
+],
+[
+"Masters",
+"Spatial Planning: Cities, Water and Climate Change",
+"https://www.ru.nl/en/education/masters/cities-water-and-climate-change"
+],
+[
+"Masters",
+"Spatial Planning: Planning, Land and Real Estate Development",
+"https://www.ru.nl/en/education/masters/planning-land-and-real-estate-development"
+],
+[
+"Masters",
+"Spatial Planning: Urban and Regional Mobility",
+"https://www.ru.nl/en/education/masters/urban-and-regional-mobility"
+]
+],
+"University of Amsterdam": [
+[
+"Undergraduate",
+"Actuarial Science",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/actuarial-science"
+],
+[
+"Undergraduate",
+"Liberal Arts and Sciences (joint degree)",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/amsterdam-university-college"
+],
+[
+"Undergraduate",
+"Ancient Studies (joint degree)",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/ancient-studies"
+],
+[
+"Undergraduate",
+"Archaeology (joint degree)",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/archaeology"
+],
+[
+"Undergraduate",
+"Business Administration",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-administration"
+],
+[
+"Undergraduate",
+"Business Analytics",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-analytics"
+],
+[
+"Undergraduate",
+"Global Communication Science (Communication Science)",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/communication-science"
+],
+[
+"Undergraduate",
+"Computational Social Science",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/computational-social-science"
+],
+[
+"Undergraduate",
+"Cultural Anthropology and Development Sociology",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/cultural-anthropology-and-development-sociology"
+],
+[
+"Undergraduate",
+"Econometrics and Data Science",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/econometrics-and-data-science"
+],
+[
+"Undergraduate",
+"Economics and Business Economics",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/economics--business-economics"
+],
+[
+"Undergraduate",
+"English Language and Culture",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/english-language-and-culture"
+],
+[
+"Undergraduate",
+"European Studies",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/european-studies"
+],
+[
+"Undergraduate",
+"Global Arts, Culture and Politics (Cultural Studies)",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/global-arts-culture-and-politics"
+],
+[
+"Undergraduate",
+"Human Geography and Planning",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/human-geography-and-planning"
+],
+[
+"Undergraduate",
+"Linguistics",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/linguistics"
+],
+[
+"Undergraduate",
+"Literary and Cultural Analysis (Literary Studies)",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/literary-and-cultural-analysis"
+],
+[
+"Undergraduate",
+"Media and Culture",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/media-and-culture"
+],
+[
+"Undergraduate",
+"Media and Information",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/media-and-information"
+],
+[
+"Undergraduate",
+"Political Science",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/political-science"
+],
+[
+"Undergraduate",
+"Politics, Psychology, Law and Economics",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/politics-psychology-law-and-economics"
+],
+[
+"Undergraduate",
+"Psychology",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/psychology"
+],
+[
+"Undergraduate",
+"Sign Language Linguistics (Linguistics)",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/sign-language-linguistics"
+],
+[
+"Undergraduate",
+"Sociology",
+"https://www.uva.nl/en/bachelors/bachelorsprogrammes/sociology"
+],
+[
+"Masters",
+"Accountancy and Control",
+"https://www.uva.nl/en/masters/masters-programmes/accountancy-and-control"
+],
+[
+"Masters",
+"Accountancy (Accountancy and Control)",
+"https://www.uva.nl/en/masters/masters-programmes/accountancy-and-control-accountancy"
+],
+[
+"Masters",
+"Control (Accountancy and Control)",
+"https://www.uva.nl/en/masters/masters-programmes/accountancy-and-control-control"
+],
+[
+"Masters",
+"Financial Management (Accountancy and Control)",
+"https://www.uva.nl/en/masters/masters-programmes/accountancy-and-control-financieel-management"
+],
+[
+"Masters",
+"Actuarial Science and Risk Analytics",
+"https://www.uva.nl/en/masters/masters-programmes/actuarial-science-and-risk-analytics"
+],
+[
+"Masters",
+"Advanced Matter and Energy Physics (Physics and Astronomy - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/advanced-matter-and-energy-physics"
+],
+[
+"Masters",
+"Advanced Professional Programme Conservation and Restoration of Cultural Heritage",
+"https://www.uva.nl/en/masters/masters-programmes/advanced-professional-programme"
+],
+[
+"Masters",
+"American Studies (History)",
+"https://www.uva.nl/en/masters/masters-programmes/american-studies"
+],
+[
+"Masters",
+"Analytical Sciences (Chemistry - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/analytical-sciences"
+],
+[
+"Masters",
+"Applied Anthropology (Cultural and Social Anthropology)",
+"https://www.uva.nl/en/masters/masters-programmes/applied-anthropology-cultural-and-social-anthropology"
+],
+[
+"Masters",
+"Archaeology",
+"https://www.uva.nl/en/masters/masters-programmes/archaeology"
+],
+[
+"Masters",
+"Archaeology and Heritage (Archaeology - research)",
+"https://www.uva.nl/en/masters/masters-programmes/archaeology-and-heritage"
+],
+[
+"Masters",
+"Archival and Information Studies (Media Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/archival-and-information-studies"
+],
+[
+"Masters",
+"Art and Performance Research Studies (Arts and Culture - research)",
+"https://www.uva.nl/en/masters/masters-programmes/art-and-performance-research-studies"
+],
+[
+"Masters",
+"Artificial Intelligence",
+"https://www.uva.nl/en/masters/masters-programmes/artificial-intelligence"
+],
+[
+"Masters",
+"Arts and Culture",
+"https://www.uva.nl/en/masters/masters-programmes/arts-and-culture"
+],
+[
+"Masters",
+"Arts and Culture (research)",
+"https://www.uva.nl/en/masters/masters-programmes/arts-and-culture-research"
+],
+[
+"Masters",
+"Astronomy and Astrophysics (Physics and Astronomy - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/astronomy-and-astrophysics"
+],
+[
+"Masters",
+"Behavioural Data Science (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/behavioural-data-science"
+],
+[
+"Masters",
+"Big Data Engineering (Computer Science - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/big-data-engineering"
+],
+[
+"Masters",
+"Bioinformatics and Systems Biology (joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/bioinformatics-and-systems-biology"
+],
+[
+"Masters",
+"Biological Sciences",
+"https://www.uva.nl/en/masters/masters-programmes/biological-sciences"
+],
+[
+"Masters",
+"Biomedical Sciences",
+"https://www.uva.nl/en/masters/masters-programmes/biomedical-sciences"
+],
+[
+"Masters",
+"Biophysics and Biophotonics (Physics and Astronomy - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/biophysics-and-biophotonics"
+],
+[
+"Masters",
+"Brain & Cognition in Society (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/brain-and-cognition-in-society"
+],
+[
+"Masters",
+"Brain and Cognitive Sciences",
+"https://www.uva.nl/en/masters/masters-programmes/brain-and-cognitive-sciences"
+],
+[
+"Masters",
+"Business Administration (MSc)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration"
+],
+[
+"Masters",
+"Consumer Marketing (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-consumer-marketing"
+],
+[
+"Masters",
+"Digital Marketing (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-digital-marketing"
+],
+[
+"Masters",
+"Entrepreneurship and Innovation (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-entrepreneurship-and-innovation"
+],
+[
+"Masters",
+"Entrepreneurship and Management in the Creative Industries (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-entrepreneurship-and-management-in-the-creative-industries"
+],
+[
+"Masters",
+"International Business (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-international-business"
+],
+[
+"Masters",
+"Leadership and Management (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-leadership-and-management"
+],
+[
+"Masters",
+"Management of International Business and Trade (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-management-of-international-business-and-trade"
+],
+[
+"Masters",
+"Strategy (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-strategy"
+],
+[
+"Masters",
+"Strategy and AI Transformation (Business Administration)",
+"https://www.uva.nl/en/masters/masters-programmes/business-administration-strategy-and-ai-transformation"
+],
+[
+"Masters",
+"Business Economics",
+"https://www.uva.nl/en/masters/masters-programmes/business-economics"
+],
+[
+"Masters",
+"Managerial Economics and Strategy (Business Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/business-economics-managerial-economics-and-strategy"
+],
+[
+"Masters",
+"Neuroeconomics (Business Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/business-economics-neuroeconomics"
+],
+[
+"Masters",
+"Sustainability (Business Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/business-economics-sustainability"
+],
+[
+"Masters",
+"Business Information Technology Management",
+"https://www.uva.nl/en/masters/masters-programmes/business-information-technology-management"
+],
+[
+"Masters",
+"Chemistry (joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/chemistry"
+],
+[
+"Masters",
+"Science for Energy and Sustainability (Chemistry)",
+"https://www.uva.nl/en/masters/masters-programmes/chemistry-science-for-energy-and-sustainability"
+],
+[
+"Masters",
+"Child Development and Education (research)",
+"https://www.uva.nl/en/masters/masters-programmes/child-development-and-education-research"
+],
+[
+"Masters",
+"Classics and Ancient Civilizations",
+"https://www.uva.nl/en/masters/masters-programmes/classics-and-ancient-civilizations"
+],
+[
+"Masters",
+"Communication and Information (Communication & Information Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/communication-and-information"
+],
+[
+"Masters",
+"Communication Science",
+"https://www.uva.nl/en/masters/masters-programmes/communication-science"
+],
+[
+"Masters",
+"Communication Science (research)",
+"https://www.uva.nl/en/masters/masters-programmes/communication-science-research-msc"
+],
+[
+"Masters",
+"Comparative Cultural Analysis (Arts and Culture)",
+"https://www.uva.nl/en/masters/masters-programmes/comparative-cultural-analysis"
+],
+[
+"Masters",
+"Comparative Politics (Political Science)",
+"https://www.uva.nl/en/masters/masters-programmes/comparative-politics"
+],
+[
+"Masters",
+"Complex Systems and Policy",
+"https://www.uva.nl/en/masters/masters-programmes/complex-systems-and-policy"
+],
+[
+"Masters",
+"Computational Science (joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/computational-science"
+],
+[
+"Masters",
+"Computer Science (joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/computer-science"
+],
+[
+"Masters",
+"Computer Systems and Infrastructure (Computer Science -joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/computer-systems-and-infrastructure-computer-science"
+],
+[
+"Masters",
+"Conflict Resolution and Governance",
+"https://www.uva.nl/en/masters/masters-programmes/conflict-resolution-and-governance"
+],
+[
+"Masters",
+"Conservation and Restoration of Cultural Heritage",
+"https://www.uva.nl/en/masters/masters-programmes/conservation-and-restoration-of-cultural-heritage"
+],
+[
+"Masters",
+"Corporate Communication (Communication Science)",
+"https://www.uva.nl/en/masters/masters-programmes/corporate-communication"
+],
+[
+"Masters",
+"Cultural Analysis (Arts and Culture - research)",
+"https://www.uva.nl/en/masters/masters-programmes/cultural-analysis"
+],
+[
+"Masters",
+"Cultural and Social Anthropology",
+"https://www.uva.nl/en/masters/masters-programmes/cultural-and-social-anthropology"
+],
+[
+"Masters",
+"Cultural Data & AI (Media Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/cultural-data-and-ai"
+],
+[
+"Masters",
+"Curating Art and Cultures (Heritage Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/curating-art-and-cultures"
+],
+[
+"Masters",
+"Data Science (Information Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/data-science"
+],
+[
+"Masters",
+"Data Science and Business Analytics",
+"https://www.uva.nl/en/masters/masters-programmes/data-science-and-business-analytics"
+],
+[
+"Masters",
+"Business Analytics and Artificial Intelligence (Data Science and Business Analytics)",
+"https://www.uva.nl/en/masters/masters-programmes/data-science-and-business-analytics-business-analytics-and-artificial-intelligence"
+],
+[
+"Masters",
+"Data Science (Data Science and Business Analytics)",
+"https://www.uva.nl/en/masters/masters-programmes/data-science-and-business-analytics-data-science"
+],
+[
+"Masters",
+"Digital Economic Geography (Human Geography)",
+"https://www.uva.nl/en/masters/masters-programmes/digital-economic-geography"
+],
+[
+"Masters",
+"Digital Investigations (Media Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/digital-investigations"
+],
+[
+"Masters",
+"Earth Sciences",
+"https://www.uva.nl/en/masters/masters-programmes/earth-sciences"
+],
+[
+"Masters",
+"Earth System Science (Earth Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/earth-sciences-earth-system-science"
+],
+[
+"Masters",
+"Environmental Management (Earth Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/earth-sciences-environmental-management"
+],
+[
+"Masters",
+"East European Studies (European Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/east-european-studies"
+],
+[
+"Masters",
+"Ecology and Evolution (Biological Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/ecology-and-evolution"
+],
+[
+"Masters",
+"Econometrics",
+"https://www.uva.nl/en/masters/masters-programmes/econometrics"
+],
+[
+"Masters",
+"Econometrics and Mathematical Economics (Econometrics)",
+"https://www.uva.nl/en/masters/masters-programmes/econometrics-and-mathematical-economics"
+],
+[
+"Masters",
+"Data Analytics (Econometrics)",
+"https://www.uva.nl/en/masters/masters-programmes/econometrics-data-analytics"
+],
+[
+"Masters",
+"Econometrics and Policy Analysis (Econometrics)",
+"https://www.uva.nl/en/masters/masters-programmes/econometrics-econometrics-and-policy-analysis"
+],
+[
+"Masters",
+"Financial Econometrics (Econometrics)",
+"https://www.uva.nl/en/masters/masters-programmes/econometrics-financial-econometrics"
+],
+[
+"Masters",
+"Economics",
+"https://www.uva.nl/en/masters/masters-programmes/economics"
+],
+[
+"Masters",
+"Behavioural Economics and Game Theory (Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/economics-behavioural-economics-and-game-theory"
+],
+[
+"Masters",
+"Development Economics (Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/economics-development-economics"
+],
+[
+"Masters",
+"Environmental Economics (Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/economics-environmental-economics"
+],
+[
+"Masters",
+"International Finance and Trade (Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/economics-international-finance-and-trade"
+],
+[
+"Masters",
+"Monetary Policy and Banking (Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/economics-monetary-policy-and-banking"
+],
+[
+"Masters",
+"Public Policy (Economics)",
+"https://www.uva.nl/en/masters/masters-programmes/economics-public-policy"
+],
+[
+"Masters",
+"Entertainment Communication (Communication Science)",
+"https://www.uva.nl/en/masters/masters-programmes/entertainment-communication"
+],
+[
+"Masters",
+"Entrepreneurship (joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/entrepreneurship"
+],
+[
+"Masters",
+"European Competition Law and Regulation (International and European Law)",
+"https://www.uva.nl/en/masters/masters-programmes/european-competition-law-and-regulation"
+],
+[
+"Masters",
+"European Politics and External Relations (Political Science)",
+"https://www.uva.nl/en/masters/masters-programmes/european-politics-and-external-relations"
+],
+[
+"Masters",
+"European Studies",
+"https://www.uva.nl/en/masters/masters-programmes/european-studies"
+],
+[
+"Masters",
+"European Policy (European Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/european-studies-european-policy"
+],
+[
+"Masters",
+"European Union Law (International and European Law)",
+"https://www.uva.nl/en/masters/masters-programmes/european-union-law"
+],
+[
+"Masters",
+"Evolution of Behaviour and Mind (Biological Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/evolution-of-behaviour-and-mind"
+],
+[
+"Masters",
+"Film Studies (Media Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/film-studies"
+],
+[
+"Masters",
+"Finance",
+"https://www.uva.nl/en/masters/masters-programmes/finance"
+],
+[
+"Masters",
+"Asset Management (Finance)",
+"https://www.uva.nl/en/masters/masters-programmes/finance-asset-management"
+],
+[
+"Masters",
+"Banking and Regulation (Finance)",
+"https://www.uva.nl/en/masters/masters-programmes/finance-banking-and-regulation"
+],
+[
+"Masters",
+"Corporate Finance (Finance)",
+"https://www.uva.nl/en/masters/masters-programmes/finance-corporate-finance"
+],
+[
+"Masters",
+"Finance and Real Estate Finance Combination Track (Finance)",
+"https://www.uva.nl/en/masters/masters-programmes/finance-finance-and-real-estate-finance-combination-track"
+],
+[
+"Masters",
+"Quantitative Finance (Finance)",
+"https://www.uva.nl/en/masters/masters-programmes/finance-quantitative-finance"
+],
+[
+"Masters",
+"Real Estate Finance (Finance)",
+"https://www.uva.nl/en/masters/masters-programmes/finance-real-estate-finance"
+],
+[
+"Masters",
+"Forensic Science",
+"https://www.uva.nl/en/masters/masters-programmes/forensic-science"
+],
+[
+"Masters",
+"Foundations of Computing and Concurrency (Computer Science -joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/foundations-of-computing-and-concurrency-computer-science"
+],
+[
+"Masters",
+"Freshwater & Marine Biology (Biological Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/freshwater--marine-biology"
+],
+[
+"Masters",
+"Gender and Sexuality (Political Science; Sociology)",
+"https://www.uva.nl/en/masters/masters-programmes/gender-and-sexuality"
+],
+[
+"Masters",
+"General Biology (Biological Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/general-biology"
+],
+[
+"Masters",
+"General Linguistics (Linguistics)",
+"https://www.uva.nl/en/masters/masters-programmes/general-linguistics"
+],
+[
+"Masters",
+"Global Cross-Media Cultures (Media Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/global-cross-media-cultures"
+],
+[
+"Masters",
+"Global Justice and Social Transformation (History)",
+"https://www.uva.nl/en/masters/masters-programmes/global-justice-and-social-transformation"
+],
+[
+"Masters",
+"Green Life Sciences (Biological Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/green-life-sciences"
+],
+[
+"Masters",
+"Heritage and Memory Studies (Heritage Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/heritage-and-memory-studies"
+],
+[
+"Masters",
+"Heritage Studies (dual Master's)",
+"https://www.uva.nl/en/masters/masters-programmes/heritage-studies-dual"
+],
+[
+"Masters",
+"History",
+"https://www.uva.nl/en/masters/masters-programmes/history"
+],
+[
+"Masters",
+"Holocaust and Genocide Studies (History)",
+"https://www.uva.nl/en/masters/masters-programmes/holocaust-and-genocide-studies"
+],
+[
+"Masters",
+"Human Geography",
+"https://www.uva.nl/en/masters/masters-programmes/human-geography"
+],
+[
+"Masters",
+"Identity and Integration (European Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/identity-and-integration"
+],
+[
+"Masters",
+"Information Studies",
+"https://www.uva.nl/en/masters/masters-programmes/information-studies"
+],
+[
+"Masters",
+"Human-Computer Interaction (Information Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/information-studies-human-computer-interaction"
+],
+[
+"Masters",
+"International and European Law",
+"https://www.uva.nl/en/masters/masters-programmes/international-and-european-law"
+],
+[
+"Masters",
+"International and Transnational Criminal Law (International Criminal Law)",
+"https://www.uva.nl/en/masters/masters-programmes/international-and-transnational-criminal-law"
+],
+[
+"Masters",
+"International Criminal Law - Joint Program with Columbia Law School (International Criminal Law)",
+"https://www.uva.nl/en/masters/masters-programmes/international-criminal-law"
+],
+[
+"Masters",
+"International Criminal Law",
+"https://www.uva.nl/en/masters/masters-programmes/international-criminal-law-llm"
+],
+[
+"Masters",
+"International Development Studies",
+"https://www.uva.nl/en/masters/masters-programmes/international-development-studies"
+],
+[
+"Masters",
+"International Development Studies (research)",
+"https://www.uva.nl/en/masters/masters-programmes/international-development-studies-research-msc"
+],
+[
+"Masters",
+"International Dramaturgy (Arts and Culture)",
+"https://www.uva.nl/en/masters/masters-programmes/international-dramaturgy"
+],
+[
+"Masters",
+"International Relations (Political Science)",
+"https://www.uva.nl/en/masters/masters-programmes/international-relations"
+],
+[
+"Masters",
+"International Tax Law",
+"https://www.uva.nl/en/masters/masters-programmes/international-tax-law"
+],
+[
+"Masters",
+"International Trade and Investment Law (International and European Law)",
+"https://www.uva.nl/en/masters/masters-programmes/international-trade-and-investment-law"
+],
+[
+"Masters",
+"Jewish Studies (Middle Eastern Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/jewish-studies"
+],
+[
+"Masters",
+"Erasmus Mundus Master Journalism, Media and Globalisation (joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/journalism-media-and-globalisation"
+],
+[
+"Masters",
+"Latin American Studies",
+"https://www.uva.nl/en/masters/masters-programmes/latin-american-studies"
+],
+[
+"Masters",
+"Law & Finance (LLM)",
+"https://www.uva.nl/en/masters/masters-programmes/law-and-finance"
+],
+[
+"Masters",
+"Linguistics and Communication (Linguistics - research)",
+"https://www.uva.nl/en/masters/masters-programmes/linguistics-and-communication"
+],
+[
+"Masters",
+"Comparative Literature (Literary Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/literary-studies-comparative-literature"
+],
+[
+"Masters",
+"English Literature and Culture (Literary Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/literary-studies-english-literature-and-culture"
+],
+[
+"Masters",
+"Literary Studies (research)",
+"https://www.uva.nl/en/masters/masters-programmes/literary-studies-research"
+],
+[
+"Masters",
+"Logic",
+"https://www.uva.nl/en/masters/masters-programmes/logic"
+],
+[
+"Masters",
+"Mathematics",
+"https://www.uva.nl/en/masters/masters-programmes/mathematics"
+],
+[
+"Masters",
+"Media Studies",
+"https://www.uva.nl/en/masters/masters-programmes/media-studies"
+],
+[
+"Masters",
+"Media Studies (dual Master's)",
+"https://www.uva.nl/en/masters/masters-programmes/media-studies-dual"
+],
+[
+"Masters",
+"Media Studies (Research)",
+"https://www.uva.nl/en/masters/masters-programmes/media-studies-research"
+],
+[
+"Masters",
+"Medical Anthropology and Sociology",
+"https://www.uva.nl/en/masters/masters-programmes/medical-anthropology-and-sociology"
+],
+[
+"Masters",
+"Medical Biology (Biomedical Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/medical-biology"
+],
+[
+"Masters",
+"Medical Biology (Biomedical Sciences): Cardiovascular Sciences",
+"https://www.uva.nl/en/masters/masters-programmes/medical-biology-cardiovascular-sciences"
+],
+[
+"Masters",
+"Medical informatics",
+"https://www.uva.nl/en/masters/masters-programmes/medical-informatics"
+],
+[
+"Masters",
+"AI for Health (Medical informatics)",
+"https://www.uva.nl/en/masters/masters-programmes/medical-informatics-ai-for-health-track"
+],
+[
+"Masters",
+"Sustainable eHealth Solutions (Medical informatics)",
+"https://www.uva.nl/en/masters/masters-programmes/medical-informatics-sustainable-ehealth-solutions-track"
+],
+[
+"Masters",
+"Molecular Sciences (Chemistry - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/molecular-sciences"
+],
+[
+"Masters",
+"Museum Studies (Heritage Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/museum-studies"
+],
+[
+"Masters",
+"Music Studies (Arts and Culture)",
+"https://www.uva.nl/en/masters/masters-programmes/music-studies"
+],
+[
+"Masters",
+"Neurobiology (Biomedical Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/neurobiology"
+],
+[
+"Masters",
+"New Media and Digital Culture (Media Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/new-media-and-digital-culture"
+],
+[
+"Masters",
+"Persuasive Communication (Communication Science)",
+"https://www.uva.nl/en/masters/masters-programmes/persuasive-communication"
+],
+[
+"Masters",
+"Philosophy",
+"https://www.uva.nl/en/masters/masters-programmes/philosophy"
+],
+[
+"Masters",
+"Philosophy of the Humanities and the Social Sciences (Philosophy 120 EC)",
+"https://www.uva.nl/en/masters/masters-programmes/philosophy-of-the-humanities-and-the-social-sciences"
+],
+[
+"Masters",
+"Philosophy (research)",
+"https://www.uva.nl/en/masters/masters-programmes/philosophy-research"
+],
+[
+"Masters",
+"Physics and Astronomy (joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/physics"
+],
+[
+"Masters",
+"Gravitation, Astro- and Particle Physics (Physics and Astronomy - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/physics-gravitation-astroparticle-physics"
+],
+[
+"Masters",
+"Science for Energy and Sustainability (Physics and Astronomy - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/physics-science-for-energy-and-sustainability"
+],
+[
+"Masters",
+"Political Communication (Communication Science)",
+"https://www.uva.nl/en/masters/masters-programmes/political-communication"
+],
+[
+"Masters",
+"Political Economy (Political Science)",
+"https://www.uva.nl/en/masters/masters-programmes/political-economy"
+],
+[
+"Masters",
+"Political Geography (Human Geography)",
+"https://www.uva.nl/en/masters/masters-programmes/political-geography"
+],
+[
+"Masters",
+"Political Science",
+"https://www.uva.nl/en/masters/masters-programmes/political-science"
+],
+[
+"Masters",
+"Political Theory (Political Science)",
+"https://www.uva.nl/en/masters/masters-programmes/political-theory"
+],
+[
+"Masters",
+"Preservation and Presentation of the Moving Image (Media Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/preservation-presentation-of-the-moving-image"
+],
+[
+"Masters",
+"Coaching & Vitality in Organisations (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/psychology-coaching-vitality-in-organisations"
+],
+[
+"Masters",
+"Consultancy & Organisational Development (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/psychology-consultancy-organisational-development"
+],
+[
+"Masters",
+"Cultural Psychology (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/psychology-cultural-psychology"
+],
+[
+"Masters",
+"Health Promotion & Behaviour Change (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/psychology-health-promotion-behaviour-change"
+],
+[
+"Masters",
+"Human Resource & Career Management (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/psychology-human-resource-career-management"
+],
+[
+"Masters",
+"Psychology (research)",
+"https://www.uva.nl/en/masters/masters-programmes/psychology-research-msc"
+],
+[
+"Masters",
+"Social Influence (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/psychology-social-influence"
+],
+[
+"Masters",
+"Sport and Performance Psychology (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/psychology-sport-and-performance-psychology"
+],
+[
+"Masters",
+"Public International Law (International and European Law)",
+"https://www.uva.nl/en/masters/masters-programmes/public-international-law"
+],
+[
+"Masters",
+"Public Policy and Governance (Political Science)",
+"https://www.uva.nl/en/masters/masters-programmes/public-policy-and-governance"
+],
+[
+"Masters",
+"Quantum Computer Science",
+"https://www.uva.nl/en/masters/masters-programmes/quantum-computer-science"
+],
+[
+"Masters",
+"Religious Studies (Theology and Religious Studies - research)",
+"https://www.uva.nl/en/masters/masters-programmes/religious-studies-research"
+],
+[
+"Masters",
+"Security and Network Engineering",
+"https://www.uva.nl/en/masters/masters-programmes/security-and-network-engineering"
+],
+[
+"Masters",
+"Social Sciences (research)",
+"https://www.uva.nl/en/masters/masters-programmes/social-sciences-research-msc"
+],
+[
+"Masters",
+"Sociology",
+"https://www.uva.nl/en/masters/masters-programmes/sociology"
+],
+[
+"Masters",
+"Software Engineering",
+"https://www.uva.nl/en/masters/masters-programmes/software-engineering"
+],
+[
+"Masters",
+"Software Engineering and Green IT (Computer Science - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/software-engineering-and-green-it"
+],
+[
+"Masters",
+"Spatial Analysis and Societal Change (Human Geography)",
+"https://www.uva.nl/en/masters/masters-programmes/spatial-analysis"
+],
+[
+"Masters",
+"Spatial Sustainability Studies (Human Geography; Urban and Regional Planning)",
+"https://www.uva.nl/en/masters/masters-programmes/spatial-sustainability-studies"
+],
+[
+"Masters",
+"Spirituality and Religion (Theology and Religious Studies)",
+"https://www.uva.nl/en/masters/masters-programmes/spirituality-and-religion"
+],
+[
+"Masters",
+"Stochastics and Financial Mathematics",
+"https://www.uva.nl/en/masters/masters-programmes/stochastics-and-financial-mathematics"
+],
+[
+"Masters",
+"Advanced LLM in Technology Governance",
+"https://www.uva.nl/en/masters/masters-programmes/technology-governance"
+],
+[
+"Masters",
+"Theatre, Performance and Dramaturgy (Arts and Culture)",
+"https://www.uva.nl/en/masters/masters-programmes/theatre-performance-and-dramaturgy"
+],
+[
+"Masters",
+"Theatre Studies (Arts and Culture)",
+"https://www.uva.nl/en/masters/masters-programmes/theatre-studies"
+],
+[
+"Masters",
+"Theoretical Physics (Physics and Astronomy - joint degree)",
+"https://www.uva.nl/en/masters/masters-programmes/theoretical-physics"
+],
+[
+"Masters",
+"Training & Development (Psychology)",
+"https://www.uva.nl/en/masters/masters-programmes/training-development"
+],
+[
+"Masters",
+"Transnational and European Private Law",
+"https://www.uva.nl/en/masters/masters-programmes/transnational-and-european-private-law"
+],
+[
+"Masters",
+"Urban and Regional Planning",
+"https://www.uva.nl/en/masters/masters-programmes/urban-and-regional-planning"
+],
+[
+"Masters",
+"Urban Geography (Human Geography)",
+"https://www.uva.nl/en/masters/masters-programmes/urban-geography"
+],
+[
+"Masters",
+"Urban Studies (research)",
+"https://www.uva.nl/en/masters/masters-programmes/urban-studies-research-msc"
+],
+[
+"Masters",
+"Visual Anthropology (Cultural and Social Anthropology)",
+"https://www.uva.nl/en/masters/masters-programmes/visual-anthropology"
+],
+[
+"Masters",
+"Youth at Risk (Pedagogical Sciences)",
+"https://www.uva.nl/en/masters/masters-programmes/youth-at-risk"
+]
+],
+"University of Groningen": [
+[
+"Masters",
+"Accountancy and Controlling",
+"https://www.rug.nl/masters/accountancy-and-controlling/?lang=en"
+],
+[
+"Masters",
+"Accountancy profile",
+"https://www.rug.nl/masters/accountancy-profile/?lang=en"
+],
+[
+"Masters",
+"Advanced European Union Law",
+"https://www.rug.nl/masters/advanced-european-union-law/?lang=en"
+],
+[
+"Masters",
+"Anthropology of Religion and Culture",
+"https://www.rug.nl/masters/anthropology-of-religion-and-culture/?lang=en"
+],
+[
+"Masters",
+"Applied Linguistics and Multilingualism",
+"https://www.rug.nl/masters/applied-linguistics-and-multilingualism/?lang=en"
+],
+[
+"Masters",
+"Applied Mathematics",
+"https://www.rug.nl/masters/applied-mathematics/?lang=en"
+],
+[
+"Masters",
+"Applied Physics",
+"https://www.rug.nl/masters/applied-physics/?lang=en"
+],
+[
+"Masters",
+"Archaeology",
+"https://www.rug.nl/masters/archaeology-research/?lang=en"
+],
+[
+"Masters",
+"Art History",
+"https://www.rug.nl/masters/art-history/?lang=en"
+],
+[
+"Masters",
+"Artificial Intelligence",
+"https://www.rug.nl/masters/artificial-intelligence/?lang=en"
+],
+[
+"Masters",
+"Arts & Culture",
+"https://www.rug.nl/masters/arts-culture-research/?lang=en"
+],
+[
+"Masters",
+"Arts in Society",
+"https://www.rug.nl/masters/arts-in-society/?lang=en"
+],
+[
+"Masters",
+"Arts, Media and Literary Studies",
+"https://www.rug.nl/masters/arts-media-and-literary-studies-research/?lang=en"
+],
+[
+"Masters",
+"Astronomy",
+"https://www.rug.nl/masters/astronomy/?lang=en"
+],
+[
+"Masters",
+"Behavioural and Cognitive Neurosciences",
+"https://www.rug.nl/masters/behavioural-and-cognitive-neurosciences-research/?lang=en"
+],
+[
+"Masters",
+"Behavioural and Social Sciences",
+"https://www.rug.nl/masters/behavioural-and-social-sciences-research/?lang=en"
+],
+[
+"Masters",
+"Biology",
+"https://www.rug.nl/masters/biology/?lang=en"
+],
+[
+"Masters",
+"Biomedical Engineering",
+"https://www.rug.nl/masters/biomedical-engineering/?lang=en"
+],
+[
+"Masters",
+"Biomedical Sciences",
+"https://www.rug.nl/masters/biomedical-sciences/?lang=en"
+],
+[
+"Masters",
+"Biomolecular Sciences",
+"https://www.rug.nl/masters/biomolecular-sciences/?lang=en"
+],
+[
+"Masters",
+"Business Administration: Health",
+"https://www.rug.nl/masters/business-administration-health/?lang=en"
+],
+[
+"Masters",
+"Business Administration",
+"https://www.rug.nl/masters/business-administration/?lang=en"
+],
+[
+"Masters",
+"Change Management",
+"https://www.rug.nl/masters/change-management/?lang=en"
+],
+[
+"Masters",
+"Chemical Engineering",
+"https://www.rug.nl/masters/chemical-engineering/?lang=en"
+],
+[
+"Masters",
+"Chemistry",
+"https://www.rug.nl/masters/chemistry/?lang=en"
+],
+[
+"Masters",
+"Classical, Medieval and Early Modern Studies",
+"https://www.rug.nl/masters/classical-medieval-and-early-modern-studies-research/?lang=en"
+],
+[
+"Masters",
+"Classics & Ancient Civilizations",
+"https://www.rug.nl/masters/classics-ancient-civilizations/?lang=en"
+],
+[
+"Masters",
+"Clinical Linguistics / EMCL",
+"https://www.rug.nl/masters/clinical-linguistics-emcl-research/?lang=en"
+],
+[
+"Masters",
+"Communication Studies",
+"https://www.rug.nl/masters/communication-studies/?lang=en"
+],
+[
+"Masters",
+"Computational Cognitive Science",
+"https://www.rug.nl/masters/computational-cognitive-science/?lang=en"
+],
+[
+"Masters",
+"Computing Science",
+"https://www.rug.nl/masters/computing-science/?lang=en"
+],
+[
+"Masters",
+"Controlling profile",
+"https://www.rug.nl/masters/controlling-profile/?lang=en"
+],
+[
+"Masters",
+"Curatorial Specialization",
+"https://www.rug.nl/masters/curatorial-specialization/?lang=en"
+],
+[
+"Masters",
+"Demography and Social Inequality",
+"https://www.rug.nl/masters/demography-and-social-inequality-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Designing Spatial Transformations",
+"https://www.rug.nl/masters/designing-spatial-transformations/?lang=en"
+],
+[
+"Masters",
+"Development Planning and Infrastructure Management",
+"https://www.rug.nl/masters/development-planning-and-infrastructure-management-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Digital Humanities",
+"https://www.rug.nl/masters/digital-humanities/?lang=en"
+],
+[
+"Masters",
+"Ecology and Evolution",
+"https://www.rug.nl/masters/ecology-and-evolution/?lang=en"
+],
+[
+"Masters",
+"Econometrics, Operations Research and Actuarial Studies",
+"https://www.rug.nl/masters/econometrics-operations-research-and-actuarial-studies/?lang=en"
+],
+[
+"Masters",
+"Economic Development and Growth (MEDEG)",
+"https://www.rug.nl/masters/economic-development-and-growth-medeg-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Economic Geography: Regional Competitiveness and Trade",
+"https://www.rug.nl/masters/economic-geography-regional-competitiveness-and-trade/?lang=en"
+],
+[
+"Masters",
+"Economic Geography: Resilient Rural Regions",
+"https://www.rug.nl/masters/economic-geography-resilient-rural-regions/?lang=en"
+],
+[
+"Masters",
+"Economic Geography",
+"https://www.rug.nl/masters/economic-geography/?lang=en"
+],
+[
+"Masters",
+"Economics and Economic Analysis",
+"https://www.rug.nl/masters/economics-and-economic-analysis-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Economics",
+"https://www.rug.nl/masters/economics/?lang=en"
+],
+[
+"Masters",
+"Educational Sciences: Learning in Interaction",
+"https://www.rug.nl/masters/educational-sciences-learning-in-interaction-parttime/?lang=en"
+],
+[
+"Masters",
+"Educational Sciences: Learning in Interaction",
+"https://www.rug.nl/masters/educational-sciences-learning-in-interaction/?lang=en"
+],
+[
+"Masters",
+"Energy and Climate Law",
+"https://www.rug.nl/masters/energy-and-climate-law/?lang=en"
+],
+[
+"Masters",
+"Energy and Environmental Sciences",
+"https://www.rug.nl/masters/energy-and-environmental-sciences/?lang=en"
+],
+[
+"Masters",
+"English Literature and Culture",
+"https://www.rug.nl/masters/english-literature-and-culture/?lang=en"
+],
+[
+"Masters",
+"Environmental and Infrastructure Planning",
+"https://www.rug.nl/masters/environmental-and-infrastructure-planning/?lang=en"
+],
+[
+"Masters",
+"European Politics in a Global Perspective",
+"https://www.rug.nl/masters/european-politics-in-a-global-perspective/?lang=en"
+],
+[
+"Masters",
+"European Studies: Euroculture (EM)",
+"https://www.rug.nl/masters/european-studies-euroculture-em/?lang=en"
+],
+[
+"Masters",
+"Film and Contemporary Audiovisual Media",
+"https://www.rug.nl/masters/film-and-contemporary-audiovisual-media/?lang=en"
+],
+[
+"Masters",
+"Finance",
+"https://www.rug.nl/masters/finance-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Finance",
+"https://www.rug.nl/masters/finance/?lang=en"
+],
+[
+"Masters",
+"Financial Management",
+"https://www.rug.nl/masters/financial-management-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Financial Management",
+"https://www.rug.nl/masters/financial-management/?lang=en"
+],
+[
+"Masters",
+"Geopolitics & Connectivity",
+"https://www.rug.nl/masters/geopolitics-connectivity/?lang=en"
+],
+[
+"Masters",
+"Global Criminal Law",
+"https://www.rug.nl/masters/global-criminal-law/?lang=en"
+],
+[
+"Masters",
+"Health and Service Management",
+"https://www.rug.nl/masters/health-and-service-management-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Health and Technology Law",
+"https://www.rug.nl/masters/health-and-technology-law/?lang=en"
+],
+[
+"Masters",
+"Heritage and Religion",
+"https://www.rug.nl/masters/heritage-and-religion/?lang=en"
+],
+[
+"Masters",
+"History of Architecture and Urbanism",
+"https://www.rug.nl/masters/history-of-architecture-and-urbanism/?lang=en"
+],
+[
+"Masters",
+"History",
+"https://www.rug.nl/masters/history-research/?lang=en"
+],
+[
+"Masters",
+"Human Resource Management",
+"https://www.rug.nl/masters/human-resource-management-parttime/?lang=en"
+],
+[
+"Masters",
+"Human Resource Management",
+"https://www.rug.nl/masters/human-resource-management/?lang=en"
+],
+[
+"Masters",
+"Industrial Engineering and Management",
+"https://www.rug.nl/masters/industrial-engineering-and-management/?lang=en"
+],
+[
+"Masters",
+"Information Science",
+"https://www.rug.nl/masters/information-science/?lang=en"
+],
+[
+"Masters",
+"Innovative Medicine",
+"https://www.rug.nl/masters/innovative-medicine/?lang=en"
+],
+[
+"Masters",
+"Interdisciplinary Research in Health Dynamics",
+"https://www.rug.nl/masters/interdisciplinary-research-in-health-dynamics-research/?lang=en"
+],
+[
+"Masters",
+"International and Development Economics",
+"https://www.rug.nl/masters/international-and-development-economics-dualdegree/?lang=en"
+],
+[
+"Masters",
+"International Business and Finance",
+"https://www.rug.nl/masters/international-business-and-finance-dualdegree/?lang=en"
+],
+[
+"Masters",
+"International Business and Management",
+"https://www.rug.nl/masters/international-business-and-management/?lang=en"
+],
+[
+"Masters",
+"International Commercial Law",
+"https://www.rug.nl/masters/international-commercial-law/?lang=en"
+],
+[
+"Masters",
+"International Economics and Business",
+"https://www.rug.nl/masters/international-economics-and-business-dualdegree/?lang=en"
+],
+[
+"Masters",
+"International Economics and Sustainable Development",
+"https://www.rug.nl/masters/international-economics-and-sustainable-development/?lang=en"
+],
+[
+"Masters",
+"International Human Rights Law",
+"https://www.rug.nl/masters/international-human-rights-law/?lang=en"
+],
+[
+"Masters",
+"International Programme in Economic Geography",
+"https://www.rug.nl/masters/international-programme-in-economic-geography-dualdegree/?lang=en"
+],
+[
+"Masters",
+"International Relations (120 EC): International Humanitarian Action",
+"https://www.rug.nl/masters/international-relations-120-ec-international-humanitarian-action/?lang=en"
+],
+[
+"Masters",
+"International Relations (60 EC)",
+"https://www.rug.nl/masters/international-relations-60-ec/?lang=en"
+],
+[
+"Masters",
+"International Relations",
+"https://www.rug.nl/masters/international-relations-research/?lang=en"
+],
+[
+"Masters",
+"International Security",
+"https://www.rug.nl/masters/international-security/?lang=en"
+],
+[
+"Masters",
+"Islands and Sustainability (EM)",
+"https://www.rug.nl/masters/islands-and-sustainability-em/?lang=en"
+],
+[
+"Masters",
+"Journalism (English taught)",
+"https://www.rug.nl/masters/journalism-english-taught/?lang=en"
+],
+[
+"Masters",
+"Language and Cognition",
+"https://www.rug.nl/masters/language-and-cognition-research/?lang=en"
+],
+[
+"Masters",
+"Linguistics",
+"https://www.rug.nl/masters/linguistics-research/?lang=en"
+],
+[
+"Masters",
+"Linguistics",
+"https://www.rug.nl/masters/linguistics/?lang=en"
+],
+[
+"Masters",
+"Literary Studies",
+"https://www.rug.nl/masters/literary-studies/?lang=en"
+],
+[
+"Masters",
+"Management Accounting and Control",
+"https://www.rug.nl/masters/management-accounting-and-control/?lang=en"
+],
+[
+"Masters",
+"Marine Biology",
+"https://www.rug.nl/masters/marine-biology/?lang=en"
+],
+[
+"Masters",
+"Marketing & Finance",
+"https://www.rug.nl/masters/marketing-finance-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Marketing & Information Systems",
+"https://www.rug.nl/masters/marketing-information-systems-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Marketing",
+"https://www.rug.nl/masters/marketing/?lang=en"
+],
+[
+"Masters",
+"Mathematics",
+"https://www.rug.nl/masters/mathematics/?lang=en"
+],
+[
+"Masters",
+"Mechanical Engineering",
+"https://www.rug.nl/masters/mechanical-engineering/?lang=en"
+],
+[
+"Masters",
+"Media, Cultural Industries and Innovation",
+"https://www.rug.nl/masters/media-cultural-industries-and-innovation/?lang=en"
+],
+[
+"Masters",
+"Media, Digital Transformations and Society",
+"https://www.rug.nl/masters/media-digital-transformations-and-society/?lang=en"
+],
+[
+"Masters",
+"Medical Pharmaceutical Sciences",
+"https://www.rug.nl/masters/medical-pharmaceutical-sciences/?lang=en"
+],
+[
+"Masters",
+"Middle Eastern Studies",
+"https://www.rug.nl/masters/middle-eastern-studies/?lang=en"
+],
+[
+"Masters",
+"Modern History and International Relations",
+"https://www.rug.nl/masters/modern-history-and-international-relations-research/?lang=en"
+],
+[
+"Masters",
+"Molecular Medicine and Innovative Treatment",
+"https://www.rug.nl/masters/molecular-medicine-and-innovative-treatment/?lang=en"
+],
+[
+"Masters",
+"MSc Marketing - Marketing Analytics and Data Science",
+"https://www.rug.nl/masters/msc-marketing-marketing-analytics-and-data-science/?lang=en"
+],
+[
+"Masters",
+"MSc Marketing - Marketing Management",
+"https://www.rug.nl/masters/msc-marketing-marketing-management/?lang=en"
+],
+[
+"Masters",
+"Nanoscience",
+"https://www.rug.nl/masters/nanoscience/?lang=en"
+],
+[
+"Masters",
+"Natural Language Processing",
+"https://www.rug.nl/masters/natural-language-processing-research/?lang=en"
+],
+[
+"Masters",
+"Pedagogical Sciences: Deafblindness",
+"https://www.rug.nl/masters/pedagogical-sciences-deafblindness-parttime/?lang=en"
+],
+[
+"Masters",
+"Pedagogical Sciences: Deafblindness",
+"https://www.rug.nl/masters/pedagogical-sciences-deafblindness/?lang=en"
+],
+[
+"Masters",
+"Philosophy and Science",
+"https://www.rug.nl/masters/philosophy-and-science/?lang=en"
+],
+[
+"Masters",
+"Philosophy, Politics and Economics",
+"https://www.rug.nl/masters/philosophy-politics-and-economics/?lang=en"
+],
+[
+"Masters",
+"Philosophy",
+"https://www.rug.nl/masters/philosophy-research/?lang=en"
+],
+[
+"Masters",
+"Philosophy",
+"https://www.rug.nl/masters/philosophy/?lang=en"
+],
+[
+"Masters",
+"Physics",
+"https://www.rug.nl/masters/physics/?lang=en"
+],
+[
+"Masters",
+"Political Philosophy and PPE",
+"https://www.rug.nl/masters/political-philosophy-and-ppe-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Popular Music and Sonic Cultures",
+"https://www.rug.nl/masters/popular-music-and-sonic-cultures/?lang=en"
+],
+[
+"Masters",
+"Population Studies",
+"https://www.rug.nl/masters/population-studies/?lang=en"
+],
+[
+"Masters",
+"Psychological: Clinical Forensic Psychology & Victimology",
+"https://www.rug.nl/masters/psychological-clinical-forensic-psychology-victimology/?lang=en"
+],
+[
+"Masters",
+"Psychology: Applied Cognitive Neuroscience",
+"https://www.rug.nl/masters/psychology-applied-cognitive-neuroscience/?lang=en"
+],
+[
+"Masters",
+"Psychology: Applied Social Psychology",
+"https://www.rug.nl/masters/psychology-applied-social-psychology/?lang=en"
+],
+[
+"Masters",
+"Psychology: Environmental Psychology",
+"https://www.rug.nl/masters/psychology-environmental-psychology/?lang=en"
+],
+[
+"Masters",
+"Psychology: Talent Development and Creativity",
+"https://www.rug.nl/masters/psychology-talent-development-and-creativity/?lang=en"
+],
+[
+"Masters",
+"Psychology: Work, Organizational and Personnel Psychology",
+"https://www.rug.nl/masters/psychology-work-organizational-and-personnel-psychology/?lang=en"
+],
+[
+"Masters",
+"Psychology",
+"https://www.rug.nl/masters/psychology/?lang=en"
+],
+[
+"Masters",
+"Public International Law",
+"https://www.rug.nl/masters/public-international-law/?lang=en"
+],
+[
+"Masters",
+"Real Estate Studies",
+"https://www.rug.nl/masters/real-estate-studies/?lang=en"
+],
+[
+"Masters",
+"Religion and Pluralism, Ancient & Modern",
+"https://www.rug.nl/masters/religion-and-pluralism-ancient-modern/?lang=en"
+],
+[
+"Masters",
+"Religion, Conflict and Globalization",
+"https://www.rug.nl/masters/religion-conflict-and-globalization/?lang=en"
+],
+[
+"Masters",
+"Religious Diversity in a Globalised World (EM)",
+"https://www.rug.nl/masters/religious-diversity-in-a-globalised-world-em-research/?lang=en"
+],
+[
+"Masters",
+"Research Master in Economics and Business",
+"https://www.rug.nl/masters/research-master-in-economics-and-business-research/?lang=en"
+],
+[
+"Masters",
+"Responsible Leadership in Cultural and Religious Heritage (EM)",
+"https://www.rug.nl/masters/responsible-leadership-in-cultural-and-religious-heritage-em-research/?lang=en"
+],
+[
+"Masters",
+"Science Education and Communication",
+"https://www.rug.nl/masters/science-education-and-communication/?lang=en"
+],
+[
+"Masters",
+"Service and Supply Chain Management",
+"https://www.rug.nl/masters/service-and-supply-chain-management-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Small Business and Entrepreneurship",
+"https://www.rug.nl/masters/small-business-and-entrepreneurship/?lang=en"
+],
+[
+"Masters",
+"Social Demography",
+"https://www.rug.nl/masters/social-demography-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Society, Sustainability and Planning",
+"https://www.rug.nl/masters/society-sustainability-and-planning/?lang=en"
+],
+[
+"Masters",
+"Spatial Sciences",
+"https://www.rug.nl/masters/spatial-sciences-research/?lang=en"
+],
+[
+"Masters",
+"Speech Technology",
+"https://www.rug.nl/masters/speech-technology/?lang=en"
+],
+[
+"Masters",
+"Strategic Innovation Management",
+"https://www.rug.nl/masters/strategic-innovation-management/?lang=en"
+],
+[
+"Masters",
+"Supply Chain Management",
+"https://www.rug.nl/masters/supply-chain-management/?lang=en"
+],
+[
+"Masters",
+"Sustainability and Environmental Psychology",
+"https://www.rug.nl/masters/sustainability-and-environmental-psychology-doubledegree/?lang=en"
+],
+[
+"Masters",
+"Sustainability Management and Controlling profile",
+"https://www.rug.nl/masters/sustainability-management-and-controlling-profile/?lang=en"
+],
+[
+"Masters",
+"Sustainable Entrepreneurship",
+"https://www.rug.nl/masters/sustainable-entrepreneurship/?lang=en"
+],
+[
+"Masters",
+"Sustainable Futures",
+"https://www.rug.nl/masters/sustainable-futures/?lang=en"
+],
+[
+"Masters",
+"Sustainable Marine and Coastal Management",
+"https://www.rug.nl/masters/sustainable-marine-and-coastal-management-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Sustainable Urban and Regional Development",
+"https://www.rug.nl/masters/sustainable-urban-and-regional-development-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Sustainable Water Management",
+"https://www.rug.nl/masters/sustainable-water-management-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Systems and Control",
+"https://www.rug.nl/masters/systems-and-control/?lang=en"
+],
+[
+"Masters",
+"Technology and Operations Management",
+"https://www.rug.nl/masters/technology-and-operations-management/?lang=en"
+],
+[
+"Masters",
+"Technology Law and Innovation",
+"https://www.rug.nl/masters/technology-law-and-innovation/?lang=en"
+],
+[
+"Masters",
+"Theology & Religious Studies",
+"https://www.rug.nl/masters/theology-religious-studies-research/?lang=en"
+],
+[
+"Masters",
+"Urban Governance within a Global Environment",
+"https://www.rug.nl/masters/urban-governance-within-a-global-environment-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Urban Planning, Environment and Infrastructure",
+"https://www.rug.nl/masters/urban-planning-environment-and-infrastructure-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Urban Planning, Society and Sustainability",
+"https://www.rug.nl/masters/urban-planning-society-and-sustainability-dualdegree/?lang=en"
+],
+[
+"Masters",
+"Water Technology (joint degree)",
+"https://www.rug.nl/masters/water-technology-joint-degree/?lang=en"
+],
+[
+"Masters",
+"Writing, Editing and Mediating",
+"https://www.rug.nl/masters/writing-editing-and-mediating/?lang=en"
+],
+[
+"Undergraduate",
+"American Studies",
+"https://www.rug.nl/bachelors/american-studies/?lang=en"
+],
+[
+"Undergraduate",
+"Applied Mathematics",
+"https://www.rug.nl/bachelors/applied-mathematics/?lang=en"
+],
+[
+"Undergraduate",
+"Applied Physics",
+"https://www.rug.nl/bachelors/applied-physics/?lang=en"
+],
+[
+"Undergraduate",
+"Art History",
+"https://www.rug.nl/bachelors/art-history/?lang=en"
+],
+[
+"Undergraduate",
+"Artificial Intelligence",
+"https://www.rug.nl/bachelors/artificial-intelligence/?lang=en"
+],
+[
+"Undergraduate",
+"Arts, Culture and Media",
+"https://www.rug.nl/bachelors/arts-culture-and-media/?lang=en"
+],
+[
+"Undergraduate",
+"Astronomy",
+"https://www.rug.nl/bachelors/astronomy/?lang=en"
+],
+[
+"Undergraduate",
+"Biology",
+"https://www.rug.nl/bachelors/biology/?lang=en"
+],
+[
+"Undergraduate",
+"Biomedical Engineering",
+"https://www.rug.nl/bachelors/biomedical-engineering/?lang=en"
+],
+[
+"Undergraduate",
+"Chemical Engineering",
+"https://www.rug.nl/bachelors/chemical-engineering/?lang=en"
+],
+[
+"Undergraduate",
+"Chemistry",
+"https://www.rug.nl/bachelors/chemistry/?lang=en"
+],
+[
+"Undergraduate",
+"Communication and Information Studies",
+"https://www.rug.nl/bachelors/communication-and-information-studies/?lang=en"
+],
+[
+"Undergraduate",
+"Computing Science",
+"https://www.rug.nl/bachelors/computing-science/?lang=en"
+],
+[
+"Undergraduate",
+"Data Science & Society",
+"https://www.rug.nl/bachelors/data-science-society/?lang=en"
+],
+[
+"Undergraduate",
+"Econometrics and Operations Research",
+"https://www.rug.nl/bachelors/econometrics-and-operations-research/?lang=en"
+],
+[
+"Undergraduate",
+"Economics and Business Economics - Business Economics",
+"https://www.rug.nl/bachelors/economics-and-business-economics-business-economics/?lang=en"
+],
+[
+"Undergraduate",
+"Economics and Business Economics - Economics",
+"https://www.rug.nl/bachelors/economics-and-business-economics-economics/?lang=en"
+],
+[
+"Undergraduate",
+"Economics and Business Economics - International Economics and Sustainable Development",
+"https://www.rug.nl/bachelors/economics-and-business-economics-international-economics-and-sustainable-development/?lang=en"
+],
+[
+"Undergraduate",
+"Economics and Business Economics",
+"https://www.rug.nl/bachelors/economics-and-business-economics/?lang=en"
+],
+[
+"Undergraduate",
+"English Language and Culture",
+"https://www.rug.nl/bachelors/english-language-and-culture/?lang=en"
+],
+[
+"Undergraduate",
+"Global Politics & Sustainability",
+"https://www.rug.nl/bachelors/global-politics-sustainability/?lang=en"
+],
+[
+"Undergraduate",
+"Human Geography and Planning",
+"https://www.rug.nl/bachelors/human-geography-and-planning/?lang=en"
+],
+[
+"Undergraduate",
+"Industrial Engineering and Management",
+"https://www.rug.nl/bachelors/industrial-engineering-and-management/?lang=en"
+],
+[
+"Undergraduate",
+"Information Science",
+"https://www.rug.nl/bachelors/information-science/?lang=en"
+],
+[
+"Undergraduate",
+"International and European Law",
+"https://www.rug.nl/bachelors/international-and-european-law/?lang=en"
+],
+[
+"Undergraduate",
+"International Business",
+"https://www.rug.nl/bachelors/international-business/?lang=en"
+],
+[
+"Undergraduate",
+"International Relations and International Organization",
+"https://www.rug.nl/bachelors/international-relations-and-international-organization/?lang=en"
+],
+[
+"Undergraduate",
+"Liberal Arts and Sciences",
+"https://www.rug.nl/bachelors/liberal-arts-and-sciences/?lang=en"
+],
+[
+"Undergraduate",
+"Life Science and Technology",
+"https://www.rug.nl/bachelors/life-science-and-technology/?lang=en"
+],
+[
+"Undergraduate",
+"Mathematics",
+"https://www.rug.nl/bachelors/mathematics/?lang=en"
+],
+[
+"Undergraduate",
+"Media Studies",
+"https://www.rug.nl/bachelors/media-studies/?lang=en"
+],
+[
+"Undergraduate",
+"Philosophy of a specific discipline",
+"https://www.rug.nl/bachelors/philosophy-of-a-specific-discipline/?lang=en"
+],
+[
+"Undergraduate",
+"Physics",
+"https://www.rug.nl/bachelors/physics/?lang=en"
+],
+[
+"Undergraduate",
+"Psychology (EN)",
+"https://www.rug.nl/bachelors/psychology-en/?lang=en"
+],
+[
+"Undergraduate",
+"Religious Studies",
+"https://www.rug.nl/bachelors/religious-studies/?lang=en"
+],
+[
+"Undergraduate",
+"Spatial Planning and Design",
+"https://www.rug.nl/bachelors/spatial-planning-and-design/?lang=en"
+]
+],
+"University of Twente": [
+[
+"Masters",
+"MSc Applied Mathematics",
+"https://www.utwente.nl/en/education/master/programmes/applied-mathematics/"
+],
+[
+"Masters",
+"MSc Applied Physics",
+"https://www.utwente.nl/en/education/master/programmes/applied-physics/"
+],
+[
+"Masters",
+"MSc Biomedical Engineering",
+"https://www.utwente.nl/en/education/master/programmes/biomedical-engineering/"
+],
+[
+"Masters",
+"MSc Business Administration",
+"https://www.utwente.nl/en/education/master/programmes/business-administration/"
+],
+[
+"Masters",
+"MSc Business Information Technology",
+"https://www.utwente.nl/en/education/master/programmes/business-information-technology/"
+],
+[
+"Masters",
+"MSc Chemical Science & Engineering",
+"https://www.utwente.nl/en/education/master/programmes/chemical-science-engineering/"
+],
+[
+"Masters",
+"MSc Civil Engineering & Management",
+"https://www.utwente.nl/en/education/master/programmes/civil-engineering-management/"
+],
+[
+"Masters",
+"MSc Communication Science",
+"https://www.utwente.nl/en/education/master/programmes/communication-science/"
+],
+[
+"Masters",
+"MSc Computer Science",
+"https://www.utwente.nl/en/education/master/programmes/computer-science/"
+],
+[
+"Masters",
+"MSc Construction Management & Engineering",
+"https://www.utwente.nl/en/education/master/programmes/construction-management-engineering/"
+],
+[
+"Masters",
+"MSc Educational Science & Technology",
+"https://www.utwente.nl/en/education/master/programmes/educational-science-technology/"
+],
+[
+"Masters",
+"MSc Electrical Engineering",
+"https://www.utwente.nl/en/education/master/programmes/electrical-engineering/"
+],
+[
+"Masters",
+"MSc Embedded Systems",
+"https://www.utwente.nl/en/education/master/programmes/embedded-systems/"
+],
+[
+"Masters",
+"MSc Environmental & Energy Management",
+"https://www.utwente.nl/en/education/master/programmes/environmental-energy-management/"
+],
+[
+"Masters",
+"MSc European Studies",
+"https://www.utwente.nl/en/education/master/programmes/european-studies/"
+],
+[
+"Masters",
+"MSc Geo-information Science & Earth Observation",
+"https://www.utwente.nl/en/education/master/programmes/geo-information-science-earth-observation/"
+],
+[
+"Masters",
+"MSc Health Sciences",
+"https://www.utwente.nl/en/education/master/programmes/health-sciences/"
+],
+[
+"Masters",
+"MSc Humanitarian Engineering",
+"https://www.utwente.nl/en/education/master/programmes/humanitarian-engineering/"
+],
+[
+"Masters",
+"MSc Industrial Design Engineering",
+"https://www.utwente.nl/en/education/master/programmes/industrial-design-engineering/"
+],
+[
+"Masters",
+"MSc Industrial Engineering & Management",
+"https://www.utwente.nl/en/education/master/programmes/industrial-engineering-management/"
+],
+[
+"Masters",
+"MSc Interaction Technology",
+"https://www.utwente.nl/en/education/master/programmes/interaction-technology/"
+],
+[
+"Masters",
+"MSc Mechanical Engineering",
+"https://www.utwente.nl/en/education/master/programmes/mechanical-engineering/"
+],
+[
+"Masters",
+"MSc Nanotechnology",
+"https://www.utwente.nl/en/education/master/programmes/nanotechnology/"
+],
+[
+"Masters",
+"MSc Philosophy of Science, Technology & Society",
+"https://www.utwente.nl/en/education/master/programmes/philosophy-science-technology-society/"
+],
+[
+"Masters",
+"MSc Psychology",
+"https://www.utwente.nl/en/education/master/programmes/psychology/"
+],
+[
+"Masters",
+"MSc Public Administration",
+"https://www.utwente.nl/en/education/master/programmes/public-administration/"
+],
+[
+"Masters",
+"MSc Robotics",
+"https://www.utwente.nl/en/education/master/programmes/robotics/"
+],
+[
+"Masters",
+"MSc Spatial Systems & Society",
+"https://www.utwente.nl/en/education/master/programmes/spatial-systems-society/"
+],
+[
+"Masters",
+"MSc Sustainable Energy Technology",
+"https://www.utwente.nl/en/education/master/programmes/sustainable-energy-technology/"
+],
+[
+"Masters",
+"MSc Water Technology",
+"https://www.utwente.nl/en/education/master/programmes/water-technology/"
+],
+[
+"Undergraduate",
+"BSc Advanced Technology",
+"https://www.utwente.nl/en/education/bachelor/programmes/advanced-technology/"
+],
+[
+"Undergraduate",
+"BSc Applied Mathematics",
+"https://www.utwente.nl/en/education/bachelor/programmes/applied-mathematics/"
+],
+[
+"Undergraduate",
+"BSc Applied Physics",
+"https://www.utwente.nl/en/education/bachelor/programmes/applied-physics/"
+],
+[
+"Undergraduate",
+"BSc Business Information Technology",
+"https://www.utwente.nl/en/education/bachelor/programmes/business-information-technology/"
+],
+[
+"Undergraduate",
+"BSc Chemical Science & Engineering",
+"https://www.utwente.nl/en/education/bachelor/programmes/chemical-science-engineering/"
+],
+[
+"Undergraduate",
+"BSc Civil Engineering",
+"https://www.utwente.nl/en/education/bachelor/programmes/civil-engineering/"
+],
+[
+"Undergraduate",
+"BSc Communication Science",
+"https://www.utwente.nl/en/education/bachelor/programmes/communication-science/"
+],
+[
+"Undergraduate",
+"BSc Creative Technology",
+"https://www.utwente.nl/en/education/bachelor/programmes/creative-technology/"
+],
+[
+"Undergraduate",
+"BSc Electrical Engineering",
+"https://www.utwente.nl/en/education/bachelor/programmes/electrical-engineering/"
+],
+[
+"Undergraduate",
+"BSc Industrial Design Engineering",
+"https://www.utwente.nl/en/education/bachelor/programmes/industrial-design-engineering/"
+],
+[
+"Undergraduate",
+"BSc Industrial Engineering & Management",
+"https://www.utwente.nl/en/education/bachelor/programmes/industrial-engineering-and-management/"
+],
+[
+"Undergraduate",
+"BSc International Business Administration",
+"https://www.utwente.nl/en/education/bachelor/programmes/international-business-administration/"
+],
+[
+"Undergraduate",
+"BSc Mechanical Engineering",
+"https://www.utwente.nl/en/education/bachelor/programmes/mechanical-engineering/"
+],
+[
+"Undergraduate",
+"BSc Psychology",
+"https://www.utwente.nl/en/education/bachelor/programmes/psychology/"
+],
+[
+"Undergraduate",
+"BSc Public Administration",
+"https://www.utwente.nl/en/education/bachelor/programmes/public-administration/"
+],
+[
+"Undergraduate",
+"BSc Technical Computer Science",
+"https://www.utwente.nl/en/education/bachelor/programmes/technical-computer-science/"
+]
+],
+"Utrecht University": [
+[
+"Undergraduate",
+"Economics and Business Economics",
+"https://www.uu.nl/en/bachelors/economics-and-business-economics"
+],
+[
+"Undergraduate",
+"English Language and Culture",
+"https://www.uu.nl/en/bachelors/english-language-and-culture"
+],
+[
+"Undergraduate",
+"Global Sustainability Science",
+"https://www.uu.nl/en/bachelors/global-sustainability-science"
+],
+[
+"Undergraduate",
+"History",
+"https://www.uu.nl/en/bachelors/history"
+],
+[
+"Undergraduate",
+"Literary Studies",
+"https://www.uu.nl/en/bachelors/literary-studies"
+],
+[
+"Undergraduate",
+"Media and Culture",
+"https://www.uu.nl/en/bachelors/media-and-culture"
+],
+[
+"Undergraduate",
+"Molecular and Biophysical Life Sciences",
+"https://www.uu.nl/en/bachelors/molecular-and-biophysical-life-sciences"
+],
+[
+"Undergraduate",
+"Pharmacy: College of Pharmaceutical Sciences",
+"https://www.uu.nl/en/bachelors/pharmacy-college-of-pharmaceutical-sciences"
+],
+[
+"Undergraduate",
+"Philosophy, Politics and Economics",
+"https://www.uu.nl/en/bachelors/philosophy-politics-and-economics"
+],
+[
+"Undergraduate",
+"University College Roosevelt",
+"https://www.uu.nl/en/bachelors/university-college-roosevelt"
+],
+[
+"Undergraduate",
+"University College Utrecht",
+"https://www.uu.nl/en/bachelors/university-college-utrecht"
+],
+[
+"Masters",
+"History: Ancient, Medieval and Renaissance Studies",
+"https://www.uu.nl/en/masters/ancient-medieval-and-renaissance-studies"
+],
+[
+"Masters",
+"Psychology: Applied Cognitive Psychology",
+"https://www.uu.nl/en/masters/applied-cognitive-psychology"
+],
+[
+"Masters",
+"Applied Data Science",
+"https://www.uu.nl/en/masters/applied-data-science"
+],
+[
+"Masters",
+"Philosophy: Applied Ethics",
+"https://www.uu.nl/en/masters/applied-ethics"
+],
+[
+"Masters",
+"Arts & Culture: Applied Musicology",
+"https://www.uu.nl/en/masters/applied-musicology"
+],
+[
+"Masters",
+"Arts & Culture (research): Art History",
+"https://www.uu.nl/en/masters/art-history"
+],
+[
+"Masters",
+"Artificial Intelligence",
+"https://www.uu.nl/en/masters/artificial-intelligence"
+],
+[
+"Masters",
+"Arts & Culture: Arts and Society",
+"https://www.uu.nl/en/masters/arts-and-society"
+],
+[
+"Masters",
+"International Economics and Business: Banking and Finance",
+"https://www.uu.nl/en/masters/banking-and-finance"
+],
+[
+"Masters",
+"Biosciences: Bio Inspired Innovation",
+"https://www.uu.nl/en/masters/bio-inspired-innovation"
+],
+[
+"Masters",
+"Biomedical Sciences: Biofabrication",
+"https://www.uu.nl/en/masters/biofabrication"
+],
+[
+"Masters",
+"Biosciences: Bioinformatics and Biocomplexity",
+"https://www.uu.nl/en/masters/bioinformatics-and-biocomplexity"
+],
+[
+"Masters",
+"International Economics and Business: Business and Social Impact",
+"https://www.uu.nl/en/masters/business-and-social-impact"
+],
+[
+"Masters",
+"International Economics and Business: Business Development and Entrepreneurship",
+"https://www.uu.nl/en/masters/business-development-and-entrepreneurship"
+],
+[
+"Masters",
+"Information Science: Business Informatics",
+"https://www.uu.nl/en/masters/business-informatics"
+],
+[
+"Masters",
+"Biomedical Sciences: Cancer, Stem Cells and Developmental Biology",
+"https://www.uu.nl/en/masters/cancer-stem-cells-and-developmental-biology"
+],
+[
+"Masters",
+"MSc Biomedical Sciences: Cardiovascular Health and Disease",
+"https://www.uu.nl/en/masters/cardiovascular-health-and-disease"
+],
+[
+"Masters",
+"Physics: Climate Physics",
+"https://www.uu.nl/en/masters/climate-physics"
+],
+[
+"Masters",
+"Psychology: Clinical Child and Adolescent Psychology",
+"https://www.uu.nl/en/masters/clinical-child-and-adolescent-psychology"
+],
+[
+"Masters",
+"Psychology: Clinical Psychology",
+"https://www.uu.nl/en/masters/clinical-psychology"
+],
+[
+"Masters",
+"Literary Studies (research): Comparative Literary Studies",
+"https://www.uu.nl/en/masters/comparative-literary-studies"
+],
+[
+"Masters",
+"Informatica: Computing Science",
+"https://www.uu.nl/en/masters/computing-science"
+],
+[
+"Masters",
+"International Relations: Conflict Studies and Human Rights",
+"https://www.uu.nl/en/masters/conflict-studies-and-human-rights"
+],
+[
+"Masters",
+"Arts & Culture: Contemporary Theatre, Dance and Dramaturgy",
+"https://www.uu.nl/en/masters/contemporary-theatre-dance-and-dramaturgy"
+],
+[
+"Masters",
+"Cultural Anthropology: Sociocultural Transformation (research): Cultural Anthropology: Sociocultural Transformation",
+"https://www.uu.nl/en/masters/cultural-anthropology-sociocultural"
+],
+[
+"Masters",
+"Culturele Antropologie: Cultural Anthropology: Sustainable Citizenship",
+"https://www.uu.nl/en/masters/cultural-anthropology-sustainable"
+],
+[
+"Masters",
+"History: Cultural History and Heritage",
+"https://www.uu.nl/en/masters/cultural-history-and-heritage"
+],
+[
+"Masters",
+"Informatica: Data Science",
+"https://www.uu.nl/en/masters/data-science"
+],
+[
+"Masters",
+"Development and Socialisation in Childhood and Adolescence (research)",
+"https://www.uu.nl/en/masters/development-and-socialisation-childhood-and-adolescence"
+],
+[
+"Masters",
+"Biosciences: Drug Innovation",
+"https://www.uu.nl/en/masters/drug-innovation"
+],
+[
+"Masters",
+"Earth Sciences: Earth, Life and Climate",
+"https://www.uu.nl/en/masters/earth-life-and-climate"
+],
+[
+"Masters",
+"Earth Sciences: Earth Structure and Dynamics",
+"https://www.uu.nl/en/masters/earth-structure-and-dynamics"
+],
+[
+"Masters",
+"Earth Sciences: Earth Surface and Water",
+"https://www.uu.nl/en/masters/earth-surface-and-water"
+],
+[
+"Masters",
+"Economics of Public Policy and Management: Economic Policy",
+"https://www.uu.nl/en/masters/economic-policy"
+],
+[
+"Masters",
+"Economics of Public Policy and Management: Economics and Data Analysis",
+"https://www.uu.nl/en/masters/economics-and-data-analysis"
+],
+[
+"Masters",
+"Educational Sciences: Learning in Interaction (Research)",
+"https://www.uu.nl/en/masters/educational-sciences-learning-interaction-research"
+],
+[
+"Masters",
+"Energy Science",
+"https://www.uu.nl/en/masters/energy-science"
+],
+[
+"Masters",
+"Biosciences: Environmental Biology",
+"https://www.uu.nl/en/masters/environmental-biology"
+],
+[
+"Masters",
+"Biomedical Sciences: Epidemiology",
+"https://www.uu.nl/en/masters/epidemiology"
+],
+[
+"Masters",
+"Master in Health Sciences: Epidemiology Postgraduate",
+"https://www.uu.nl/en/masters/epidemiology-postgraduate"
+],
+[
+"Masters",
+"European Law: European Criminal Justice in a Global Context",
+"https://www.uu.nl/en/masters/european-criminal-justice-global-context"
+],
+[
+"Masters",
+"Bestuurs- en Organisatiewetenschap: European Governance",
+"https://www.uu.nl/en/masters/european-governance"
+],
+[
+"Masters",
+"European Law",
+"https://www.uu.nl/en/masters/european-law"
+],
+[
+"Masters",
+"Physics: Experimental Physics",
+"https://www.uu.nl/en/masters/experimental-physics"
+],
+[
+"Masters",
+"Media Studies: Film and Television Cultures",
+"https://www.uu.nl/en/masters/film-television-cultures"
+],
+[
+"Masters",
+"International Economics and Business: Financial Management",
+"https://www.uu.nl/en/masters/financial-management"
+],
+[
+"Masters",
+"Informatica: Game and Media Technology",
+"https://www.uu.nl/en/masters/game-and-media-technology"
+],
+[
+"Masters",
+"Arts & Culture: Gender Studies",
+"https://www.uu.nl/en/masters/gender-studies"
+],
+[
+"Masters",
+"Arts & Culture (research): Gender Studies (research)",
+"https://www.uu.nl/en/masters/gender-studies-research"
+],
+[
+"Masters",
+"Geographical Sciences: Geographical Information Management and Applications (GIMA)",
+"https://www.uu.nl/en/masters/geographical-information-management-and-applications-gima"
+],
+[
+"Masters",
+"Global Challenges for Sustainability (joint degree)",
+"https://www.uu.nl/en/masters/global-challenges-sustainability"
+],
+[
+"Masters",
+"MA: Global Criminology",
+"https://www.uu.nl/en/masters/global-criminology"
+],
+[
+"Masters",
+"Human Geography and Planning (research): Global Urban Transformations",
+"https://www.uu.nl/en/masters/global-urban-transformations"
+],
+[
+"Masters",
+"Biomedical Sciences: Health and Environment",
+"https://www.uu.nl/en/masters/health-and-environment"
+],
+[
+"Masters",
+"History and Philosophy of Science",
+"https://www.uu.nl/en/masters/history-and-philosophy-science"
+],
+[
+"Masters",
+"History: History of Politics and Society",
+"https://www.uu.nl/en/masters/history-politics-and-society"
+],
+[
+"Masters",
+"Information Science: Human Computer Interaction",
+"https://www.uu.nl/en/masters/human-computer-interaction"
+],
+[
+"Masters",
+"Biomedical Sciences: Infection and Immunity",
+"https://www.uu.nl/en/masters/infection-and-immunity"
+],
+[
+"Masters",
+"Science and Innovation: Innovation Sciences",
+"https://www.uu.nl/en/masters/innovation-sciences"
+],
+[
+"Masters",
+"Development Studies: International Development Studies",
+"https://www.uu.nl/en/masters/international-development-studies"
+],
+[
+"Masters",
+"International Economics and Business: International Management",
+"https://www.uu.nl/en/masters/international-management"
+],
+[
+"Masters",
+"International Relations: International Relations in Historical Perspective",
+"https://www.uu.nl/en/masters/international-relations-historical"
+],
+[
+"Masters",
+"Law and Economics",
+"https://www.uu.nl/en/masters/law-and-economics"
+],
+[
+"Masters",
+"European Law: Law and Sustainability in Europe",
+"https://www.uu.nl/en/masters/law-and-sustainability-europe"
+],
+[
+"Masters",
+"European Law: Law and Technology in Europe",
+"https://www.uu.nl/en/masters/law-and-technology-europe"
+],
+[
+"Masters",
+"Legal Research (research)",
+"https://www.uu.nl/en/masters/legal-research"
+],
+[
+"Masters",
+"Linguistics (research)",
+"https://www.uu.nl/en/masters/linguistics"
+],
+[
+"Masters",
+"Earth Sciences: Marine Sciences",
+"https://www.uu.nl/en/masters/marine-sciences"
+],
+[
+"Masters",
+"Mathematische Wetenschappen: Mathematical Sciences",
+"https://www.uu.nl/en/masters/mathematical-sciences"
+],
+[
+"Masters",
+"Media Studies (research): Media, Art and Performance Studies",
+"https://www.uu.nl/en/masters/media-art-and-performance-studies"
+],
+[
+"Masters",
+"Biomedical Sciences: Medical Imaging",
+"https://www.uu.nl/en/masters/medical-imaging"
+],
+[
+"Masters",
+"Methodology, Statistics and Data Science (research)",
+"https://www.uu.nl/en/masters/methodology-statistics-and-data-science"
+],
+[
+"Masters",
+"Migration, Ethnic Relations and Multiculturalism (research)",
+"https://www.uu.nl/en/masters/migration-ethnic-relations-and"
+],
+[
+"Masters",
+"History: Modern and Contemporary History",
+"https://www.uu.nl/en/masters/modern-and-contemporary-history"
+],
+[
+"Masters",
+"Biosciences: Molecular and Cellular Life Sciences",
+"https://www.uu.nl/en/masters/molecular-and-cellular-life-sciences"
+],
+[
+"Masters",
+"Multidisciplinary Economics (research)",
+"https://www.uu.nl/en/masters/multidisciplinary-economics"
+],
+[
+"Masters",
+"Arts & Culture (research): Musicology",
+"https://www.uu.nl/en/masters/musicology"
+],
+[
+"Masters",
+"Chemical Sciences: Nanomaterials Science",
+"https://www.uu.nl/en/masters/nanomaterials-science"
+],
+[
+"Masters",
+"Psychology: Neuropsychology",
+"https://www.uu.nl/en/masters/neuropsychology"
+],
+[
+"Masters",
+"Neuroscience and Cognition",
+"https://www.uu.nl/en/masters/neuroscience-and-cognition"
+],
+[
+"Masters",
+"Media Studies: New Media & Digital Culture",
+"https://www.uu.nl/en/masters/new-media-digital-culture"
+],
+[
+"Masters",
+"Bestuurs- en Organisatiewetenschap: Organising Social Impact",
+"https://www.uu.nl/en/masters/organising-social-impact"
+],
+[
+"Masters",
+"Philosophy (research)",
+"https://www.uu.nl/en/masters/philosophy"
+],
+[
+"Masters",
+"Public International Law",
+"https://www.uu.nl/en/masters/public-international-law"
+],
+[
+"Masters",
+"Biomedical Sciences: Regenerative Medicine and Technology",
+"https://www.uu.nl/en/masters/regenerative-medicine-and-technology"
+],
+[
+"Masters",
+"Arts & Culture (research): Religious Studies",
+"https://www.uu.nl/en/masters/religious-studies"
+],
+[
+"Masters",
+"Natuurwetenschappen en Bedrijf: Science and Business Management",
+"https://www.uu.nl/en/masters/science-and-business-management"
+],
+[
+"Masters",
+"Social & Health Psychology (Research): Social and Health Psychology (Research)",
+"https://www.uu.nl/en/masters/social-and-health-psychology-research"
+],
+[
+"Masters",
+"Interdisciplinary Social Science: Social Challenges, Policies and Interventions",
+"https://www.uu.nl/en/masters/social-challenges-policies-and-interventions"
+],
+[
+"Masters",
+"Psychology: Social, Health and Organisational Psychology",
+"https://www.uu.nl/en/masters/social-health-and-organisational-psychology"
+],
+[
+"Masters",
+"Sociology and Social Research (research)",
+"https://www.uu.nl/en/masters/sociology-and-social-research"
+],
+[
+"Masters",
+"Sociologie: Sociology: Contemporary Social Problems",
+"https://www.uu.nl/en/masters/sociology-contemporary-social-problems"
+],
+[
+"Masters",
+"Spatial Planning",
+"https://www.uu.nl/en/masters/spatial-planning"
+],
+[
+"Masters",
+"Chemical Sciences: Sustainable and Circular Chemistry",
+"https://www.uu.nl/en/masters/sustainable-and-circular-chemistry"
+],
+[
+"Masters",
+"Science and Innovation: Sustainable Business and Innovation",
+"https://www.uu.nl/en/masters/sustainable-business-and-innovation"
+],
+[
+"Masters",
+"Environmental Sciences: Sustainable Development",
+"https://www.uu.nl/en/masters/sustainable-development"
+],
+[
+"Masters",
+"International Economics and Business: Sustainable Finance and Investments",
+"https://www.uu.nl/en/masters/sustainable-finance-and-investments"
+],
+[
+"Masters",
+"Physics: Theoretical Physics",
+"https://www.uu.nl/en/masters/theoretical-physics"
+],
+[
+"Masters",
+"Human Geography: Urban and Economic Geography",
+"https://www.uu.nl/en/masters/urban-and-economic-geography"
+],
+[
+"Masters",
+"Environmental Sciences: Water Management for Climate Adaptation",
+"https://www.uu.nl/en/masters/water-management-for-climate-adaptation"
+],
+[
+"Masters",
+"Interdisciplinary Social Science: Youth Development and Social Change",
+"https://www.uu.nl/en/masters/youth-development-and-social-change"
+],
+[
+"Masters",
+"Pedagogische Wetenschappen: Youth, Education and Society",
+"https://www.uu.nl/en/masters/youth-education-and-society"
+]
+],
+"Vrije Universiteit Amsterdam": [
+[
+"Undergraduate",
+"Artificial Intelligence",
+"https://vu.nl/en/education/bachelor/artificial-intelligence"
+],
+[
+"Undergraduate",
+"Business Analytics",
+"https://vu.nl/en/education/bachelor/business-analytics"
+],
+[
+"Undergraduate",
+"Communication Science",
+"https://vu.nl/en/education/bachelor/communication-science"
+],
+[
+"Undergraduate",
+"Computer Science",
+"https://vu.nl/en/education/bachelor/computer-science"
+],
+[
+"Undergraduate",
+"Creative Technology",
+"https://vu.nl/en/education/bachelor/creative-technology"
+],
+[
+"Undergraduate",
+"Cultural Anthropology and Development Sociology",
+"https://vu.nl/en/education/bachelor/cultural-anthropology-and-development-sociology"
+],
+[
+"Undergraduate",
+"Econometrics and Data Science",
+"https://vu.nl/en/education/bachelor/econometrics-and-data-science"
+],
+[
+"Undergraduate",
+"Econometrics and Operations Research",
+"https://vu.nl/en/education/bachelor/econometrics-and-operations-research"
+],
+[
+"Undergraduate",
+"Economics and Business Economics",
+"https://vu.nl/en/education/bachelor/economics-and-business-economics"
+],
+[
+"Undergraduate",
+"International Business Administration",
+"https://vu.nl/en/education/bachelor/international-business-administration"
+],
+[
+"Undergraduate",
+"Law in Society",
+"https://vu.nl/en/education/bachelor/law-in-society"
+],
+[
+"Undergraduate",
+"Liberal Arts and Sciences",
+"https://vu.nl/en/education/bachelor/liberal-arts-and-sciences"
+],
+[
+"Undergraduate",
+"Mathematics",
+"https://vu.nl/en/education/bachelor/mathematics"
+],
+[
+"Undergraduate",
+"Mechanical Engineering",
+"https://vu.nl/en/education/bachelor/mechanical-engineering"
+],
+[
+"Undergraduate",
+"Philosophy, Politics and Economics (PPE)",
+"https://vu.nl/en/education/bachelor/philosophy-politics-and-economics"
+],
+[
+"Undergraduate",
+"Political Science: Global Politics",
+"https://vu.nl/en/education/bachelor/political-science-global-politics"
+],
+[
+"Masters",
+"Accounting and Control",
+"https://vu.nl/en/education/master/accounting-and-control"
+],
+[
+"Masters",
+"Archaeology",
+"https://vu.nl/en/education/master/archaeology"
+],
+[
+"Masters",
+"Architecture, Cities, Landscapes: History and Heritage",
+"https://vu.nl/en/education/master/architecture-cities-landscapes-history-and-heritage"
+],
+[
+"Masters",
+"Artificial Intelligence",
+"https://vu.nl/en/education/master/artificial-intelligence"
+],
+[
+"Masters",
+"Arts & Culture: Contemporary Art History",
+"https://vu.nl/en/education/master/arts-culture-contemporary-art-history"
+],
+[
+"Masters",
+"Arts & Culture: Design Cultures",
+"https://vu.nl/en/education/master/arts-culture-design-cultures"
+],
+[
+"Masters",
+"Arts & Culture: Media Cultures and Environments",
+"https://vu.nl/en/education/master/arts-culture-media-cultures-and-environments"
+],
+[
+"Masters",
+"Bioinformatics and Systems Biology (joint degree VU/UvA)",
+"https://vu.nl/en/education/master/bioinformatics-and-systems-biology-joint-degree-vu-uva"
+],
+[
+"Masters",
+"Biomedical Sciences",
+"https://vu.nl/en/education/master/biomedical-sciences"
+],
+[
+"Masters",
+"Biomedical Technology and Physics",
+"https://vu.nl/en/education/master/biomedical-technology-and-physics"
+],
+[
+"Masters",
+"Biomolecular Sciences",
+"https://vu.nl/en/education/master/biomolecular-sciences"
+],
+[
+"Masters",
+"Business Administration",
+"https://vu.nl/en/education/master/business-administration"
+],
+[
+"Masters",
+"Business Analytics",
+"https://vu.nl/en/education/master/business-analytics"
+],
+[
+"Masters",
+"Chemistry",
+"https://vu.nl/en/education/master/chemistry"
+],
+[
+"Masters",
+"Classics and Ancient Civilizations",
+"https://vu.nl/en/education/master/classics-and-ancient-civilizations"
+],
+[
+"Masters",
+"Classics and Ancient Civilizations: Research",
+"https://vu.nl/en/education/master/classics-and-ancient-civilizations-research"
+],
+[
+"Masters",
+"Clinical and Developmental Psychopathology (research master)",
+"https://vu.nl/en/education/master/clinical-and-developmental-psychopathology-research"
+],
+[
+"Masters",
+"Cognitive Neuropsychology (research master)",
+"https://vu.nl/en/education/master/cognitive-neuropsychology-research"
+],
+[
+"Masters",
+"Computational Science (joint degree VU/UvA)",
+"https://vu.nl/en/education/master/computational-science"
+],
+[
+"Masters",
+"Computer Science (joint degree VU/UvA)",
+"https://vu.nl/en/education/master/computer-science-joint-degree-vu-uva"
+],
+[
+"Masters",
+"Computer Security",
+"https://vu.nl/en/education/master/computer-security"
+],
+[
+"Masters",
+"Culture, Organization and Management",
+"https://vu.nl/en/education/master/culture-organization-and-management"
+],
+[
+"Masters",
+"Curating Art and Cultures",
+"https://vu.nl/en/education/master/curating-art-and-cultures"
+],
+[
+"Masters",
+"Development Economics and Globalisation (Spatial and Applied Economics)",
+"https://vu.nl/en/education/master/development-economics-and-globalisation"
+],
+[
+"Masters",
+"CIS: Dialogue, Health and Society",
+"https://vu.nl/en/education/master/dialogue-health-and-society"
+],
+[
+"Masters",
+"Digital Business and Innovation",
+"https://vu.nl/en/education/master/digital-business-and-innovation"
+],
+[
+"Masters",
+"Drug Discovery Sciences",
+"https://vu.nl/en/education/master/drug-discovery-sciences"
+],
+[
+"Masters",
+"Earth Sciences",
+"https://vu.nl/en/education/master/earth-sciences"
+],
+[
+"Masters",
+"Ecology and Evolution",
+"https://vu.nl/en/education/master/ecology-and-evolution"
+],
+[
+"Masters",
+"Econometrics and Operations Research",
+"https://vu.nl/en/education/master/econometrics-and-operations-research"
+],
+[
+"Masters",
+"Economics",
+"https://vu.nl/en/education/master/economics"
+],
+[
+"Masters",
+"Research Master in Economics (Tinbergen Institute)",
+"https://vu.nl/en/education/master/economics-research-master"
+],
+[
+"Masters",
+"English Literature: Writing the 21st Century",
+"https://vu.nl/en/education/master/english-literature-writing-the-21st-century"
+],
+[
+"Masters",
+"Entrepreneurship",
+"https://vu.nl/en/education/master/entrepreneurship"
+],
+[
+"Masters",
+"Environment and Resource Management",
+"https://vu.nl/en/education/master/environment-and-resource-management"
+],
+[
+"Masters",
+"Environmental Economics (Spatial and Applied Economics)",
+"https://vu.nl/en/education/master/environmental-economics"
+],
+[
+"Masters",
+"Ethics, Economics, and Policy",
+"https://vu.nl/en/education/master/ethics-economics-and-policy"
+],
+[
+"Masters",
+"Finance: Climate and Sustainable Finance",
+"https://vu.nl/en/education/master/finance-climate-and-sustainable-finance"
+],
+[
+"Masters",
+"Finance: Finance",
+"https://vu.nl/en/education/master/finance-finance"
+],
+[
+"Masters",
+"Finance: Financial Management",
+"https://vu.nl/en/education/master/finance-financial-management"
+],
+[
+"Masters",
+"Finance: Honours Programme in Corporate Finance",
+"https://vu.nl/en/education/master/finance-honours-programme-in-corporate-finance"
+],
+[
+"Masters",
+"Finance: Honours Programme in Finance and Technology",
+"https://vu.nl/en/education/master/finance-honours-programme-in-finance-and-technology"
+],
+[
+"Masters",
+"Finance: Honours Programme in Quantitative Finance",
+"https://vu.nl/en/education/master/finance-honours-programme-in-quantitative-finance"
+],
+[
+"Masters",
+"Genes in Behaviour and Health (research master)",
+"https://vu.nl/en/education/master/genes-in-behaviour-and-health-research"
+],
+[
+"Masters",
+"Global Health (Research)",
+"https://vu.nl/en/education/master/global-health-research"
+],
+[
+"Masters",
+"Health Economics and Management (Spatial and Applied Economics)",
+"https://vu.nl/en/education/master/health-economics-and-management"
+],
+[
+"Masters",
+"Human Movement Sciences",
+"https://vu.nl/en/education/master/human-movement-sciences"
+],
+[
+"Masters",
+"Human Movement Sciences Research Master",
+"https://vu.nl/en/education/master/human-movement-sciences-research"
+],
+[
+"Masters",
+"Humanities Research",
+"https://vu.nl/en/education/master/humanities-research"
+],
+[
+"Masters",
+"Humanities Research: Critical Studies in Art and Culture",
+"https://vu.nl/en/education/master/humanities-research-critical-studies-in-art-and-culture"
+],
+[
+"Masters",
+"Humanities Research: Environmental Humanities",
+"https://vu.nl/en/education/master/humanities-research-environmental-humanities"
+],
+[
+"Masters",
+"Humanities Research: Global History",
+"https://vu.nl/en/education/master/humanities-research-global-history"
+],
+[
+"Masters",
+"Humanities Research: Linguistics",
+"https://vu.nl/en/education/master/humanities-research-linguistics"
+],
+[
+"Masters",
+"Humanities Research: Philosophy",
+"https://vu.nl/en/education/master/humanities-research-philosophy"
+],
+[
+"Masters",
+"Hydrology",
+"https://vu.nl/en/education/master/hydrology"
+],
+[
+"Masters",
+"Information Sciences",
+"https://vu.nl/en/education/master/information-sciences"
+],
+[
+"Masters",
+"International Business Law",
+"https://vu.nl/en/education/master/international-business-law"
+],
+[
+"Masters",
+"International Business Law: Climate Change and Corporations",
+"https://vu.nl/en/education/master/international-business-law-ccc"
+],
+[
+"Masters",
+"International Business Law: Trade & Investment",
+"https://vu.nl/en/education/master/international-business-law-ti"
+],
+[
+"Masters",
+"International Crimes, Conflict and Criminology",
+"https://vu.nl/en/education/master/international-crimes-conflict-and-criminology"
+],
+[
+"Masters",
+"Law and Politics of International Security",
+"https://vu.nl/en/education/master/law-and-politics-of-international-security"
+],
+[
+"Masters",
+"Law: European and International Law",
+"https://vu.nl/en/education/master/law-european-and-international-law"
+],
+[
+"Masters",
+"Law: International Migration and Refugee Law",
+"https://vu.nl/en/education/master/law-international-migration-and-refugee-law"
+],
+[
+"Masters",
+"Law: International Technology Law",
+"https://vu.nl/en/education/master/law-international-technology-law"
+],
+[
+"Masters",
+"Linguistics: Language and AI",
+"https://vu.nl/en/education/master/linguistics-language-and-ai"
+],
+[
+"Masters",
+"Management, Policy Analysis and Entrepreneurship in Health & Life Sciences",
+"https://vu.nl/en/education/master/management-policy-analysis-and-entrepreneurship-in-the-health-life-sciences"
+],
+[
+"Masters",
+"Marketing",
+"https://vu.nl/en/education/master/marketing"
+],
+[
+"Masters",
+"Mathematics",
+"https://vu.nl/en/education/master/mathematics"
+],
+[
+"Masters",
+"CIS: Multimodal Communication",
+"https://vu.nl/en/education/master/multimodal-communication"
+],
+[
+"Masters",
+"Musculoskeletal Physiotherapy Sciences",
+"https://vu.nl/en/education/master/musculoskeletal-physiotherapy-sciences"
+],
+[
+"Masters",
+"Neurosciences",
+"https://vu.nl/en/education/master/neurosciences"
+],
+[
+"Masters",
+"Oncology",
+"https://vu.nl/en/education/master/oncology"
+],
+[
+"Masters",
+"Personalized Medicine",
+"https://vu.nl/en/education/master/personalized-medicine"
+],
+[
+"Masters",
+"Philosophy",
+"https://vu.nl/en/education/master/philosophy"
+],
+[
+"Masters",
+"Philosophy, Bioethics and Health",
+"https://vu.nl/en/education/master/philosophy-bioethics-and-health"
+],
+[
+"Masters",
+"Philosophy of Law and Governance",
+"https://vu.nl/en/education/master/philosophy-of-law-and-governance"
+],
+[
+"Masters",
+"Physics and Astronomy",
+"https://vu.nl/en/education/master/physics-and-astronomy"
+],
+[
+"Masters",
+"Political Science",
+"https://vu.nl/en/education/master/political-science"
+],
+[
+"Masters",
+"Political Science: Democracy, Power and Inequality",
+"https://vu.nl/en/education/master/political-science-democracy-power-and-inequality"
+],
+[
+"Masters",
+"Political Science: Global Environmental Politics",
+"https://vu.nl/en/education/master/political-science-global-environmental-politics"
+],
+[
+"Masters",
+"Political Science: International Relations: Geopolitics and Global Political Economy",
+"https://vu.nl/en/education/master/political-science-international-relations-geopolitics-and-global-political-economy"
+],
+[
+"Masters",
+"Political Science: International Relations: Peace and Security",
+"https://vu.nl/en/education/master/political-science-international-relations-peace-and-security"
+],
+[
+"Masters",
+"Public Administration",
+"https://vu.nl/en/education/master/public-administration"
+],
+[
+"Masters",
+"Public Administration: Artificial Intelligence and Governance",
+"https://vu.nl/en/education/master/public-administration-artificial-intelligence-and-governance"
+],
+[
+"Masters",
+"Public Economics and Policy (Spatial and Applied Economics)",
+"https://vu.nl/en/education/master/public-economics-and-policy"
+],
+[
+"Masters",
+"Real Estate and Housing Economics (Spatial and Applied Economics)",
+"https://vu.nl/en/education/master/real-estate-and-housing-economics"
+],
+[
+"Masters",
+"Regional and Urban Economics (Spatial and Applied Economics)",
+"https://vu.nl/en/education/master/regional-and-urban-economics"
+],
+[
+"Masters",
+"Research Master Business Data Science (Tinbergen Institute)",
+"https://vu.nl/en/education/master/research-master-business-data-science"
+],
+[
+"Masters",
+"Science, Business and Innovation",
+"https://vu.nl/en/education/master/science-business-and-innovation"
+],
+[
+"Masters",
+"Social and Cultural Anthropology",
+"https://vu.nl/en/education/master/social-and-cultural-anthropology"
+],
+[
+"Masters",
+"Social Psychology (research master)",
+"https://vu.nl/en/education/master/social-psychology-research"
+],
+[
+"Masters",
+"Social Sciences for a Digital Society",
+"https://vu.nl/en/education/master/social-sciences-for-a-digital-society"
+],
+[
+"Masters",
+"Spatial and Applied Economics",
+"https://vu.nl/en/education/master/spatial-and-applied-economics"
+],
+[
+"Masters",
+"Theology and Religious Studies: Exploring a Discipline",
+"https://vu.nl/en/education/master/theology-and-religious-studies-exploring-a-discipline"
+],
+[
+"Masters",
+"Theology and Religious Studies: Peace, Trauma and Religion",
+"https://vu.nl/en/education/master/theology-and-religious-studies-peace-trauma-and-religion"
+],
+[
+"Masters",
+"Theology and Religious Studies: Research",
+"https://vu.nl/en/education/master/theology-and-religious-studies-research"
+],
+[
+"Masters",
+"Transport and Network Economics (Spatial and Applied Economics)",
+"https://vu.nl/en/education/master/transport-and-network-economics"
+],
+[
+"Masters",
+"Transport and Supply Chain Management",
+"https://vu.nl/en/education/master/transport-and-supply-chain-management"
+],
+[
+"Masters",
+"Psychology: Work and Organisational Psychology",
+"https://vu.nl/en/education/master/work-and-organisational-psychology"
+]
+],
+"Wageningen University & Research": [
+[
+"Undergraduate",
+"Animal Sciences",
+"https://www.wur.nl/en/education/bachelor/bachelors-animal-sciences"
+],
+[
+"Undergraduate",
+"Earth System Sciences",
+"https://www.wur.nl/en/education/bachelor/bachelors-earth-system-sciences"
+],
+[
+"Undergraduate",
+"Environmental Sciences",
+"https://www.wur.nl/en/education/bachelor/bachelors-environmental-sciences"
+],
+[
+"Undergraduate",
+"Food Technology",
+"https://www.wur.nl/en/education/bachelor/bachelors-food-technology"
+],
+[
+"Undergraduate",
+"International Land and Water Management",
+"https://www.wur.nl/en/education/bachelor/bachelors-international-land-and-water-management"
+],
+[
+"Undergraduate",
+"Marine Sciences",
+"https://www.wur.nl/en/education/bachelor/bachelors-marine-sciences"
+],
+[
+"Undergraduate",
+"Tourism (joint degree)",
+"https://www.wur.nl/en/education/bachelor/bachelors-tourism-joint-degree"
+],
+[
+"Masters",
+"European Master’s in Earth System Sciences (double degree)",
+"https://www.wur.nl/en/education/master/european-masters-earth-system-sciences-double-degree"
+],
+[
+"Masters",
+"European Master’s in Food Studies",
+"https://www.wur.nl/en/education/master/european-masters-food-studies"
+],
+[
+"Masters",
+"European Master’s in Resilient Farming and Food Systems (double degree EUR-Organic)",
+"https://www.wur.nl/en/education/master/european-masters-resilient-farming-and-food-systems-double-degree-eur-organic"
+],
+[
+"Masters",
+"Animal Biodiversity and Genomics (double degree)",
+"https://www.wur.nl/en/education/master/masters-animal-biodiversity-and-genomics-double-degree"
+],
+[
+"Masters",
+"Animal Sciences",
+"https://www.wur.nl/en/education/master/masters-animal-sciences"
+],
+[
+"Masters",
+"Aquaculture and Marine Resource Management",
+"https://www.wur.nl/en/education/master/masters-aquaculture-and-marine-resource-management"
+],
+[
+"Masters",
+"Biobased Sciences",
+"https://www.wur.nl/en/education/master/masters-biobased-sciences"
+],
+[
+"Masters",
+"Bioinformatics and Systems Biology",
+"https://www.wur.nl/en/education/master/masters-bioinformatics-and-systems-biology"
+],
+[
+"Masters",
+"Biology",
+"https://www.wur.nl/en/education/master/masters-biology"
+],
+[
+"Masters",
+"Biosystems Engineering",
+"https://www.wur.nl/en/education/master/masters-biosystems-engineering"
+],
+[
+"Masters",
+"Biotechnology",
+"https://www.wur.nl/en/education/master/masters-biotechnology"
+],
+[
+"Masters",
+"Climate Studies",
+"https://www.wur.nl/en/education/master/masters-climate-studies"
+],
+[
+"Masters",
+"Communication, Health and Life Sciences",
+"https://www.wur.nl/en/education/master/masters-communication-health-and-life-sciences"
+],
+[
+"Masters",
+"Consumer Studies",
+"https://www.wur.nl/en/education/master/masters-consumer-studies"
+],
+[
+"Masters",
+"Data Science for Food and Health",
+"https://www.wur.nl/en/education/master/masters-data-science-food-and-health"
+],
+[
+"Masters",
+"Development and Rural Innovation",
+"https://www.wur.nl/en/education/master/masters-development-and-rural-innovation"
+],
+[
+"Masters",
+"Earth System Sciences",
+"https://www.wur.nl/en/education/master/masters-earth-system-sciences"
+],
+[
+"Masters",
+"Economics of Sustainability",
+"https://www.wur.nl/en/education/master/masters-economics-sustainability"
+],
+[
+"Masters",
+"Environmental Sciences",
+"https://www.wur.nl/en/education/master/masters-environmental-sciences"
+],
+[
+"Masters",
+"Food Quality Management",
+"https://www.wur.nl/en/education/master/masters-food-quality-management"
+],
+[
+"Masters",
+"Food Safety",
+"https://www.wur.nl/en/education/master/masters-food-safety"
+],
+[
+"Masters",
+"Food Technology",
+"https://www.wur.nl/en/education/master/masters-food-technology"
+],
+[
+"Masters",
+"Forest and Nature Conservation",
+"https://www.wur.nl/en/education/master/masters-forest-and-nature-conservation"
+],
+[
+"Masters",
+"Geo-Information Science",
+"https://www.wur.nl/en/education/master/masters-geo-information-science"
+],
+[
+"Masters",
+"Geographical Information Management and Applications",
+"https://www.wur.nl/en/education/master/masters-geographical-information-management-and-applications"
+],
+[
+"Masters",
+"Governance of Sustainability Transformations",
+"https://www.wur.nl/en/education/master/masters-governance-sustainability-transformations"
+],
+[
+"Masters",
+"International Development Studies",
+"https://www.wur.nl/en/education/master/masters-international-development-studies"
+],
+[
+"Masters",
+"International Land and Water Management",
+"https://www.wur.nl/en/education/master/masters-international-land-and-water-management"
+],
+[
+"Masters",
+"Landscape Architecture and Planning",
+"https://www.wur.nl/en/education/master/masters-landscape-architecture-and-planning"
+],
+[
+"Masters",
+"Metropolitan Analysis, Design and Engineering (joint degree)",
+"https://www.wur.nl/en/education/master/masters-metropolitan-analysis-design-and-engineering-joint-degree"
+],
+[
+"Masters",
+"Molecular Life Sciences",
+"https://www.wur.nl/en/education/master/masters-molecular-life-sciences"
+],
+[
+"Masters",
+"Nutrition and Health",
+"https://www.wur.nl/en/education/master/masters-nutrition-and-health"
+],
+[
+"Masters",
+"Plant Biotechnology",
+"https://www.wur.nl/en/education/master/masters-plant-biotechnology"
+],
+[
+"Masters",
+"Plant Sciences",
+"https://www.wur.nl/en/education/master/masters-plant-sciences"
+],
+[
+"Masters",
+"Resilient Farming and Food Systems",
+"https://www.wur.nl/en/education/master/masters-resilient-farming-and-food-systems"
+],
+[
+"Masters",
+"Sustainable Business and Innovation",
+"https://www.wur.nl/en/education/master/masters-sustainable-business-and-innovation"
+],
+[
+"Masters",
+"Sustainable Supply Chain Analytics",
+"https://www.wur.nl/en/education/master/masters-sustainable-supply-chain-analytics"
+],
+[
+"Masters",
+"Tourism, Society and Environment",
+"https://www.wur.nl/en/education/master/masters-tourism-society-and-environment"
+],
+[
+"Masters",
+"Urban Environmental Management",
+"https://www.wur.nl/en/education/master/masters-urban-environmental-management"
+],
+[
+"Masters",
+"Veterinary and Animal Sciences (combined degree MAVAS)",
+"https://www.wur.nl/en/education/master/masters-veterinary-and-animal-sciences-combined-degree-mavas"
+],
+[
+"Masters",
+"Water Technology (joint degree)",
+"https://www.wur.nl/en/education/master/masters-water-technology-joint-degree"
+]
+]
+}

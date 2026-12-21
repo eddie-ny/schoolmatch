@@ -418,7 +418,11 @@ export async function loadCatalog() {
   // Full details are only for signed-in people with access; visitors are refused, so do not ask for them.
   const { data: sess } = await supabase.auth.getSession()
   const none = Promise.resolve({ data: [] })
-  const full = sess.session ? [quiet(fetchAll('schools', '*')), quiet(fetchAll('scholarships', '*'))] : [none, none]
+  // Only the columns used below. '*' downloaded about 3.3 MB (school descriptions and more) on every visit.
+  const full = sess.session ? [
+    quiet(fetchAll('schools', 'id, website, category')),
+    quiet(fetchAll('scholarships', 'id, school_id, field, source_url, award_note, gender, level, min_aggregate, min_sat, criteria, deadline, link')),
+  ] : [none, none]
   // Programmes are no longer downloaded here. Pages search them on the server, a page at a time.
   const cdn = await viaCdn('/api/catalog')
   if (cdn?.error) fail(cdn.error, 'Could not load the catalogue.')
@@ -1070,10 +1074,12 @@ export async function getProgramGroup(id) {
 // Full details for a list of programme ids (used by Interested and the eligibility checks).
 export async function getProgramsFull(ids) {
   if (!ids.length) return []
+  // The parts are fetched at the same time, not one after another.
+  const parts = []
+  for (let i = 0; i < ids.length; i += 80) parts.push(ids.slice(i, i + 80))
+  const results = await Promise.all(parts.map((part) => supabase.from('programs').select('*, schools(id, name, country, type, city, category, logo_url, demo, verified), program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high)').in('id', part)))
   const out = []
-  for (let i = 0; i < ids.length; i += 80) {
-    const part = ids.slice(i, i + 80)
-    const { data, error } = await supabase.from('programs').select('*, schools(id, name, country, type, city, category, logo_url, demo, verified), program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high)').in('id', part)
+  for (const { data, error } of results) {
     fail(error, 'Could not load the programs.')
     for (const f of data || []) out.push(mapFull(f, f.schools))
   }
@@ -1083,11 +1089,17 @@ export async function getProgramsFull(ids) {
 // Programme ids at a given set of schools, for the schools that have scholarships. Used so those programmes can be shown first.
 export async function listProgramsAtSchools({ schoolIds, q = '', level = '', limit = 40 }) {
   if (!schoolIds.length) return []
-  let query = supabase.from('programs_summary').select('id').in('school_id', schoolIds).limit(limit)
-  if (level) query = query.eq('level', level)
-  if (q.trim()) query = query.ilike('name', `%${q.trim().replace(/[%_,]/g, ' ')}%`)
-  const { data, error } = await query
-  return error ? [] : (data || []).map((x) => x.id)
+  // About 440 schools abroad have a scholarship. All their ids in one address made it about 16 KB long, so they go in groups of 100 at the same time.
+  const groups = []
+  for (let i = 0; i < schoolIds.length; i += 100) groups.push(schoolIds.slice(i, i + 100))
+  const lists = await Promise.all(groups.map(async (ids) => {
+    let query = supabase.from('programs_summary').select('id').in('school_id', ids).limit(limit)
+    if (level) query = query.eq('level', level)
+    if (q.trim()) query = query.ilike('name', `%${q.trim().replace(/[%_,]/g, ' ')}%`)
+    const { data, error } = await query
+    return error ? [] : (data || []).map((x) => x.id)
+  }))
+  return lists.flat().slice(0, limit)
 }
 export const searchPrograms = remember('p', searchProgramsRaw)
 export const searchSchools = remember('s', searchSchoolsRaw)

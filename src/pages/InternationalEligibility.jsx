@@ -138,6 +138,8 @@ function InternationalEligibilityInner() {
   // The programmes come from the server, only those matching what the student wants to study (up to 60 at a time).
   useEffect(() => {
     if (!ready) { setPool({ items: [], total: 0, busy: false }); return }
+    // Wait for the scholarship list (it comes with the catalogue). Starting earlier fetched everything twice.
+    if (loading) return
     let live = true
     setPool((x) => ({ ...x, busy: true }))
     const places = picked.length ? picked : ['']
@@ -156,7 +158,7 @@ function InternationalEligibilityInner() {
       })
       .catch(() => live && setPool({ items: [], total: 0, busy: false }))
     return () => { live = false }
-  }, [ready, masters, dStudy, pickedKey, scholarshipKey])
+  }, [ready, loading, masters, dStudy, pickedKey, scholarshipKey])
 
   // The course groups of the programmes found for what the student typed. Used for scholarships tied to a course.
   const studyFields = useMemo(() => (study ? [...new Set(pool.items.map((p) => p.field).filter(Boolean))] : []), [study, pool.items])

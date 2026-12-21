@@ -1,4 +1,4 @@
--- STEP 308 (NOT APPLIED YET, needs the owner's yes): make check_eligibility about 10 times faster.
+-- STEP 308 (APPLIED 2026-12-20): make check_eligibility about 10 times faster.
 -- Why: on 19 Dec a student in Ghana got "Could not check eligibility." twice (Sentry SCHOOLMATCH-R,
 -- Postgres 57014 statement timeout after 8 s). The function built its result lists with
 -- jsonb || item inside the loop, which copies the whole list again for every programme (quadratic).

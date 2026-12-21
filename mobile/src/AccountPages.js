@@ -586,14 +586,14 @@ export function SettingsPage({ onBack }) {
         <MfaSection />
         <Card>
           <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#b91c1c' }}>Danger zone</Text>
-          <Text style={{ fontWeight: '700', color: colors.ink }}>Close account</Text>
-          <Text style={styles.body}>Signs you out and blocks sign-in. We keep your records for legal and security reasons; they are not erased.</Text>
-          <Button variant="outline" label="Close account" onPress={() => setConfirmClose(true)} />
+          <Text style={{ fontWeight: '700', color: colors.ink }}>Delete account</Text>
+          <Text style={styles.body}>Signs you out everywhere. After 7 days your account, details, results and documents are erased. Payment records are kept. Changed your mind? Contact us within the 7 days.</Text>
+          <Button variant="outline" label="Delete account" onPress={() => setConfirmClose(true)} />
           <ErrorText>{closeErr}</ErrorText>
         </Card>
       </View>
-      <ConfirmDialog open={confirmClose} title="Close your account?" text="You will be signed out and will not be able to sign in again until support reopens the account. Your records are kept."
-        confirmLabel="Close account" cancelLabel="Keep my account" onConfirm={close} onCancel={() => setConfirmClose(false)} />
+      <ConfirmDialog open={confirmClose} title="Delete your account?" text="You will be signed out at once. After 7 days your account and your data are erased for good. Payment records are kept."
+        confirmLabel="Delete account" cancelLabel="Keep my account" onConfirm={close} onCancel={() => setConfirmClose(false)} />
     </Screen>
   )
 }

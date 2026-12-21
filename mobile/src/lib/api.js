@@ -162,10 +162,10 @@ export async function setNewPassword(password) {
   fail(error, 'Could not update your password.')
 }
 
-// Accounts are never deleted. This disables the account and keeps the records.
+// Deletes the account: 7 days in the Trash, then erased (step306). Payment records are kept.
 export async function closeMyAccount() {
   const { error } = await supabase.rpc('close_my_account')
-  fail(error, 'Could not close your account.')
+  fail(error, 'Could not delete your account.')
 }
 
 export async function saveAccount(userId, { fullName, phone }) {

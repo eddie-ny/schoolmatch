@@ -766,5 +766,29 @@
   "deadline": "2027-05-01",
   "field": null,
   "funder": null
+ },
+ {
+  "school": "Dundalk Institute of Technology",
+  "name": "DkIT Academic Merit Scholarship (international)",
+  "funding_type": "Partial",
+  "level": "Undergraduate and postgraduate",
+  "criteria": "DkIT lists an Academic Merit scholarship for international students, plus an accommodation discount (subject to eligibility) and a sibling discount. Amounts and rules are not on the page: contact the DkIT International Office.",
+  "link": "https://www.dkit.ie/study/international/fees",
+  "award_note": "Amount not stated on the page.",
+  "deadline": null,
+  "field": null,
+  "funder": null
+ },
+ {
+  "school": null,
+  "name": "Government of Ireland International Education Scholarship (GOI-IES)",
+  "funding_type": "Not stated",
+  "level": "Postgraduate",
+  "criteria": "Highly competitive Irish government scholarship for high-calibre international students from outside the EU/EEA for one year of full-time study at NFQ level 9 or 10 (master's, postgraduate diploma or PhD) at a participating Irish institution. You need a full or conditional offer from the institution first. About 60 awards a year. The HEA will publish the 2027 call on its page.",
+  "link": "https://hea.ie/policy/internationalisation/goi-ies/",
+  "award_note": "Full fee waiver (tuition and registration) for one year, as described by NCAD, a host institution; see the HEA page for the 2027 terms.",
+  "deadline": null,
+  "field": null,
+  "funder": "Government of Ireland, managed by the Higher Education Authority (HEA)"
  }
 ]

@@ -52,7 +52,7 @@ def values(rows):
     for r in rows:
         assert '\u2014' not in json.dumps(r, ensure_ascii=False), 'em dash'
         dl = f"'{r['deadline']}'::date" if r['deadline'] else 'NULL::date'
-        lines.append('(' + ','.join([q(r['school']), q(r['name']), q(r['funder'] or r['school']),
+        lines.append('(' + ','.join([q(r['school'] or ''), q(r['name']), q(r['funder'] or r['school']),
                                       q(r['funding_type']), q(r['level']), q(r['criteria']), dl,
                                       q(r['link']), q(r['award_note']), q(field(r['field']))]) + ')')
     return ',\n'.join(lines)
@@ -69,15 +69,28 @@ where not exists (select 1 from public.scholarships x where x.school_id = s.id a
 """
 
 
+def funder_insert(rows):
+    # Funder rows (not tied to one school), Ireland only.
+    return f"""insert into public.scholarships (name, funder, country, funding_type, level, criteria, deadline, link, source_url, award_note, field, school_id, verified, demo)
+select v.name, v.funder, 'Ireland', v.funding_type, v.level, v.criteria, v.deadline, v.link, v.link, v.award_note, v.field, null, true, false
+from (values
+{values(rows)}
+) as v(school, name, funder, funding_type, level, criteria, deadline, link, award_note, field)
+where not exists (select 1 from public.scholarships x where x.school_id is null and lower(x.name) = lower(v.name));
+"""
+
+
 def main():
-    rows = json.load(open(DATA, encoding='utf-8'))
-    n = len(rows)
+    allrows = json.load(open(DATA, encoding='utf-8'))
+    rows = [r for r in allrows if r['school']]
+    funders = [r for r in allrows if not r['school']]
+    n = len(allrows)
     schools = len({r['school'] for r in rows})
-    head = (f"-- step318: {n} scholarships at {schools} Irish and Dutch schools, open to non-EU/EEA students (Ghana included).\n"
+    head = (f"-- step318: {n} scholarships ({len(funders)} Irish government award plus {len(rows)} at {schools} Irish and Dutch schools), open to non-EU/EEA students (Ghana included).\n"
             "-- Each row was read on the school's own page (link) on 21 Dec 2026. Generator: scripts/gen_ie_nl_scholarships.py.\n"
             "-- 'Full' only where the page says full. Deadlines already past are kept (the app shows them as closed).\n"
             "-- Adds rows only; a rerun adds nothing. Run the whole file once in the Supabase SQL editor.\n")
-    ins = insert(rows)
+    ins = insert(rows) + '\n' + funder_insert(funders)
     with open(os.path.join(ROOT, 'supabase', 'step318_ie_nl_scholarships.sql'), 'w', encoding='utf-8') as f:
         f.write(head + '\nbegin;\n\n' + ins + '\ncommit;\n')
     test = f"""-- step318 TEST. Run as one piece in the SQL editor. It adds the rows inside this run (twice, to prove a rerun adds nothing), checks them, then throws everything away.

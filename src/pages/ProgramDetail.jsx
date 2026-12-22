@@ -105,6 +105,8 @@ export default function ProgramDetail() {
   const atSchool = forLevel(sch.bySchool[p.schoolId], masters)
   const external = atSchool.length ? [] : forLevel(sch.external.filter((x) => !school?.country || !x.country || x.country === school.country), masters).slice(0, 6)
   const feeUsd = variants.find((v) => v.feesUsd != null)?.feesUsd
+  // US master's hold the school's average graduate fee (step323), not the price of the programme.
+  const feeAvg = !!variants.find((v) => v.feesUsd != null)?.entryNote?.includes("school's average")
   const feeGhs = variants.find((v) => v.feesGhs != null)?.feesGhs
   const feeOther = variants.find((v) => v.feeAmount != null)
   const duration = variants.find((v) => v.durationYears != null)?.durationYears
@@ -149,7 +151,7 @@ export default function ProgramDetail() {
           </div>
         </div>
         <div className="relative mx-3 md:mx-6 -mt-3 rounded-2xl border border-neutral-200 bg-white shadow-sm p-4 md:p-5 grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-4">
-          <Fact label="Tuition per year">{feeUsd != null ? money(feeUsd, 'USD') : feeOther ? money(feeOther.feeAmount, feeOther.feeCurrency) : feeGhs != null ? money(feeGhs, 'GHS') : 'Not added yet'}</Fact>
+          <Fact label={feeAvg ? 'Average fee per year' : 'Tuition per year'}>{feeUsd != null ? money(feeUsd, 'USD') : feeOther ? money(feeOther.feeAmount, feeOther.feeCurrency) : feeGhs != null ? money(feeGhs, 'GHS') : 'Not added yet'}</Fact>
           <Fact label="Duration">{duration != null ? `${duration} ${duration === 1 ? 'year' : 'years'}` : 'Not added yet'}</Fact>
           <Fact label="Level">{p.level || 'Undergraduate'}</Fact>
           <Fact label="Campus location">{where}</Fact>
@@ -217,7 +219,7 @@ export default function ProgramDetail() {
 
             <section id="fees" className="space-y-2">
               <h2 className="text-xl font-bold">Fees and funding</h2>
-              <p className="text-neutral-800">{feeUsd != null ? `${money(feeUsd, 'USD')} per year.${abroad ? ' This is the price international students usually pay.' : ''}` : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year${feeOther.feeCurrency === 'EUR' ? '. This is the price international students usually pay.' : ', worked out from the full course fee and the course length.'}` : feeGhs != null ? `${money(feeGhs, 'GHS')} per year.` : 'The fee has not been added yet. Check with the school.'}</p>
+              <p className="text-neutral-800">{feeAvg ? `About ${money(feeUsd, 'USD')} per year. This is the average for graduate students at ${school?.name}, not the price of this programme. Check with the school.` : feeUsd != null ? `${money(feeUsd, 'USD')} per year.${abroad ? ' This is the price international students usually pay.' : ''}` : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year${feeOther.feeCurrency === 'EUR' ? '. This is the price international students usually pay.' : ', worked out from the full course fee and the course length.'}` : feeGhs != null ? `${money(feeGhs, 'GHS')} per year.` : 'The fee has not been added yet. Check with the school.'}</p>
               {atSchool.length || external.length
                 ? <a href="#scholarships" className="underline text-sm">{atSchool.length ? `See the ${atSchool.length === 1 ? 'scholarship' : `${atSchool.length} scholarships`} at ${school?.name}` : 'See scholarships you can apply for'}</a>
                 : <Link to={to('/scholarships')} className="underline text-sm">Look for scholarships</Link>}

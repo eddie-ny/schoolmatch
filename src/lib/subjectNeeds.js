@@ -42,7 +42,7 @@ export const needsText = (needs) => (needs.every((g) => g.any.length === 1) ? li
 export function subjectCheck(needs, names) {
   const k = 'Subjects'
   if (!needs) return { k, state: 'unknown', missing: true, note: true, text: 'Check which subjects this course needs' }
-  if (!needs.length) return { k, state: 'unknown', missing: true, note: true, ok: true, text: 'No set subjects here' }
+  if (!needs.length) return { k, state: 'unknown', missing: true, note: true, ok: true, text: 'No set electives here' }
   const have = subjectKeys(names)
   const lacks = needs.filter((g) => g.any.filter((s) => have.includes(key(s))).length < g.need)
   if (!lacks.length) return { k, state: 'pass', proved: true, text: `You have ${needsText(needs)}` }

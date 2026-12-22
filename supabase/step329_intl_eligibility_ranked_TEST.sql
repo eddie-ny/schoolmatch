@@ -1,5 +1,5 @@
--- TEST for step 328: does everything, checks it, then undoes it. Ends with "TEST PASSED, rolled back". Nothing is kept.
--- Step 328. Eligibility abroad: the database picks the programmes, best chance first.
+-- TEST for step 329: does everything, checks it, then undoes it. Ends with "TEST PASSED, rolled back". Nothing is kept.
+-- Step 329. Eligibility abroad: the database picks the programmes, best chance first.
 -- Before, the page took 120 programmes in A to Z order and sorted only those, so most had no rules to check.
 -- Order: no rule failed and at least one met; then nothing met yet but only a test to take; then rules we cannot check yet;
 -- then only the school's own words; then nothing; then a rule not met.

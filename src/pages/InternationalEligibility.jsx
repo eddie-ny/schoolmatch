@@ -33,7 +33,7 @@ function bachelorsChecks(p, me) {
 
   // WASSCE grade
   if (!p.minWassceGrade) checks.push({ k: 'WASSCE', state: 'unknown', missing: true, text: 'We do not have this rule yet' })
-  // UK: the stored grade is often only for English or a foundation year, so it is never shown as met until those values are corrected (also in step328).
+  // UK: the stored grade is often only for English or a foundation year, so it is never shown as met until those values are corrected (also in step329).
   else if (p.schoolCountry === 'United Kingdom') checks.push({ k: 'WASSCE', state: 'unknown', ask: true, text: `${p.minWassceGrade} or better is listed, but the school may ask for more than WASSCE` })
   else if (me.grades.some((g) => !g)) checks.push({ k: 'WASSCE', state: 'unknown', text: `Needs ${p.minWassceGrade} or better. Enter all six grades.` })
   else if (me.grades.every((g) => gradeOk(g, p.minWassceGrade))) checks.push({ k: 'WASSCE', state: 'pass', proved: true, text: `All six counted subjects are ${p.minWassceGrade} or better` })
@@ -66,7 +66,7 @@ function bachelorsChecks(p, me) {
 
 // Best chance first: no rule failed and at least one met, then only a test still to take, then what we cannot check, then a rule not met.
 // A test the student has not taken yet (todo) is not a failed rule.
-// The database picks the list with the same rules (intl_eligibility, step328). Change both together.
+// The database picks the list with the same rules (intl_eligibility, step329). Change both together.
 function summarise(checks, p) {
   const fails = checks.filter((c) => c.state === 'fail')
   const passes = checks.filter((c) => c.state === 'pass')

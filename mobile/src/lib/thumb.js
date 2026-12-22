@@ -15,9 +15,10 @@ export function thumbUrl(url, width) {
   return url
 }
 
-// What <Image source> needs for a picture from the internet. Android loads pictures with the name "okhttp", which Wikimedia
-// refuses (403, seen 22 Dec 2026: no Wikimedia logo or photo showed), so the app says who it is, as Wikimedia asks (https://w.wiki/4wJS).
+// What <Image source> needs for a picture from the internet. Wikimedia refuses pictures asked for by the Android app itself (seen on a
+// phone 22 Dec 2026), so they come through our own website, which keeps a copy. It only makes the two widths listed in the website's vercel.json.
 export function imageSource(url, width) {
   const uri = thumbUrl(url, width)
-  return /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(uri || '') ? { uri, headers: { 'User-Agent': `Jamba/1.0 (${SITE})` } } : { uri }
+  if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(uri || '')) return { uri }
+  return { uri: `${SITE}/_vercel/image?url=${encodeURIComponent(uri)}&w=${width > 256 ? 1080 : 256}&q=75` }
 }

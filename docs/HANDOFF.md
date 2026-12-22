@@ -109,6 +109,12 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 22 Dec 2026, school logos (claude.ai)
+- Owner saw no logos in the app. Two causes. (1) Android: Wikimedia refuses the default Android user agent, so logos that exist did not show; fixed with `imageSource()` in `mobile/src/lib/thumb.js` (PR #39, merged into mobile, in Expo Go, waiting for the owner's phone check). (2) 375 schools outside Ghana had no logo in the database.
+- step321 (WRITTEN, not applied) gives 368 of them a logo: 337 from the school's Wikipedia article, 10 from the main campus, 21 files in `public/logos/schools/` (schools' own websites, plus Lincoln Bishop's white logo on a dark background). Many are not free-licence: owner's decision, the client's lawyer handles legal matters. It also corrects University of Connecticut-Hartford Campus, which showed the University of Hartford's logo. Deploy the website before applying.
+- Wikimedia refuses most downloads from the cloud, so Claude looked at all 368 on a preview page in the owner's Chrome. Two were replaced: Twente (was a campus photo) and Lincoln Bishop (white, invisible on white cards).
+- Still none: University of Galway, TasTAFE, Canberra Institute of Technology, Canning College, ENAP, Kansai Gaidai, Institute of American Indian Arts (sites block cloud requests or hide the logo).
+
 ### 22 Dec 2026, average fees for US master's (Claude Code)
 - Owner chose one average fee per school for US master's. step323 (APPLIED 22 Dec by Claude at the owner's request, TEST passed on the live database first) fills `fees_usd` for 17,867 master's at 496 public schools with the out-of-state average for full-time graduate students in 2024/25 (IPEDS table Cost1_2024, TUITION7 + FEE7, the newest published year). The note on each programme says it is the school's average. Tested on a local Postgres (test, load, rerun). 7 schools (356 programmes) have no figure in IPEDS and stay empty: Cal Poly Maritime, Lake Superior State, Miami Middletown and the four UConn branch campuses. Data `scripts/data/us_graduate_fees_2024-25.json`, generator `scripts/gen_us_masters_fees.py`.
 - `ProgramDetail.jsx` shows "Average fee per year" when the note says "school's average". The app has the same label (PR #44).

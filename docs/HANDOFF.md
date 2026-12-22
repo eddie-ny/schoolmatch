@@ -88,6 +88,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
+- step334 (subjects abroad): yes to run TEST, part 1 and part 2, then merge the website and app pull requests. NOT applied yet.
 - New look of the whole app (PRs 77 and 79): RELEASED to the public Android app 22 Dec 18:05 (`app-release` at eb49235). Waiting for the owner to confirm it on the installed app.
 0. Security (7 Dec): turn on 2FA for the jambaconsult Vercel login (owner: not now). Remove the unused Supabase service role key, JWT secret and Postgres password from Vercel env (not started).
 1. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
@@ -104,12 +105,21 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 7. Missing length, fees and entry details (counted 22 Dec, after step322 and step323, before step324). No fee: UK 20,570 of 20,579, Canada all 8,381, US masters 356 (7 schools with no figure in IPEDS), Ghana 3,638 of 3,839, China 168 of 218, Japan 129 of 152, South Korea all 59, Australia 86. No length: US all 48,905, Canada 7,955, Ghana 2,577. UK: step324 (applied 22 Dec) filled 12,147 fees at 97 schools, leaving 8,423; step326 (waits for the owner's yes) fills 3,550 more, leaving 4,873. Still blocked even in the owner's Chrome, or robots.txt forbids it: Dundee, Leicester, Aston, LJMU, most of Bournemouth (stopped after 6 pages). Not tried in Chrome: King's College London (fee on each course's /fees page, filled in by a script), Peterborough. No single clear fee per course on readable pages: most of Sheffield, Stirling, Wolverhampton, Brighton, Greater Manchester, BNU, AUB, Leeds Arts, Hartpury, and most courses with a foundation year. Still empty in Ireland and the Netherlands after step322: 370 fees and 387 lengths, mostly SETU (146, fees given only as a range), UCD (40, its fee tool is on hub.ucd.ie which refuses our requests) and Maynooth length (44): readable through the owner's Chrome.
 
+8. Subjects for courses abroad (22 Dec): step334 has rules for 3,214 UK, Irish and Dutch bachelor's programmes at 105 schools. Still unknown: the rest of those three countries, and all of Canada, Australia, US, China, Japan and South Korea. An unknown rule shows "Check which subjects this course needs", never "not published". About 25 UK schools refuse cloud requests (list in the Log); they need the owner's own Chrome.
+
 ### Not wanted
 - A site-wide search box on the website (owner, 7 Dec: no need).
 - Scholarship deadline emails (owner rejected 25 Nov).
 - Prices or payment links in the app.
 
 ## 9. Log (newest first; short entries)
+
+### 22 Dec 2026: subjects in abroad Eligibility (step334)
+- Owner saw that Physics, Accounting and Music still matched every course abroad. New column `programs.subject_needs`: null = not known, `[]` = the school sets no subjects, else groups that must all be met, such as `[{"any":["Physics","Chemistry"],"need":1}]`. 2,795 programmes need certain subjects, 419 set none. Read from each school's own course page; data in `scripts/data/subject_needs_2026-12-22.json`, SQL made by `scripts/gen_subject_needs.py`.
+- Order: step334 TEST, step334 (column and data), step334b (views and `intl_eligibility()` with `p_subjects`), and only THEN the website and app changes, because they send `p_subjects`. The old app keeps working, the new input has a default.
+- `subjectNeeds.js` is the same file on website and app, and the SQL has the same rules: change all three together. Checked against each other: 10,080 cases, 0 different.
+- A level subjects are matched to WASSCE electives (Mathematics = Elective Mathematics). Grades per subject are not checked. By-eye samples of the rules had about 2 to 3% wrong.
+- Refuse cloud requests: Gloucestershire, SETU, South Wales, Leicester, Dundee, Nottingham Trent, Cardiff, LSBU, Bedfordshire, Hertfordshire, UAL, UEL, City St George's, Ulster, Greenwich, Newman, Oxford, Glasgow Caledonian, Falmouth, Bournemouth, Kingston, Aston, Peterborough, Zuyd. LJMU robots.txt forbids it.
 
 ### 22 Dec 2026: new look released to the public Android app
 - Owner tried it in Expo Go and said "Let's push to the website app". `mobile` eb49235 pushed to `app-release` (was 351c477, the commit to go back to). u.expo.dev offers it to build 4 (createdAt 18:05:24 UTC). No native change. It also holds PRs 63, 66, 74 and 76.

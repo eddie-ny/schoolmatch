@@ -13,6 +13,7 @@ import { eligiblePrograms } from '../lib/api'
 import { forLevel, useSchoolScholarships } from '../hooks/useSchoolScholarships'
 import { fundingRank } from '../lib/scholarshipSections'
 import { matchScholarship } from '../lib/scholarshipMatch'
+import { subjectCheck } from '../lib/subjectNeeds'
 
 // Eligibility for the International path.
 // Bachelors: WASSCE grades, SAT score and English proof, checked against each school's published rules.
@@ -66,23 +67,25 @@ function bachelorsChecks(p, me) {
     else if (Number(me.score) >= need[me.test]) checks.push({ k: 'English', state: 'pass', proved: true, text: `Your ${TESTS.find((t) => t.id === me.test).label.split(' ')[0]} score meets the minimum of ${need[me.test]}` })
     else checks.push({ k: 'English', state: 'fail', text: `Your score is below the minimum of ${need[me.test]}` })
   }
+  // Outside this list a missing rule is left out, but a course can still need set electives, so this line always shows (Rosan, 22 Dec).
+  checks.push(subjectCheck(p.subjectNeeds, me.subjects))
   return checks
 }
 
 // Best chance first: no rule failed and at least one met, then only a test still to take, then what we cannot check, then a rule not met.
 // A test the student has not taken yet (todo) is not a failed rule.
-// The database picks the list with the same rules (intl_eligibility, step332). Change both together.
+// The database picks the list with the same rules (intl_eligibility, step334). Change both together.
 // kind picks the colour and icon: good, todo (a test to take), or info.
 function summarise(checks, p) {
   const fails = checks.filter((c) => c.state === 'fail')
   const passes = checks.filter((c) => c.state === 'pass')
   const met = { met: passes.length, proved: passes.filter((c) => c.proved).length, todo: Number(fails.length > 0) }
   const hard = fails.find((c) => !c.todo)
-  if (hard) return { text: fails.some((c) => c.more) ? 'Needs more than WASSCE' : { WASSCE: 'Needs higher grades', SAT: 'SAT below the usual', English: 'Needs a higher English score' }[hard.k], kind: 'info', order: 5, ...met }
+  if (hard) return { text: fails.some((c) => c.more) ? 'Needs more than WASSCE' : { WASSCE: 'Needs higher grades', SAT: 'SAT below the usual', English: 'Needs a higher English score', Subjects: hard.short }[hard.k], kind: 'info', order: 5, ...met }
   if (fails.length) return { text: fails.length > 1 ? 'Needs SAT and English tests' : fails[0].k === 'SAT' ? 'Needs the SAT' : 'Needs an English test', kind: 'todo', order: passes.length ? 0 : 1, ...met }
   if (checks.every((c) => c.missing)) return p.schoolUg || p.schoolEnglish ? { text: 'See what the school says', kind: 'info', order: 3, ...met } : { text: 'Check with the school', kind: 'info', order: 4, ...met }
   if (!passes.length) return { text: p.schoolUg && checks.some((c) => c.ask) ? 'See what the school says' : 'Not checked yet', kind: 'info', order: 2, ...met }
-  if (checks.some((c) => c.state === 'unknown')) return { text: 'Meets the rules we have', kind: 'good', order: 0, ...met }
+  if (checks.some((c) => c.state === 'unknown' && !c.ok)) return { text: 'Meets the rules we have', kind: 'good', order: 0, ...met }
   return { text: 'You meet the rules', kind: 'good', order: 0, ...met }
 }
 
@@ -115,14 +118,16 @@ function mastersLabel(p, cls, gpa) {
 // Science takes Integrated Science, or Social Studies if that is what they sat. Electives are the three best.
 function gradesFromSaved(r) {
   const out = ['', '', '', '', '', '']
-  if (!r?.grades) return out
+  const names = ['', '', '']
+  if (!r?.grades) return { grades: out, names, more: [] }
   const g = r.grades
   out[0] = g['English Language'] || ''
   out[1] = g['Core Mathematics'] || ''
   out[2] = g['Integrated Science'] || g['Social Studies'] || ''
-  const best = (r.electives || []).map((n) => g[n]).filter((x) => GRADES.includes(x)).sort((a, b) => GRADES.indexOf(a) - GRADES.indexOf(b)).slice(0, 3)
-  best.forEach((x, i) => { out[3 + i] = x })
-  return out
+  const best = (r.electives || []).filter((n) => GRADES.includes(g[n])).sort((a, b) => GRADES.indexOf(g[a]) - GRADES.indexOf(g[b]))
+  best.slice(0, 3).forEach((n, i) => { out[3 + i] = g[n]; names[i] = n })
+  // A fourth elective can still be the subject a course needs.
+  return { grades: out, names, more: best.slice(3) }
 }
 
 // One programme, opened from the list: the student's check, the scholarships there, and the school's own words behind a click.
@@ -131,7 +136,8 @@ function MatchDetail({ row, school, masters, saved, onClose }) {
   useEffect(() => { ref.current.showModal() }, [])
   const { p, checks, lab, aid } = row
   const says = schoolSays(p, masters)
-  const lines = checks.filter((c) => !c.missing)
+  const known = checks.filter((c) => !c.missing)
+  const lines = checks.filter((c) => !c.missing || c.note)
   const [all, setAll] = useState(false)
   const box = 'rounded-2xl bg-white p-4 shadow-[0_1px_3px_rgba(60,50,10,0.12)]'
   return (
@@ -148,9 +154,9 @@ function MatchDetail({ row, school, masters, saved, onClose }) {
         </div>
         <section className={`${box} space-y-4`}>
           <h3 className="font-bold">Your check</h3>
-          {lines.length === 0 && <Answer kind={lab.kind} text={lab.text} />}
+          {known.length === 0 && <Answer kind={lab.kind} text={lab.text} />}
           {lines.map((c) => {
-            const kind = c.state === 'pass' ? 'good' : c.todo ? 'todo' : c.state === 'fail' ? 'fail' : 'info'
+            const kind = c.state === 'pass' ? 'good' : c.todo ? 'todo' : c.state === 'fail' ? 'fail' : c.ok ? 'good' : 'info'
             return (
               <div key={c.k} className="flex items-center gap-3">
                 <span className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center ${SOFT[kind]} ${TEXT[kind]}`}><Icon kind={kind} size={20} /></span>
@@ -171,7 +177,7 @@ function MatchDetail({ row, school, masters, saved, onClose }) {
           </section>
         )}
         {says.length > 0 && (
-          <details className={box} open={lines.length === 0}>
+          <details className={box} open={known.length === 0}>
             <summary className="cursor-pointer font-semibold">What the school says</summary>
             {says.map(([k, text]) => <p key={k} className="mt-3 text-sm break-words"><b className="block">{k}</b>{text}</p>)}
           </details>
@@ -198,9 +204,12 @@ function InternationalEligibilityInner() {
   })
   const [cls, setCls] = useState('')
   const [gpa, setGpa] = useState('')
-  const [grades, setGrades] = useState(() => gradesFromSaved(user?.results))
-  // The subject names are for the student's own record. The rules we check use the grades only.
-  const [electiveNames, setElectiveNames] = useState(['', '', ''])
+  const [savedResults] = useState(() => gradesFromSaved(user?.results))
+  const [grades, setGrades] = useState(savedResults.grades)
+  // The names are checked against the subjects a course needs. moreNames: a saved fourth elective, dropped once a name is changed here.
+  const [electiveNames, setElectiveNames] = useState(savedResults.names)
+  const [moreNames, setMoreNames] = useState(savedResults.more)
+  const subjects = useMemo(() => [...electiveNames, ...moreNames].map((x) => x.trim()).filter(Boolean), [electiveNames, moreNames])
   const [note, setNote] = useState('')
   const [test, setTest] = useState('none')
   const [score, setScore] = useState('')
@@ -226,7 +235,7 @@ function InternationalEligibilityInner() {
   const ready = go && !editing && (masters ? !!cls : !satBad)
 
   // The database ranks every matching programme against the answers and sends the best 120. A changed answer asks again after a short pause.
-  const answers = useDebounced(JSON.stringify(masters ? { cls, gpa } : { grades, sat: satNum, test, score }))
+  const answers = useDebounced(JSON.stringify(masters ? { cls, gpa } : { grades, subjects, sat: satNum, test, score }))
   useEffect(() => {
     if (!ready) { setPool({ items: [], total: 0, busy: true }); return }
     // Wait for the scholarship list (it comes with the catalogue). Starting earlier fetched everything twice.
@@ -249,7 +258,7 @@ function InternationalEligibilityInner() {
     if (!ready) return []
     // Open scholarships at the school that this student and this course can still get, best funding first.
     const aidFor = (p) => forLevel(bySchool[p.schoolId], masters).filter((s) => ['meets', 'unknown'].includes(matchScholarship(s, { ...who, fields: [p.field].filter(Boolean) }).state))
-    const me = { grades, sat: satNum, test, score }
+    const me = { grades, subjects, sat: satNum, test, score }
     return pool.items
       .filter((p) => masters === (p.level === 'Masters'))
       .map((p) => {
@@ -260,7 +269,7 @@ function InternationalEligibilityInner() {
       // Best chance first, then the most requirements met, then no test left to take, then schools with a scholarship. Ties keep the order the database gave.
       .map((r) => { const aid = aidFor(r.p); return { ...r, aid, aidRank: aid.length ? fundingRank(aid[0].fundingType) : 9 } })
       .sort((a, b) => a.lab.order - b.lab.order || (b.lab.met || 0) - (a.lab.met || 0) || (a.lab.todo || 0) - (b.lab.todo || 0) || (b.lab.proved || 0) - (a.lab.proved || 0) || a.aidRank - b.aidRank)
-  }, [pool.items, masters, cls, gpa, grades, satNum, test, score, ready, bySchool, who])
+  }, [pool.items, masters, cls, gpa, grades, subjects, satNum, test, score, ready, bySchool, who])
 
   const setGrade = (i, v) => setGrades((g) => g.map((x, j) => (j === i ? v : x)))
 
@@ -320,15 +329,13 @@ function InternationalEligibilityInner() {
                       {GRADES.map((g) => <option key={g}>{g}</option>)}
                     </select>
                     {i >= 3 && (
-                      <select className="input mt-2" aria-label={`${s} subject`} value={electiveNames[i - 3]} onChange={(e) => setElectiveNames((n) => n.map((x, j) => (j === i - 3 ? e.target.value : x)))}>
-                        <option value="">Subject name (optional)</option>
-                        {ELECTIVE_SUBJECTS.map((x) => <option key={x}>{x}</option>)}
-                      </select>
+                      <input className="input mt-2" list="elective-names" maxLength={60} placeholder="Which subject?" aria-label={`${s} subject`} value={electiveNames[i - 3]} onChange={(e) => { setMoreNames([]); setElectiveNames((n) => n.map((x, j) => (j === i - 3 ? e.target.value : x))) }} />
                     )}
                   </label>
                 ))}
               </div>
-              <p className="text-xs text-neutral-600 mt-1">English, Mathematics, Integrated Science or Social Studies, and your 3 best electives.{user?.results?.grades && Object.keys(user.results.grades).length > 0 ? ' Filled in from the results you saved in Local eligibility. Change them here if needed.' : ''}</p>
+              <datalist id="elective-names">{[...ELECTIVE_SUBJECTS, 'Music', 'General Knowledge in Art', 'Christian Religious Studies', 'Islamic Religious Studies', 'Food and Nutrition'].map((x) => <option key={x} value={x} />)}</datalist>
+              <p className="text-xs text-neutral-600 mt-1">Many courses need certain electives, so add the names of your 3 best.{user?.results?.grades && Object.keys(user.results.grades).length > 0 ? ' Filled in from the results you saved in Local eligibility. Change them here if needed.' : ''}</p>
             </div>
             <label className="block">
               <span className="block text-sm font-semibold mb-1">Your SAT score (400 to 1600), if you have one</span>
@@ -402,7 +409,7 @@ function InternationalEligibilityInner() {
           <ShowMore left={rows.length - shown} onClick={() => setShown((n) => n + PAGE)} />
         </>
       )}
-      <p className="text-sm text-neutral-600 mt-6">This is guidance, not a promise of admission. Always confirm with the school.</p>
+      <p className="text-sm text-neutral-600 mt-6">This is guidance, not a promise of admission. Check the subjects each course needs, and confirm with the school.</p>
       {openRow && <MatchDetail key={openRow.p.id} row={openRow} school={schoolById[openRow.p.schoolId]} masters={masters} saved={saved} onClose={() => setOpenRow(null)} />}
     </div>
   )

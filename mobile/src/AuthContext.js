@@ -28,8 +28,9 @@ export function AuthProvider({ children }) {
       }
       if (gen === generation.current) setUser(u)
     } catch (e) {
+      // The server did not answer. Someone already signed in stays signed in: sending a crowd back to the sign-in screen
+      // adds load to a server that is already slow. The database still decides what each account may read.
       console.error(e)
-      if (gen === generation.current) setUser(null)
     } finally {
       setLoading(false)
     }
@@ -42,6 +43,7 @@ export function AuthProvider({ children }) {
         setLoading(false)
         return
       }
+      if (event === 'TOKEN_REFRESHED') return // the same person, so no need to read the account again (same as the web app)
       // Do not call Supabase directly inside this callback; defer to avoid a deadlock (same as the web app).
       setTimeout(refresh, 0)
     })

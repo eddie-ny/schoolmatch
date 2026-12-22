@@ -8,7 +8,7 @@ import { PageTitle, Segmented, Spinner, Badge, RequireAuth } from '../components
 import { ProgramResult, asResult } from '../components/Browse'
 import { DEGREE_CLASSES, GRADES, ELECTIVE_SUBJECTS } from '../lib/constants'
 import { useDebounced, useCountries } from '../components/Browse'
-import { getProgramsFull, listProgramsAtSchools, searchPrograms } from '../lib/api'
+import { eligiblePrograms } from '../lib/api'
 import { forLevel, useSchoolScholarships } from '../hooks/useSchoolScholarships'
 import { fundingRank } from '../lib/scholarshipSections'
 
@@ -33,16 +33,20 @@ function bachelorsChecks(p, me) {
 
   // WASSCE grade
   if (!p.minWassceGrade) checks.push({ k: 'WASSCE', state: 'unknown', missing: true, text: 'We do not have this rule yet' })
+  // UK: the stored grade is often only for English or a foundation year, so it is never shown as met until those values are corrected (also in step328).
+  else if (p.schoolCountry === 'United Kingdom') checks.push({ k: 'WASSCE', state: 'unknown', ask: true, text: `${p.minWassceGrade} or better is listed, but the school may ask for more than WASSCE` })
   else if (me.grades.some((g) => !g)) checks.push({ k: 'WASSCE', state: 'unknown', text: `Needs ${p.minWassceGrade} or better. Enter all six grades.` })
-  else if (me.grades.every((g) => gradeOk(g, p.minWassceGrade))) checks.push({ k: 'WASSCE', state: 'pass', text: `All six counted subjects are ${p.minWassceGrade} or better` })
+  else if (me.grades.every((g) => gradeOk(g, p.minWassceGrade))) checks.push({ k: 'WASSCE', state: 'pass', proved: true, text: `All six counted subjects are ${p.minWassceGrade} or better` })
   else checks.push({ k: 'WASSCE', state: 'fail', text: `Needs ${p.minWassceGrade} or better. Some of your grades are lower.` })
 
   // SAT
-  if (!p.satPolicy) checks.push({ k: 'SAT', state: 'unknown', missing: true, text: 'We do not have this rule yet' })
+  // Outside the US and Canada the SAT is normally not part of entry, so having no rule is not a gap.
+  if (!p.satPolicy && !['United States', 'Canada'].includes(p.schoolCountry)) { /* no line */ }
+  else if (!p.satPolicy) checks.push({ k: 'SAT', state: 'unknown', missing: true, text: 'We do not have this rule yet' })
   else if (p.satPolicy === 'required') {
     if (!me.sat) checks.push({ k: 'SAT', state: 'fail', todo: true, text: 'SAT is required. Enter a score or take the practice test.' })
     else if (p.satLow != null && me.sat < p.satLow) checks.push({ k: 'SAT', state: 'fail', text: `SAT is required. Admitted students scored about ${p.satLow} to ${p.satHigh ?? p.satLow}. No official minimum.` })
-    else checks.push({ k: 'SAT', state: 'pass', text: p.satLow != null ? `SAT is required. You are in or above the usual ${p.satLow} to ${p.satHigh ?? p.satLow} range.` : 'SAT is required and you have a score' })
+    else checks.push({ k: 'SAT', state: 'pass', proved: true, text: p.satLow != null ? `SAT is required. You are in or above the usual ${p.satLow} to ${p.satHigh ?? p.satLow} range.` : 'SAT is required and you have a score' })
   } else if (p.satPolicy === 'optional') checks.push({ k: 'SAT', state: 'pass', text: 'SAT is optional' })
   else checks.push({ k: 'SAT', state: 'pass', text: 'SAT is not considered' })
 
@@ -54,41 +58,45 @@ function bachelorsChecks(p, me) {
     if (!any) checks.push({ k: 'English', state: 'unknown', missing: true, text: 'We do not have this rule yet' })
     else if (me.test === 'none' || !me.score) checks.push({ k: 'English', state: 'fail', todo: true, text: `English test needed: ${[p.minIelts != null && `IELTS ${p.minIelts}`, p.minToefl != null && `TOEFL ${p.minToefl}`, p.minDuolingo != null && `Duolingo ${p.minDuolingo}`].filter(Boolean).join(', ')}` })
     else if (need[me.test] == null) checks.push({ k: 'English', state: 'unknown', text: 'This school does not list a minimum for that test' })
-    else if (Number(me.score) >= need[me.test]) checks.push({ k: 'English', state: 'pass', text: `Your ${TESTS.find((t) => t.id === me.test).label.split(' ')[0]} score meets the minimum of ${need[me.test]}` })
+    else if (Number(me.score) >= need[me.test]) checks.push({ k: 'English', state: 'pass', proved: true, text: `Your ${TESTS.find((t) => t.id === me.test).label.split(' ')[0]} score meets the minimum of ${need[me.test]}` })
     else checks.push({ k: 'English', state: 'fail', text: `Minimum ${need[me.test]} on that test` })
   }
   return checks
 }
 
-// Order: programs we can check come first, then ones where we only have the school's own words, then ones with nothing.
-// A test the student has not taken yet is something to do. A result that is too low goes last.
+// Best chance first: no rule failed and at least one met, then only a test still to take, then what we cannot check, then a rule not met.
+// A test the student has not taken yet (todo) is not a failed rule.
+// The database picks the list with the same rules (intl_eligibility, step328). Change both together.
 function summarise(checks, p) {
   const fails = checks.filter((c) => c.state === 'fail')
-  if (fails.length) return { text: 'Not yet', tone: 'orange', order: fails.every((c) => c.todo) ? 2 : 5 }
-  if (checks.every((c) => c.missing)) return p.schoolUg || p.schoolEnglish ? { text: 'Read what the school says', tone: 'gray', order: 3 } : { text: 'Rules not added yet', tone: 'gray', order: 4 }
-  if (checks.every((c) => c.state === 'unknown')) return { text: 'Not checked yet', tone: 'gray', order: 2 }
-  if (checks.some((c) => c.state === 'unknown')) return { text: 'Meets the rules we have', tone: 'gray', order: 1 }
-  return { text: 'Meets the requirements', tone: 'green', order: 0 }
+  const passes = checks.filter((c) => c.state === 'pass')
+  const met = { met: passes.length, proved: passes.filter((c) => c.proved).length, todo: Number(fails.length > 0) }
+  if (fails.some((c) => !c.todo)) return { text: 'Not yet', tone: 'orange', order: 5, ...met }
+  if (fails.length) return { text: 'Test still needed', tone: 'orange', order: passes.length ? 0 : 1, ...met }
+  if (checks.every((c) => c.missing)) return p.schoolUg || p.schoolEnglish ? { text: 'Read what the school says', tone: 'gray', order: 3, ...met } : { text: 'Rules not added yet', tone: 'gray', order: 4, ...met }
+  if (!passes.length) return { text: p.schoolUg && checks.some((c) => c.ask) ? 'Read what the school says' : 'Not checked yet', tone: 'gray', order: 2, ...met }
+  if (checks.some((c) => c.state === 'unknown')) return { text: 'Meets the rules we have', tone: 'gray', order: 0, ...met }
+  return { text: 'Meets the requirements', tone: 'green', order: 0, ...met }
 }
 
 // The school's own entry rules in words, shown where we have no rule to check against.
 function schoolSays(p, checks, masters) {
   if (masters) return p.minDegreeClass || p.minGpa != null || !p.schoolPg ? [] : [['Masters entry', p.schoolPg]]
-  const missing = (k) => checks.some((c) => c.k === k && c.missing)
+  const missing = (k) => checks.some((c) => c.k === k && (c.missing || c.ask))
   return [missing('WASSCE') && p.schoolUg && ['Entry', p.schoolUg], missing('English') && p.schoolEnglish && ['English', p.schoolEnglish]].filter(Boolean)
 }
 
 function mastersLabel(p, cls, gpa) {
   const g = parseFloat(gpa)
   // A GPA only counts when the student gave one and the school states a minimum.
-  if (p.minGpa != null && Number.isFinite(g) && g < p.minGpa) return { text: `Below the stated GPA (${p.minGpa.toFixed(2)})`, tone: 'orange', order: 3 }
+  if (p.minGpa != null && Number.isFinite(g) && g < p.minGpa) return { text: `Below the stated GPA (${p.minGpa.toFixed(2)})`, tone: 'orange', order: 5 }
   if (!p.minDegreeClass) {
     if (p.minGpa != null) return Number.isFinite(g) ? { text: 'Meets the stated GPA', tone: 'green', order: 0 } : { text: `Needs a GPA of ${p.minGpa.toFixed(2)}. Enter yours to check.`, tone: 'gray', order: 2 }
-    return p.schoolPg ? { text: 'Read what the school says', tone: 'gray', order: 2 } : { text: 'Rules not added yet', tone: 'gray', order: 2.5 }
+    return p.schoolPg ? { text: 'Read what the school says', tone: 'gray', order: 3 } : { text: 'Rules not added yet', tone: 'gray', order: 4 }
   }
   return rank(cls) !== -1 && rank(cls) <= rank(p.minDegreeClass)
     ? { text: 'Meets the stated class', tone: 'green', order: 0 }
-    : { text: `Below the stated class (${p.minDegreeClass})`, tone: 'orange', order: 3 }
+    : { text: `Below the stated class (${p.minDegreeClass})`, tone: 'orange', order: 5 }
 }
 
 const tone = { pass: 'text-green-700', fail: 'text-red-700', unknown: 'text-neutral-500' }
@@ -140,36 +148,24 @@ function InternationalEligibilityInner() {
   const full = access.level === 'full'
   const schoolById = useMemo(() => Object.fromEntries(intl.schools.map((s) => [s.id, s])), [intl.schools])
   const { bySchool } = useSchoolScholarships()
-  const scholarshipKey = Object.keys(bySchool).length
   const masters = level === 'Masters'
   const satNum = sat === '' ? 0 : Number(sat)
   const satBad = sat !== '' && (satNum < 400 || satNum > 1600)
   const ready = masters ? go && !!cls : go && !satBad
 
-  // The programmes come from the server, only those matching what the student wants to study (up to 60 at a time).
+  // The database ranks every matching programme against the answers and sends the best 120. A changed answer asks again after a short pause.
+  const answers = useDebounced(JSON.stringify(masters ? { cls, gpa } : { grades, sat: satNum, test, score }))
   useEffect(() => {
     if (!ready) { setPool({ items: [], total: 0, busy: false }); return }
     // Wait for the scholarship list (it comes with the catalogue). Starting earlier fetched everything twice.
     if (loading) return
     let live = true
     setPool((x) => ({ ...x, busy: true }))
-    const places = picked.length ? picked : ['']
-    // Schools that have a scholarship are fetched on their own as well, so their programmes are not lost in a long list.
-    const level = masters ? 'Masters' : 'Undergraduate'
-    const withAid = Object.keys(bySchool).filter((id) => schoolById[id] && (!picked.length || picked.includes(schoolById[id].country)))
-    Promise.all([
-      Promise.all(places.map((country) => searchPrograms({ scope: 'intl', q: dStudy, level, country, limit: Math.max(12, Math.floor(60 / places.length)), offset: 0 }))),
-      listProgramsAtSchools({ schoolIds: withAid, q: dStudy, level, limit: 60 }),
-    ])
-      .then(async ([rs, aidIds]) => {
-        const ids = [...new Set([...rs.flatMap((r) => r.rows.map((x) => x.id)), ...aidIds])]
-        const total = rs.reduce((n, r) => n + r.total, 0)
-        const items = await getProgramsFull(ids)
-        if (live) setPool({ items, total, busy: false })
-      })
+    eligiblePrograms({ level: masters ? 'Masters' : 'Undergraduate', q: dStudy, countries: picked, ...JSON.parse(answers) })
+      .then(({ items, total }) => { if (live) setPool({ items, total, busy: false }) })
       .catch(() => live && setPool({ items: [], total: 0, busy: false }))
     return () => { live = false }
-  }, [ready, loading, masters, dStudy, pickedKey, scholarshipKey])
+  }, [ready, loading, masters, dStudy, pickedKey, answers])
 
   // The course groups of the programmes found for what the student typed. Used for scholarships tied to a course.
   const studyFields = useMemo(() => (study ? [...new Set(pool.items.map((p) => p.field).filter(Boolean))] : []), [study, pool.items])
@@ -184,9 +180,9 @@ function InternationalEligibilityInner() {
         const checks = bachelorsChecks(p, me)
         return { p, lab: summarise(checks, p), checks }
       })
-      // Programmes at a school with a scholarship come first, fully funded before partial. Inside each group the closest fit comes first.
+      // Best chance first, then the most requirements met, then no test left to take, then schools with a scholarship. Ties keep the order the database gave.
       .map((r) => ({ ...r, aid: Math.min(9, ...forLevel(bySchool[r.p.schoolId], masters).map((x) => fundingRank(x.fundingType))) }))
-      .sort((a, b) => a.aid - b.aid || a.lab.order - b.lab.order || a.p.name.localeCompare(b.p.name))
+      .sort((a, b) => a.lab.order - b.lab.order || (b.lab.met || 0) - (a.lab.met || 0) || (a.lab.todo || 0) - (b.lab.todo || 0) || (b.lab.proved || 0) - (a.lab.proved || 0) || a.aid - b.aid)
   }, [pool.items, masters, cls, gpa, grades, satNum, test, score, ready, bySchool])
 
   const setGrade = (i, v) => setGrades((g) => g.map((x, j) => (j === i ? v : x)))

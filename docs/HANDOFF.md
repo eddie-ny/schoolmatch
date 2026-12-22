@@ -110,9 +110,15 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
-### 22 Dec 2026: missing rules are left out of the eligibility cards
-- Owner: "if the rule is not available just exclude it". The website page and the app screen no longer print "We do not have this rule yet"; the line is left out. The programme stays in the list and the ranking is unchanged. When every rule is missing the label is "Read what the school says" or "Check with the school". A simpler card design is being drawn for the owner to choose.
+### 22 Dec 2026: new Eligibility (abroad) design, website and app
+- Owner said the cards were too wordy and approved a simpler design ("Yessssss, I like this"). After "Check my eligibility" the form gives way to "Your matches": a summary with Edit, Schools / Scholarships, and short cards (name, school, one answer, one scholarship tag), a few at a time with "Show more". The rules, scholarships and the school's own text open on a tap (app: `EligibilityDetail`, a screen in the Shell stack; website: a dialog).
+- The scholarship tag never showed in the app because the card did not draw it. The tag now counts only open scholarships for the student's level, course, gender and SAT.
+- The Scholarships view follows the chosen countries, and the long list of fields is now "For Engineering and 4 other fields". `src/components/ScholarshipsForYou.jsx` is shared, so Local eligibility on the website has the new scholarship cards too.
+- Fixed on the way: `forLevel(.., masters)` matched "graduate" inside "Undergraduate", so masters students saw bachelors-only scholarships. The same pattern is still in `intl_eligibility()` (step329, step332); there it only affects the order of equal programmes. Fix it in the next step that touches the function.
+- Website pieces: `src/components/MatchCard.jsx`. The owner may want this style on the rest of the app if it goes well.
 
+### 22 Dec 2026: missing rules are left out of the eligibility cards
+- Owner: "if the rule is not available just exclude it". The website page and the app screen no longer print "We do not have this rule yet"; the line is left out. The programme stays in the list and the ranking is unchanged. When every rule is missing the label is "Read what the school says" or "Check with the school". 
 ### 22 Dec 2026, entry rules for UK degrees (Claude Code)
 - step330 (written, the owner said yes 22 Dec, runs after step326 once PR 61 is merged): the check needs WASSCE and English rules, and most UK rows had none. Read from each university's Ghana page and 7,610 course pages.
 - The old UK `min_wassce_grade` was wrong for most schools that had one: it was the English grade or the foundation year grade, so the check said "pass" where WASSCE alone is not accepted. step330 clears those.

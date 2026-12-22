@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadCatalog, clearSearchCache, retrying } from '../lib/api'
+import { loadPublicCatalog, loadMemberCatalog, buildCatalog, freshReadsOn, clearSearchCache, retrying } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
 import { SHOW_INTERNATIONAL } from '../lib/constants'
 
@@ -7,6 +7,16 @@ import { SHOW_INTERNATIONAL } from '../lib/constants'
 // The cache is keyed by who is signed in and their access level, because the details a person may read depend on both.
 const TTL = 5 * 60 * 1000
 let cached = null // { key, at, promise, value }
+// The public lists are the same for everyone, so signing in does not download them again. Staff read fresh ones, so those are kept apart.
+let publicLists = null // { fresh, at, promise }
+function getPublicLists() {
+  const fresh = freshReadsOn()
+  if (publicLists && publicLists.fresh === fresh && Date.now() - publicLists.at < TTL) return publicLists.promise
+  const entry = { fresh, at: Date.now(), promise: retrying(loadPublicCatalog) }
+  entry.promise.catch(() => { if (publicLists === entry) publicLists = null })
+  publicLists = entry
+  return entry.promise
+}
 
 // A scholarship whose deadline has passed is out of date, so it is not shown. No deadline means it is shown.
 const notExpired = (s) => !s.deadline || String(s.deadline).slice(0, 10) >= new Date().toISOString().slice(0, 10)
@@ -36,16 +46,18 @@ function shape(c) {
   }
 }
 
-function getCatalog(key) {
+function getCatalog(key, full) {
   if (cached && cached.key === key && Date.now() - cached.at < TTL) return cached
   const entry = { key, at: Date.now(), value: null }
-  entry.promise = retrying(() => loadCatalog()).then((c) => (entry.value = shape(c)))
+  // If only the member details fail, the lists still show, without the details.
+  entry.promise = Promise.all([getPublicLists(), full ? retrying(loadMemberCatalog).catch(() => null) : null])
+    .then(([pub, member]) => (entry.value = shape(buildCatalog(pub, member))))
   entry.promise.catch(() => { if (cached === entry) cached = null })
   cached = entry
   return entry
 }
 
-export function clearCatalogCache() { cached = null; clearSearchCache() }
+export function clearCatalogCache() { cached = null; publicLists = null; clearSearchCache() }
 export function retryCatalog() { cached = null }
 
 export function useCatalog() {
@@ -55,7 +67,7 @@ export function useCatalog() {
   const [data, setData] = useState(hit ? { ...hit, loading: false, error: '' } : { schools: [], programs: [], scholarships: [], intl: { schools: [], programs: [], scholarships: [] }, loading: true, error: '' })
   useEffect(() => {
     let live = true
-    const entry = getCatalog(key)
+    const entry = getCatalog(key, access.level === 'full')
     if (entry.value) { setData({ ...entry.value, loading: false, error: '' }); return }
     setData((d) => (d.loading ? d : { ...d, loading: true }))
     entry.promise

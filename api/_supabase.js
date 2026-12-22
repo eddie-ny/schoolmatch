@@ -6,8 +6,9 @@ const BASE = process.env.VITE_SUPABASE_URL
 const KEY = process.env.VITE_SUPABASE_ANON_KEY
 
 // Fresh for 10 minutes on the CDN; after that the old copy is served at once while a new one is fetched.
+// If the database is down, the CDN may keep serving the last good copy for up to a day (stale-if-error).
 // The browser itself always asks the CDN again (max-age=0), so a staff edit shows on the public site within about 10 minutes.
-export const CACHED = 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400'
+export const CACHED = 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400'
 
 export function json(body, status = 200, cache = CACHED) {
   return new Response(typeof body === 'string' ? body : JSON.stringify(body), {

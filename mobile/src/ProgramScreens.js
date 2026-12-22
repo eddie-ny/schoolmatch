@@ -143,6 +143,8 @@ export function ProgramDetail({ id, onBack, onOpenSchool, onCheck }) {
   const isSaved = variants.some((v) => saved.ids.has(v.id))
   const masters = p.level === 'Masters'
   const feeUsd = variants.find((v) => v.feesUsd != null)?.feesUsd
+  // US master's hold the school's average graduate fee (step323), not the price of the programme.
+  const feeAvg = !!variants.find((v) => v.feesUsd != null)?.entryNote?.includes("school's average")
   const feeGhs = variants.find((v) => v.feesGhs != null)?.feesGhs
   const feeOther = variants.find((v) => v.feeAmount != null)
   const duration = variants.find((v) => v.durationYears != null)?.durationYears
@@ -155,7 +157,8 @@ export function ProgramDetail({ id, onBack, onOpenSchool, onCheck }) {
     modes.length ? `It can also be studied by ${modes.map((m) => m.toLowerCase()).join(', ')}.` : '',
   ].filter(Boolean).join(' ')
   const abroad = !!school?.country && school.country.toLowerCase() !== 'ghana'
-  const feeText = feeUsd != null ? `${money(feeUsd, 'USD')} per year.${abroad ? ' This is the price international students usually pay.' : ''}`
+  const feeText = feeAvg ? `About ${money(feeUsd, 'USD')} per year. This is the average for graduate students at ${school?.name}, not the price of this programme. Check with the school.`
+    : feeUsd != null ? `${money(feeUsd, 'USD')} per year.${abroad ? ' This is the price international students usually pay.' : ''}`
     : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year${feeOther.feeCurrency === 'EUR' ? '. This is the price international students usually pay.' : ', worked out from the full course fee and the course length.'}`
     : feeGhs != null ? `${money(feeGhs, 'GHS')} per year.` : 'The fee has not been added yet. Check with the school.'
 
@@ -193,7 +196,7 @@ export function ProgramDetail({ id, onBack, onOpenSchool, onCheck }) {
       </View>
 
       <View style={[cardStyle, { marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingBottom: 2 }]}>
-        <Fact label="Tuition per year">{feeUsd != null ? money(feeUsd, 'USD') : feeOther ? money(feeOther.feeAmount, feeOther.feeCurrency) : feeGhs != null ? money(feeGhs, 'GHS') : 'Not added yet'}</Fact>
+        <Fact label={feeAvg ? 'Average fee per year' : 'Tuition per year'}>{feeUsd != null ? money(feeUsd, 'USD') : feeOther ? money(feeOther.feeAmount, feeOther.feeCurrency) : feeGhs != null ? money(feeGhs, 'GHS') : 'Not added yet'}</Fact>
         <Fact label="Duration">{duration != null ? `${duration} ${duration === 1 ? 'year' : 'years'}` : 'Not added yet'}</Fact>
         <Fact label="Level">{p.level || 'Undergraduate'}</Fact>
         <Fact label="Campus location">{where}</Fact>

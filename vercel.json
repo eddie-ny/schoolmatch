@@ -3,6 +3,14 @@
   "redirects": [
     { "source": "/download/jamba.apk", "destination": "https://github.com/eddie-ny/schoolmatch/releases/latest/download/jamba.apk", "permanent": false }
   ],
+  "images": {
+    "sizes": [256, 1080],
+    "remotePatterns": [
+      { "protocol": "https", "hostname": "upload.wikimedia.org", "pathname": "^/wikipedia/.*$" },
+      { "protocol": "https", "hostname": "thumb.wikimedia.org", "pathname": "^/wikipedia/.*$" }
+    ],
+    "minimumCacheTTL": 2678400
+  },
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
   "headers": [
     {

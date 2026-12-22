@@ -109,6 +109,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 22 Dec 2026, Wikimedia pictures through our own domain (claude.ai)
+- The User-Agent fix of PR #39 did not work on the owner's phone: every Wikimedia logo still showed initials, while a logo from jambaconsult.com (Dún Laoghaire) showed. `vercel.json` now allows `/_vercel/image?url=<wikimedia address>&w=256 or 1080&q=75` (Vercel Image Optimization, kept 31 days); the app loads Wikimedia logos and photos through it. Counts against the Vercel plan's monthly image limit: two sizes only, so keep it that way.
+
 ### 22 Dec 2026, school logos (claude.ai)
 - Owner saw no logos in the app. Two causes. (1) Android: Wikimedia refuses the default Android user agent, so logos that exist did not show; fixed with `imageSource()` in `mobile/src/lib/thumb.js` (PR #39, merged into mobile, in Expo Go, waiting for the owner's phone check). (2) 375 schools outside Ghana had no logo in the database.
 - step321 (APPLIED 22 Dec by the owner, checked live: all 368 match the file, catalogue shows 7 without a logo) gives 368 of them a logo: 337 from the school's Wikipedia article, 10 from the main campus, 21 files in `public/logos/schools/` (schools' own websites, plus Lincoln Bishop's white logo on a dark background). Many are not free-licence: owner's decision, the client's lawyer handles legal matters. It also corrects University of Connecticut-Hartford Campus, which showed the University of Hartford's logo. Deploy the website before applying.

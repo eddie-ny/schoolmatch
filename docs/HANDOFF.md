@@ -119,7 +119,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ### 22 Dec 2026, quick fix now reaches the website app (claude.ai)
 - The release below (f79d1f4, 11:59) reached no phone: Expo's channel `website` had no branch linked, so build 4 got HTTP 400 "There are no branches linked to the channel". Owner reported it.
-- `website-update.yml` now runs `eas channel:edit website --branch website` after each publish (PR #59, mobile). Republished 12:30 from mobile 351c477, same app code. Asked as build 4, Expo now answers 200 with that update. Owner still to confirm on the phone (Account settings says "Delete account").
+- `website-update.yml` now runs `eas channel:edit website --branch website` after each publish (PR #59, mobile). Republished 12:30 from mobile 351c477, same app code. Asked as build 4, Expo now answers 200 with that update. Owner confirmed on the phone at 12:33: logos and "Delete account" show.
 - After every `app-release` push, check it as an installed app, a green workflow is not proof: `curl -i -H 'expo-platform: android' -H 'expo-runtime-version: 1.0.0' -H 'expo-channel-name: website' -H 'expo-protocol-version: 1' -H 'accept: multipart/mixed,application/expo+json,application/json' https://u.expo.dev/dc69ab66-c16d-4dd2-8223-6b604b0e1ce9` must give 200 and a manifest with the new `createdAt`.
 
 ### 22 Dec 2026, first quick fix to the public Android app (claude.ai)

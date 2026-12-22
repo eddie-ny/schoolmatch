@@ -5,7 +5,7 @@ import * as api from './lib/api'
 import { getAccess } from './lib/access'
 import { FIELDS, PROGRAMS_PAGE, SCHOOLS_PAGE, colors } from './lib/constants'
 import { SCHOOL_CATEGORIES, schoolCategory, schoolCategoryLabel } from './lib/schoolCategory'
-import { thumbUrl } from './lib/thumb'
+import { imageSource } from './lib/thumb'
 import { useScholarships } from './ScholarshipContext'
 import { Monogram, SchoolCard, cardStyle, useDebounced, usePull } from './SchoolParts'
 import { Badge, BackLink, Button, Gate, Chips, ErrorText, Input, Pager, Screen, ScopeSwitch, SelectField, ShellActions, Title, styles, useScope } from './ui'
@@ -154,7 +154,7 @@ export function SchoolDetail({ id, q: q0 = '', field: field0 = '', onBack, onOpe
       <BackLink label="Back" onPress={onBack} />
       <View style={[cardStyle, { padding: 0, gap: 0, overflow: 'hidden' }]}>
         {school.imageUrl && !imgBad
-          ? <Image source={{ uri: thumbUrl(school.imageUrl, 960) }} onError={() => setImgBad(true)} style={{ height: 130, width: '100%' }} resizeMode="cover" />
+          ? <Image source={imageSource(school.imageUrl, 960)} onError={() => setImgBad(true)} style={{ height: 130, width: '100%' }} resizeMode="cover" />
           : <View style={{ height: 90, backgroundColor: colors.greenSoft }} />}
         <View style={{ padding: 16, gap: 10 }}>
           <Monogram name={school.name} logo={school.logoUrl} kind={schoolCategory(school)} size={64} />

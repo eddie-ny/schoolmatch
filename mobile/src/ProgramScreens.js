@@ -9,7 +9,7 @@ import { getAccess } from './lib/access'
 import { PROGRAMS_PAGE, colors } from './lib/constants'
 import { fullDegreeName } from './lib/degreeNames'
 import { SAT, keyFacts, money } from './lib/programFacts'
-import { thumbUrl } from './lib/thumb'
+import { imageSource } from './lib/thumb'
 import { variantLabel } from './lib/variants'
 import { Monogram, cardStyle, useDebounced, usePull } from './SchoolParts'
 import { Badge, BackLink, Button, ErrorText, Gate, Input, Pager, Screen, ScopeSwitch, SelectField, Title, styles, useScope } from './ui'
@@ -174,7 +174,7 @@ export function ProgramDetail({ id, onBack, onOpenSchool, onCheck }) {
       <BackLink label="Back" onPress={onBack} />
       <View style={[cardStyle, { padding: 0, gap: 0, overflow: 'hidden' }]}>
         {school?.imageUrl && !imgBad
-          ? <Image source={{ uri: thumbUrl(school.imageUrl, 960) }} onError={() => setImgBad(true)} style={{ height: 130, width: '100%' }} resizeMode="cover" />
+          ? <Image source={imageSource(school.imageUrl, 960)} onError={() => setImgBad(true)} style={{ height: 130, width: '100%' }} resizeMode="cover" />
           : <View style={{ height: 90, backgroundColor: colors.greenSoft }} />}
         <View style={{ padding: 16, gap: 12 }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>

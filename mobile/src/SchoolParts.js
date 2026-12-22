@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { SITE, colors } from './lib/constants'
 import { logoFor } from './lib/logos'
 import { schoolCategory, schoolCategoryLabel } from './lib/schoolCategory'
-import { thumbUrl } from './lib/thumb'
+import { imageSource } from './lib/thumb'
 import { Badge, Button } from './ui'
 import { ScholarshipBadge } from './ScholarshipContext'
 
@@ -35,7 +35,7 @@ export function Monogram({ name, logo, kind, size = 48 }) {
   if (url && !broken) {
     return (
       <View style={[box, { backgroundColor: '#fff' }]}>
-        <Image source={{ uri: thumbUrl(url, 250) }} resizeMode="contain" onError={() => setBroken(true)} style={{ width: size - 8, height: size - 8 }} />
+        <Image source={imageSource(url, 250)} resizeMode="contain" onError={() => setBroken(true)} style={{ width: size - 8, height: size - 8 }} />
       </View>
     )
   }

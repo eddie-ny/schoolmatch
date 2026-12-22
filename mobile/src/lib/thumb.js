@@ -1,3 +1,5 @@
+import { SITE } from './constants'
+
 // Wikimedia only serves thumbnails in set widths. Ask for the smallest one that is big enough, so lists download small images.
 const SIZES = [120, 250, 330, 500, 960, 1280, 1920]
 const pick = (w) => SIZES.find((s) => s >= w) || 1920
@@ -11,4 +13,11 @@ export function thumbUrl(url, width) {
   m = path.match(/^(https:\/\/)(?:upload|thumb)(\.wikimedia\.org\/wikipedia\/commons\/)([0-9a-f]\/[0-9a-f]{2})\/([^/]+\.(?:jpe?g|png|gif|svg))$/i)
   if (m) return `${m[1]}upload${m[2]}thumb/${m[3]}/${m[4]}/${w}px-${m[4]}${/\.svg$/i.test(m[4]) ? '.png' : ''}${query ? '?' + query : ''}`
   return url
+}
+
+// What <Image source> needs for a picture from the internet. Android loads pictures with the name "okhttp", which Wikimedia
+// refuses (403, seen 22 Dec 2026: no Wikimedia logo or photo showed), so the app says who it is, as Wikimedia asks (https://w.wiki/4wJS).
+export function imageSource(url, width) {
+  const uri = thumbUrl(url, width)
+  return /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(uri || '') ? { uri, headers: { 'User-Agent': `Jamba/1.0 (${SITE})` } } : { uri }
 }

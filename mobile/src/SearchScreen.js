@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as api from './lib/api'
-import { FIELDS, colors } from './lib/constants'
+import { Empty, isGhana, place, programLine, schoolLine, shortSchool } from './cards'
+import { FIELDS, FIELD_ICONS, colors } from './lib/constants'
+import { schoolCategory } from './lib/schoolCategory'
 import { useScholarships } from './ScholarshipContext'
 import { Monogram, useDebounced } from './SchoolParts'
-import { Badge, ErrorText, useScope } from './ui'
+import { Chip, Circle, ErrorText, H2, Item, Rows, Screen, SearchBox, Spinner, Strip, styles, useScope } from './ui'
 
-// One search box for the whole app (30 Nov 2026, owner's request), opened from the magnifier in the header.
-// Works like Instagram's search: type once, then switch between Top, Schools, Programs, Scholarships and Fields.
-// It follows the Local/International switch like every other tab (owner, 30 Nov 2026): Local = Ghana only, International = everything else.
-const TABS = [['top', 'Top'], ['schools', 'Schools'], ['programs', 'Programs'], ['scholarships', 'Scholarships'], ['fields', 'Fields']]
+// One search box for the whole app (30 Nov 2026, owner's request), opened from Home: type once, then narrow with the chips.
+// It follows the Ghana/Abroad switch like every other tab (owner, 30 Nov 2026).
+const TABS = [['top', 'All'], ['programs', 'Programmes'], ['schools', 'Schools'], ['scholarships', 'Scholarships']]
 const RECENT_KEY = 'wemk.search.recent'
-const isGhana = (c) => /^ghana$/i.test(String(c || '').trim())
 const words = (q) => q.trim().toLowerCase().split(/\s+/).filter(Boolean)
 const hit = (text, ws) => ws.every((w) => String(text || '').toLowerCase().includes(w))
 
@@ -86,127 +86,72 @@ export default function SearchScreen({ onBack, onOpenSchool, onOpenProgram, onOp
 
   const ws = words(dq)
   // Same split as the Scholarships tab: Local = Ghana only, International = every other country.
-  const scholarships = useMemo(() => (ws.length ? rank(sch.rows.filter((s) => (scope === 'local' ? isGhana(s.country) : !isGhana(s.country)) && hit(`${s.name} ${s.funder} ${s.country} ${s.schoolName}`, ws)), (s) => s.name, ws) : []), [sch.rows, dq, scope]) // eslint-disable-line react-hooks/exhaustive-deps
+  const scholarships = useMemo(() => (ws.length ? rank(sch.rows.filter((s) => (scope === 'local') === isGhana(s.country) && hit(`${s.name} ${s.funder} ${s.country} ${s.schoolName}`, ws)), (s) => s.name, ws) : []), [sch.rows, dq, scope]) // eslint-disable-line react-hooks/exhaustive-deps
   const sideFields = allFields.filter((f) => f.scope === scope)
   const fields = ws.length ? sideFields.filter((f) => hit(f.field, ws)) : []
   const searching = dq.length >= 2
   const open = (fn) => (x) => { remember(q); fn(x) }
 
-  const schoolRow = (r) => (
-    <Row key={`s${r.school.id}`} onPress={() => open(onOpenSchool)({ id: r.school.id, q: dq })}
-      left={<Monogram name={r.school.name} logo={r.school.logoUrl} size={44} />}
-      title={r.school.name}
-      sub={nameScore(r.school.name, ws) === 0 && r.matches?.length ? `Has ${r.matched || r.matches.length} matching program${(r.matched || r.matches.length) === 1 ? '' : 's'}, for example ${r.matches[0].name || r.matches[0]}` : [r.school.city, r.school.country].filter(Boolean).join(', ')}
-      tag="School" />
-  )
+  const schoolRow = ({ school: x, matches, matched }) => {
+    const n = matched || matches?.length || 0
+    return <Item key={x.id} left={<Monogram name={x.name} logo={x.logoUrl} kind={schoolCategory(x)} size={44} />} title={x.name} onPress={() => open(onOpenSchool)({ id: x.id, q: nameScore(x.name, ws) ? '' : dq })}
+      sub={nameScore(x.name, ws) === 0 && n ? `${n} matching programme${n === 1 ? '' : 's'}` : [x.city, scope === 'local' ? '' : x.country].filter(Boolean).join(', ')} />
+  }
   const programRow = (p) => (
-    <Row key={`p${p.id}`} onPress={() => open(onOpenProgram)({ id: p.id })}
-      left={<Monogram name={p.schoolName} logo={p.schoolLogo} size={44} />}
-      title={p.name} sub={[p.level, p.schoolName, p.schoolCountry].filter(Boolean).join(' · ')} tag="Program" />
+    <Item key={p.id} left={<Monogram name={p.schoolName} logo={p.schoolLogo} size={44} />} title={p.name} onPress={() => open(onOpenProgram)({ id: p.id })}
+      sub={[scope === 'local' ? shortSchool(p.schoolName) : schoolLine(p.schoolName, p.schoolCity, p.schoolCountry), p.level !== 'Undergraduate' ? programLine({ level: p.level }) : ''].filter(Boolean).join(', ')} />
   )
   const scholarshipRow = (s) => (
-    <Row key={`g${s.id}`} onPress={() => open(onOpenScholarship)({ id: s.id })}
-      left={<Circle icon="ribbon" />}
-      title={s.name} sub={[s.funder || s.schoolName, s.country].filter(Boolean).join(' · ')} tag={s.fundingType === 'Full' ? 'Fully funded' : 'Scholarship'} />
+    <Item key={s.id} left={<Monogram name={s.schoolName || s.funder || s.name} logo={s.schoolLogo} size={44} />} title={s.name} onPress={() => open(onOpenScholarship)({ id: s.id })}
+      sub={[scope === 'local' ? s.funder || s.schoolName : place(s.schoolName || s.funder, s.country), s.fundingType === 'Full' ? 'Fully funded' : ''].filter(Boolean).join(', ')} />
   )
   const fieldRow = (f) => (
-    <Row key={`f${f.scope}${f.field}`} onPress={() => { remember(q); onOpenField(f.field, f.scope) }} left={<Circle icon="pricetag" />} title={f.field}
-      sub={`${f.n ? `${Number(f.n).toLocaleString()} programs` : 'Programs in this field'}`} tag={f.scope === 'local' ? 'Ghana' : 'International'} />
+    <Item key={f.field} left={<Circle icon={FIELD_ICONS[f.field] || 'book-outline'} />} title={f.field} onPress={() => { remember(q); onOpenField(f.field, f.scope) }}
+      sub={f.n ? `${Number(f.n).toLocaleString()} programmes${scope === 'local' ? ' in Ghana' : ''}` : ''} />
   )
 
-  const counts = { schools: st.schoolTotal, programs: st.programTotal, scholarships: scholarships.length, fields: fields.length }
-  let body
-  if (!searching) {
-    body = (
-      <View>
-        {recent.length > 0 && <Text style={heading}>Recent</Text>}
-        {recent.map((r) => (
-          <View key={r} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }}>
-            <Pressable style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 }} onPress={() => setQ(r)}>
-              <Ionicons name="time-outline" size={20} color={colors.muted} /><Text style={{ fontSize: 15, color: colors.ink }}>{r}</Text>
-            </Pressable>
-            <Pressable onPress={() => forget(r)} hitSlop={10} accessibilityLabel={`Remove ${r}`}><Ionicons name="close" size={18} color={colors.muted} /></Pressable>
-          </View>
-        ))}
-        <Text style={heading}>{scope === 'local' ? 'Browse Ghana programs by field' : 'Browse international programs by field'}</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {(scope === 'local' ? sideFields : [...sideFields].sort((a, b) => Number(b.n || 0) - Number(a.n || 0)).slice(0, 12)).map((f) => (
-            <Pressable key={f.field} onPress={() => onOpenField(f.field, scope)} style={{ borderWidth: 1, borderColor: colors.line, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#fff' }}>
-              <Text style={{ fontSize: 14, color: colors.ink }}>{f.field}</Text>
-            </Pressable>
-          ))}
-        </View>
-        <Text style={[heading, { fontWeight: '400', color: colors.muted }]}>{`Type at least 2 letters to search ${scope === 'local' ? 'Ghana' : 'international'} schools, programs and scholarships. Use the ${scope === 'local' ? 'LOCAL' : 'INTERNATIONAL'} switch at the top to change sides.`}</Text>
-      </View>
-    )
-  } else if (tab === 'top') {
-    const list = [...fields.slice(0, 2).map(fieldRow), ...(st.schools.some((r) => nameScore(r.school.name, ws) > 0) ? st.schools.filter((r) => nameScore(r.school.name, ws) > 0) : st.schools).slice(0, 4).map(schoolRow), ...st.programs.slice(0, 5).map(programRow), ...scholarships.slice(0, 3).map(scholarshipRow)]
-    body = list.length ? list : <Empty loading={st.loading || sch.loading} />
-  } else {
-    const map = { schools: [st.schools, schoolRow], programs: [st.programs, programRow], scholarships: [scholarships.slice(0, 60), scholarshipRow], fields: [fields, fieldRow] }
-    const [rows, fn] = map[tab]
-    const total = counts[tab]
-    body = rows.length ? (
-      <View>
-        {rows.map(fn)}
-        {(tab === 'schools' || tab === 'programs') && total > rows.length && (
-          <Text style={{ fontSize: 13, color: colors.muted, paddingVertical: 12 }}>Showing {rows.length} of {total.toLocaleString()}. Add more words to narrow it down.</Text>
-        )}
-      </View>
-    ) : <Empty loading={st.loading || (tab === 'scholarships' && sch.loading)} />
-  }
+  // Schools whose own name matches come first; ones that only have a matching programme show when no name matches.
+  const named = st.schools.filter((r) => nameScore(r.school.name, ws) > 0)
+  const all = tab === 'top'
+  const groups = [
+    ['schools', 'Schools', all ? (named.length ? named : st.programs.length ? [] : st.schools).slice(0, 4) : st.schools, schoolRow, st.schoolTotal],
+    ['programs', 'Programmes', all ? st.programs.slice(0, 5) : st.programs, programRow, st.programTotal],
+    ['scholarships', 'Scholarships', all ? scholarships.slice(0, 3) : scholarships.slice(0, 60), scholarshipRow, scholarships.length],
+  ].filter(([k, , rows]) => rows.length && (all || k === tab))
+  const none = !groups.length && !(all && fields.length)
+  const popular = scope === 'local' ? sideFields : [...sideFields].sort((a, b) => Number(b.n || 0) - Number(a.n || 0)).slice(0, 12)
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingTop: 10 }}>
-        <Pressable onPress={onBack} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back"><Ionicons name="arrow-back" size={24} color={colors.ink} /></Pressable>
-        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#efeee6', borderRadius: 12, paddingHorizontal: 12 }}>
-          <Ionicons name="search" size={18} color={colors.muted} />
-          <TextInput ref={input} autoFocus value={q} onChangeText={setQ} placeholder={scope === 'local' ? 'Search Ghana schools, programs...' : 'Search schools abroad, programs...'} placeholderTextColor="#8a8a8a"
-            style={{ flex: 1, paddingVertical: 10, fontSize: 16, color: colors.ink }} autoCorrect={false} returnKeyType="search" onSubmitEditing={() => remember(q)} />
-          {!!q && <Pressable onPress={() => { setQ(''); input.current?.focus() }} hitSlop={10} accessibilityLabel="Clear search"><Ionicons name="close-circle" size={18} color={colors.muted} /></Pressable>}
-        </View>
+    <Screen gap={16}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: -8 }}>
+        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back" style={{ width: 44, height: 52, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="chevron-back" size={24} color={colors.ink} /></Pressable>
+        <View style={{ flex: 1 }}><SearchBox inputRef={input} autoFocus value={q} onChange={(v) => { setQ(v); if (!v) input.current?.focus() }} placeholder={scope === 'local' ? 'Search in Ghana' : 'Search abroad'} onSubmit={() => remember(q)} /></View>
       </View>
-      {searching && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 0, borderBottomWidth: 1, borderColor: colors.line, marginTop: 8 }} contentContainerStyle={{ paddingHorizontal: 8 }}>
-          {TABS.map(([k, label]) => {
-            const on = k === tab
-            const n = counts[k]
-            return (
-              <Pressable key={k} onPress={() => setTab(k)} accessibilityRole="tab" accessibilityState={{ selected: on }}
-                style={{ paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 2, borderColor: on ? colors.ink : 'transparent' }}>
-                <Text style={{ fontSize: 14, fontWeight: on ? '700' : '500', color: on ? colors.ink : colors.muted }}>{label}{k !== 'top' && !st.loading && n > 0 ? ` ${n > 999 ? '999+' : n}` : ''}</Text>
-              </Pressable>
-            )
-          })}
-        </ScrollView>
+      {searching && <Strip>{TABS.map(([k, label]) => <Chip key={k} label={label} on={k === tab} onPress={() => setTab(k)} />)}</Strip>}
+      <ErrorText>{st.error}</ErrorText>
+
+      {!searching && (
+        <>
+          {recent.length > 0 && (
+            <>
+              <H2>Recent</H2>
+              <Rows>{recent.slice(0, 5).map((r) => <Item key={r} left={<Ionicons name="time-outline" size={22} color={colors.muted} />} title={r} onPress={() => setQ(r)}
+                right={<Pressable onPress={() => forget(r)} hitSlop={14} accessibilityRole="button" accessibilityLabel={`Remove ${r}`}><Ionicons name="close" size={20} color={colors.muted} /></Pressable>} />)}</Rows>
+            </>
+          )}
+          <H2>Fields of study</H2>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9 }}>{popular.map((f) => <Chip key={f.field} label={f.field} onPress={() => onOpenField(f.field, scope)} />)}</View>
+        </>
       )}
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-        {!!st.error && <ErrorText>{st.error}</ErrorText>}
-        {body}
-      </ScrollView>
-    </View>
+      {searching && none && (st.loading || sch.loading ? <Spinner /> : !st.error && <Empty icon="search-outline" title="Nothing found" text="Try other words, or switch between Ghana and Abroad on Home." />)}
+      {searching && all && fields.length > 0 && <><H2>Fields</H2><Rows>{fields.slice(0, 2).map(fieldRow)}</Rows></>}
+      {searching && groups.map(([k, title, rows, row, total]) => (
+        <View key={k} style={{ gap: 12, opacity: st.loading ? 0.5 : 1 }}>
+          <H2 link={all && total > rows.length ? 'See all' : ''} onPress={() => setTab(k)}>{title}</H2>
+          <Rows>{rows.map(row)}</Rows>
+          {!all && total > rows.length && <Text style={styles.small}>Showing {rows.length} of {total.toLocaleString()}. Add more words to narrow it down.</Text>}
+        </View>
+      ))}
+    </Screen>
   )
 }
-
-function Row({ left, title, sub, tag, onPress }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 }}>
-      {left}
-      <View style={{ flex: 1 }}>
-        <Text style={{ fontSize: 15, fontWeight: '600', color: colors.ink }} numberOfLines={2}>{title}</Text>
-        {!!sub && <Text style={{ fontSize: 13, color: colors.muted }} numberOfLines={1}>{sub}</Text>}
-      </View>
-      {!!tag && <Badge>{tag}</Badge>}
-    </Pressable>
-  )
-}
-
-const Circle = ({ icon }) => (
-  <View style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.line, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.greenSoft }}>
-    <Ionicons name={icon} size={20} color={colors.ink} />
-  </View>
-)
-
-const Empty = ({ loading }) => <Text style={{ fontSize: 15, color: colors.muted, paddingVertical: 16 }}>{loading ? 'Searching...' : 'No results. Try other words.'}</Text>
-const heading = { fontSize: 15, fontWeight: '700', color: colors.ink, marginTop: 8, marginBottom: 8 }

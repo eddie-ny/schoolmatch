@@ -1,25 +1,22 @@
 import { useContext, useEffect, useMemo, useState } from 'react'
-import { ActivityIndicator, Pressable, Text, View } from 'react-native'
-import { Ionicons } from '@expo/vector-icons'
+import { Pressable, Text, View } from 'react-native'
 import { useAuth } from './AuthContext'
 import EligibilityScreen from './EligibilityScreen'
-import { useSaved } from './SavedContext'
+import { Answer, Check, Empty, Funding, Gate, Head, Heart, ListCard, Tag, place } from './cards'
+import { GradeRow } from './grades'
 import { forLevel, useScholarships } from './ScholarshipContext'
 import { matchScholarship } from './lib/scholarshipMatch'
 import * as api from './lib/api'
 import { getAccess } from './lib/access'
 import { DEGREE_CLASSES, GRADES, colors } from './lib/constants'
 import { fundingRank } from './lib/scholarshipSections'
-import { Monogram, useDebounced } from './SchoolParts'
-import { Button, Card, Chips, ErrorText, Field, Gate, Input, ScopeSwitch, Screen, SelectField, ShellActions, Title, styles, useScope } from './ui'
+import { useDebounced } from './SchoolParts'
+import { BackLink, Button, Card, Chip, ErrorText, Field, Fold, H2, Input, Item, Rows, Screen, Seg, SelectField, ShellActions, Spinner, Steps, Title, styles, useScope, useTabBack } from './ui'
 
-// Check My Eligibility: Local or International (the app-wide choice). Local is EligibilityScreen; International is below.
-export default function EligibilityTab({ initialProgram = '', initialSat = '', onOpenProgram }) {
+// Your chances, in Ghana or abroad (the switch in the header). Ghana is EligibilityScreen; abroad is below.
+export default function EligibilityTab({ initialProgram = '', initialSat = '' }) {
   const { scope } = useScope()
-  const sw = <View style={{ marginBottom: 16 }}><ScopeSwitch /></View>
-  return scope === 'local'
-    ? <EligibilityScreen initialProgram={initialProgram} onOpenProgram={onOpenProgram} scopeSwitch={sw} />
-    : <IntlEligibility initialSat={initialSat} onOpenProgram={onOpenProgram} scopeSwitch={sw} />
+  return scope === 'local' ? <EligibilityScreen initialProgram={initialProgram} /> : <IntlEligibility initialSat={initialSat} initialStudy={initialProgram} />
 }
 
 // ---------- International. Same rules as the website's src/pages/InternationalEligibility.jsx ----------
@@ -35,7 +32,6 @@ const TESTS = [
   { value: 'duolingo', label: 'Duolingo (10 to 160)' },
 ]
 const MAX_COUNTRIES = 5
-const H3 = { fontSize: 16, fontWeight: '700', color: colors.ink }
 
 function bachelorsChecks(p, me) {
   const checks = []
@@ -131,77 +127,13 @@ function gradesFromSaved(r) {
   return out
 }
 
-// ---------- The cards. Short on purpose (Rosan, 22 Dec): one answer and one tag each, everything else behind a tap ----------
 const PAGE = 10
-const LOOK = {
-  good: { color: '#4a6600', soft: colors.greenSoft, icon: 'checkmark' },
-  todo: { color: '#8f4a00', soft: colors.orangeSoft, icon: 'time-outline' },
-  info: { color: colors.muted, soft: '#f1efe2', icon: 'information' },
-  fail: { color: colors.error, soft: '#fdecec', icon: 'close' },
-}
-const box = { backgroundColor: '#fff', borderRadius: 18, padding: 16, gap: 14, shadowColor: '#3c320a', shadowOpacity: 0.1, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 }
-const cardFoot = { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }
-const H2 = { fontSize: 18, fontWeight: '700', color: colors.ink }
-
-function Answer({ kind, text }) {
-  const l = LOOK[kind]
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
-      <Ionicons name={kind === 'info' ? 'information-circle-outline' : l.icon} size={18} color={l.color} />
-      <Text style={{ fontSize: 14, fontWeight: '600', color: l.color, flexShrink: 1 }}>{text}</Text>
-    </View>
-  )
-}
-
-function Tag({ text }) {
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.orange, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}>
-      <Ionicons name="school-outline" size={15} color="#1f1f1f" />
-      <Text style={{ fontSize: 13, fontWeight: '600', color: '#1f1f1f' }}>{text}</Text>
-    </View>
-  )
-}
-
-function CardHead({ name, sub, logoName, logo, right }) {
-  return (
-    <View style={{ flexDirection: 'row', gap: 12 }}>
-      <Monogram name={logoName} logo={logo} size={44} />
-      <View style={{ flex: 1, gap: 3 }}>
-        <Text style={{ fontSize: 17, lineHeight: 22, fontWeight: '700', color: colors.ink }} numberOfLines={3}>{name}</Text>
-        {!!sub && <Text style={{ fontSize: 14, lineHeight: 19, color: colors.muted }}>{sub}</Text>}
-      </View>
-      {right}
-    </View>
-  )
-}
-
-function Heart({ id, name, size = 24, style }) {
-  const saved = useSaved()
-  const on = saved.ids.has(id)
-  return (
-    <Pressable onPress={() => saved.toggle([id], !on)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={on ? `Remove ${name} from Interested` : `Add ${name} to Interested`} hitSlop={12} style={style}>
-      <Ionicons name={on ? 'heart' : 'heart-outline'} size={size} color={on ? colors.orangeInk : colors.muted} />
-    </Pressable>
-  )
-}
-
-const SHORT = { 'United Kingdom': 'UK', 'United States': 'US' }
-const place = (name, country) => [name, SHORT[country] || country].filter(Boolean).join(', ')
 const where = (p) => place(p.schoolName, p.schoolCountry)
-const fundingTag = (s) => (s.fundingType === 'Full' ? 'Full scholarship' : 'Scholarship')
 
-function ProgramCard({ row, onPress }) {
-  const { p, lab, aid } = row
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={box}>
-      <CardHead name={p.name} sub={where(p)} logoName={p.schoolName} logo={p.schoolLogo} right={<Heart id={p.id} name={p.name} />} />
-      <View style={cardFoot}>
-        <Answer kind={lab.kind} text={lab.text} />
-        {aid.length > 0 && <Tag text={fundingTag(aid[0])} />}
-      </View>
-    </Pressable>
-  )
-}
+const ProgramCard = ({ row: { p, lab, aid }, onPress }) => (
+  <ListCard name={p.name} sub={where(p)} logoName={p.schoolName} logo={p.schoolLogo} left={<Answer kind={lab.kind} text={lab.text} />}
+    right={aid.length > 0 && <Tag text={aid[0].fundingType === 'Full' ? 'Full scholarship' : 'Scholarship'} />} heart={<Heart id={p.id} name={p.name} />} onPress={onPress} />
+)
 
 // One programme, opened from the list: the student's check, the scholarships there, and the school's own words behind a tap.
 export function EligibilityDetail({ row, masters, onBack, onOpenProgram }) {
@@ -209,84 +141,34 @@ export function EligibilityDetail({ row, masters, onBack, onOpenProgram }) {
   const { p, checks, lab, aid } = row
   const says = schoolSays(p, masters)
   const lines = checks.filter((c) => !c.missing)
-  const [open, setOpen] = useState(lines.length === 0)
   const [all, setAll] = useState(false)
   return (
-    <Screen>
-      <Pressable onPress={onBack} accessibilityRole="button" style={styles.backLink}>
-        <Ionicons name="chevron-back" size={20} color={colors.orangeInk} />
-        <Text style={{ fontSize: 15, fontWeight: '600', color: colors.orangeInk }}>Your matches</Text>
-      </Pressable>
-      <View style={{ gap: 18 }}>
-        <View style={{ flexDirection: 'row', gap: 14 }}>
-          <Monogram name={p.schoolName} logo={p.schoolLogo} size={56} />
-          <View style={{ flex: 1, gap: 4 }}>
-            <Text accessibilityRole="header" style={{ fontSize: 24, lineHeight: 29, fontWeight: '700', color: colors.ink }}>{p.name}</Text>
-            <Text style={{ fontSize: 15, color: colors.muted }}>{where(p)}</Text>
-          </View>
-        </View>
-        <View style={[box, { gap: 16 }]}>
-          <Text style={H2}>Your check</Text>
-          {lines.length === 0 && <Answer kind={lab.kind} text={lab.text} />}
-          {lines.map((c) => {
-            const l = LOOK[c.state === 'pass' ? 'good' : c.todo ? 'todo' : c.state === 'fail' ? 'fail' : 'info']
-            return (
-              <View key={c.k} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-                <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: l.soft, alignItems: 'center', justifyContent: 'center' }}><Ionicons name={l.icon} size={20} color={l.color} /></View>
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 16, lineHeight: 21, fontWeight: '600', color: colors.ink }}>{c.label || c.k}</Text>
-                  <Text style={{ fontSize: 14, lineHeight: 19, color: colors.muted }}>{c.text}</Text>
-                </View>
-              </View>
-            )
-          })}
-        </View>
-        {aid.length > 0 && (
-          <View style={[box, { gap: 4 }]}>
-            <Text style={H2}>Scholarships here</Text>
-            {aid.slice(0, all ? undefined : 3).map((s, i) => (
-              <Pressable key={s.id} onPress={() => openScholarship({ id: s.id })} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderColor: colors.line }}>
-                <Text style={{ flex: 1, fontSize: 15, lineHeight: 20, color: colors.ink }}>{s.name}</Text>
-                {s.fundingType !== 'Not stated' && <Text style={{ fontSize: 14, color: colors.muted }}>{s.fundingType}</Text>}
-                <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-              </Pressable>
-            ))}
-            {!all && aid.length > 3 && <Pressable onPress={() => setAll(true)} accessibilityRole="button" style={{ paddingVertical: 10 }}><Text style={{ fontSize: 15, fontWeight: '600', color: colors.orangeInk }}>Show all {aid.length}</Text></Pressable>}
-          </View>
-        )}
-        {says.length > 0 && (
-          <View style={[box, { gap: 12 }]}>
-            <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }} hitSlop={12} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>What the school says</Text>
-              <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={20} color={colors.ink} />
-            </Pressable>
-            {open && says.map(([k, text]) => (
-              <View key={k} style={{ gap: 2 }}>
-                <Text style={{ fontSize: 14, fontWeight: '700', color: colors.ink }}>{k}</Text>
-                <Text style={styles.body}>{text}</Text>
-              </View>
-            ))}
-          </View>
-        )}
-        <View style={{ flexDirection: 'row', gap: 10 }}>
-          <Heart id={p.id} name={p.name} size={26} style={{ width: 52, minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: colors.line, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }} />
-          <View style={{ flex: 1 }}><Button label="View programme" onPress={() => onOpenProgram({ id: p.id })} /></View>
-        </View>
-      </View>
+    <Screen footer={<><Heart big id={p.id} name={p.name} /><Button label="View programme" onPress={() => onOpenProgram({ id: p.id })} style={{ flex: 1 }} /></>}>
+      <BackLink label="Your matches" onPress={onBack} />
+      <Head name={p.name} sub={where(p)} logoName={p.schoolName} logo={p.schoolLogo} />
+      <Card style={{ paddingVertical: 18, gap: 16 }}>
+        <H2>Your check</H2>
+        {lines.length === 0 && <Answer kind={lab.kind} text={lab.text} />}
+        {lines.map((c) => <Check key={c.k} kind={c.state === 'pass' ? 'good' : c.todo ? 'todo' : c.state === 'fail' ? 'fail' : 'info'} title={c.label || c.k} text={c.text} />)}
+      </Card>
+      {aid.length > 0 && (
+        <>
+          <H2>Scholarships here</H2>
+          <Rows>{aid.slice(0, all ? undefined : 3).map((s) => <Item key={s.id} title={s.name} sub={s.fundingType === 'Full' ? 'Fully funded' : s.fundingType === 'Partial' ? 'Part funded' : ''} onPress={() => openScholarship({ id: s.id })} />)}</Rows>
+          {!all && aid.length > 3 && <Button variant="plain" label={`Show all ${aid.length}`} onPress={() => setAll(true)} />}
+        </>
+      )}
+      {says.length > 0 && (
+        <Fold title="What the school says" open={lines.length === 0}>
+          <Card>{says.map(([k, text]) => <View key={k} style={{ gap: 2 }}><Text style={styles.label}>{k}</Text><Text style={styles.body}>{text}</Text></View>)}</Card>
+        </Fold>
+      )}
     </Screen>
   )
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const closes = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `Closes ${Number(m[3])} ${MONTHS[m[2] - 1]} ${m[1]}` : '' }
-// "Engineering and 4 other fields", with the student's own field first.
-function forFields(field, mine) {
-  const list = String(field || '').split('|').map((x) => x.trim()).filter(Boolean)
-  if (!list.length) return ''
-  const first = list.find((x) => mine.includes(x)) || list[0]
-  const n = list.length - 1
-  return `For ${first}${n === 0 ? '' : n === 1 ? ` and ${list.find((x) => x !== first)}` : ` and ${n} other fields`}`
-}
 
 // Scholarships the student may qualify for, checked against the same answers. Same rules as the website's ScholarshipsForYou:
 // only rules a scholarship states are used; ones the student does not fit, or that have closed, are left out.
@@ -304,35 +186,25 @@ function ScholarshipsForYou({ list, me, fields, countries, masters }) {
       .filter((r) => r.m.state === 'meets' || r.m.state === 'unknown')
       .sort((a, b) => order[a.m.state] - order[b.m.state] || fundingRank(a.s.fundingType) - fundingRank(b.s.fundingType) || Number(!!b.s.field) - Number(!!a.s.field))
   }, [list, me, fields, countries, masters])
-  if (!rows.length) return <Text style={styles.body}>No open scholarships match your answers yet.</Text>
+  if (!rows.length) return <Empty icon="school-outline" title="No scholarships found" text="None that are open match your answers yet." />
   return (
     <>
-      {rows.slice(0, shown).map(({ s, m }) => {
-        const who = forFields(s.field, fields)
-        const when = closes(s.deadline)
-        return (
-          <Pressable key={s.id} onPress={() => openScholarship({ id: s.id })} accessibilityRole="button" style={[box, { gap: 12 }]}>
-            <CardHead name={s.name} sub={place(s.funder, s.country)} logoName={s.funder || s.name} logo={logos[s.id]} />
-            {!!(who || when) && <Text style={{ fontSize: 14, lineHeight: 19, color: colors.ink }}>{[who, when].filter(Boolean).join('. ')}</Text>}
-            <View style={cardFoot}>
-              <Answer kind={m.state === 'meets' ? 'good' : 'info'} text={m.state === 'meets' ? 'You fit' : 'Check the details'} />
-              {s.fundingType !== 'Not stated' && <Tag text={s.fundingType} />}
-            </View>
-          </Pressable>
-        )
-      })}
+      {rows.slice(0, shown).map(({ s, m }) => (
+        <ListCard key={s.id} name={s.name} sub={[place(s.funder, s.country), closes(s.deadline)].filter(Boolean).join('. ')} logoName={s.funder || s.name} logo={logos[s.id]}
+          left={<Answer kind={m.state === 'meets' ? 'good' : 'info'} text={m.state === 'meets' ? 'You fit' : 'Check the details'} />} right={<Funding type={s.fundingType} />} onPress={() => openScholarship({ id: s.id })} />
+      ))}
       {rows.length > shown && <Button variant="outline" label={`Show ${Math.min(PAGE, rows.length - shown)} more`} onPress={() => setShown((n) => n + PAGE)} />}
     </>
   )
 }
 
-function IntlEligibility({ initialSat = '', onOpenProgram, scopeSwitch }) {
+function IntlEligibility({ initialSat = '', initialStudy = '' }) {
   const { openPage, openCheck } = useContext(ShellActions)
   const { user } = useAuth()
   const full = getAccess(user).level === 'full'
   const [level, setLevel] = useState('Undergraduate')
   const masters = level === 'Masters'
-  const [study, setStudy] = useState('')
+  const [study, setStudy] = useState(initialStudy)
   const dStudy = useDebounced(study)
   const [countries, setCountries] = useState([])
   const [picked, setPicked] = useState([])
@@ -347,6 +219,7 @@ function IntlEligibility({ initialSat = '', onOpenProgram, scopeSwitch }) {
   const [pool, setPool] = useState({ items: [], total: 0, busy: true, error: '' })
   const [view, setView] = useState('schools')
   const [editing, setEditing] = useState(false)
+  const [step, setStep] = useState(1)
   const [shown, setShown] = useState(PAGE)
   const [aids, setAids] = useState(null) // scholarships with their rules; null while loading
 
@@ -365,6 +238,7 @@ function IntlEligibility({ initialSat = '', onOpenProgram, scopeSwitch }) {
   const satNum = sat === '' ? 0 : Number(sat)
   const satBad = sat !== '' && (!Number.isFinite(satNum) || satNum < 400 || satNum > 1600)
   const ready = full && !editing && go && (masters ? !!cls : !satBad)
+  useTabBack('eligibility', ready ? () => { setEditing(true); setStep(2) } : step > 1 ? () => setStep(1) : null)
   const pickedKey = picked.join('|')
   // The database ranks every matching program against the answers and sends the best 120. A changed answer asks again after a short pause.
   const answers = useDebounced(JSON.stringify(masters ? { cls, gpa } : { grades, sat: satNum, test, score }))
@@ -416,91 +290,76 @@ function IntlEligibility({ initialSat = '', onOpenProgram, scopeSwitch }) {
     }
   }
   const setGrade = (i) => (v) => setGrades((g) => g.map((x, j) => (j === i ? v : x)))
-  const gradeOpts = [{ value: '', label: 'Grade' }, ...GRADES.map((g) => ({ value: g, label: g }))]
 
-  if (!ready) {
+  if (!full) return <Screen key="locked"><Title title="Your chances abroad" /><Gate text="Checking your chances abroad needs full access." /></Screen>
+  if (!ready && step === 1) {
     return (
-      <Screen key="form">
-        <Title title="Check My Eligibility" sub="International. Bachelors use your WASSCE grades, SAT score and English proof. Masters use your first degree class." />
-        {scopeSwitch}
-        {!full ? <Gate text="The international eligibility check is for accounts with full access." /> : (
-          <Card>
-            <Chips value={level} onChange={(v) => { setLevel(v); setGo(false) }} options={[{ value: 'Undergraduate', label: 'Bachelors' }, { value: 'Masters', label: 'Masters' }]} />
-            <Field label="What do you want to study?"><Input placeholder="For example nursing, computer science, law" value={study} onChangeText={setStudy} autoCorrect={false} /></Field>
-            <Field label={`Countries you want (up to ${MAX_COUNTRIES})`} hint="None chosen means every country.">
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: picked.length ? 8 : 0 }}>
-                {picked.map((c) => (
-                  <Pressable key={c} onPress={() => setPicked((p) => p.filter((x) => x !== c))} accessibilityRole="button" accessibilityLabel={`Remove ${c}`} style={{ borderRadius: 999, borderWidth: 2, borderColor: colors.orange, backgroundColor: colors.orangeSoft, paddingHorizontal: 12, paddingVertical: 6 }}>
-                    <Text style={{ fontWeight: '600', color: colors.ink }}>{c} {'✕'}</Text>
-                  </Pressable>
-                ))}
-              </View>
-              {picked.length < MAX_COUNTRIES && (
-                <SelectField title="Add a country" placeholder={picked.length ? 'Add another country' : 'Any country. Choose to narrow.'} value="" onChange={(v) => v && setPicked((p) => [...p, v])}
-                  options={countries.filter((c) => !picked.includes(c.country)).map((c) => ({ value: c.country, label: c.country }))} />
-              )}
-            </Field>
-            {masters ? (
-              <>
-                <Field label="Your first degree class"><SelectField title="Degree class" placeholder="Choose one" value={cls} onChange={setCls} options={DEGREE_CLASSES.map((c) => ({ value: c, label: c }))} /></Field>
-                <Field label="Your GPA out of 4.0 (optional)" hint="Some schools state a minimum GPA. Leave it blank if you do not know it."><Input keyboardType="decimal-pad" placeholder="For example 3.4" value={gpa} onChangeText={(v) => setGpa(v.replace(/[^0-9.]/g, '').slice(0, 4))} /></Field>
-                <Button label="Check my eligibility" disabled={!cls} onPress={check} />
-              </>
-            ) : (
-              <>
-                <Text style={H3}>Your WASSCE grades</Text>
-                {SUBJECTS.map((s, i) => (
-                  <Field key={s} label={s}><SelectField title={s} placeholder="Grade" value={grades[i]} onChange={setGrade(i)} options={gradeOpts} /></Field>
-                ))}
-                <Text style={styles.hint}>English, Mathematics, Integrated Science or Social Studies, and your 3 best electives. Saved results fill these in.</Text>
-                <Field label="Your SAT score (400 to 1600), if you have one">
-                  <Input keyboardType="number-pad" placeholder="For example 1200" value={sat} onChangeText={(v) => setSat(v.replace(/[^0-9]/g, '').slice(0, 4))} />
-                </Field>
-                {satBad && <ErrorText>Enter a score from 400 to 1600, or leave it empty.</ErrorText>}
-                <Text style={styles.hint}>No score yet? <Text style={styles.link} onPress={() => openPage('sat')}>Take the short practice test</Text>. It gives a practice score, not an official one.</Text>
-                <Field label="English test you have taken"><SelectField title="English test" placeholder="No English test yet" value={test} onChange={setTest} options={TESTS} /></Field>
-                {test !== 'none' && <Field label="Your score"><Input keyboardType="decimal-pad" value={score} onChangeText={(v) => setScore(v.replace(/[^0-9.]/g, '').slice(0, 5))} /></Field>}
-                <Button label="Check my eligibility" disabled={satBad} onPress={check} />
-              </>
-            )}
-          </Card>
+      <Screen key="one" gap={16}>
+        <Steps at={1} />
+        <Title title="Your results" sub={masters ? '' : 'Tap a grade to change it.'} />
+        <Seg value={level} onChange={(v) => { setLevel(v); setGo(false) }} options={[['Undergraduate', "Bachelor's"], ['Masters', 'Masters']]} />
+        {masters ? (
+          <>
+            <Field label="Your first degree class"><SelectField title="Degree class" placeholder="Choose one" value={cls} onChange={setCls} options={DEGREE_CLASSES.map((c) => ({ value: c, label: c }))} /></Field>
+            <Field label="GPA out of 4.0 (optional)" hint="Some schools state a minimum."><Input keyboardType="decimal-pad" placeholder="For example 3.4" value={gpa} onChangeText={(v) => setGpa(v.replace(/[^0-9.]/g, '').slice(0, 4))} /></Field>
+          </>
+        ) : (
+          <>
+            <H2>WASSCE grades</H2>
+            <Rows>{SUBJECTS.map((s, i) => <GradeRow key={s} subject={s} grade={grades[i]} onChange={setGrade(i)} />)}</Rows>
+            <H2>Tests, if you have taken them</H2>
+            <Field label="SAT score"><Input keyboardType="number-pad" placeholder="400 to 1600" value={sat} onChangeText={(v) => setSat(v.replace(/[^0-9]/g, '').slice(0, 4))} /></Field>
+            {satBad && <ErrorText>Enter a score from 400 to 1600, or leave it empty.</ErrorText>}
+            {!sat && <Pressable onPress={() => openPage('sat')} accessibilityRole="button" hitSlop={10}><Text style={styles.link}>Try a short SAT practice test</Text></Pressable>}
+            <Field label="English test"><SelectField title="English test" placeholder="No English test yet" value={test} onChange={setTest} options={TESTS} /></Field>
+            {test !== 'none' && <Field label="Your score"><Input keyboardType="decimal-pad" value={score} onChangeText={(v) => setScore(v.replace(/[^0-9.]/g, '').slice(0, 5))} /></Field>}
+          </>
         )}
+        <Button label="Next" disabled={masters ? !cls : satBad} onPress={() => setStep(2)} />
+      </Screen>
+    )
+  }
+  if (!ready) {
+    const toggle = (c) => setPicked((p) => (p.includes(c) ? p.filter((x) => x !== c) : p.length < MAX_COUNTRIES ? [...p, c] : p))
+    return (
+      <Screen key="two" gap={16} footer={<Button label="See my chances" onPress={check} style={{ flex: 1 }} />}>
+        <BackLink label="Your results" onPress={() => setStep(1)} />
+        <Steps at={2} />
+        <Title title="What do you want to study?" />
+        <Input placeholder="For example nursing or law" value={study} onChangeText={setStudy} autoCorrect={false} returnKeyType="done" accessibilityLabel="What do you want to study?" />
+        <H2>Where?</H2>
+        <Text style={styles.small}>{picked.length ? `${picked.length} of ${MAX_COUNTRIES} chosen` : `Any country, or pick up to ${MAX_COUNTRIES}.`}</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9 }}>{[...countries].sort((a, b) => Number(b.n || 0) - Number(a.n || 0)).map((c) => <Chip key={c.country} label={c.country} on={picked.includes(c.country)} icon={picked.includes(c.country) ? 'close' : undefined} onPress={() => toggle(c.country)} />)}</View>
       </Screen>
     )
   }
   const busy = pool.busy || !aids
   return (
-    <Screen key="matches">
-      <View style={{ gap: 14 }}>
-        <Text style={styles.title} accessibilityRole="header">Your matches</Text>
-        <Pressable onPress={() => setEditing(true)} accessibilityRole="button" accessibilityLabel="Edit your answers" style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 16, paddingVertical: 12 }}>
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text style={H3} numberOfLines={1}>{study.trim() || 'Any course'}</Text>
-            <Text style={{ fontSize: 14, color: colors.muted }}>{masters ? 'Masters' : 'Bachelors'} in {picked.length ? picked.join(', ') : 'any country'}</Text>
-          </View>
-          <Text style={{ fontSize: 15, fontWeight: '600', color: colors.orangeInk }}>Edit</Text>
-        </Pressable>
-        <View style={{ flexDirection: 'row', backgroundColor: '#f1efe2', borderRadius: 14, padding: 3 }}>
-          {[['schools', 'Schools'], ['scholarships', 'Scholarships']].map(([k, label]) => (
-            <Pressable key={k} onPress={() => setView(k)} accessibilityRole="button" accessibilityState={{ selected: view === k }} style={{ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: view === k ? colors.green : 'transparent' }}>
-              <Text style={{ fontSize: 15, fontWeight: '600', color: '#1f1f1f' }}>{label}</Text>
-            </Pressable>
-          ))}
+    <Screen key="matches" gap={16}>
+      <Title title="Your matches" />
+      <Pressable onPress={() => { setEditing(true); setStep(1) }} accessibilityRole="button" accessibilityLabel="Edit your answers" style={[styles.card, { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }]}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontSize: 17, lineHeight: 22, fontWeight: '700', color: colors.ink }} numberOfLines={1}>{study.trim().replace(/^./, (c) => c.toUpperCase()) || 'Any course'}</Text>
+          <Text style={styles.small}>{masters ? 'Masters' : "Bachelor's"} in {picked.length ? picked.join(', ') : 'any country'}</Text>
         </View>
-        <ErrorText>{note}</ErrorText>
-        <ErrorText>{pool.error}</ErrorText>
-        {busy ? <View style={{ paddingVertical: 32 }}><ActivityIndicator color={colors.orangeInk} /></View>
+        <Text style={styles.link}>Edit</Text>
+      </Pressable>
+      <Seg value={view} onChange={setView} options={[['schools', 'Schools'], ['scholarships', 'Scholarships']]} />
+      <ErrorText>{note}</ErrorText>
+      <ErrorText>{pool.error}</ErrorText>
+      <View style={{ gap: 12 }}>
+        {busy ? <Spinner />
           : view === 'scholarships' ? <ScholarshipsForYou list={aids} me={who} fields={fields} countries={picked} masters={masters} />
           : pool.error ? null
-          : rows.length === 0 ? <Text style={styles.body}>{study ? 'No programs match that search. Try a broader word.' : `No international ${masters ? 'masters' : 'bachelors'} programs found yet.`}</Text>
+          : rows.length === 0 ? <Empty icon="search-outline" title="No programmes found" text={study ? 'Try a broader word.' : ''} />
           : (
             <>
               {rows.slice(0, shown).map((row) => <ProgramCard key={row.p.id} row={row} onPress={() => openCheck({ row, masters })} />)}
               {rows.length > shown && <Button variant="outline" label={`Show ${Math.min(PAGE, rows.length - shown)} more`} onPress={() => setShown((n) => n + PAGE)} />}
             </>
           )}
-        <Text style={styles.hint}>This is guidance, not a promise of admission. Always confirm with the school.</Text>
       </View>
+      <Text style={styles.small}>This is guidance, not a promise of admission. Always confirm with the school.</Text>
     </Screen>
   )
 }

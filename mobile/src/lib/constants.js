@@ -12,16 +12,29 @@ export const colors = {
   orangeSoft: '#FFF1D6',
   greenSoft: '#F1FAD3',
   page: '#FBFAF1',
-  ink: '#333333',
-  orangeInk: '#CC6A00',
-  greenInk: '#6B8E0A',
+  ink: '#1f1f1f',
+  orangeInk: '#a35400', // links and actions
+  brown: '#8f4a00',     // icons and words on soft orange
+  greenInk: '#4a6600',
   muted: '#5c5c5c',
-  line: '#d9d6c8',
+  line: '#d9d6c8',      // borders of boxes to type in
+  soft: '#ece9dc',      // thin lines between rows
+  track: '#f1efe2',     // behind switches and close buttons
   error: '#b91c1c',
 }
 
 // Fields of study (same list and order as the website).
 export const FIELDS = ['Computing', 'Engineering', 'Business', 'Health', 'Science', 'Arts', 'Law', 'Education', 'Agriculture', 'Social Sciences']
+
+// Icons for the fields (Ionicons).
+export const FIELD_ICONS = {
+  Computing: 'laptop-outline', Engineering: 'construct-outline', Business: 'briefcase-outline', Health: 'medkit-outline', Science: 'flask-outline',
+  Arts: 'color-palette-outline', Law: 'library-outline', Education: 'school-outline', Agriculture: 'leaf-outline', 'Social Sciences': 'people-outline',
+}
+
+// Study levels as stored, with the word students see.
+export const LEVELS = [['Undergraduate', "Bachelor's"], ['Diploma', 'Diploma'], ['Certificate', 'Certificate'], ['Masters', 'Masters'], ['Graduate Certificate', 'Graduate certificate']]
+export const levelName = (l) => LEVELS.find(([v]) => v === l)?.[1] || l || ''
 
 export const SCHOOLS_PAGE = 12
 export const PROGRAMS_PAGE = 20

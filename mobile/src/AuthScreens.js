@@ -1,16 +1,45 @@
 import { useEffect, useState } from 'react'
-import { Linking, Switch, Text, View } from 'react-native'
+import { BackHandler, Image, Linking, ScrollView, Text, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useAuth } from './AuthContext'
 import * as api from './lib/api'
 import { PHONE_HINT, checkPhone } from './lib/phone'
 import { OTP_LENGTH, SITE, colors } from './lib/constants'
 import { PASSWORD_RULE, dobFromParts, isMinorFromDob, passwordProblem } from './lib/validation'
-import { Button, Card, CodeBoxes, ErrorText, Field, Input, Notice, PasswordInput, Screen, SelectField, TextLink, Title, styles } from './ui'
+import { BackLink, Button, Card, CodeBoxes, ErrorText, Field, H2, Input, Notice, PasswordInput, Screen, Seg, SelectField, Steps, Tick, Title, styles } from './ui'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
+// Android's back button does the same as the back link on the page.
+function useBack(fn, on = true) {
+  useEffect(() => {
+    if (!on || !fn) return undefined
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => { fn(); return true })
+    return () => sub.remove()
+  }, [on]) // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+// ---------- First page ----------
+export function Welcome({ goLogin, goSignup }) {
+  const { notice } = useAuth()
+  const insets = useSafeAreaInsets()
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: colors.green }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'space-between', gap: 24, paddingHorizontal: 24, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 28 }}>
+      <Text style={{ fontSize: 32, fontWeight: '700', color: colors.ink }}>Jamba</Text>
+      <Image source={require('../assets/cap.png')} style={{ width: '88%', maxWidth: 300, height: 210, alignSelf: 'center' }} resizeMode="contain" accessible={false} />
+      <View style={{ gap: 14 }}>
+        <Text accessibilityRole="header" style={{ fontSize: 38, lineHeight: 44, fontWeight: '700', color: colors.ink }}>Find the school that fits your results</Text>
+        <Text style={{ fontSize: 17, lineHeight: 25, color: colors.ink, marginBottom: 6 }}>Schools and scholarships, in Ghana and abroad.</Text>
+        {!!notice && <View style={{ backgroundColor: '#fff', borderRadius: 14, padding: 14 }}><Text style={{ fontSize: 15, lineHeight: 21, color: colors.ink }}>{notice}</Text></View>}
+        <Button variant="dark" label="Create account" onPress={goSignup} />
+        <Button variant="white" label="Sign in" onPress={goLogin} />
+      </View>
+    </ScrollView>
+  )
+}
+
 // ---------- Sign in ----------
-export function Login({ goSignup }) {
+export function Login({ goSignup, onBack }) {
   const { notice, clearNotice } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -19,6 +48,9 @@ export function Login({ goSignup }) {
   const [needsCode, setNeedsCode] = useState(false)
   const [reset, setReset] = useState(false)
   const [sent, setSent] = useState(false)
+
+  const leaveReset = () => { setReset(false); setSent(false); setError('') }
+  useBack(leaveReset, reset)
 
   const sendReset = async () => {
     setError('')
@@ -45,41 +77,36 @@ export function Login({ goSignup }) {
   if (reset) {
     return (
       <Screen>
-        <Title title="Forgot password" sub="Type your email and we will send you a link to choose a new password." />
-        <Card>
-          <Field label="Email">
-            <Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={email} onChangeText={(v) => { setEmail(v); setSent(false) }} />
-          </Field>
-          <ErrorText>{error}</ErrorText>
-          {sent && <Notice>If an account uses that email, a reset link is on its way. Open it on this phone and choose a new password on the website, then come back and sign in. If you ask again, use only the newest email: each new link cancels the one before. The link works once, for 30 minutes after it is sent.</Notice>}
-          <Button label={busy ? 'Sending...' : sent ? 'Send again' : 'Send reset link'} busy={busy} disabled={!email.trim()} onPress={sendReset} />
-          <TextLink label="Back to sign in" onPress={() => { setReset(false); setSent(false); setError('') }} />
-        </Card>
+        <BackLink label="Sign in" onPress={leaveReset} />
+        <Title title="Forgot password?" sub="We will email you a link to choose a new one." />
+        <Field label="Email">
+          <Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={email} onChangeText={(v) => { setEmail(v); setSent(false) }} />
+        </Field>
+        <ErrorText>{error}</ErrorText>
+        {sent && <Notice>If an account uses that email, a link is on its way. Open it on this phone, choose a new password, then come back and sign in. The link works once, for 30 minutes. If you ask again, use only the newest email.</Notice>}
+        <Button label={sent ? 'Send again' : 'Send the link'} busy={busy} disabled={!email.trim()} onPress={sendReset} />
       </Screen>
     )
   }
   return (
     <Screen>
-      <Title title="Sign in" />
-      {!!notice && <View style={{ marginBottom: 20 }}><Notice>{notice}</Notice></View>}
-      <Card>
-        <Field label="Email">
-          <Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={email} onChangeText={setEmail} />
-        </Field>
-        <Field label="Password">
-          <PasswordInput autoComplete="current-password" value={password} onChangeText={setPassword} />
-        </Field>
-        <ErrorText>{error}</ErrorText>
-        <Button label={busy ? 'Signing in...' : 'Sign in'} busy={busy} disabled={!email.trim() || !password} onPress={submit} />
-        <TextLink label="Forgot password?" onPress={() => { setReset(true); setError('') }} />
-        <Text style={[styles.hint, { backgroundColor: '#f3f3f3', borderRadius: 12, padding: 12 }]}>
-          On a phone that other people use, sign out when you finish.
-        </Text>
-        <View>
-          <Text style={styles.body}>New here?</Text>
-          <TextLink label="Create an account" onPress={goSignup} />
-        </View>
-      </Card>
+      <BackLink label="Back" onPress={onBack} />
+      <Title title="Welcome back" />
+      <Notice>{notice}</Notice>
+      <Field label="Email">
+        <Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={email} onChangeText={setEmail} />
+      </Field>
+      <Field label="Password">
+        <PasswordInput placeholder="Your password" autoComplete="current-password" value={password} onChangeText={setPassword} />
+      </Field>
+      <ErrorText>{error}</ErrorText>
+      <Button label="Sign in" busy={busy} disabled={!email.trim() || !password} onPress={submit} />
+      <Button variant="plain" label="Forgot password?" onPress={() => { setReset(true); setError('') }} />
+      <Text style={styles.small}>On a phone that other people use, sign out when you finish.</Text>
+      <View style={{ gap: 12, marginTop: 12 }}>
+        <Text style={styles.sub}>New here?</Text>
+        <Button variant="outline" label="Create account" onPress={goSignup} />
+      </View>
     </Screen>
   )
 }
@@ -96,6 +123,7 @@ export function VerifyCode({ email, firstWait = 60, onBack, keptUntil = null }) 
   const [via, setVia] = useState('email')
   const [smsOn, setSmsOn] = useState(false)
   const [smsTo, setSmsTo] = useState('')
+  useBack(onBack)
   useEffect(() => { api.phoneConfirmEnabled().then(setSmsOn).catch(() => {}) }, [])
 
   useEffect(() => {
@@ -161,22 +189,18 @@ export function VerifyCode({ email, firstWait = 60, onBack, keptUntil = null }) 
 
   const sentTo = phone ? `your phone${smsTo ? ` (number ending ${smsTo})` : ''}` : email
   return (
-    <Screen>
-      <Title title="Enter your code" sub={`We sent a code to ${sentTo}. Your 24-hour free trial starts when you sign up.`} />
+    <Screen gap={20}>
+      {onBack && <BackLink label="Sign in" onPress={onBack} />}
+      <Title title="Enter your code" sub={`We sent ${OTP_LENGTH} numbers to ${sentTo}.`} />
       {keptUntil && <KeptSignupNote until={keptUntil} />}
-      <Card>
-        <Field label={phone ? 'Code from the SMS' : 'Code from the email'}>
-          <CodeBoxes value={code} onChange={setCode} length={OTP_LENGTH} autoFocus />
-        </Field>
-        <ErrorText>{error}</ErrorText>
-        <Notice>{msg}</Notice>
-        <Button label={busy ? 'Checking...' : 'Confirm and continue'} busy={busy} onPress={submit} />
-        <Text style={styles.hint}>{phone ? 'An SMS usually arrives within a minute. Only ask for a new code if nothing has arrived.' : 'Emails can take a few minutes. Check your spam folder first. Only ask for a new code if nothing has arrived after a few minutes.'} A new code cancels the one before, so always use the newest.{phone ? '' : ' Each code works for 30 minutes after it is sent.'}</Text>
-        <Button variant="outline" label={wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'} disabled={busy || wait > 0} onPress={resend} />
-        {smsOn && !phone && <TextLink label="No email? Send the code to my phone by SMS" onPress={usePhone} />}
-        {phone && <TextLink label="Use the code from the email instead" onPress={() => { setVia('email'); setCode(''); setError(''); setMsg('') }} />}
-        {onBack && <TextLink label="Back to sign in" onPress={onBack} />}
-      </Card>
+      <CodeBoxes value={code} onChange={setCode} length={OTP_LENGTH} autoFocus />
+      <ErrorText>{error}</ErrorText>
+      <Notice>{msg}</Notice>
+      <Button label="Confirm" busy={busy} onPress={submit} />
+      <Text style={styles.sub}>{phone ? 'Nothing yet? An SMS usually takes a minute.' : 'Nothing yet? Check your spam folder. A code works for 30 minutes.'} A new code cancels the one before.</Text>
+      <Button variant="outline" label={wait > 0 ? `Send a new code in ${wait}s` : 'Send a new code'} disabled={busy || wait > 0} onPress={resend} />
+      {smsOn && !phone && <Button variant="plain" label="Send it by SMS instead" onPress={usePhone} />}
+      {phone && <Button variant="plain" label="Use the code from the email" onPress={() => { setVia('email'); setCode(''); setError(''); setMsg('') }} />}
     </Screen>
   )
 }
@@ -187,15 +211,17 @@ function KeptSignupNote({ until }) {
   const at = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
   return (
     <Card>
-      <Text style={[styles.hint, { fontWeight: '700', color: colors.ink }]}>You started signing up with this email less than 30 minutes ago, so we kept that first try.</Text>
-      <Text style={styles.hint}>Your name, phone, date of birth and password are the ones from the first try. After you enter the code, you can change your phone on Profile and your password in Account Settings.</Text>
-      <Text style={styles.hint}>Your name, date of birth and parent or guardian details cannot be changed later. If any of them were wrong, do not enter the code: sign up again from {at}.</Text>
+      <Text style={[styles.small, { fontWeight: '700', color: colors.ink }]}>You started signing up with this email less than 30 minutes ago, so we kept that first try.</Text>
+      <Text style={styles.small}>Your name, phone, date of birth and password are the ones from the first try. After you enter the code, you can change your phone in My details and your password in Settings.</Text>
+      <Text style={styles.small}>Your name, date of birth and parent or guardian details cannot be changed later. If any of them were wrong, do not enter the code: sign up again from {at}.</Text>
     </Card>
   )
 }
 
 // ---------- Sign up ----------
-export function Signup({ goLogin }) {
+export function Signup({ goLogin, onBack }) {
+  const [step, setStep] = useState(1)
+  useBack(() => setStep(1), step === 2)
   const [f, setF] = useState({ fullName: '', phone: '', email: '', password: '', day: '', month: '', year: '', gender: '', parentName: '', parentPhone: '', parentEmail: '', consent: false })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -205,6 +231,14 @@ export function Signup({ goLogin }) {
   const set = (k) => (v) => setF((cur) => ({ ...cur, [k]: v }))
   const dateOfBirth = dobFromParts(f.day, f.month, f.year)
   const minor = isMinorFromDob(dateOfBirth)
+
+  const next = () => {
+    setError('')
+    if (passwordProblem(f.password)) return setError(PASSWORD_RULE)
+    const ph = checkPhone(f.phone)
+    if (ph.error) return setError(ph.error)
+    return setStep(2)
+  }
 
   const submit = async () => {
     setError('')
@@ -237,52 +271,48 @@ export function Signup({ goLogin }) {
 
   const open = (path) => Linking.openURL(SITE + path)
   const ready = f.fullName.trim() && f.phone.trim() && f.email.trim() && f.password
-  return (
-    <Screen>
-      <Title title="Create your account" sub="Your 24-hour free trial starts when you sign up. You can finish your profile later." />
-      <Card>
-        <Field label="Full name"><Input autoComplete="name" value={f.fullName} onChangeText={set('fullName')} /></Field>
+  if (step === 1) {
+    return (
+      <Screen key="one" footer={<Button label="Next" disabled={!ready} onPress={next} style={{ flex: 1 }} />}>
+        <BackLink label="Back" onPress={onBack} />
+        <Steps at={1} />
+        <Title title="Create your account" sub="Free to try for 24 hours." />
+        <Field label="Full name"><Input placeholder="As on your results slip" autoComplete="name" value={f.fullName} onChangeText={set('fullName')} /></Field>
         <Field label="Phone" hint={PHONE_HINT}><Input keyboardType="phone-pad" autoComplete="tel" placeholder="024 123 4567" value={f.phone} onChangeText={set('phone')} /></Field>
-        <Field label="Email"><Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={f.email} onChangeText={set('email')} /></Field>
-        <Field label="Password" hint="At least 8 characters, with upper case, lower case and numbers.">
-          <PasswordInput autoComplete="new-password" value={f.password} onChangeText={set('password')} />
-        </Field>
-        <Field label="Date of birth" hint="We ask so we can get a parent or guardian to confirm accounts for under 18s.">
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Input style={{ flex: 1, textAlign: 'center' }} keyboardType="number-pad" placeholder="Day" maxLength={2} value={f.day} onChangeText={set('day')} />
-            <View style={{ flex: 2 }}><SelectField title="Month of birth" placeholder="Month" value={f.month} onChange={set('month')} options={MONTHS.map((m, i) => ({ value: String(i + 1), label: m }))} /></View>
-            <Input style={{ flex: 1.6, textAlign: 'center' }} keyboardType="number-pad" placeholder="Year" maxLength={4} value={f.year} onChangeText={set('year')} />
-          </View>
-        </Field>
-        <Field label="Gender (optional)" hint="Some scholarships are open to one gender only. You can skip this and add it on Profile later.">
-          <SelectField title="Gender" placeholder="Prefer not to say" value={f.gender} onChange={set('gender')} options={[{ value: '', label: 'Prefer not to say' }, { value: 'female', label: 'Female' }, { value: 'male', label: 'Male' }]} />
-        </Field>
-        {minor && (
-          <View style={{ borderWidth: 2, borderColor: colors.green, borderRadius: 12, padding: 12, gap: 14, backgroundColor: colors.greenSoft }}>
-            <Text style={[styles.body, { fontWeight: '600' }]}>You are under 18. A parent or guardian must confirm your account. Your account stays limited until they do.</Text>
-            <Field label="Parent or guardian name"><Input value={f.parentName} onChangeText={set('parentName')} /></Field>
-            <Field label="Parent or guardian phone" hint={PHONE_HINT}><Input keyboardType="phone-pad" placeholder="024 123 4567" value={f.parentPhone} onChangeText={set('parentPhone')} /></Field>
-            <Field label="Parent or guardian email"><Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.parentEmail} onChangeText={set('parentEmail')} /></Field>
-          </View>
-        )}
-        <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
-          <Switch value={f.consent} onValueChange={set('consent')} trackColor={{ true: colors.green }} />
-          <Text style={[styles.body, { flex: 1, fontSize: 14 }]}>
-            I agree to the{' '}
-            <Text style={styles.link} onPress={() => open('/terms')}>Terms of use</Text>, the{' '}
-            <Text style={styles.link} onPress={() => open('/acceptable-use')}>Acceptable use policy</Text> and the{' '}
-            <Text style={styles.link} onPress={() => open('/privacy')}>Privacy notice</Text>
-            {minor ? ', and my parent or guardian has been told about them' : ''}.
-          </Text>
-        </View>
-        {exists && <Notice tone="orange">This email already has an account. Go back to sign in, or reset your password on the website if you forgot it.</Notice>}
+        <Field label="Email"><Input placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" value={f.email} onChangeText={set('email')} /></Field>
+        <Field label="Password" hint="Use capital and small letters, and a number."><PasswordInput placeholder="At least 8 characters" autoComplete="new-password" value={f.password} onChangeText={set('password')} /></Field>
         <ErrorText>{error}</ErrorText>
-        <Button label={busy ? 'Creating account...' : 'Create account'} busy={busy} disabled={!ready} onPress={submit} />
-        <View>
-          <Text style={styles.body}>Already have an account?</Text>
-          <TextLink label="Sign in" onPress={goLogin} />
-        </View>
-      </Card>
+        <Button variant="plain" label="I already have an account" onPress={goLogin} />
+      </Screen>
+    )
+  }
+  return (
+    <Screen key="two" footer={<Button label="Create account" busy={busy} onPress={submit} style={{ flex: 1 }} />}>
+      <BackLink label="Back" onPress={() => { setStep(1); setError(''); setExists(false) }} />
+      <Steps at={2} />
+      <Title title="When were you born?" sub="If you are under 18, a parent or guardian confirms your account." />
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        <Input style={{ flex: 1, minWidth: 0, paddingHorizontal: 8, textAlign: 'center' }} keyboardType="number-pad" placeholder="Day" accessibilityLabel="Day of birth" maxLength={2} value={f.day} onChangeText={set('day')} />
+        <View style={{ flex: 2 }}><SelectField title="Month of birth" placeholder="Month" value={f.month} onChange={set('month')} options={MONTHS.map((m, i) => ({ value: String(i + 1), label: m }))} /></View>
+        <Input style={{ flex: 1.3, minWidth: 0, paddingHorizontal: 8, textAlign: 'center' }} keyboardType="number-pad" placeholder="Year" accessibilityLabel="Year of birth" maxLength={4} value={f.year} onChangeText={set('year')} />
+      </View>
+      {minor && (
+        <Card style={{ backgroundColor: colors.greenSoft }}>
+          <H2>Your parent or guardian</H2>
+          <Text style={styles.small}>Your account stays limited until they confirm it.</Text>
+          <Field label="Name"><Input value={f.parentName} onChangeText={set('parentName')} /></Field>
+          <Field label="Phone" hint={PHONE_HINT}><Input keyboardType="phone-pad" placeholder="024 123 4567" value={f.parentPhone} onChangeText={set('parentPhone')} /></Field>
+          <Field label="Email"><Input keyboardType="email-address" autoCapitalize="none" autoCorrect={false} value={f.parentEmail} onChangeText={set('parentEmail')} /></Field>
+        </Card>
+      )}
+      <Field label="Gender (optional)" hint="Some scholarships are for women or men only.">
+        <Seg value={f.gender} onChange={set('gender')} options={[['female', 'Female'], ['male', 'Male'], ['', 'Skip']]} />
+      </Field>
+      <Tick on={f.consent} onPress={() => set('consent')(!f.consent)} label="I agree to the terms and the privacy notice">
+        I agree to the <Text style={styles.link} onPress={() => open('/terms')}>Terms of use</Text>, the <Text style={styles.link} onPress={() => open('/acceptable-use')}>Acceptable use policy</Text> and the <Text style={styles.link} onPress={() => open('/privacy')}>Privacy notice</Text>{minor ? ', and my parent or guardian has been told about them' : ''}.
+      </Tick>
+      {exists && <><Notice tone="orange">This email already has an account.</Notice><Button variant="outline" label="Sign in" onPress={goLogin} /></>}
+      <ErrorText>{error}</ErrorText>
     </Screen>
   )
 }
@@ -309,21 +339,13 @@ export function MfaChallenge() {
   }
 
   return (
-    <Screen>
-      <Title title="Enter your code" sub="Open your authenticator app and type the 6-digit code for Jamba." />
-      <Card>
-        <Field label="6-digit code">
-          <Input
-            keyboardType="number-pad" textContentType="oneTimeCode" maxLength={7}
-            value={code} onChangeText={(t) => setCode(t.replace(/\D/g, '').slice(0, 6))}
-            style={{ fontSize: 26, letterSpacing: 8, textAlign: 'center', fontWeight: '600' }}
-          />
-        </Field>
-        <ErrorText>{error}</ErrorText>
-        <Button label={busy ? 'Checking...' : 'Continue'} busy={busy} disabled={code.replace(/\s/g, '').length < 6} onPress={submit} />
-        <TextLink label="Sign out" onPress={signOut} />
-        <Text style={styles.hint}>Lost your phone? Contact support. We will check who you are before we reset anything.</Text>
-      </Card>
+    <Screen gap={20}>
+      <Title title="Enter your code" sub="Open your authenticator app and type the 6 numbers for Jamba." />
+      <CodeBoxes value={code} onChange={setCode} autoFocus />
+      <ErrorText>{error}</ErrorText>
+      <Button label="Continue" busy={busy} disabled={code.length < 6} onPress={submit} />
+      <Text style={styles.small}>Lost your phone? Contact support. We check who you are before we reset anything.</Text>
+      <Button variant="plain" label="Sign out" onPress={signOut} />
     </Screen>
   )
 }

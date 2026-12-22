@@ -110,6 +110,9 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 22 Dec 2026: missing rules are left out of the eligibility cards
+- Owner: "if the rule is not available just exclude it". The website page and the app screen no longer print "We do not have this rule yet"; the line is left out. The programme stays in the list and the ranking is unchanged. When every rule is missing the label is "Read what the school says" or "Check with the school". A simpler card design is being drawn for the owner to choose.
+
 ### 22 Dec 2026, entry rules for UK degrees (Claude Code)
 - step330 (written, the owner said yes 22 Dec, runs after step326 once PR 61 is merged): the check needs WASSCE and English rules, and most UK rows had none. Read from each university's Ghana page and 7,610 course pages.
 - The old UK `min_wassce_grade` was wrong for most schools that had one: it was the English grade or the foundation year grade, so the check said "pass" where WASSCE alone is not accepted. step330 clears those.

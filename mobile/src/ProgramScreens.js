@@ -159,7 +159,7 @@ export function ProgramDetail({ id, onBack, onOpenSchool, onCheck }) {
   const abroad = !!school?.country && school.country.toLowerCase() !== 'ghana'
   const feeText = feeAvg ? `About ${money(feeUsd, 'USD')} per year. This is the average for graduate students at ${school?.name}, not the price of this programme. Check with the school.`
     : feeUsd != null ? `${money(feeUsd, 'USD')} per year.${abroad ? ' This is the price international students usually pay.' : ''}`
-    : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year${feeOther.feeCurrency === 'EUR' ? '. This is the price international students usually pay.' : ', worked out from the full course fee and the course length.'}`
+    : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year${['EUR', 'GBP'].includes(feeOther.feeCurrency) ? '. This is the price international students usually pay.' : ', worked out from the full course fee and the course length.'}`
     : feeGhs != null ? `${money(feeGhs, 'GHS')} per year.` : 'The fee has not been added yet. Check with the school.'
 
   const schoolRow = (

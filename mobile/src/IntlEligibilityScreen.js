@@ -10,6 +10,7 @@ import * as api from './lib/api'
 import { getAccess } from './lib/access'
 import { DEGREE_CLASSES, GRADES, colors } from './lib/constants'
 import { fundingRank } from './lib/scholarshipSections'
+import { subjectCheck } from './lib/subjectNeeds'
 import { useDebounced } from './SchoolParts'
 import { BackLink, Button, Card, Chip, ErrorText, Field, Fold, H2, Input, Item, Rows, Screen, Seg, SelectField, ShellActions, Spinner, Steps, Title, styles, useScope, useTabBack } from './ui'
 
@@ -69,23 +70,25 @@ function bachelorsChecks(p, me) {
     else if (Number(me.score) >= need[me.test]) checks.push({ k: 'English', state: 'pass', proved: true, text: `Your ${TESTS.find((t) => t.value === me.test).label.split(' ')[0]} score meets the minimum of ${need[me.test]}` })
     else checks.push({ k: 'English', state: 'fail', text: `Your score is below the minimum of ${need[me.test]}` })
   }
+  // Outside this list a missing rule is left out, but a course can still need set electives, so this line always shows (Rosan, 22 Dec).
+  checks.push(subjectCheck(p.subjectNeeds, me.subjects))
   return checks
 }
 
 // Best chance first: no rule failed and at least one met, then only a test still to take, then what we cannot check, then a rule not met.
 // A test the student has not taken yet (todo) is not a failed rule.
-// The database picks the list with the same rules (intl_eligibility, step332). Change both together.
+// The database picks the list with the same rules (intl_eligibility, step334). Change both together.
 // kind picks the colour and icon: good, todo (a test to take), or info.
 function summarise(checks, p) {
   const fails = checks.filter((c) => c.state === 'fail')
   const passes = checks.filter((c) => c.state === 'pass')
   const met = { met: passes.length, proved: passes.filter((c) => c.proved).length, todo: Number(fails.length > 0) }
   const hard = fails.find((c) => !c.todo)
-  if (hard) return { text: fails.some((c) => c.more) ? 'Needs more than WASSCE' : { WASSCE: 'Needs higher grades', SAT: 'SAT below the usual', English: 'Needs a higher English score' }[hard.k], kind: 'info', order: 5, ...met }
+  if (hard) return { text: fails.some((c) => c.more) ? 'Needs more than WASSCE' : { WASSCE: 'Needs higher grades', SAT: 'SAT below the usual', English: 'Needs a higher English score', Subjects: hard.short }[hard.k], kind: 'info', order: 5, ...met }
   if (fails.length) return { text: fails.length > 1 ? 'Needs SAT and English tests' : fails[0].k === 'SAT' ? 'Needs the SAT' : 'Needs an English test', kind: 'todo', order: passes.length ? 0 : 1, ...met }
   if (checks.every((c) => c.missing)) return p.schoolUg || p.schoolEnglish ? { text: 'See what the school says', kind: 'info', order: 3, ...met } : { text: 'Check with the school', kind: 'info', order: 4, ...met }
   if (!passes.length) return { text: p.schoolUg && checks.some((c) => c.ask) ? 'See what the school says' : 'Not checked yet', kind: 'info', order: 2, ...met }
-  if (checks.some((c) => c.state === 'unknown')) return { text: 'Meets the rules we have', kind: 'good', order: 0, ...met }
+  if (checks.some((c) => c.state === 'unknown' && !c.ok)) return { text: 'Meets the rules we have', kind: 'good', order: 0, ...met }
   return { text: 'You meet the rules', kind: 'good', order: 0, ...met }
 }
 
@@ -118,14 +121,15 @@ function mastersLabel(p, cls, gpa) {
 function fromSaved(r) {
   const out = ['', '', '', '', '', '']
   const names = ['', '', '']
-  if (!r?.grades) return { grades: out, names }
+  if (!r?.grades) return { grades: out, names, more: [] }
   const g = r.grades
   out[0] = g['English Language'] || ''
   out[1] = g['Core Mathematics'] || ''
   out[2] = g['Integrated Science'] || g['Social Studies'] || ''
-  const best = (r.electives || []).filter((n) => GRADES.includes(g[n])).sort((a, b) => GRADES.indexOf(g[a]) - GRADES.indexOf(g[b])).slice(0, 3)
-  best.forEach((n, i) => { out[3 + i] = g[n]; names[i] = n })
-  return { grades: out, names }
+  const best = (r.electives || []).filter((n) => GRADES.includes(g[n])).sort((a, b) => GRADES.indexOf(g[a]) - GRADES.indexOf(g[b]))
+  best.slice(0, 3).forEach((n, i) => { out[3 + i] = g[n]; names[i] = n })
+  // A fourth elective can still be the subject a course needs.
+  return { grades: out, names, more: best.slice(3) }
 }
 
 const PAGE = 10
@@ -141,7 +145,8 @@ export function EligibilityDetail({ row, masters, onBack, onOpenProgram }) {
   const { openScholarship } = useContext(ShellActions)
   const { p, checks, lab, aid } = row
   const says = schoolSays(p, masters)
-  const lines = checks.filter((c) => !c.missing)
+  const known = checks.filter((c) => !c.missing)
+  const lines = checks.filter((c) => !c.missing || c.note)
   const [all, setAll] = useState(false)
   return (
     <Screen footer={<><Heart big id={p.id} name={p.name} /><Button label="View programme" onPress={() => onOpenProgram({ id: p.id })} style={{ flex: 1 }} /></>}>
@@ -149,8 +154,8 @@ export function EligibilityDetail({ row, masters, onBack, onOpenProgram }) {
       <Head name={p.name} sub={where(p)} logoName={p.schoolName} logo={p.schoolLogo} />
       <Card style={{ paddingVertical: 18, gap: 16 }}>
         <H2>Your check</H2>
-        {lines.length === 0 && <Answer kind={lab.kind} text={lab.text} />}
-        {lines.map((c) => <Check key={c.k} kind={c.state === 'pass' ? 'good' : c.todo ? 'todo' : c.state === 'fail' ? 'fail' : 'info'} title={c.label || c.k} text={c.text} />)}
+        {known.length === 0 && <Answer kind={lab.kind} text={lab.text} />}
+        {lines.map((c) => <Check key={c.k} kind={c.state === 'pass' ? 'good' : c.todo ? 'todo' : c.state === 'fail' ? 'fail' : c.ok ? 'good' : 'info'} title={c.label || c.k} text={c.text} />)}
       </Card>
       {aid.length > 0 && (
         <>
@@ -160,7 +165,7 @@ export function EligibilityDetail({ row, masters, onBack, onOpenProgram }) {
         </>
       )}
       {says.length > 0 && (
-        <Fold title="What the school says" open={lines.length === 0}>
+        <Fold title="What the school says" open={known.length === 0}>
           <Card>{says.map(([k, text]) => <View key={k} style={{ gap: 2 }}><Text style={styles.label}>{k}</Text><Text style={styles.body}>{text}</Text></View>)}</Card>
         </Fold>
       )}
@@ -210,7 +215,9 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
   const [countries, setCountries] = useState([])
   const [picked, setPicked] = useState([])
   const [grades, setGrades] = useState(['', '', '', '', '', ''])
-  const [electives, setElectives] = useState(['', '', '']) // names only; the check uses the grades
+  const [electives, setElectives] = useState(['', '', '']) // names, checked against the subjects a course needs
+  const [moreNames, setMoreNames] = useState([]) // a saved fourth elective, dropped once a name is changed here
+  const subjects = useMemo(() => [...electives, ...moreNames].filter(Boolean), [electives, moreNames])
   const [picking, setPicking] = useState(-1) // which elective is being chosen
   const [sat, setSat] = useState(initialSat)
   const [test, setTest] = useState('none')
@@ -235,6 +242,7 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
       const saved = fromSaved(r)
       setGrades(saved.grades)
       setElectives(saved.names)
+      setMoreNames(saved.more)
       if (r.sat && !initialSat) setSat(String(r.sat))
     }).catch(() => {})
     return () => { live = false }
@@ -246,7 +254,7 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
   useTabBack('eligibility', ready ? () => { setEditing(true); setStep(2) } : step > 1 ? () => setStep(1) : null)
   const pickedKey = picked.join('|')
   // The database ranks every matching program against the answers and sends the best 120. A changed answer asks again after a short pause.
-  const answers = useDebounced(JSON.stringify(masters ? { cls, gpa } : { grades, sat: satNum, test, score }))
+  const answers = useDebounced(JSON.stringify(masters ? { cls, gpa } : { grades, subjects, sat: satNum, test, score }))
 
   useEffect(() => {
     if (!ready) { setPool({ items: [], total: 0, busy: true, error: '' }); return undefined }
@@ -276,14 +284,14 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
     for (const s of forLevel(aids, masters)) if (s.schoolId) (atSchool[s.schoolId] ||= []).push(s)
     // Open scholarships at the school that this student and this course can still get, best funding first.
     const aidFor = (p) => (atSchool[p.schoolId] || []).filter((s) => ['meets', 'unknown'].includes(matchScholarship(s, { ...who, fields: [p.field].filter(Boolean) }).state)).sort((a, b) => fundingRank(a.fundingType) - fundingRank(b.fundingType))
-    const me = { grades, sat: satNum, test, score }
+    const me = { grades, subjects, sat: satNum, test, score }
     return pool.items
       .filter((p) => masters === (p.level === 'Masters'))
       .map((p) => (masters ? { p, lab: mastersLabel(p, cls, gpa), checks: mastersChecks(p, cls, gpa) } : (() => { const checks = bachelorsChecks(p, me); return { p, lab: summarise(checks, p), checks } })()))
       // Best chance first, then the most requirements met, then no test left to take, then schools with a scholarship. Ties keep the order the database gave.
       .map((r) => { const aid = aidFor(r.p); return { ...r, aid, aidRank: aid.length ? fundingRank(aid[0].fundingType) : 9 } })
       .sort((a, b) => a.lab.order - b.lab.order || (b.lab.met || 0) - (a.lab.met || 0) || (a.lab.todo || 0) - (b.lab.todo || 0) || (b.lab.proved || 0) - (a.lab.proved || 0) || a.aidRank - b.aidRank)
-  }, [pool.items, masters, cls, gpa, grades, satNum, test, score, ready, aids, who])
+  }, [pool.items, masters, cls, gpa, grades, subjects, satNum, test, score, ready, aids, who])
 
   const check = async () => {
     setGo(true)
@@ -314,7 +322,7 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
             <Rows>{CORE.map((s, i) => <GradeRow key={s} subject={s} grade={grades[i]} onChange={setGrade(i)} />)}</Rows>
             <H2>Your best three electives</H2>
             <Rows>{electives.map((s, i) => <GradeRow key={i} subject={s} placeholder={`Elective ${i + 1}`} grade={grades[3 + i]} onChange={setGrade(3 + i)} onSubject={() => setPicking(i)} />)}</Rows>
-            <ElectiveSheet at={picking} electives={electives} onPick={(at, name) => setElectives((cur) => cur.map((x, j) => (j === at ? name : x)))} onClose={() => setPicking(-1)} />
+            <ElectiveSheet at={picking} electives={electives} onPick={(at, name) => { setMoreNames([]); setElectives((cur) => cur.map((x, j) => (j === at ? name : x))) }} onClose={() => setPicking(-1)} />
             <H2>Tests, if you have taken them</H2>
             <Field label="SAT score"><Input keyboardType="number-pad" placeholder="400 to 1600" value={sat} onChangeText={(v) => setSat(v.replace(/[^0-9]/g, '').slice(0, 4))} /></Field>
             {satBad && <ErrorText>Enter a score from 400 to 1600, or leave it empty.</ErrorText>}
@@ -367,7 +375,7 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
             </>
           )}
       </View>
-      <Text style={styles.small}>This is guidance, not a promise of admission. Always confirm with the school.</Text>
+      <Text style={styles.small}>This is guidance, not a promise of admission. Check the subjects each course needs, and confirm with the school.</Text>
     </Screen>
   )
 }

@@ -117,6 +117,11 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - Counted in a browser against a mock database, signed in, first page: home 7 to 1, /local 15 to 2, schools 11 to 2, programmes 12 to 3, programme page 16 to 7, eligibility 12 to 3. Not load tested: never do that on the live site.
 - Still open: Resend free plan stops at 100 emails a day (about 41 sign-ups); the app still makes the separate requests and needs the same change.
 
+### 22 Dec 2026, quick fix now reaches the website app (claude.ai)
+- The release below (f79d1f4, 11:59) reached no phone: Expo's channel `website` had no branch linked, so build 4 got HTTP 400 "There are no branches linked to the channel". Owner reported it.
+- `website-update.yml` now runs `eas channel:edit website --branch website` after each publish (PR #59, mobile). Republished 12:30 from mobile 351c477, same app code. Asked as build 4, Expo now answers 200 with that update. Owner still to confirm on the phone (Account settings says "Delete account").
+- After every `app-release` push, check it as an installed app, a green workflow is not proof: `curl -i -H 'expo-platform: android' -H 'expo-runtime-version: 1.0.0' -H 'expo-channel-name: website' -H 'expo-protocol-version: 1' -H 'accept: multipart/mixed,application/expo+json,application/json' https://u.expo.dev/dc69ab66-c16d-4dd2-8223-6b604b0e1ce9` must give 200 and a manifest with the new `createdAt`.
+
 ### 22 Dec 2026, first quick fix to the public Android app (claude.ai)
 - Owner said "release it". `mobile` commit f79d1f4 pushed to the new branch `app-release` (update channel `website`, runtime 1.0.0). It holds the app work merged since build 4: Delete account wording, funder logos, searches through the Vercel cache, euro/pound/US fee wording, and Wikimedia logos through `/api/picture`. No native or app.json change. Build 4 gets it; builds 2 and 3 cannot and only see the new-version banner.
 

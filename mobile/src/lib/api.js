@@ -36,13 +36,16 @@ const fail = (error, fallback) => {
 // They go through the website's cached endpoints (api/catalog.js and api/rpc.js on main), which Vercel keeps for
 // 10 minutes, so the database is not asked the same thing once per phone. An edit shows within about 10 minutes.
 
-// { data, error } from the cached endpoint, or null when it cannot be used (connection dropped, blocked, not JSON).
+// { data, error } from the cached endpoint, or null when it cannot be used (connection dropped, not JSON).
 // On null the caller asks Supabase directly. A database error behind the endpoint is returned as an error, not
 // asked again directly, so a slow database does not get every request twice.
 async function viaCdn(path) {
   try {
     const r = await fetch(SITE + path)
-    if (!(r.headers.get('content-type') || '').includes('application/json')) return null
+    const json = (r.headers.get('content-type') || '').includes('application/json')
+    // Blocked for too many requests, or the endpoint itself failed: do not send the same request to the database instead.
+    if (!json && (r.status === 429 || r.status >= 500)) return { data: null, error: { message: r.status === 429 ? 'Too many attempts from this connection. Please wait a few minutes and try again.' : 'The service is busy. Please try again in a minute.' } }
+    if (!json) return null
     const body = await r.json()
     if (!r.ok) return { data: null, error: { message: body?.message || `HTTP ${r.status}` } }
     return { data: body, error: null }
@@ -390,25 +393,20 @@ export async function getCurrentUser() {
   const { data: sess } = await supabase.auth.getSession()
   const uid = sess.session?.user?.id
   if (!uid) return null
-  const [prof, parent, sub, adm, ext] = await Promise.all([
-    supabase.from('profiles').select('id, full_name, email, phone, phone_verified, date_of_birth, is_minor, trial_ends_at, disabled_at').eq('id', uid).maybeSingle(),
-    supabase.from('parent_contacts').select('confirmed_at').eq('student_id', uid).maybeSingle(),
-    supabase.from('subscriptions').select('plan, status, expires_at').eq('user_id', uid).maybeSingle(),
-    supabase.from('admin_users').select('role').eq('user_id', uid).maybeSingle(),
-    supabase.from('profiles').select('gender, shs_attended, shs_program, funding_type, desired_programs, study_level, study_field').eq('id', uid).maybeSingle(),
-  ])
-  const { data: p, error } = prof
+  // The whole account in one request (step327), like the website. It was five, on every opening of the app.
+  const { data: acc, error } = await supabase.rpc('my_account')
   if (error) throw new Error(error.message)
+  const p = acc?.profile
   if (!p) {
     const m = await mfaState()
     if (m.current === 'aal1' && m.next === 'aal2') return { id: uid, mfaPending: true, email: sess.session.user.email }
     return null // the profile row is created by the sign-up trigger, so it should always exist
   }
   return { id: p.id, fullName: p.full_name, email: p.email, phone: p.phone, phoneVerified: !!p.phone_verified, emailVerified: !sess.session.user.app_metadata?.email_unverified, dateOfBirth: p.date_of_birth, isMinor: p.is_minor, trialEndsAt: p.trial_ends_at, disabled: !!p.disabled_at,
-    staffRole: adm.data ? adm.data.role : null,
-    profile: { gender: ext.data?.gender || '', shsAttended: ext.data?.shs_attended || '', shsProgram: ext.data?.shs_program || '', fundingType: ext.data?.funding_type || '', desiredPrograms: ext.data?.desired_programs || '', studyLevel: ext.data?.study_level || '', studyField: ext.data?.study_field || '' },
-    parent: parent.data ? { confirmedAt: parent.data.confirmed_at } : null,
-    subscription: sub.data ? { plan: sub.data.plan, status: sub.data.status, expiresAt: sub.data.expires_at } : null }
+    staffRole: acc.staff_role || null,
+    profile: { gender: p.gender || '', shsAttended: p.shs_attended || '', shsProgram: p.shs_program || '', fundingType: p.funding_type || '', desiredPrograms: p.desired_programs || '', studyLevel: p.study_level || '', studyField: p.study_field || '' },
+    parent: acc.parent ? { confirmedAt: acc.parent.confirmed_at } : null,
+    subscription: acc.subscription ? { plan: acc.subscription.plan, status: acc.subscription.status, expiresAt: acc.subscription.expires_at } : null }
 }
 
 // ---------- Schools (used from step 5) ----------
@@ -420,11 +418,12 @@ export async function searchSchools(args) {
   return retrying(() => searchSchoolsOnce(args))
 }
 
-// A search can fail for a moment (slow database, weak connection), so it is tried up to three times, like the website.
-async function retrying(fn, tries = 3) {
+// A search can fail for a moment (slow database, weak connection), so it is tried once more after a random 1 to 2.5 seconds, like the website.
+// Three quick tries from every phone would triple the load on a database that is already slow.
+async function retrying(fn, tries = 2) {
   let last
   for (let i = 0; i < tries; i++) {
-    try { return await fn() } catch (e) { last = e; await new Promise((r) => setTimeout(r, 500 * (i + 1))) }
+    try { return await fn() } catch (e) { last = e; if (i < tries - 1) await new Promise((r) => setTimeout(r, 1000 + Math.random() * 1500)) }
   }
   throw last
 }
@@ -469,16 +468,16 @@ export async function listCountries(scope = 'intl') {
 
 // The fields of study that have programs on this side of the site.
 // If the database is slow and the call times out, the picker would only offer "All fields" (seen on the web 24 Nov 2026),
-// so retry twice, keep the last good list on the phone, and use it when the call still fails.
+// so retry once, keep the last good list on the phone, and use it when the call still fails.
 export async function listFields(scope = 'local') {
   const key = `wemk.fields.${toScope(scope)}`
-  for (let tries = 0; tries < 3; tries++) {
+  for (let tries = 0; tries < 2; tries++) {
     const { data, error } = await publicRpc('program_fields', { p_scope: toScope(scope) })
     if (!error && data?.length) {
       AsyncStorage.setItem(key, JSON.stringify(data)).catch(() => {})
       return data
     }
-    if (tries < 2) await new Promise((r) => setTimeout(r, 1500))
+    if (tries < 1) await new Promise((r) => setTimeout(r, 1000 + Math.random() * 1500))
   }
   try { return JSON.parse(await AsyncStorage.getItem(key)) || [] } catch { return [] }
 }

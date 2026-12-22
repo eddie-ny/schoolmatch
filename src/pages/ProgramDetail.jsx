@@ -114,7 +114,7 @@ export default function ProgramDetail() {
   const modes = [...new Set(variants.map((v) => v.mode).filter((m) => m && m !== 'Regular'))]
   const summary = [
     `${fullDegreeName(p.name)} is ${/^[aeiou]/i.test(p.level || 'u') ? 'an' : 'a'} ${(p.level || 'undergraduate').toLowerCase()} programme${p.field ? ` in ${p.field}` : ''} at ${school?.name}${where ? ` (${where})` : ''}.`,
-    duration != null ? `It takes ${duration} years.` : '',
+    duration != null ? `It takes ${duration} ${duration === 1 ? 'year' : 'years'}.` : '',
     modes.length ? `It can also be studied by ${modes.map((m) => m.toLowerCase()).join(', ')}.` : '',
   ].filter(Boolean).join(' ')
 
@@ -150,7 +150,7 @@ export default function ProgramDetail() {
         </div>
         <div className="relative mx-3 md:mx-6 -mt-3 rounded-2xl border border-neutral-200 bg-white shadow-sm p-4 md:p-5 grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-4">
           <Fact label="Tuition per year">{feeUsd != null ? money(feeUsd, 'USD') : feeOther ? money(feeOther.feeAmount, feeOther.feeCurrency) : feeGhs != null ? money(feeGhs, 'GHS') : 'Not added yet'}</Fact>
-          <Fact label="Duration">{duration != null ? `${duration} years` : 'Not added yet'}</Fact>
+          <Fact label="Duration">{duration != null ? `${duration} ${duration === 1 ? 'year' : 'years'}` : 'Not added yet'}</Fact>
           <Fact label="Level">{p.level || 'Undergraduate'}</Fact>
           <Fact label="Campus location">{where}</Fact>
           <Fact label="SAT">{satPolicy ? SAT[satPolicy] : abroad ? 'Check the school' : 'Not needed'}</Fact>
@@ -217,7 +217,7 @@ export default function ProgramDetail() {
 
             <section id="fees" className="space-y-2">
               <h2 className="text-xl font-bold">Fees and funding</h2>
-              <p className="text-neutral-800">{feeUsd != null ? `${money(feeUsd, 'USD')} per year.${abroad ? ' This is the price international students usually pay.' : ''}` : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year, worked out from the full course fee and the course length.` : feeGhs != null ? `${money(feeGhs, 'GHS')} per year.` : 'The fee has not been added yet. Check with the school.'}</p>
+              <p className="text-neutral-800">{feeUsd != null ? `${money(feeUsd, 'USD')} per year.${abroad ? ' This is the price international students usually pay.' : ''}` : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year${feeOther.feeCurrency === 'EUR' ? '. This is the price international students usually pay.' : ', worked out from the full course fee and the course length.'}` : feeGhs != null ? `${money(feeGhs, 'GHS')} per year.` : 'The fee has not been added yet. Check with the school.'}</p>
               {atSchool.length || external.length
                 ? <a href="#scholarships" className="underline text-sm">{atSchool.length ? `See the ${atSchool.length === 1 ? 'scholarship' : `${atSchool.length} scholarships`} at ${school?.name}` : 'See scholarships you can apply for'}</a>
                 : <Link to={to('/scholarships')} className="underline text-sm">Look for scholarships</Link>}

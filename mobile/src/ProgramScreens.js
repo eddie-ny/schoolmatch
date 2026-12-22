@@ -151,12 +151,12 @@ export function ProgramDetail({ id, onBack, onOpenSchool, onCheck }) {
   const modes = [...new Set(variants.map((v) => v.mode).filter((m) => m && m !== 'Regular'))]
   const summary = [
     `${fullDegreeName(p.name)} is ${/^[aeiou]/i.test(p.level || 'u') ? 'an' : 'a'} ${(p.level || 'undergraduate').toLowerCase()} programme${p.field ? ` in ${p.field}` : ''} at ${school?.name}${where ? ` (${where})` : ''}.`,
-    duration != null ? `It takes ${duration} years.` : '',
+    duration != null ? `It takes ${duration} ${duration === 1 ? 'year' : 'years'}.` : '',
     modes.length ? `It can also be studied by ${modes.map((m) => m.toLowerCase()).join(', ')}.` : '',
   ].filter(Boolean).join(' ')
   const abroad = !!school?.country && school.country.toLowerCase() !== 'ghana'
   const feeText = feeUsd != null ? `${money(feeUsd, 'USD')} per year.${abroad ? ' This is the price international students usually pay.' : ''}`
-    : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year, worked out from the full course fee and the course length.`
+    : feeOther ? `${money(feeOther.feeAmount, feeOther.feeCurrency)} per year${feeOther.feeCurrency === 'EUR' ? '. This is the price international students usually pay.' : ', worked out from the full course fee and the course length.'}`
     : feeGhs != null ? `${money(feeGhs, 'GHS')} per year.` : 'The fee has not been added yet. Check with the school.'
 
   const schoolRow = (
@@ -194,7 +194,7 @@ export function ProgramDetail({ id, onBack, onOpenSchool, onCheck }) {
 
       <View style={[cardStyle, { marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingBottom: 2 }]}>
         <Fact label="Tuition per year">{feeUsd != null ? money(feeUsd, 'USD') : feeOther ? money(feeOther.feeAmount, feeOther.feeCurrency) : feeGhs != null ? money(feeGhs, 'GHS') : 'Not added yet'}</Fact>
-        <Fact label="Duration">{duration != null ? `${duration} years` : 'Not added yet'}</Fact>
+        <Fact label="Duration">{duration != null ? `${duration} ${duration === 1 ? 'year' : 'years'}` : 'Not added yet'}</Fact>
         <Fact label="Level">{p.level || 'Undergraduate'}</Fact>
         <Fact label="Campus location">{where}</Fact>
         <Fact label="SAT">{satPolicy ? SAT[satPolicy] : abroad ? 'Check the school' : 'Not needed'}</Fact>

@@ -88,7 +88,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-- step334 (subjects abroad): yes to run TEST, part 1 and part 2, then merge the website and app pull requests. NOT applied yet.
+- Subjects abroad: step334 is live and the website and Expo Go have it. The public Android app (`app-release`) waits for the owner to try Expo Go and say yes.
 - New look of the whole app (PRs 77 and 79): RELEASED to the public Android app 22 Dec 18:05 (`app-release` at eb49235). Waiting for the owner to confirm it on the installed app.
 0. Security (7 Dec): turn on 2FA for the jambaconsult Vercel login (owner: not now). Remove the unused Supabase service role key, JWT secret and Postgres password from Vercel env (not started).
 1. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
@@ -116,7 +116,8 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ### 22 Dec 2026: subjects in abroad Eligibility (step334)
 - Owner saw that Physics, Accounting and Music still matched every course abroad. New column `programs.subject_needs`: null = not known, `[]` = the school sets no subjects, else groups that must all be met, such as `[{"any":["Physics","Chemistry"],"need":1}]`. 3,180 programmes need certain subjects, 1,299 set none. Read from each school's own course page; data in `scripts/data/subject_needs_2026-12-22.json`, SQL made by `scripts/gen_subject_needs.py`.
-- Order: step334 TEST, step334 (column and data), step334b (views and `intl_eligibility()` with `p_subjects`), and only THEN the website and app changes, because they send `p_subjects`. The old app keeps working, the new input has a default.
+- APPLIED 22 Dec by Claude after the owner said "Run them and merge": step334 TEST, step334 (column and data), step334b (views and `intl_eligibility()` with `p_subjects`), then the website and app changes, because they send `p_subjects`. Checked live: 4,479 filled, 3,180 with rules.
+- Lesson: the first TEST changed the live table in one go and blocked reads for up to 10 seconds (its time limit), then was undone. The TEST now works on a temporary copy, and the column goes in on its own before the rows. The old app keeps working, the new input has a default.
 - `subjectNeeds.js` is the same file on website and app, and the SQL has the same rules: change all three together. Checked against each other: 10,080 cases, 0 different.
 - A level subjects are matched to WASSCE electives (Mathematics = Elective Mathematics). Grades per subject are not checked. Canada: a plain "Mathematics" for WASSCE students sets no elective, calculus or "Elective Mathematics" does. Australia: Mathematical Methods or Specialist Mathematics = Elective Mathematics; "assumed knowledge" and "recommended" are not rules; Sydney's mathematics rule does not apply to WASSCE students; Western Australia lets students take a maths unit instead, so it stays empty. By-eye samples of the rules had about 2 to 3% wrong.
 - Refuse cloud requests: Gloucestershire, SETU, South Wales, Leicester, Dundee, Nottingham Trent, Cardiff, LSBU, Bedfordshire, Hertfordshire, UAL, UEL, City St George's, Ulster, Greenwich, Newman, Oxford, Glasgow Caledonian, Falmouth, Bournemouth, Kingston, Aston, Peterborough, Zuyd. LJMU robots.txt forbids it.

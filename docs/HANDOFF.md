@@ -111,8 +111,8 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ### 22 Dec 2026, school logos (claude.ai)
 - Owner saw no logos in the app. Two causes. (1) Android: Wikimedia refuses the default Android user agent, so logos that exist did not show; fixed with `imageSource()` in `mobile/src/lib/thumb.js` (PR #39, merged into mobile, in Expo Go, waiting for the owner's phone check). (2) 375 schools outside Ghana had no logo in the database.
-- step321 (WRITTEN, not applied) gives 368 of them a logo: 339 from the school's Wikipedia article, 10 from the main campus, 19 files in `public/logos/schools/` from the schools' own websites. Many are not free-licence: owner's decision, the client's lawyer handles legal matters. It also corrects University of Connecticut-Hartford Campus, which showed the University of Hartford's logo. Deploy the website before applying.
-- Wikimedia refuses most downloads from the cloud, so only 19 of the 339 Wikipedia logos were looked at by Claude; the rest are matched by article.
+- step321 (WRITTEN, not applied) gives 368 of them a logo: 337 from the school's Wikipedia article, 10 from the main campus, 21 files in `public/logos/schools/` (schools' own websites, plus Lincoln Bishop's white logo on a dark background). Many are not free-licence: owner's decision, the client's lawyer handles legal matters. It also corrects University of Connecticut-Hartford Campus, which showed the University of Hartford's logo. Deploy the website before applying.
+- Wikimedia refuses most downloads from the cloud, so Claude looked at all 368 on a preview page in the owner's Chrome. Two were replaced: Twente (was a campus photo) and Lincoln Bishop (white, invisible on white cards).
 - Still none: University of Galway, TasTAFE, Canberra Institute of Technology, Canning College, ENAP, Kansai Gaidai, Institute of American Indian Arts (sites block cloud requests or hide the logo).
 
 ### 22 Dec 2026, average fees for US master's (Claude Code)

@@ -32,6 +32,30 @@ const fail = (error, fallback) => {
   if (error) throw new Error(friendly(error) || fallback)
 }
 
+// ---------- Public lists and searches ----------
+// They go through the website's cached endpoints (api/catalog.js and api/rpc.js on main), which Vercel keeps for
+// 10 minutes, so the database is not asked the same thing once per phone. An edit shows within about 10 minutes.
+
+// { data, error } from the cached endpoint, or null when it cannot be used (connection dropped, blocked, not JSON).
+// On null the caller asks Supabase directly. A database error behind the endpoint is returned as an error, not
+// asked again directly, so a slow database does not get every request twice.
+async function viaCdn(path) {
+  try {
+    const r = await fetch(SITE + path)
+    if (!(r.headers.get('content-type') || '').includes('application/json')) return null
+    const body = await r.json()
+    if (!r.ok) return { data: null, error: { message: body?.message || `HTTP ${r.status}` } }
+    return { data: body, error: null }
+  } catch {
+    return null
+  }
+}
+
+// One of the public search functions. Same { data, error } as supabase.rpc.
+async function publicRpc(fn, args) {
+  return (await viaCdn(`/api/rpc?fn=${fn}&a=${encodeURIComponent(JSON.stringify(args))}`)) || supabase.rpc(fn, args)
+}
+
 // ---------- Auth ----------
 
 // Returns { needsConfirm, alreadyRegistered }. The email holds a 6-digit code (see verifySignupCode).
@@ -264,9 +288,17 @@ export async function listScholarshipsFull() {
   return out
 }
 
+const scholarshipRow = (schools) => (x) => ({
+  id: x.id, name: x.name, funder: x.funder, country: x.country, fundingType: x.funding_type, verified: x.verified, demo: x.demo, gender: x.gender || null,
+  schoolId: x.school_id || null, schoolName: schools[x.school_id]?.name || '', schoolLogo: schools[x.school_id]?.logo_url || '',
+})
+
 // Everyone reads the summary list. The details (criteria, deadline, link) come from the full table, which the database only opens to people with full access.
 export async function listScholarships() {
   return retrying(async () => {
+    const cdn = await viaCdn('/api/catalog')
+    if (cdn?.error) throw new Error(cdn.error.message)
+    if (cdn) return cdn.data.scholarships.map(scholarshipRow(Object.fromEntries(cdn.data.schools.map((x) => [x.id, x]))))
     // The database returns at most 1000 rows a request, so read page after page until a short page comes back.
     const data = []
     for (let from = 0; ; from += 1000) {
@@ -281,10 +313,7 @@ export async function listScholarships() {
       const r = await supabase.from('schools_summary').select('id, name, country, logo_url').in('id', ids.slice(i, i + 60))
       for (const x of r.data || []) schools[x.id] = x
     }
-    return (data || []).map((x) => ({
-      id: x.id, name: x.name, funder: x.funder, country: x.country, fundingType: x.funding_type, verified: x.verified, demo: x.demo, gender: x.gender || null,
-      schoolId: x.school_id || null, schoolName: schools[x.school_id]?.name || '', schoolLogo: schools[x.school_id]?.logo_url || '',
-    }))
+    return data.map(scholarshipRow(schools))
   })
 }
 
@@ -401,7 +430,7 @@ async function retrying(fn, tries = 3) {
 }
 
 async function searchSchoolsOnce({ scope, q = '', field = '', level = '', kind = '', country = '', limit = 12, offset = 0 }) {
-  const { data, error } = await supabase.rpc('search_schools', { p_scope: toScope(scope), p_q: q, p_field: field, p_level: level, p_kind: kind, p_country: country, p_limit: limit, p_offset: offset })
+  const { data, error } = await publicRpc('search_schools', { p_scope: toScope(scope), p_q: q, p_field: field, p_level: level, p_kind: kind, p_country: country, p_limit: limit, p_offset: offset })
   if (error) throw new Error(error.message || 'Could not load schools.')
   const rows = (data || []).map((r) => ({
     school: { id: r.id, name: r.name, country: r.country, city: r.city, type: r.type, category: r.category || '', logoUrl: r.logo_url || '', verified: r.verified, programCount: r.program_count },
@@ -426,7 +455,7 @@ export async function searchPrograms(args) {
   return retrying(() => searchProgramsOnce(args))
 }
 async function searchProgramsOnce({ scope = 'all', q = '', field = '', level = '', school = null, country = '', limit = 20, offset = 0 }) {
-  const { data, error } = await supabase.rpc('search_programs_c', { p_scope: toScope(scope), p_q: q, p_field: field, p_level: level, p_school: school, p_country: country, p_limit: limit, p_offset: offset })
+  const { data, error } = await publicRpc('search_programs_c', { p_scope: toScope(scope), p_q: q, p_field: field, p_level: level, p_school: school, p_country: country, p_limit: limit, p_offset: offset })
   if (error) throw new Error(error.message || 'Could not load programs.')
   const rows = (data || []).map((r) => ({ id: r.id, schoolId: r.school_id, name: r.name, level: r.level, field: r.field, variantCount: r.variants, modes: r.modes || [], schoolName: r.school_name, schoolCity: r.school_city, schoolCountry: r.school_country, schoolLogo: r.school_logo || '' }))
   return { rows, total: data?.[0] ? Number(data[0].total) : 0 }
@@ -434,7 +463,7 @@ async function searchProgramsOnce({ scope = 'all', q = '', field = '', level = '
 
 // The countries that have schools on this side of the site (for the Abroad filter).
 export async function listCountries(scope = 'intl') {
-  const { data } = await supabase.rpc('program_countries', { p_scope: toScope(scope) })
+  const { data } = await publicRpc('program_countries', { p_scope: toScope(scope) })
   return data || []
 }
 
@@ -444,7 +473,7 @@ export async function listCountries(scope = 'intl') {
 export async function listFields(scope = 'local') {
   const key = `wemk.fields.${toScope(scope)}`
   for (let tries = 0; tries < 3; tries++) {
-    const { data, error } = await supabase.rpc('program_fields', { p_scope: toScope(scope) })
+    const { data, error } = await publicRpc('program_fields', { p_scope: toScope(scope) })
     if (!error && data?.length) {
       AsyncStorage.setItem(key, JSON.stringify(data)).catch(() => {})
       return data

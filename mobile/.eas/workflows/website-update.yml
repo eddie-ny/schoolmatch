@@ -26,3 +26,8 @@ jobs:
     params:
       branch: website
       message: Website app quick fix
+    hooks:
+      after_update:
+        # Phones ask for the channel "website". Unless it is linked to the branch "website" they get nothing (found 22 Dec 2026).
+        - name: Link the website channel to the website updates
+          run: npx --yes eas-cli@latest channel:edit website --branch website --non-interactive

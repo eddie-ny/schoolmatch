@@ -110,6 +110,11 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 22 Dec 2026, eligibility abroad said "Rules not published yet" everywhere (Claude Code)
+- Three causes. (1) No rule on the programme row for 21,106 of 62,512 abroad bachelors (UK 13,989 of 20,579). (2) The screen called that "not published by the school", which is often false: 18,983 of them are at a school whose own entry or English text we hold in `schools.admission_info` (Aberdeen: "at least one A and two Bs in WASSCE"), and the check never read it. (3) "Not yet" (for example no English test entered) sorted below "no rule", so in a rebuild of the default list (120 programmes, 16 with rules) the first 96 had none.
+- Fix, no SQL: `InternationalEligibility.jsx` and `getProgramsFull` say "We do not have this rule yet", show the school's entry text, and put programmes with rules first inside each scholarship group. Same change for the app (`IntlEligibilityScreen.js`, `getProgramsWithRules`) as its own PR into `mobile`.
+- Not done: loading more UK, Australian and Irish rules. School-wide minimums that say "some courses ask for more" were not copied onto programmes.
+
 ### 22 Dec 2026, crashes under heavy traffic: two fixes (Claude Code)
 - Why it crashed (7 Dec, 19:15 to 19:54 UTC): the free Supabase database was overloaded; Vercel answered normally. The 8 Dec cache fixed signed-out visitors, but a signed-in first page still made 7 to 16 database requests. Report: https://claude.ai/artifact/RcKj3WyBdrgvsAz9d4Cn92
 - step327 adds `my_account()` (the account in 1 request, was 7) and `member_catalogue()` (members' details in 1, was 4). Both run as the caller, so row level security still decides. step327 APPLIED 22 Dec by Claude after the owner's yes (TEST passed live first: 50 accounts match today's reads). The website cannot sign anyone in without these functions. Undo: put the old website back first, then drop the functions.

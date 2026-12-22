@@ -967,6 +967,7 @@ function mapFull(f, school) {
     international: school ? !isLocalCountry(school.country) : false,
     feesUsd: f.fees_usd ?? null, feesGhs: f.fees_ghs ?? null, feeAmount: f.fee_amount != null ? Number(f.fee_amount) : null, feeCurrency: f.fee_currency || '', entryNote: f.entry_note || '', mastersFormat: f.masters_format || '', entryQualification: f.entry_qualification || '', minDegreeClass: f.min_degree_class || '', minGpa: f.min_gpa != null ? Number(f.min_gpa) : null, grePolicy: f.gre_policy || '', minGre: f.min_gre ?? null, credentialEval: f.credential_eval || '', durationYears: f.duration_years ?? null,
     satPolicy: f.sat_policy || '', minWassceGrade: f.min_wassce_grade || '', minIelts: f.min_ielts != null ? Number(f.min_ielts) : null, minToefl: f.min_toefl ?? null, minDuolingo: f.min_duolingo ?? null,
+    schoolUg: school?.admission_ug || '', schoolPg: school?.admission_pg || '', schoolEnglish: school?.admission_english || '',
     englishTestWaiver: !!f.english_test_waiver, foundationAvailable: !!f.foundation_available, verified: !!f.verified,
     requirements: (f.program_requirements || []).map((r) => ({ subject: r.subject, minGrade: r.min_grade })),
     cutoffAggregate: latest?.cutoff_aggregate ?? null, cutoffYear: latest?.year ?? null,
@@ -1066,7 +1067,7 @@ export async function getProgramsFull(ids) {
   // The parts are fetched at the same time, not one after another.
   const parts = []
   for (let i = 0; i < ids.length; i += 80) parts.push(ids.slice(i, i + 80))
-  const results = await Promise.all(parts.map((part) => supabase.from('programs').select('*, schools(id, name, country, type, city, category, logo_url, demo, verified), program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high)').in('id', part)))
+  const results = await Promise.all(parts.map((part) => supabase.from('programs').select('*, schools(id, name, country, type, city, category, logo_url, demo, verified, admission_ug:admission_info->>ug, admission_pg:admission_info->>pg, admission_english:admission_info->>english), program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high)').in('id', part)))
   const out = []
   for (const { data, error } of results) {
     fail(error, 'Could not load the programs.')

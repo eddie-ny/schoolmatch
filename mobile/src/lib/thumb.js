@@ -16,10 +16,9 @@ export function thumbUrl(url, width) {
 }
 
 // What <Image source> needs for a picture from the internet. Wikimedia refuses pictures asked for by the Android app itself (seen on a
-// phone 22 Dec 2026), so they come through our own website, which keeps a copy. It only makes the two widths listed in the website's vercel.json.
-// Without the Accept header it can answer with a JPEG, which has no transparency: clear logos then turn black. WebP keeps them clear.
+// phone 22 Dec 2026), so they come through our own website (api/picture.js there). It only makes these two widths.
 export function imageSource(url, width) {
   const uri = thumbUrl(url, width)
   if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(uri || '')) return { uri }
-  return { uri: `${SITE}/_vercel/image?url=${encodeURIComponent(uri)}&w=${width > 256 ? 1080 : 256}&q=80`, headers: { Accept: 'image/webp' } }
+  return { uri: `${SITE}/api/picture?url=${encodeURIComponent(uri)}&w=${width > 256 ? 1080 : 256}` }
 }

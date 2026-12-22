@@ -88,7 +88,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 4. Formspree notification email to info@inbox.jambaconsult.com (client's Formspree dashboard). SAT classes content.
 
 ### Waiting on the owner (Edward)
-- New look of the whole app (PRs 77 and 79, 22 Dec): in the Expo Go preview for the owner to try. Release to the public Android app only after their yes.
+- New look of the whole app (PRs 77 and 79): RELEASED to the public Android app 22 Dec 18:05 (`app-release` at eb49235). Waiting for the owner to confirm it on the installed app.
 0. Security (7 Dec): turn on 2FA for the jambaconsult Vercel login (owner: not now). Remove the unused Supabase service role key, JWT secret and Postgres password from Vercel env (not started).
 1. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
@@ -111,7 +111,10 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
-### 22 Dec 2026: fixes from the owner's first try of the new look (PR 79, Expo Go preview only)
+### 22 Dec 2026: new look released to the public Android app
+- Owner tried it in Expo Go and said "Let's push to the website app". `mobile` eb49235 pushed to `app-release` (was 351c477, the commit to go back to). u.expo.dev offers it to build 4 (createdAt 18:05:24 UTC). No native change. It also holds PRs 63, 66, 74 and 76.
+
+### 22 Dec 2026: fixes from the owner's first try of the new look (PR 79)
 - The You page closes (X, the round letter again, or going anywhere else), electives are typed (a subject outside our list is used as typed), version and build show on the You page (`src/lib/version.js`; in Expo Go it says preview), every loader is brand orange. Home crashed on Abroad to Ghana; fixed.
 - The website's Ghana form shows an elective typed in the app as an empty choice when it is not in its list; the grade still counts.
 

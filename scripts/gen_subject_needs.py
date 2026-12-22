@@ -42,24 +42,25 @@ head = f"""-- step334, part 1 of 2: the elective subjects {N} programmes in the 
 -- Then run part 2, step334b_subjects_in_ranking.sql. Run {NAME}_TEST.sql first. Running this twice changes nothing the second time.
 -- Undo: alter table public.programs drop column subject_needs; (after undoing part 2)
 """
-open(f'supabase/{NAME}.sql', 'w').write(head + "begin;\nset local lock_timeout = '3s';\n" + column + load + change + 'commit;\n')
-test = f"""-- step334 TEST (part 1). Makes the change twice, checks it, then throws everything away.
+open(f'supabase/{NAME}.sql', 'w').write(head + "-- The column goes in first and on its own, so the live pages are never blocked while the rows are filled.\nbegin;\nset local lock_timeout = '3s';\n" + column + "commit;\nbegin;\nset local lock_timeout = '3s';\n" + load + change + 'commit;\n')
+test = f"""-- step334 TEST (part 1). Makes the change twice on a temporary copy of those programmes, checks it, then throws everything away.
+-- It only reads the live tables, so the live pages are never blocked.
 -- It ends with the error "TEST PASSED, rolled back"; an error starting with FAIL means a check failed. Nothing is kept.
 begin;
-set local lock_timeout = '3s';
 set local statement_timeout = '50s';
-{column}{load}{change}do $$
+{load}create temp table t on commit drop as select p.id, p.school_id, p.level, null::jsonb as subject_needs from public.programs p where p.id in (select unnest(ids) from subj);
+{change.replace('public.programs', 'pg_temp.t')}do $$
 declare n int; m int;
 begin
-  select count(*) into n from subj s, unnest(s.ids) i left join programs p on p.id = i where p.id is null;
+  select count(*) into n from subj s, unnest(s.ids) i left join pg_temp.t p on p.id = i where p.id is null;
   if n > 0 then raise exception 'FAIL: % programmes are not in the database', n; end if;
-  select count(*), count(*) filter (where subject_needs <> '[]') into n, m from programs where subject_needs is not null;
+  select count(*), count(*) filter (where subject_needs <> '[]') into n, m from pg_temp.t where subject_needs is not null;
   if n <> {N} or m <> {SET} then raise exception 'FAIL: filled % with % rules, expected {N} and {SET}', n, m; end if;
-  select count(*) into n from programs p join schools s on s.id = p.school_id where p.subject_needs is not null and (s.country not in ('United Kingdom', 'Ireland', 'Netherlands', 'Canada', 'Australia', 'China') or p.level = 'Masters');
+  select count(*) into n from pg_temp.t p join schools s on s.id = p.school_id where p.subject_needs is not null and (s.country not in ('United Kingdom', 'Ireland', 'Netherlands', 'Canada', 'Australia', 'China') or p.level = 'Masters');
   if n > 0 then raise exception 'FAIL: % rules on the wrong programmes', n; end if;
-  select count(*) into n from programs p, jsonb_array_elements(p.subject_needs) g where jsonb_array_length(g->'any') < (g->>'need')::int;
+  select count(*) into n from pg_temp.t p, jsonb_array_elements(p.subject_needs) g where jsonb_array_length(g->'any') < (g->>'need')::int;
   if n > 0 then raise exception 'FAIL: % rules cannot be met', n; end if;
-  update public.programs p set subject_needs = s.needs from (select needs, unnest(ids) as id from subj) s where p.id = s.id and p.subject_needs is distinct from s.needs;
+  update pg_temp.t p set subject_needs = s.needs from (select needs, unnest(ids) as id from subj) s where p.id = s.id and p.subject_needs is distinct from s.needs;
   get diagnostics n = row_count;
   if n > 0 then raise exception 'FAIL: the second run changed % rows', n; end if;
   raise exception 'TEST PASSED, rolled back';

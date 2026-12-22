@@ -1,249 +1,206 @@
 import { useContext, useEffect, useState } from 'react'
-import { ActivityIndicator, Image, Linking, Pressable, Text, View } from 'react-native'
+import { Image, Linking, Pressable, ScrollView, Text, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useAuth } from './AuthContext'
+import { Empty, Facts, Funding, Gate, Head, ListCard, SchoolTag, isGhana, programLine } from './cards'
 import * as api from './lib/api'
 import { getAccess } from './lib/access'
-import { FIELDS, PROGRAMS_PAGE, SCHOOLS_PAGE, colors } from './lib/constants'
-import { SCHOOL_CATEGORIES, schoolCategory, schoolCategoryLabel } from './lib/schoolCategory'
+import { FIELDS, LEVELS, PROGRAMS_PAGE, SCHOOLS_PAGE, colors } from './lib/constants'
+import { schoolCategory, schoolCategoryLabel } from './lib/schoolCategory'
 import { imageSource } from './lib/thumb'
 import { useScholarships } from './ScholarshipContext'
-import { Monogram, SchoolCard, cardStyle, useDebounced, usePull } from './SchoolParts'
-import { Badge, BackLink, Button, Gate, Chips, ErrorText, Input, Pager, Screen, ScopeSwitch, SelectField, ShellActions, Title, styles, useScope } from './ui'
+import { Monogram, useDebounced, useMore, usePull } from './SchoolParts'
+import { BackLink, Button, Card, Chip, Chips, Circle, Failed, Fold, H2, Item, Rows, Screen, SearchBox, Seg, Sheet, ShellActions, Spinner, Title, styles, useScope } from './ui'
 
-const LEVELS = [
-  { value: '', label: 'Any level' },
-  { value: 'Undergraduate', label: "Offers bachelor's degrees" },
-  { value: 'Diploma', label: 'Offers diplomas and HND' },
-  { value: 'Certificate', label: 'Offers certificates' },
-  { value: 'Masters', label: 'Offers Masters' },
-]
-const KINDS = [{ value: '', label: 'All schools' }, ...SCHOOL_CATEGORIES.filter((c) => c.id !== 'Institute').map((c) => ({ value: c.id, label: c.label }))]
+const KINDS = [['', 'All'], ['University', 'Universities'], ['Nursing college', 'Nursing'], ['College of Education', 'Education'], ['Technical University', 'Technical']].map(([value, label]) => ({ value, label }))
+const FEW = 12
 
-const Spinner = () => <View style={{ paddingVertical: 32 }}><ActivityIndicator color={colors.orangeInk} /></View>
+// The filter that slides up. groups: { title, value, options: [[value, label]], onChange, any }. Every tap changes the list behind it at once.
+export function FilterSheet({ open, onClose, groups, onClear, total, loading, what }) {
+  const [all, setAll] = useState({})
+  return (
+    <Sheet open={open} title="Filter" onClose={onClose}
+      footer={<><Button variant="outline" label="Clear" onPress={onClear} style={{ width: 104 }} /><Button label={loading ? 'Searching...' : `Show ${total.toLocaleString()} ${what}${total === 1 ? '' : 's'}`} onPress={onClose} style={{ flex: 1 }} /></>}>
+      <ScrollView style={{ flexGrow: 0, flexShrink: 1, marginHorizontal: -16 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 6, gap: 14 }}>
+        {groups.filter((g) => g.options.length).map((g) => {
+          const cut = g.options.length > FEW + 2 && !all[g.title]
+          const list = cut ? g.options.filter(([v], i) => i < FEW || v === g.value) : g.options
+          return (
+            <View key={g.title} style={{ gap: 12 }}>
+              <H2>{g.title}</H2>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9 }}>
+                <Chip label="Any" on={!g.value} onPress={() => g.onChange('')} />
+                {list.map(([v, label]) => <Chip key={v} label={label} on={g.value === v} onPress={() => g.onChange(g.value === v ? '' : v)} />)}
+                {cut && <Chip label={`${g.options.length - list.length} more`} icon="chevron-down" onPress={() => setAll((x) => ({ ...x, [g.title]: true }))} />}
+              </View>
+            </View>
+          )
+        })}
+      </ScrollView>
+    </Sheet>
+  )
+}
 
-// ---------- Find a School (local) ----------
-export function SchoolsList({ onBack, onOpen, initialKind = '' }) {
+// The filters in use, each with a cross to take it away.
+export const Active = ({ items }) => {
+  const on = items.filter(([label]) => label)
+  if (!on.length) return null
+  return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{on.map(([label, clear]) => <Chip key={label} label={label} on icon="close" onPress={clear} />)}</View>
+}
+
+// ---------- Schools tab ----------
+const NONE = { country: '', kind: '', field: '', offers: '' }
+export function SchoolsList({ onOpen, initialKind = '', initialCountry = '' }) {
   const { scope } = useScope()
-  const [f, setF] = useState({ scope, country: '', q: '', kind: initialKind, field: '', offers: '', page: 1 })
-  // Switching Local or International clears the filters that only make sense on one side.
-  useEffect(() => { setF((cur) => (cur.scope === scope ? cur : { ...cur, scope, country: '', kind: '', field: '', offers: '', page: 1 })) }, [scope])
+  const [f, setF] = useState({ ...NONE, scope, q: '', kind: initialKind, country: initialCountry })
+  // Switching Ghana or Abroad clears the filters that only make sense on one side.
+  useEffect(() => { setF((cur) => (cur.scope === scope ? cur : { ...cur, ...NONE, scope })) }, [scope])
   const abroad = f.scope === 'intl'
   const [countries, setCountries] = useState([])
-  const dq = useDebounced(f.q)
-  const [state, setState] = useState({ rows: [], total: 0, loading: true, error: '' })
-  const [tries, setTries] = useState(0)
-  // Any change to a filter goes back to page 1, like the website.
-  const set = (k) => (v) => setF((cur) => ({ ...cur, [k]: v, page: 1 }))
-
+  const [open, setOpen] = useState(false)
+  const q = useDebounced(f.q)
+  const set = (k) => (v) => setF((cur) => ({ ...cur, [k]: v }))
   useEffect(() => { let live = true; if (abroad) api.listCountries('intl').then((r) => live && setCountries(r)); return () => { live = false } }, [abroad])
-  useEffect(() => {
-    let live = true
-    setState((s) => ({ ...s, loading: true, error: '' }))
-    api.searchSchools({ scope: f.scope, country: f.country, q: dq, field: f.field, level: f.offers, kind: f.kind, limit: SCHOOLS_PAGE, offset: (f.page - 1) * SCHOOLS_PAGE })
-      .then((r) => live && setState({ ...r, loading: false, error: '' }))
-      .catch((e) => live && setState({ rows: [], total: 0, loading: false, error: e.message }))
-    return () => { live = false }
-  }, [dq, f.scope, f.country, f.field, f.offers, f.kind, f.page, tries])
 
-  const { rows, total, loading, error } = state
-  const pull = usePull(() => setTries((n) => n + 1), loading)
-  const pages = Math.ceil(total / SCHOOLS_PAGE)
+  const ask = { scope: f.scope, country: f.country, q, field: f.field, level: f.offers, kind: f.kind }
+  const list = useMore((offset) => api.searchSchools({ ...ask, limit: SCHOOLS_PAGE, offset }), JSON.stringify(ask))
+  const pull = usePull(list.reload, list.loading)
+  const offers = LEVELS.slice(0, 4)
+  const groups = [
+    ...(abroad ? [{ title: 'Country', value: f.country, onChange: set('country'), options: [...countries].sort((a, b) => Number(b.n || 0) - Number(a.n || 0)).map((c) => [c.country, c.country]) }] : [{ title: 'Field', value: f.field, onChange: set('field'), options: FIELDS.map((x) => [x, x]) }]),
+    { title: 'Level', value: f.offers, onChange: set('offers'), options: offers },
+  ]
   return (
-    <Screen onRefresh={pull.onRefresh} refreshing={pull.refreshing}>
-      {onBack && <BackLink label="Back" onPress={onBack} />}
-      <Title title="Find a School" sub={abroad ? 'International universities and their programs.' : 'Ghanaian universities and their programs.'} />
-      <View style={{ gap: 12, marginBottom: 16 }}>
-        <ScopeSwitch />
-        <Input placeholder="Search by school, program (for example law), city or country" value={f.q} onChangeText={set('q')} autoCorrect={false} />
-        {abroad ? (
-          <SelectField title="Country" placeholder="Any country" value={f.country} onChange={set('country')} options={[{ value: '', label: 'Any country' }, ...countries.map((c) => ({ value: c.country, label: c.country }))]} />
-        ) : (
-          <>
-            <Chips value={f.kind} options={KINDS} onChange={set('kind')} />
-            <SelectField searchable title="Field of study" placeholder="Any field" value={f.field} onChange={set('field')} options={[{ value: '', label: 'Any field' }, ...FIELDS.map((x) => ({ value: x, label: x }))]} />
-            <SelectField title="Level offered" placeholder="Any level" value={f.offers} onChange={set('offers')} options={LEVELS} />
-          </>
-        )}
-        <Text style={styles.hint}>{loading ? 'Searching...' : `${total.toLocaleString()} result${total === 1 ? '' : 's'}`}</Text>
-      </View>
-      {!!error && (
-        <View style={{ marginBottom: 12, gap: 6 }}>
-          <ErrorText>{error}</ErrorText>
-          <Button variant="outline" label="Try again" onPress={() => setTries((n) => n + 1)} />
-        </View>
-      )}
-      {loading && rows.length === 0 ? <Spinner /> : (
-        <View style={{ gap: 14 }}>
-          {rows.map(({ school, count, matches, matched }) => (
-            <SchoolCard key={school.id} s={school} count={count} matches={matches} matched={matched} onOpen={() => onOpen({ id: school.id, q: f.q, field: f.field })} />
+    <Screen onRefresh={pull.onRefresh} refreshing={pull.refreshing} gap={16}>
+      <Title title={f.country ? `Schools in ${f.country === 'United States' || f.country === 'United Kingdom' ? 'the ' : ''}${f.country}` : abroad ? 'Schools abroad' : 'Schools'} />
+      <SearchBox value={f.q} onChange={set('q')} placeholder={list.total && !f.q ? `Search ${list.total.toLocaleString()} schools` : 'Search schools'} onFilter={() => setOpen(true)} filtering={!!(f.country || f.field || f.offers)} />
+      {!abroad && <Chips value={f.kind} options={KINDS} onChange={set('kind')} />}
+      <Active items={[[f.country, () => set('country')('')], [f.field, () => set('field')('')], [offers.find(([v]) => v === f.offers)?.[1], () => set('offers')('')]]} />
+      {list.loading && !list.rows.length ? <Spinner /> : (
+        <View style={{ gap: 12, opacity: list.loading ? 0.5 : 1 }}>
+          {list.rows.map(({ school: s, count, matches, matched }) => (
+            <ListCard key={s.id} name={s.name} logo={s.logoUrl} kind={schoolCategory(s)} sub={isGhana(s.country) ? s.city : [s.city, f.country ? '' : s.country].filter(Boolean).join(', ')}
+              left={matches.length ? `${(matched || matches.length).toLocaleString()} match${(matched || matches.length) === 1 ? '' : 'es'}` : count > 0 ? `${count.toLocaleString()} programme${count === 1 ? '' : 's'}` : ''}
+              right={<SchoolTag schoolId={s.id} />} onPress={() => onOpen({ id: s.id, q: matches.length ? f.q : '', field: f.field })} />
           ))}
-          {!loading && rows.length === 0 && !error && <Text style={styles.body}>No schools match these filters yet.</Text>}
         </View>
       )}
-      <Pager page={Math.min(f.page, pages || 1)} pages={pages} onChange={(n) => setF((cur) => ({ ...cur, page: n }))} />
+      <Failed text={list.error} onRetry={list.retry} />
+      {!list.loading && !list.error && !list.rows.length && <Empty icon="search-outline" title="No schools found" text="Try fewer words or clear the filter." />}
+      {list.hasMore && !list.error && <Button variant="outline" label="Show more" busy={list.adding} onPress={list.more} />}
+      <FilterSheet open={open} onClose={() => setOpen(false)} groups={groups} total={list.total} loading={list.loading} what="school" onClear={() => setF((c) => ({ ...c, ...NONE }))} />
     </Screen>
   )
 }
 
-// ---------- One school: who they are, then their programs ----------
-const PROGRAM_LEVELS = [{ value: '', label: 'All levels' }, ...['Undergraduate', 'Diploma', 'Certificate', 'Masters', 'Graduate Certificate'].map((x) => ({ value: x, label: x }))]
+// ---------- One school: programmes, scholarships, about ----------
+const ADMISSION_ROWS = [['ug', "Bachelor's entry"], ['pg', 'Masters entry'], ['english', 'English'], ['how_to_apply', 'How to apply'], ['deadlines', 'Deadlines'], ['application_fee', 'Application fee'], ['documents', 'Documents']]
 
-const ADMISSION_ROWS = [['ug', 'Undergraduate entry'], ['pg', 'Masters entry'], ['english', 'English language'], ['how_to_apply', 'How to apply'], ['deadlines', 'Deadlines'], ['application_fee', 'Application fee'], ['documents', 'Documents']]
-
-// Entry requirements for Ghanaian applicants, copied from the school's own pages. Only shown when we have them.
-function AdmissionInfo({ school }) {
-  const a = school.admission
-  if (!a) return null
-  const rows = ADMISSION_ROWS.filter(([k]) => a[k])
-  const links = [[a.ghana_page_link, 'Page for Ghanaian students'], [a.fees_link, 'International fees'], [school.admissionLink, 'Admissions page']].filter(([u]) => u)
-  if (!rows.length && !links.length) return null
-  return (
-    <View style={{ marginTop: 24, gap: 10 }}>
-      <Text style={{ fontSize: 19, fontWeight: '700', color: colors.ink }}>Admission requirements for Ghanaian students</Text>
-      <View style={[cardStyle, { gap: 12 }]}>
-        {rows.map(([k, label]) => (
-          <View key={k}>
-            <Text style={{ fontSize: 13, fontWeight: '600', color: colors.muted }}>{label}</Text>
-            <Text style={styles.body}>{a[k]}</Text>
-          </View>
-        ))}
-        {links.map(([u, t]) => <Text key={t} onPress={() => Linking.openURL(u)} style={{ fontWeight: '700', textDecorationLine: 'underline', color: colors.ink }}>{t}</Text>)}
-      </View>
-      <Text style={styles.hint}>Taken from the school's own website{school.admissionChecked ? ` on ${school.admissionChecked}` : ''}. Requirements change each year, so confirm on the school's page before you apply.</Text>
-    </View>
-  )
-}
-
-export function SchoolDetail({ id, q: q0 = '', field: field0 = '', onBack, onOpenProgram }) {
+export function SchoolDetail({ id, q: q0 = '', field: field0 = '', view: view0 = 'programs', onBack, onOpenProgram }) {
   const { user } = useAuth()
+  const insets = useSafeAreaInsets()
+  const { openScholarship } = useContext(ShellActions)
+  const { bySchool } = useScholarships()
   const full = getAccess(user).level === 'full'
   const [school, setSchool] = useState(undefined)
   const [imgBad, setImgBad] = useState(false)
   const [fields, setFields] = useState([])
-  const [f, setF] = useState({ q: q0, field: field0, level: '', page: 1 })
-  const dq = useDebounced(f.q)
-  const [prog, setProg] = useState({ rows: [], total: 0, loading: true, error: '' })
-  const set = (k) => (v) => setF((cur) => ({ ...cur, [k]: v, page: 1 }))
+  const [view, setView] = useState(view0)
+  const [open, setOpen] = useState(false)
+  const [f, setF] = useState({ q: q0, field: field0, level: '' })
+  const q = useDebounced(f.q)
+  const set = (k) => (v) => setF((cur) => ({ ...cur, [k]: v }))
 
+  const [tries, setTries] = useState(0)
   useEffect(() => {
     let live = true
+    setSchool(undefined)
     api.getSchool(id).then((s) => live && setSchool(s)).catch(() => live && setSchool(null))
-    api.listFields('local').then((r) => live && setFields(r))
     return () => { live = false }
-  }, [id])
+  }, [id, tries])
+  const country = school?.country
+  useEffect(() => { let live = true; if (country) api.listFields(isGhana(country) ? 'local' : 'intl').then((r) => live && setFields(r)); return () => { live = false } }, [country])
+  const ask = { q, field: f.field, level: f.level }
+  const list = useMore((offset) => api.searchPrograms({ scope: 'all', ...ask, school: id, limit: PROGRAMS_PAGE, offset }), JSON.stringify({ id, ...ask }), full)
 
-  useEffect(() => {
-    if (!full) return undefined
-    let live = true
-    setProg((s) => ({ ...s, loading: true, error: '' }))
-    api.searchPrograms({ scope: 'all', q: dq, field: f.field, level: f.level, school: id, limit: PROGRAMS_PAGE, offset: (f.page - 1) * PROGRAMS_PAGE })
-      .then((r) => live && setProg({ ...r, loading: false, error: '' }))
-      .catch((e) => live && setProg({ rows: [], total: 0, loading: false, error: e.message }))
-    return () => { live = false }
-  }, [id, dq, f.field, f.level, f.page, full])
+  if (!school) return <Screen><BackLink onPress={onBack} />{school === undefined ? <Spinner /> : <Failed text="This school did not load." onRetry={() => setTries((n) => n + 1)} />}</Screen>
 
-  if (school === undefined) return <Screen><BackLink label="Back" onPress={onBack} /><Spinner /></Screen>
-  if (!school) return <Screen><BackLink label="Back" onPress={onBack} /><Text style={styles.body}>This school could not be found.</Text></Screen>
-
+  const aid = bySchool[school.id] || []
+  const a = school.admission || {}
   const where = [school.city, school.country].filter(Boolean).join(', ')
-  const pages = Math.ceil(prog.total / PROGRAMS_PAGE)
-  const modes = (m) => (m || []).filter((x) => x && x !== 'Regular').join(', ')
   const credit = [school.descriptionCredit, school.imageCredit, school.logoCredit].filter(Boolean).join(' | ')
+  const picture = school.imageUrl && !imgBad
+  const rules = ADMISSION_ROWS.filter(([k]) => a[k])
+  const site = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')
+  const links = [[school.website, 'School website'], [school.admissionLink, 'Admissions page'], [a.ghana_page_link, 'Page for Ghanaian students'], [a.fees_link, 'Fees page']].filter(([u]) => u)
+  const kind = schoolCategoryLabel(school)
+  const type = school.type ? `${school.type} ${kind.toLowerCase()}` : kind
+
+  const hero = picture ? (
+    <View>
+      <Image source={imageSource(school.imageUrl, 960)} onError={() => setImgBad(true)} style={{ height: 176 + insets.top, width: '100%', backgroundColor: colors.greenSoft }} resizeMode="cover" accessible={false} />
+      <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back" style={[styles.close, styles.shadow, { position: 'absolute', left: 14, top: insets.top + 8, backgroundColor: '#fff' }]}><Ionicons name="chevron-back" size={23} color={colors.ink} /></Pressable>
+      <View style={{ marginTop: -26, height: 60, borderTopLeftRadius: 26, borderTopRightRadius: 26, backgroundColor: colors.page, paddingHorizontal: 16 }}>
+        <View style={{ marginTop: -34 }}><Monogram name={school.name} logo={school.logoUrl} kind={schoolCategory(school)} size={72} /></View>
+      </View>
+    </View>
+  ) : null
+
   return (
-    <Screen>
-      <BackLink label="Back" onPress={onBack} />
-      <View style={[cardStyle, { padding: 0, gap: 0, overflow: 'hidden' }]}>
-        {school.imageUrl && !imgBad
-          ? <Image source={imageSource(school.imageUrl, 960)} onError={() => setImgBad(true)} style={{ height: 130, width: '100%' }} resizeMode="cover" />
-          : <View style={{ height: 90, backgroundColor: colors.greenSoft }} />}
-        <View style={{ padding: 16, gap: 10 }}>
-          <Monogram name={school.name} logo={school.logoUrl} kind={schoolCategory(school)} size={64} />
-          <Text style={{ fontSize: 24, fontWeight: '800', color: colors.ink, lineHeight: 30 }}>{school.name}</Text>
-          {!!where && <Text style={{ fontSize: 15, color: colors.muted }}>{where}</Text>}
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            <Badge>{schoolCategoryLabel(school)}</Badge>
-            {!!school.type && <Badge>{school.type}</Badge>}
-          </View>
-          {!!school.website && <Button label="Visit university website" onPress={() => Linking.openURL(school.website)} />}
-        </View>
-        <View style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: colors.line, backgroundColor: '#fafaf5' }}>
-          {[[school.programCount.toLocaleString(), 'Programs'], [school.country || '-', 'Country']].map(([a, b], i) => (
-            <View key={b} style={{ flex: 1, padding: 14, alignItems: 'center', borderLeftWidth: i ? 1 : 0, borderColor: colors.line }}>
-              <Text style={{ fontSize: 20, fontWeight: '800', color: colors.ink }}>{a}</Text>
-              <Text style={styles.hint}>{b}</Text>
-            </View>
-          ))}
-        </View>
-      </View>
-
-      {!!school.description && (
-        <View style={{ marginTop: 20, gap: 4 }}>
-          <Text style={{ fontSize: 19, fontWeight: '700', color: colors.ink }}>About {school.name}</Text>
-          <Text style={styles.body}>{school.description}</Text>
-          {!!credit && <Text style={styles.hint}>{credit}</Text>}
-        </View>
+    <Screen hero={hero}>
+      {picture ? <Title title={school.name} sub={`${type} in ${where}`} size={26} /> : (
+        <>
+          <BackLink onPress={onBack} />
+          <Head name={school.name} sub={where} logo={school.logoUrl} kind={schoolCategory(school)} />
+        </>
       )}
+      <Seg value={view} onChange={setView} options={[['programs', 'Programmes'], ['money', 'Scholarships'], ['about', 'About']]} />
 
-      <SchoolScholarships schoolId={school.id} name={school.name} />
+      {view === 'programs' && (!full ? <Gate text={`${school.programCount.toLocaleString()} programme${school.programCount === 1 ? '' : 's'} here. The list, entry rules and fees need full access.`} /> : (
+        <>
+          <SearchBox value={f.q} onChange={set('q')} placeholder={`Search ${school.programCount.toLocaleString()} programmes`} onFilter={() => setOpen(true)} filtering={!!(f.field || f.level)} />
+          <Active items={[[f.field, () => set('field')('')], [LEVELS.find(([v]) => v === f.level)?.[1], () => set('level')('')]]} />
+          {list.loading && !list.rows.length ? <Spinner /> : (
+            <View style={{ opacity: list.loading ? 0.5 : 1 }}>
+              <Rows>{list.rows.map((p) => <Item key={p.id} title={p.name} sub={programLine(p)} onPress={() => onOpenProgram({ id: p.id })} />)}</Rows>
+            </View>
+          )}
+          <Failed text={list.error} onRetry={list.retry} />
+          {!list.loading && !list.error && !list.rows.length && <Empty icon="search-outline" title="No programmes found" text={f.q || f.field || f.level ? 'Try fewer words or clear the filter.' : ''} />}
+          {list.hasMore && !list.error && <Button variant="outline" label="Show more" busy={list.adding} onPress={list.more} />}
+          <FilterSheet open={open} onClose={() => setOpen(false)} total={list.total} loading={list.loading} what="programme" onClear={() => setF((c) => ({ ...c, field: '', level: '' }))}
+            groups={[{ title: 'Field', value: f.field, onChange: set('field'), options: fields.map((x) => [x.field, x.field]) }, { title: 'Level', value: f.level, onChange: set('level'), options: LEVELS }]} />
+        </>
+      ))}
 
-      {full && <AdmissionInfo school={school} />}
-
-      {!full ? (
-        <View style={{ marginTop: 24, gap: 12 }}>
-          <Text style={styles.body}>{school.programCount} program{school.programCount === 1 ? '' : 's'} listed.</Text>
-          <Gate />
+      {view === 'money' && (aid.length ? (
+        <View style={{ gap: 12 }}>
+          {aid.map((s) => <ListCard key={s.id} name={s.name} sub={s.funder !== school.name ? s.funder : ''} logoName={school.name} logo={school.logoUrl} left={s.gender === 'female' ? 'Women only' : s.gender === 'male' ? 'Men only' : ''} right={<Funding type={s.fundingType} />} onPress={() => openScholarship({ id: s.id })} />)}
         </View>
-      ) : (
-      <View style={{ marginTop: 24, gap: 12 }}>
-        <Text style={{ fontSize: 19, fontWeight: '700', color: colors.ink }}>Programs at {school.name}</Text>
-        <Input placeholder="Search this school's programs (for example law)" value={f.q} onChangeText={set('q')} autoCorrect={false} />
-        <SelectField searchable title="Field of study" placeholder="Any field" value={f.field} onChange={set('field')} options={[{ value: '', label: 'Any field' }, ...fields.map((x) => ({ value: x.field, label: x.field }))]} />
-        <SelectField title="Level" placeholder="All levels" value={f.level} onChange={set('level')} options={PROGRAM_LEVELS} />
-        {!!(f.q || f.field || f.level) && <Button variant="outline" label="Clear filters" onPress={() => setF({ q: '', field: '', level: '', page: 1 })} />}
-        <Text style={styles.hint}>{prog.loading ? 'Searching...' : `${prog.total.toLocaleString()} program${prog.total === 1 ? '' : 's'}`}</Text>
-        <ErrorText>{prog.error}</ErrorText>
-        {prog.loading && prog.rows.length === 0 ? <Spinner /> : (
-          <View style={{ gap: 12 }}>
-            {prog.rows.map((p) => (
-              <Pressable key={p.id} onPress={() => onOpenProgram?.({ id: p.id })} accessibilityRole="button" style={cardStyle}>
-                <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink, lineHeight: 23 }}>{p.name}</Text>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                  {!!p.level && <Badge>{p.level}</Badge>}
-                  {!!p.field && <Badge>{p.field}</Badge>}
-                  {!!modes(p.modes) && <Badge>{modes(p.modes)}</Badge>}
-                  {p.variantCount > 1 && <Badge>{`${p.variantCount} ways to study`}</Badge>}
-                </View>
-              </Pressable>
-            ))}
-          </View>
-        )}
-        {!prog.loading && prog.rows.length === 0 && !prog.error && <Text style={styles.body}>No programs match. Clear the search to see them all.</Text>}
-        <Pager page={Math.min(f.page, pages || 1)} pages={pages} onChange={(n) => setF((cur) => ({ ...cur, page: n }))} />
-      </View>
+      ) : <Empty icon="school-outline" title="None listed here yet" text="Look at all scholarships in the Scholarships tab." />)}
+
+      {view === 'about' && (
+        <>
+          {!!school.description && <Text style={styles.body}>{school.description}</Text>}
+          <Facts items={[['book-outline', school.programCount ? school.programCount.toLocaleString() : '', 'Programmes'], ['school-outline', aid.length || '', aid.length === 1 ? 'Scholarship' : 'Scholarships']]} />
+          {full && rules.length > 0 && (
+            <Fold title="How to get in, from Ghana">
+              <Card>
+                {rules.map(([k, label]) => (
+                  <View key={k} style={{ gap: 2 }}>
+                    <Text style={styles.label}>{label}</Text>
+                    <Text style={styles.body}>{a[k]}</Text>
+                  </View>
+                ))}
+                <Text style={styles.small}>From the school's own website{school.admissionChecked ? `, ${school.admissionChecked}` : ''}. Confirm there before you apply.</Text>
+              </Card>
+            </Fold>
+          )}
+          <Rows>{links.map(([u, t]) => <Item key={t} left={<Circle icon="globe-outline" tone="green" />} title={t} sub={site(u)} right={<Ionicons name="open-outline" size={20} color="#77746a" />} onPress={() => Linking.openURL(u)} />)}</Rows>
+          {!!credit && <Text style={{ fontSize: 13, lineHeight: 18, color: colors.muted }}>{credit}</Text>}
+        </>
       )}
     </Screen>
-  )
-}
-
-// The scholarships this school gives, best funded first. Everyone sees the list; the details open on the scholarship page.
-function SchoolScholarships({ schoolId, name }) {
-  const { bySchool } = useScholarships()
-  const { openScholarship } = useContext(ShellActions)
-  const list = bySchool[schoolId] || []
-  if (!list.length) return null
-  return (
-    <View style={{ marginTop: 24, gap: 12 }}>
-      <Text style={{ fontSize: 19, fontWeight: '700', color: colors.ink }}>Scholarships at {name}</Text>
-      {list.map((s) => (
-        <Pressable key={s.id} onPress={() => openScholarship({ id: s.id })} accessibilityRole="button" style={cardStyle}>
-          <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink, lineHeight: 23 }}>{s.name}</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            <Badge tone={s.fundingType === 'Not stated' ? undefined : 'green'}>{s.fundingType === 'Not stated' ? 'Funding not stated' : `${s.fundingType} funding`}</Badge>
-            {!!s.gender && <Badge tone="orange">{s.gender === 'female' ? 'Women only' : 'Men only'}</Badge>}
-          </View>
-          <Text style={{ fontWeight: '700', color: colors.orangeInk }}>View scholarship information</Text>
-        </Pressable>
-      ))}
-    </View>
   )
 }

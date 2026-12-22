@@ -1,27 +1,28 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Linking, Modal, Pressable, Text, View } from 'react-native'
+import { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { Linking, Modal, Pressable, Text, View } from 'react-native'
 import { WebView } from 'react-native-webview'
 import * as DocumentPicker from 'expo-document-picker'
+import { Ionicons } from '@expo/vector-icons'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useAuth } from './AuthContext'
-import { ConfirmDialog } from './Chrome'
+import { ConfirmDialog, initialOf } from './Chrome'
 import { useSaved } from './SavedContext'
+import { Answer, Check, Empty, Heart, ListCard, SchoolTag, isGhana, schoolLine } from './cards'
+import { useCutoffs } from './ProgramScreens'
 import { usePull } from './SchoolParts'
 import * as api from './lib/api'
 import { getAccess, timeLeft } from './lib/access'
 import { PHONE_HINT, checkPhone } from './lib/phone'
-import { FIELDS, PAYMENTS, SHS_PROGRAMS, SITE, colors } from './lib/constants'
+import { FIELDS, PAYMENTS, SHS_PROGRAMS, SITE, colors, levelName } from './lib/constants'
 import { PASSWORD_RULE, passwordProblem } from './lib/validation'
 import { groupPrograms } from './lib/variants'
-import { ShellActions } from './ui'
-import { Badge, BackLink, Button, Card, CodeBoxes, ErrorText, Field, Input, Notice, PasswordInput, Screen, SelectField, Title, styles } from './ui'
-import { useContext } from 'react'
+import { BackLink, Button, Card, Circle, CodeBoxes, ErrorText, Failed, Field, Fold, H2, Input, Item, Notice, PasswordInput, Rows, Screen, Seg, SelectField, ShellActions, Spinner, Tick, Title, Wide, styles } from './ui'
 
 const opts = (list, any) => [{ value: '', label: any }, ...list.map((x) => ({ value: x, label: x }))]
 const FUNDING = ['Self-funded', 'Partial funding', 'Fully funded']
 const LEVELS = ['Bachelors', 'Masters', 'Diploma', 'Certificate', 'Graduate Certificate']
-const Section = ({ children }) => <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: colors.muted }}>{children}</Text>
 
-// ---------- Profile (editable, same fields as the website) ----------
+// ---------- My details (editable, same fields as the website) ----------
 
 // Owner's rule (30 Nov 2026): an account needs email OR phone confirmed to open. Whichever is still open gets a Confirm button here.
 // Nothing is blocked while it stays unconfirmed. The phone row shows only when SMS (Hubtel) is switched on. Same as the website.
@@ -57,14 +58,14 @@ function ConfirmContact({ user, refresh }) {
   }
   return (
     <Card>
-      <Text style={{ fontSize: 13, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase', color: colors.muted }}>Confirm your details</Text>
-      <Text style={styles.hint}>Your account works as it is. Confirming both means we can always reach you, for example to reset your password.</Text>
+      <H2>Confirm your details</H2>
+      <Text style={styles.small}>So we can always reach you, for example to reset your password.</Text>
       {rows.map((r) => (
         <View key={r.ch} style={{ gap: 8 }}>
           <Text style={{ fontSize: 15, color: colors.ink }}><Text style={{ fontWeight: '700' }}>{r.label}: </Text>{r.value || 'not added'}</Text>
-          {r.ok ? <Badge tone="green">Confirmed</Badge>
+          {r.ok ? <Answer kind="good" text="Confirmed" />
             : r.value ? <Button variant="outline" label={open === r.ch ? 'Send a new code' : `Confirm ${r.label.toLowerCase()}`} disabled={busy} onPress={() => send(r.ch)} />
-            : <Text style={styles.hint}>Add a number below first.</Text>}
+            : <Text style={styles.small}>Add a number below first.</Text>}
         </View>
       ))}
       {!!open && (
@@ -79,20 +80,51 @@ function ConfirmContact({ user, refresh }) {
   )
 }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const niceDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${Number(m[3])} ${MONTHS[m[2] - 1]} ${m[1]}` : iso || '' }
+
+// ---------- You: everything about the account, one tap away ----------
+export function YouPage() {
+  const { user } = useAuth()
+  const { openPage, signOut } = useContext(ShellActions)
+  const [labels, setLabels] = useState({})
+  useEffect(() => { api.planLabels().then(setLabels).catch(() => {}) }, [])
+  const plan = planOf(user, labels)
+  const go = (name) => () => openPage(name)
+  return (
+    <Screen gap={16}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: colors.orange, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 27, fontWeight: '700', color: colors.ink }}>{initialOf(user)}</Text></View>
+        <View style={{ flex: 1 }}><Title title={user.fullName || 'You'} size={24} sub={user.email} /></View>
+      </View>
+      <Wide icon="star-outline" tone={plan.full ? 'green' : 'orange'} title={plan.name} sub={plan.line} onPress={go('plan')} />
+      <Rows>
+        <Item left={<Circle icon="heart-outline" />} title="Saved programmes" onPress={go('saved')} />
+        <Item left={<Circle icon="person-outline" />} title="My details" sub={complete(user) ? '' : 'Add your school and programme'} onPress={go('profile')} />
+      </Rows>
+      <Rows>
+        <Item left={<Circle icon="gift-outline" />} title="Invite friends" onPress={go('invite')} />
+        <Item left={<Circle icon="chatbubble-outline" />} title="Contact us" onPress={go('contact')} />
+        <Item left={<Circle icon="settings-outline" />} title="Settings" onPress={go('settings')} />
+      </Rows>
+      <Rows><Item left={<Circle icon="log-out-outline" tone="red" />} title="Sign out" color="#b3261e" right={null} onPress={signOut} /></Rows>
+    </Screen>
+  )
+}
+const complete = (user) => !!(user.profile.shsAttended.trim() && user.profile.shsProgram)
+
 export function ProfilePage({ onBack }) {
   const { user, refresh } = useAuth()
   const { openPage } = useContext(ShellActions)
   const [p, setP] = useState({ ...user.profile, phone: user.phone || '' })
   const [msg, setMsg] = useState({ ok: '', err: '' })
   const [busy, setBusy] = useState(false)
-  const set = (k) => (v) => setP((c) => ({ ...c, [k]: v }))
-  const access = getAccess(user)
+  const set = (k) => (v) => { setMsg({ ok: '', err: '' }); setP((c) => ({ ...c, [k]: v })) }
   const parentPending = user.isMinor && !user.parent?.confirmedAt
-  const complete = !!(user.profile.shsAttended.trim() && user.profile.shsProgram)
 
   const save = async () => {
     setMsg({ ok: '', err: '' })
-    if (!p.shsAttended.trim() || !p.shsProgram) return setMsg({ ok: '', err: 'SHS attended and the program you studied are required.' })
+    if (!p.shsAttended.trim() || !p.shsProgram) return setMsg({ ok: '', err: 'Add your senior high school and the programme you studied.' })
     setBusy(true)
     try {
       if (p.phone.trim() !== (user.phone || '')) {
@@ -102,65 +134,42 @@ export function ProfilePage({ onBack }) {
       }
       await api.saveProfile(user.id, { ...p, shsAttended: p.shsAttended.trim() })
       await refresh()
-      setMsg({ ok: 'Changes saved.', err: '' })
+      setMsg({ ok: 'Saved.', err: '' })
     } catch (e) { setMsg({ ok: '', err: e.message }) } finally { setBusy(false) }
+    return undefined
   }
+  const lock = <Ionicons name="lock-closed-outline" size={18} color="#77746a" />
 
   return (
-    <Screen>
-      <BackLink label="Back" onPress={onBack} />
-      <Title title="Profile" />
-      {!complete && <View style={{ marginBottom: 12 }}><Notice tone="orange">Complete your profile: tell us the SHS you attended and the program you studied to unlock the features.</Notice></View>}
-      {parentPending && (
-        <View style={{ marginBottom: 12 }}>
-          <Card>
-            <Text style={{ fontWeight: '700', fontSize: 16, color: colors.ink }}>Waiting for parent or guardian</Text>
-            <Text style={styles.body}>A parent or guardian must confirm your account. Your account stays limited until they do. The team confirms with them directly, then pull down on this page or reopen the app.</Text>
-          </Card>
-        </View>
-      )}
-      {user.isMinor && !parentPending && <View style={{ marginBottom: 12, alignItems: 'flex-start' }}><Badge tone="green">Parent confirmed</Badge></View>}
+    <Screen footer={<View style={{ flex: 1, gap: 10 }}><ErrorText>{msg.err}</ErrorText><Notice>{msg.ok}</Notice><Button label="Save" busy={busy} onPress={save} /></View>}>
+      <BackLink onPress={onBack} />
+      <Title title="My details" />
+      {parentPending && <Notice tone="orange">Waiting for your parent or guardian. The Jamba team confirms with them directly. Your account stays limited until then.</Notice>}
       <ConfirmContact user={user} refresh={refresh} />
-      <Card>
-        <Section>Personal information</Section>
-        <Field label="Full name" hint="Cannot be changed. If it is wrong, contact support."><Input value={user.fullName || ''} editable={false} style={{ backgroundColor: '#f4f4f4', color: colors.muted }} /></Field>
-        <Field label="Email" hint="Email cannot be changed."><Input value={user.email || ''} editable={false} style={{ backgroundColor: '#f4f4f4', color: colors.muted }} /></Field>
-        <Field label="Phone number" hint={PHONE_HINT}><Input value={p.phone} onChangeText={set('phone')} keyboardType="phone-pad" /></Field>
-        <Field label="Date of birth" hint="Cannot be changed. If it is wrong, contact support."><Input value={user.dateOfBirth || ''} editable={false} style={{ backgroundColor: '#f4f4f4', color: colors.muted }} /></Field>
-        <Field label="Gender" hint="Used only to match you to scholarships. Some are open to one gender only.">
-          <SelectField title="Gender" placeholder="Select" value={p.gender} onChange={set('gender')} options={[{ value: '', label: 'Select' }, { value: 'female', label: 'Female' }, { value: 'male', label: 'Male' }]} />
+      <Field label="Phone" hint={PHONE_HINT}><Input value={p.phone} onChangeText={set('phone')} keyboardType="phone-pad" /></Field>
+      <Field label="Senior high school"><Input placeholder="Your school" value={p.shsAttended} onChangeText={set('shsAttended')} /></Field>
+      <Field label="Programme at SHS"><SelectField title="Programme at SHS" placeholder="Choose one" value={p.shsProgram} onChange={set('shsProgram')} options={opts(SHS_PROGRAMS, 'None')} /></Field>
+      <Field label="What do you want to study?"><SelectField searchable title="Field of study" placeholder="Choose a field" value={p.studyField} onChange={set('studyField')} options={opts(FIELDS, 'Not sure yet')} /></Field>
+      <Fold title="More about you (optional)">
+        <Field label="Gender" hint="Some scholarships are for women or men only.">
+          <Seg value={p.gender || ''} onChange={set('gender')} options={[['female', 'Female'], ['male', 'Male'], ['', 'Skip']]} />
         </Field>
-        <Section>School details</Section>
-        <Field label="SHS attended *"><Input value={p.shsAttended} onChangeText={set('shsAttended')} /></Field>
-        <Field label="High school program studied *"><SelectField title="Program studied" placeholder="Select program" value={p.shsProgram} onChange={set('shsProgram')} options={opts(SHS_PROGRAMS, 'Select program')} /></Field>
-        <Field label="Funding" hint={user.isMinor ? 'Under 18: funding goes through your sponsor.' : ''}><SelectField title="Funding" placeholder="Select" value={p.fundingType} onChange={set('fundingType')} options={opts(FUNDING, 'Select')} /></Field>
-        <Field label="What do you want to study? (optional)"><SelectField title="Level" placeholder="Level" value={p.studyLevel} onChange={set('studyLevel')} options={opts(LEVELS, 'Level')} /></Field>
-        <Field label="Field you are interested in (optional)"><SelectField searchable title="Field" placeholder="Choose a field" value={p.studyField} onChange={set('studyField')} options={opts(FIELDS, 'Choose a field')} /></Field>
-        <Field label="Desired programs (optional)"><Input placeholder="e.g. Computer Science, Engineering" value={p.desiredPrograms} onChangeText={set('desiredPrograms')} /></Field>
-        <ErrorText>{msg.err}</ErrorText>
-        {!!msg.ok && <Notice>{msg.ok}</Notice>}
-        <Button label={busy ? 'Saving...' : 'Save changes'} busy={busy} onPress={save} />
-      </Card>
-      <View style={{ marginTop: 12 }}>
-        <DocumentsCard />
-      </View>
-      <View style={{ marginTop: 12 }}>
-        <Card>
-          <Section>Access</Section>
-          <Text style={styles.body}>{access.detail}{access.expiresAt ? `, ${timeLeft(access.expiresAt)} left` : ''}</Text>
-          {user.subscription?.plan === 'premium5' && access.level === 'full' && !access.trial && (
-            <>
-              <Text style={styles.body}>Premium: for counselling, guidance and help with your 5 scholarship applications, message the Jamba team on WhatsApp.</Text>
-              <Button label="Chat on WhatsApp" onPress={() => Linking.openURL(`https://wa.me/233205658716?text=${encodeURIComponent('Hello Jamba, I am a Premium member and would like counselling.')}`)} />
-            </>
-          )}
-          <Text style={styles.hint}>Password, two-step verification and closing your account are in Account Settings.</Text>
-        </Card>
-      </View>
+        <Field label="Level"><SelectField title="Level" placeholder="Choose one" value={p.studyLevel} onChange={set('studyLevel')} options={opts(LEVELS, 'Not sure yet')} /></Field>
+        <Field label="Programmes you like"><Input placeholder="For example Computer Science" value={p.desiredPrograms} onChangeText={set('desiredPrograms')} /></Field>
+        <Field label="How will you pay?" hint={user.isMinor ? 'Under 18: funding goes through your sponsor.' : ''}><SelectField title="How will you pay?" placeholder="Choose one" value={p.fundingType} onChange={set('fundingType')} options={opts(FUNDING, 'Not sure yet')} /></Field>
+      </Fold>
+      <H2>Fixed details</H2>
+      <Rows>
+        <Item title={user.fullName || ''} sub="Full name" right={lock} />
+        <Item title={user.email || ''} sub="Email" right={lock} />
+        {!!user.dateOfBirth && <Item title={niceDate(user.dateOfBirth)} sub="Date of birth" right={lock} />}
+        {user.isMinor && !parentPending && <Item title="Confirmed" sub="Parent or guardian" right={<Ionicons name="checkmark" size={20} color={colors.greenInk} />} />}
+      </Rows>
+      <Text style={styles.small}>Something wrong here? <Text style={styles.link} onPress={() => openPage('contact')}>Contact us</Text>.</Text>
+      <Rows><Item left={<Circle icon="document-text-outline" />} title="My documents" sub="Results slip, passport" onPress={() => openPage('documents')} /></Rows>
     </Screen>
   )
 }
-
 
 // ---------- My plan (1 Dec 2026, owner) ----------
 // Shows what the person has: plan name, status, end date, time left, what is included. Status ONLY.
@@ -169,7 +178,22 @@ export function ProfilePage({ onBack }) {
 // the trial-ended and plan-ending emails/SMS, which the stores allow because they are outside the app.
 // EXCEPTION (owner, 15 Dec 2026): when PAYMENTS is on (website APK and Expo Go preview only, never a store build),
 // PayCard below shows the plans and opens Paystack's checkout inside the app.
-const FULL = ['Full school and program details', 'Your eligibility results', 'Scholarship details and links', 'Saving programs to Interested']
+const FULL = [['Every school and programme', 'Entry rules and fees'], ['Your chances', 'In Ghana and abroad'], ['Scholarships', 'With official links']]
+const premiumChat = () => Linking.openURL(`https://wa.me/233205658716?text=${encodeURIComponent('Hello Jamba, I am a Premium member and would like counselling.')}`)
+
+// The plan in words: its name, whether it gives full access, when it ends, and one line for the You page.
+function planOf(user, labels) {
+  const a = getAccess(user)
+  const sub = user.subscription
+  const left = (iso) => `${timeLeft(iso)} left`
+  if (a.staff) return { full: true, name: 'Staff account', big: 'Full access', line: 'Full access' }
+  if (sub && sub.status === 'active' && new Date(sub.expiresAt).getTime() > Date.now()) return { full: a.level === 'full', active: true, name: labels[sub.plan] || 'Paid plan', big: left(sub.expiresAt), line: left(sub.expiresAt), end: sub.expiresAt }
+  if (a.trial) return { full: true, name: 'Free trial', big: left(user.trialEndsAt), line: left(user.trialEndsAt), end: user.trialEndsAt }
+  if (a.needsParent) return { name: 'Waiting for your parent or guardian', big: 'Summaries only', line: 'Summaries only until they confirm' }
+  if (sub && new Date(sub.expiresAt).getTime() <= Date.now()) return { name: labels[sub.plan] || 'Paid plan', big: 'Ended', line: 'Ended', end: sub.expiresAt }
+  if (a.noTrial) return { name: 'No plan', big: 'Summaries only', line: 'Summaries only' }
+  return { name: 'Free trial', big: 'Ended', line: 'Ended', end: user.trialEndsAt }
+}
 export function MyPlanPage({ onBack }) {
   const { user, refresh } = useAuth()
   const [labels, setLabels] = useState({})
@@ -177,51 +201,25 @@ export function MyPlanPage({ onBack }) {
   useEffect(() => { api.planLabels().then(setLabels).catch(() => {}) }, [])
   useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 60000); return () => clearInterval(t) }, [])
   const pull = usePull(refresh)
-  const a = getAccess(user)
-  const sub = user.subscription
-  const subActive = sub && sub.status === 'active' && new Date(sub.expiresAt).getTime() > Date.now()
+  const plan = planOf(user, labels)
   const endText = (iso) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-
-  let name, status, tone, end
-  if (a.staff) { name = 'Staff account'; status = 'Full access'; tone = 'green' }
-  else if (subActive) { name = labels[sub.plan] || 'Paid plan'; status = 'Active'; tone = 'green'; end = sub.expiresAt }
-  else if (a.trial) { name = 'Free trial'; status = 'Active'; tone = 'green'; end = user.trialEndsAt }
-  else if (a.needsParent) { name = 'Waiting for parent or guardian'; status = 'Summaries only'; tone = 'orange' }
-  else if (sub && new Date(sub.expiresAt).getTime() <= Date.now()) { name = labels[sub.plan] || 'Paid plan'; status = 'Ended'; tone = 'orange'; end = sub.expiresAt }
-  else if (a.noTrial) { name = 'No plan'; status = 'Summaries only'; tone = 'orange' }
-  else { name = 'Free trial'; status = 'Ended'; tone = 'orange'; end = user.trialEndsAt }
-  const full = a.level === 'full'
 
   return (
     <Screen {...pull}>
       <BackLink onPress={onBack} />
       <Title title="My plan" />
-      <Card>
-        <Section>Your plan</Section>
-        <Text style={{ fontSize: 22, fontWeight: '700', color: colors.ink }}>{name}</Text>
-        <Badge tone={tone}>{status}</Badge>
-        {!!end && <Text style={styles.body}>{full ? `Ends ${endText(end)} (${timeLeft(end)} left).` : `Ended ${endText(end)}.`}</Text>}
-        {a.needsParent && <Text style={styles.body}>Full access starts once your parent or guardian confirms your account.</Text>}
-      </Card>
-      <View style={{ marginTop: 12 }}>
-        <Card>
-          <Section>{full ? 'What you have' : 'What you can see now'}</Section>
-          {full
-            ? FULL.map((x) => <Text key={x} style={styles.body}>{'\u2713'}  {x}</Text>)
-            : <Text style={styles.body}>Summaries of schools, programs and scholarships. Full details, eligibility results and scholarship links need full access.</Text>}
-        </Card>
+      <View style={{ borderRadius: 24, backgroundColor: plan.full ? colors.green : colors.orangeSoft, paddingVertical: 24, paddingHorizontal: 20, gap: 4 }}>
+        <Text style={{ fontSize: 16, fontWeight: '600', color: colors.ink }}>{plan.name}</Text>
+        <Text style={{ fontSize: 34, lineHeight: 41, fontWeight: '700', color: colors.ink }}>{plan.big}</Text>
+        {!!plan.end && <Text style={{ fontSize: 15, color: colors.ink }}>{plan.full ? 'Ends' : 'Ended'} {endText(plan.end)}</Text>}
       </View>
-      {subActive && sub.plan === 'premium5' && (
-        <View style={{ marginTop: 12 }}>
-          <Card>
-            <Section>Premium</Section>
-            <Text style={styles.body}>For counselling, guidance and help with your 5 scholarship applications, message the Jamba team on WhatsApp.</Text>
-            <Button label="Chat on WhatsApp" onPress={() => Linking.openURL(`https://wa.me/233205658716?text=${encodeURIComponent('Hello Jamba, I am a Premium member and would like counselling.')}`)} />
-          </Card>
-        </View>
-      )}
-      {PAYMENTS && !a.staff && <PayCard subActive={subActive} refresh={refresh} />}
-      <Text style={[styles.hint, { marginTop: 12 }]}>Pull down to refresh. A plan you get on your Jamba account shows here as soon as you sign in.</Text>
+      <Card style={{ paddingVertical: 18, gap: 16 }}>
+        <H2>{plan.full ? 'What you have' : 'With full access'}</H2>
+        {FULL.map(([title, text]) => <Check key={title} kind={plan.full ? 'good' : 'info'} title={title} text={text} />)}
+      </Card>
+      {plan.active && user.subscription.plan === PREMIUM && <Wide icon="logo-whatsapp" tone="green" title="Chat with your counsellor" sub="Help with your 5 scholarship applications" onPress={premiumChat} />}
+      {PAYMENTS && !user.staffRole && <PayCard subActive={!!plan.active} refresh={refresh} />}
+      <Text style={styles.small}>A plan on your Jamba account shows here when you sign in. Pull down to refresh.</Text>
     </Screen>
   )
 }
@@ -264,8 +262,8 @@ function PlanCard({ p, regular, on, onPress }) {
       <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{p.label}</Text>
       <Text style={{ fontSize: 22, fontWeight: '800', color: colors.ink, marginTop: 4 }}>{priceOf(p)}</Text>
       {main > 0 && <Text style={{ fontSize: 11, fontWeight: '700', color: colors.muted, marginTop: 2 }}>Includes 20% VAT and levies</Text>}
-      {hasUsd && p.price_minor > 0 && <Text style={styles.hint}>{money(p.price_minor, p.currency)} at checkout</Text>}
-      {main > 0 && p.months > 1 && <Text style={styles.hint}>{hasUsd ? usd(Math.round(perMonth)) : money(Math.round(perMonth), p.currency)} a month</Text>}
+      {hasUsd && p.price_minor > 0 && <Text style={styles.small}>{money(p.price_minor, p.currency)} at checkout</Text>}
+      {main > 0 && p.months > 1 && <Text style={styles.small}>{hasUsd ? usd(Math.round(perMonth)) : money(Math.round(perMonth), p.currency)} a month</Text>}
       {save > 0 && (
         <View style={{ alignSelf: 'flex-start', marginTop: 6, backgroundColor: colors.greenSoft, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2 }}>
           <Text style={{ fontSize: 12, fontWeight: '700', color: colors.ink }}>Save {save}%</Text>
@@ -277,6 +275,7 @@ function PlanCard({ p, regular, on, onPress }) {
 const RETURN = SITE + '/pricing'
 
 function PayCard({ subActive, refresh }) {
+  const insets = useSafeAreaInsets()
   const [plans, setPlans] = useState(null)
   const [plan, setPlan] = useState('3m')
   const [agreed, setAgreed] = useState(false)
@@ -317,12 +316,12 @@ function PayCard({ subActive, refresh }) {
     return true
   }
 
-  if (!plans) return <View style={{ marginTop: 12 }}><Card><ActivityIndicator color={colors.orangeInk} /></Card></View>
+  if (!plans) return <Spinner />
   return (
-    <View style={{ marginTop: 12 }}>
+    <View>
       <Card>
-        <Section>{subActive ? 'Add more time' : 'Get full access'}</Section>
-        <Text style={[styles.hint, { marginTop: 4 }]}>Pick a plan. Pay by card or Mobile Money.</Text>
+        <H2>{subActive ? 'Add more time' : 'Get full access'}</H2>
+        <Text style={styles.small}>Pick a plan. Pay by card or Mobile Money.</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
           {regular.map((p) => <PlanCard key={p.id} p={p} regular={regular} on={plan === p.id} onPress={() => setPlan(p.id)} />)}
         </View>
@@ -333,30 +332,25 @@ function PayCard({ subActive, refresh }) {
             <Text style={{ fontSize: 17, fontWeight: '700', color: colors.ink }}>{premium.label}</Text>
             <Text style={{ fontSize: 26, fontWeight: '800', color: colors.ink, marginTop: 4 }}>{priceOf(premium)}</Text>
             {premium.price_minor > 0 && <Text style={{ fontSize: 11, fontWeight: '700', color: colors.muted }}>Includes 20% VAT and levies</Text>}
-            {premium.price_usd_cents > 0 && premium.price_minor > 0 && <Text style={styles.hint}>{money(premium.price_minor, premium.currency)} at checkout</Text>}
+            {premium.price_usd_cents > 0 && premium.price_minor > 0 && <Text style={styles.small}>{money(premium.price_minor, premium.currency)} at checkout</Text>}
             <Text style={[styles.body, { marginTop: 8 }]}>Personal help from the Jamba team, for 5 months.</Text>
             {PERKS.map((t) => <Text key={t} style={styles.body}><Text style={{ color: colors.orangeInk, fontWeight: '700' }}>{'\u2713'}  </Text>{t}</Text>)}
-            <Text style={[styles.hint, { marginTop: 6 }]}>We help with your applications, but no one can promise that a scholarship will be awarded: the funder decides.</Text>
+            <Text style={[styles.small, { marginTop: 6 }]}>We help with your applications, but no one can promise that a scholarship will be awarded: the funder decides.</Text>
           </Pressable>
         )}
-        <Pressable onPress={() => setAgreed(!agreed)} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }} style={{ flexDirection: 'row', gap: 10, marginTop: 12, alignItems: 'flex-start' }}>
-          <View style={{ width: 22, height: 22, borderRadius: 4, borderWidth: 2, borderColor: colors.ink, backgroundColor: agreed ? colors.green : '#fff', alignItems: 'center', justifyContent: 'center' }}>
-            {agreed && <Text style={{ fontWeight: '700' }}>{'\u2713'}</Text>}
-          </View>
-          <Text style={[styles.body, { flex: 1 }]}>I have read the Terms of use and the Refund policy. I agree that my plan starts as soon as Paystack confirms my payment, and I understand this may end my 7-day right to cancel.</Text>
-        </Pressable>
+        <Tick on={agreed} onPress={() => setAgreed(!agreed)} label="I agree">I have read the Terms of use and the Refund policy. I agree that my plan starts as soon as Paystack confirms my payment, and I understand this may end my 7-day right to cancel.</Tick>
         <View style={{ flexDirection: 'row', gap: 16 }}>
-          <Text style={[styles.hint, { textDecorationLine: 'underline' }]} onPress={() => Linking.openURL(SITE + '/terms')}>Terms of use</Text>
-          <Text style={[styles.hint, { textDecorationLine: 'underline' }]} onPress={() => Linking.openURL(SITE + '/refunds')}>Refund policy</Text>
+          <Text style={styles.link} onPress={() => Linking.openURL(SITE + '/terms')}>Terms of use</Text>
+          <Text style={styles.link} onPress={() => Linking.openURL(SITE + '/refunds')}>Refund policy</Text>
         </View>
         <ErrorText>{err}</ErrorText>
         <Notice>{msg}</Notice>
         <Button busy={busy} disabled={!agreed || !chosen?.price_minor}
           label={chosen?.price_minor ? `Pay ${money(chosen.price_minor, chosen.currency)} with Paystack` : 'This plan has no price yet'} onPress={pay} />
-        <Text style={styles.hint}>You pay on Paystack's secure page by card or Mobile Money. Never share your PIN or OTP with anyone, including us. If you pay again before your plan ends, the new time is added to the end of it.</Text>
+        <Text style={styles.small}>You pay on Paystack's secure page by card or Mobile Money. Never share your PIN or OTP with anyone, including us. If you pay again before your plan ends, the new time is added to the end of it.</Text>
       </Card>
       <Modal visible={!!checkout} animationType="slide" onRequestClose={() => finish(checkout.reference)}>
-        <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: 40 }}>
+        <View style={{ flex: 1, backgroundColor: '#fff', paddingTop: insets.top }}>
           <Pressable onPress={() => finish(checkout.reference)} accessibilityRole="button" style={{ padding: 14, borderBottomWidth: 1, borderColor: colors.line }}>
             <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{'\u2715'}  Close payment</Text>
           </Pressable>
@@ -374,7 +368,7 @@ function PayCard({ subActive, refresh }) {
 // ---------- Documents: same bucket, file types and size limit as the website's Profile page ----------
 const MAX_MB = 5
 const ALLOWED = ['application/pdf', 'image/jpeg', 'image/png']
-function DocumentsCard() {
+export function DocumentsPage({ onBack }) {
   const [docs, setDocs] = useState(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -395,33 +389,36 @@ function DocumentsCard() {
     setErr('')
     try { await api.removeDocument(d); await load() } catch (e) { setErr(e.message) }
   }
+  const nameOf = (d) => d.name.replace(/^\d+-/, '')
   return (
-    <Card>
-      <Section>Documents</Section>
-      <Text style={styles.hint}>PDF, JPG or PNG, up to {MAX_MB} MB each. Only you can see these files.</Text>
-      <Button label={busy ? 'Uploading...' : 'Upload a document'} busy={busy} onPress={pick} />
+    <Screen>
+      <BackLink onPress={onBack} />
+      <Title title="My documents" sub="Only you can see these files." />
+      {docs === null ? <Spinner /> : docs.length === 0 ? <Empty icon="document-text-outline" title="No documents yet" text={`PDF, JPG or PNG, up to ${MAX_MB} MB each.`} /> : (
+        <Rows>
+          {docs.map((d) => (
+            <Item key={d.id} left={<Circle icon="document-text-outline" />} title={nameOf(d)}
+              right={<Pressable onPress={() => remove(d)} accessibilityRole="button" accessibilityLabel={`Remove ${nameOf(d)}`} hitSlop={12}><Ionicons name="trash-outline" size={21} color="#b3261e" /></Pressable>} />
+          ))}
+        </Rows>
+      )}
       <ErrorText>{err}</ErrorText>
-      {docs === null ? <ActivityIndicator color={colors.orange} /> : docs.length === 0 ? <Text style={styles.hint}>No documents uploaded yet.</Text> : docs.map((d) => (
-        <View key={d.id} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, borderWidth: 1, borderColor: colors.line, borderRadius: 10, paddingHorizontal: 12, minHeight: 48 }}>
-          <Text numberOfLines={1} style={[styles.body, { flex: 1 }]}>{d.name.replace(/^\d+-/, '')}</Text>
-          <Pressable onPress={() => remove(d)} accessibilityRole="button" accessibilityLabel={`Remove ${d.name.replace(/^\d+-/, '')}`} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 }}>
-            <Text style={styles.link}>Remove</Text>
-          </Pressable>
-        </View>
-      ))}
-    </Card>
+      <Button label="Add a document" icon="add" busy={busy} onPress={pick} />
+    </Screen>
   )
 }
 
-// ---------- Interested: hearted programs, grouped by university ----------
-export function InterestedPage({ onBack, onOpenProgram, onOpenSchool }) {
-  const { ids, error, toggle, reload } = useSaved()
+// ---------- Saved: programmes marked with a heart ----------
+export function SavedPage({ onBack, onOpenProgram }) {
+  const { user } = useAuth()
+  const { ids, error, reload } = useSaved()
   const [loadErr, setLoadErr] = useState('')
   const { goTab } = useContext(ShellActions)
   const [programs, setPrograms] = useState([])
   const [busy, setBusy] = useState(true)
   const [tries, setTries] = useState(0)
-  const pull = usePull(() => { reload(); setTries((n) => n + 1) }, busy)
+  const again = () => { reload(); setTries((n) => n + 1) }
+  const pull = usePull(again, busy)
   const key = [...ids].sort().join(',')
   useEffect(() => {
     let live = true
@@ -432,47 +429,32 @@ export function InterestedPage({ onBack, onOpenProgram, onOpenSchool }) {
     return () => { live = false }
   }, [key, tries]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const groups = useMemo(() => {
-    const g = {}
-    groupPrograms(programs.filter((p) => ids.has(p.id))).forEach((p) => { (g[p.schoolId] ||= { schoolId: p.schoolId, name: p.schoolName, items: [] }).items.push(p) })
-    return Object.values(g).sort((a, b) => (a.name || '').localeCompare(b.name || ''))
-  }, [programs, ids])
-  const total = groups.reduce((n, g) => n + g.items.length, 0)
+  const list = useMemo(() => groupPrograms(programs.filter((p) => ids.has(p.id))), [programs, ids])
+  const cut = useCutoffs(list.filter((p) => isGhana(p.schoolCountry)).map((p) => p.id), getAccess(user).level === 'full')
 
   return (
-    <Screen onRefresh={pull.onRefresh} refreshing={pull.refreshing}>
-      <BackLink label="Back" onPress={onBack} />
-      <Title title="Interested" sub="Programs you have marked with a heart, with their universities." />
-      <ErrorText>{error || loadErr}</ErrorText>
-      {busy ? <View style={{ paddingVertical: 32 }}><ActivityIndicator color={colors.orangeInk} /></View> : total === 0 ? (
-        <Card>
-          <Text style={styles.body}>You have not marked any programs yet. Press the heart on a program to keep it here.</Text>
-          <Button label="Find a program" onPress={() => goTab('programs')} />
-        </Card>
-      ) : (
-        <View style={{ gap: 20 }}>
-          <Text style={styles.hint}>{total} program{total === 1 ? '' : 's'} at {groups.length} universit{groups.length === 1 ? 'y' : 'ies'}</Text>
-          {groups.map((g) => (
-            <View key={g.schoolId} style={{ gap: 10 }}>
-              <Text onPress={() => onOpenSchool({ id: g.schoolId })} style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>{g.name}</Text>
-              {g.items.map((p) => (
-                <Card key={p.id}>
-                  <Text style={{ fontSize: 18, fontWeight: '700', color: colors.ink }}>{p.name}</Text>
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{!!p.level && <Badge>{p.level}</Badge>}{!!p.field && <Badge>{p.field}</Badge>}</View>
-                  <Button label="View programme information" onPress={() => onOpenProgram({ id: p.id })} />
-                  <Button variant="outline" label="Remove from Interested" onPress={() => toggle(p.variants.map((v) => v.id), false)} />
-                </Card>
-              ))}
-            </View>
-          ))}
-        </View>
+    <Screen onRefresh={pull.onRefresh} refreshing={pull.refreshing} gap={16}>
+      <BackLink onPress={onBack} />
+      <Title title="Saved" />
+      <Failed text={error || loadErr} onRetry={again} />
+      {busy && !list.length ? <Spinner /> : list.length === 0 ? (error || loadErr ? null : <Empty icon="heart-outline" title="Nothing saved yet" text="Tap the heart on any programme to keep it here." action="Find a programme" onPress={() => goTab('programs')} />) : (
+        <>
+          <View style={{ gap: 12 }}>
+            {list.map((p) => (
+              <ListCard key={p.id} name={p.name} sub={schoolLine(p.schoolName, p.schoolCity, p.schoolCountry)} logoName={p.schoolName} logo={p.schoolLogo}
+                left={cut[p.id] != null ? `Last cut-off ${cut[p.id]}` : levelName(p.level)} right={<SchoolTag schoolId={p.schoolId} />}
+                heart={<Heart id={p.id} name={p.name} ids={() => p.variants.map((v) => v.id)} />} onPress={() => onOpenProgram({ id: p.id })} />
+            ))}
+          </View>
+          <Wide icon="search-outline" tone="green" title="Find more" sub="Tap the heart to save one" onPress={() => goTab('programs')} />
+        </>
       )}
     </Screen>
   )
 }
 
 // ---------- Account settings: password, two-step verification, close account ----------
-function MfaSection() {
+export function TwoStepPage({ onBack }) {
   const { user, refresh } = useAuth()
   const [factor, setFactor] = useState(undefined) // undefined loading, null off
   const [setup, setSetup] = useState(null)
@@ -504,19 +486,20 @@ function MfaSection() {
   const isStaff = user.staffRole === 'admin' || user.staffRole === 'support'
 
   return (
-    <Card>
-      <Section>Two-step verification</Section>
+    <Screen>
+      <BackLink onPress={onBack} />
+      <Title title="Two-step sign in" sub="A code from your phone, on top of your password." />
       {isStaff && <Text style={[styles.body, { fontWeight: '700' }]}>Staff accounts need this to use the Admin page.</Text>}
-      {factor === undefined && <ActivityIndicator color={colors.orangeInk} />}
+      {factor === undefined && <Spinner />}
       {factor && !setup && (
         <>
-          <Text style={styles.body}>On. Your authenticator app is needed each time you sign in.</Text>
+          <Card><Check title="On" text="You need your authenticator app each time you sign in." /></Card>
           <Button variant="outline" label="Turn off" onPress={() => setConfirmOff(true)} />
         </>
       )}
       {factor === null && !setup && (
         <>
-          <Text style={styles.body}>Add a second step with an authenticator app (Google Authenticator, Authy or 1Password). Even if someone learns your password, they cannot sign in without the code from your phone.</Text>
+          <Card><Check kind="info" title="Off" text="You need an authenticator app, for example Google Authenticator." /></Card>
           <Button label={busy ? 'Starting...' : 'Turn on'} busy={busy} onPress={start} />
         </>
       )}
@@ -524,7 +507,7 @@ function MfaSection() {
         <>
           <Text style={styles.body}>1. Open your authenticator app on this phone and add the key below. The button tries to open it for you.</Text>
           <Button label="Open in authenticator app" onPress={openApp} />
-          <Text style={styles.hint}>Or type this setup key into the app yourself:</Text>
+          <Text style={styles.small}>Or type this setup key into the app yourself:</Text>
           <Text selectable style={{ fontSize: 16, fontWeight: '700', color: colors.ink, letterSpacing: 1 }}>{setup.secret}</Text>
           <Text style={styles.body}>2. Type the 6-digit code the app shows.</Text>
           <CodeBoxes value={code} onChange={setCode} />
@@ -534,66 +517,62 @@ function MfaSection() {
       )}
       <ErrorText>{msg.err}</ErrorText>
       {!!msg.ok && <Notice>{msg.ok}</Notice>}
-      <Text style={styles.hint}>If you lose your phone you will need support to reset this. Staff must verify who you are first.</Text>
+      <Text style={styles.small}>If you lose your phone you will need support to reset this. Staff must verify who you are first.</Text>
       <ConfirmDialog open={confirmOff} title="Turn off two-step verification?" text="Your account will be protected by your password only."
         confirmLabel="Turn off" cancelLabel="Keep it on" onConfirm={turnOff} onCancel={() => setConfirmOff(false)} />
-    </Card>
+    </Screen>
   )
 }
 
 export function SettingsPage({ onBack }) {
-  const { user, signOut } = useAuth()
+  const { signOut } = useAuth()
   const { openPage } = useContext(ShellActions)
-  const [pw, setPw] = useState('')
-  const [pw2, setPw2] = useState('')
-  const [pwMsg, setPwMsg] = useState({ ok: '', err: '' })
-  const [busy, setBusy] = useState(false)
+  const [two, setTwo] = useState('')
   const [confirmClose, setConfirmClose] = useState(false)
   const [closeErr, setCloseErr] = useState('')
-
-  const changePassword = async () => {
-    setPwMsg({ ok: '', err: '' })
-    if (passwordProblem(pw)) return setPwMsg({ ok: '', err: PASSWORD_RULE })
-    if (pw !== pw2) return setPwMsg({ ok: '', err: 'The two passwords do not match.' })
-    setBusy(true)
-    try { await api.setNewPassword(pw); setPw(''); setPw2(''); setPwMsg({ ok: 'Password changed.', err: '' }) } catch (e) { setPwMsg({ ok: '', err: e.message }) } finally { setBusy(false) }
-  }
+  useEffect(() => { let live = true; api.mfaFactor().then((f) => live && setTwo(f ? 'On' : 'Off')).catch(() => {}); return () => { live = false } }, [])
   const close = async () => {
     setCloseErr('')
     try { await api.closeMyAccount(); setConfirmClose(false); await signOut() } catch (e) { setConfirmClose(false); setCloseErr(e.message) }
   }
-
   return (
     <Screen>
-      <BackLink label="Back" onPress={onBack} />
-      <Title title="Account Settings" sub="Manage your security and account" />
-      <View style={{ gap: 12 }}>
-        <Card>
-          <Section>Account</Section>
-          <Text style={{ fontWeight: '700', fontSize: 16, color: colors.ink }}>{user.fullName}</Text>
-          <Text style={styles.body}>{user.email}</Text>
-          <Text style={styles.hint}>Signed in with email and password</Text>
-          <Button variant="outline" label="Open profile" onPress={() => openPage('profile')} />
-        </Card>
-        <Card>
-          <Section>Password</Section>
-          <Field label="New password" hint="At least 8 characters, with upper case, lower case and numbers."><PasswordInput value={pw} onChangeText={setPw} autoComplete="new-password" /></Field>
-          <Field label="Confirm new password"><PasswordInput value={pw2} onChangeText={setPw2} autoComplete="new-password" /></Field>
-          <ErrorText>{pwMsg.err}</ErrorText>
-          {!!pwMsg.ok && <Notice>{pwMsg.ok}</Notice>}
-          <Button label={busy ? 'Saving...' : 'Change password'} busy={busy} disabled={!pw || !pw2} onPress={changePassword} />
-        </Card>
-        <MfaSection />
-        <Card>
-          <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#b91c1c' }}>Danger zone</Text>
-          <Text style={{ fontWeight: '700', color: colors.ink }}>Delete account</Text>
-          <Text style={styles.body}>Signs you out everywhere. After 7 days your account, details, results and documents are erased. Payment records are kept. Changed your mind? Contact us within the 7 days.</Text>
-          <Button variant="outline" label="Delete account" onPress={() => setConfirmClose(true)} />
-          <ErrorText>{closeErr}</ErrorText>
-        </Card>
-      </View>
-      <ConfirmDialog open={confirmClose} title="Delete your account?" text="You will be signed out at once. After 7 days your account and your data are erased for good. Payment records are kept."
+      <BackLink onPress={onBack} />
+      <Title title="Settings" />
+      <Rows>
+        <Item left={<Circle icon="lock-closed-outline" tone="green" />} title="Change password" onPress={() => openPage('password')} />
+        <Item left={<Circle icon="shield-checkmark-outline" tone="green" />} title="Two-step sign in" sub={two} onPress={() => openPage('twostep')} />
+      </Rows>
+      <Rows><Item left={<Circle icon="trash-outline" tone="red" />} title="Delete account" sub="You have 7 days to change your mind" color="#b3261e" onPress={() => setConfirmClose(true)} /></Rows>
+      <ErrorText>{closeErr}</ErrorText>
+      <ConfirmDialog open={confirmClose} title="Delete your account?" text="You will be signed out at once. After 7 days your account, details, results and documents are erased for good. Payment records are kept. Changed your mind? Contact us within the 7 days."
         confirmLabel="Delete account" cancelLabel="Keep my account" onConfirm={close} onCancel={() => setConfirmClose(false)} />
+    </Screen>
+  )
+}
+
+export function PasswordPage({ onBack }) {
+  const [pw, setPw] = useState('')
+  const [pw2, setPw2] = useState('')
+  const [msg, setMsg] = useState({ ok: '', err: '' })
+  const [busy, setBusy] = useState(false)
+  const save = async () => {
+    setMsg({ ok: '', err: '' })
+    if (passwordProblem(pw)) return setMsg({ ok: '', err: PASSWORD_RULE })
+    if (pw !== pw2) return setMsg({ ok: '', err: 'The two passwords do not match.' })
+    setBusy(true)
+    try { await api.setNewPassword(pw); setPw(''); setPw2(''); setMsg({ ok: 'Password changed.', err: '' }) } catch (e) { setMsg({ ok: '', err: e.message }) } finally { setBusy(false) }
+    return undefined
+  }
+  return (
+    <Screen>
+      <BackLink onPress={onBack} />
+      <Title title="Change password" />
+      <Field label="New password" hint="At least 8 characters, with capital and small letters and a number."><PasswordInput value={pw} onChangeText={setPw} autoComplete="new-password" /></Field>
+      <Field label="New password again"><PasswordInput value={pw2} onChangeText={setPw2} autoComplete="new-password" /></Field>
+      <ErrorText>{msg.err}</ErrorText>
+      <Notice>{msg.ok}</Notice>
+      <Button label="Change password" busy={busy} disabled={!pw || !pw2} onPress={save} />
     </Screen>
   )
 }

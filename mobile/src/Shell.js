@@ -2,14 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { BackHandler, Linking, Pressable, Text, View } from 'react-native'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useAuth } from './AuthContext'
-import { ConfirmDialog, Header, ScopeTip, TABS, TabBar, TrialBanner } from './Chrome'
+import { ConfirmDialog, Header, LimitedBanner, ScopeTip, TABS, TabBar } from './Chrome'
 import HomeScreen from './HomeScreen'
 import * as Application from 'expo-application'
 import { PAYMENTS, SITE, colors } from './lib/constants'
+import { LocalMatch } from './EligibilityScreen'
 import EligibilityTab, { EligibilityDetail } from './IntlEligibilityScreen'
-import { InterestedPage, MyPlanPage, ProfilePage, SettingsPage } from './AccountPages'
+import { DocumentsPage, MyPlanPage, PasswordPage, ProfilePage, SavedPage, SettingsPage, TwoStepPage, YouPage } from './AccountPages'
 import { InvitePage } from './MorePages'
-import { ComingSoon, ContactPage } from './Pages'
+import { ContactPage } from './Pages'
 import { SavedProvider } from './SavedContext'
 import { ScholarshipProvider } from './ScholarshipContext'
 import { ProgramDetail, ProgramsList } from './ProgramScreens'
@@ -17,7 +18,7 @@ import { SatClassesPage, SatTestPage } from './SatScreens'
 import { ScholarshipDetail, ScholarshipsList } from './ScholarshipScreens'
 import { SchoolDetail, SchoolsList } from './SchoolScreens'
 import SearchScreen from './SearchScreen'
-import { InShell, ShellActions, ScopeContext } from './ui'
+import { BackLabel, InShell, ScopeContext, ShellActions } from './ui'
 
 // Website APK only (PAYMENTS is on only there and in the preview). Store apps are updated by the store.
 // Compares the installed APK's build number (Android versionCode) with "build" in SITE/app-version.json.
@@ -38,7 +39,11 @@ function NewVersionBanner() {
   )
 }
 
-const PAGES = { profile: 'Profile', plan: 'My plan', interested: 'Interested', invite: 'Invite friends', contact: 'Contact us', settings: 'Account Settings' }
+// What the back link says when this screen is the one underneath.
+const NAMES = { school: 'School', program: 'Programme', scholarship: 'Scholarship', check: 'Your chances', search: 'Search', you: 'You', profile: 'My details', settings: 'Settings', sat: 'SAT practice', satclasses: 'SAT classes', plan: 'My plan', saved: 'Saved' }
+const nameOf = (t, s) => (s.name === 'root' ? TABS.find((x) => x.key === t).label : NAMES[s.name] || 'Back')
+// These have the header and the tabs around them. Every other screen fills the phone and has its own back link.
+const isRoot = (s) => s.name === 'root' || s.name === 'you'
 
 // Five tabs along the bottom. Each tab keeps its own stack of screens, and every screen stays alive under the one on top,
 // so going back finds the search, filters and page as they were left. The Android back button pops one screen,
@@ -71,6 +76,7 @@ export default function Shell() {
   const [seen, setSeen] = useState({ home: true })
   const [stacks, setStacks] = useState(() => Object.fromEntries(TABS.map((t) => [t.key, [{ key: `root-${t.key}`, name: 'root' }]])))
   const [confirmOut, setConfirmOut] = useState(false)
+  const top = stacks[tab][stacks[tab].length - 1]
 
   const show = (k) => { setSeen((s) => (s[k] ? s : { ...s, [k]: true })); setTab(k) }
   const push = (s) => setStacks((cur) => ({ ...cur, [tab]: [...cur[tab], mk(s)] }))
@@ -81,12 +87,14 @@ export default function Shell() {
     if (params) setStacks((cur) => ({ ...cur, [k]: [mk({ name: 'root', ...params })] }))
     show(k)
   }
-  const openPage = (name) => push({ name })
+  const openPage = (name) => { if (top.name !== name) push({ name }) }
+  const tabBack = useRef({}) // see useTabBack in ui.js
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (confirmOut) { setConfirmOut(false); return true }
       if (stacks[tab].length > 1) { pop(tab); return true }
+      if (tabBack.current[tab]) { tabBack.current[tab](); return true }
       if (tab !== 'home') { setTab('home'); return true }
       return false
     })
@@ -100,25 +108,27 @@ export default function Shell() {
   const back = () => pop(tab)
 
   const render = (t, s) => {
-    if (s.name === 'school') return <SchoolDetail id={s.id} q={s.q} field={s.field} onBack={back} onOpenProgram={openProgram} />
-    if (s.name === 'program') return <ProgramDetail id={s.id} onBack={back} onOpenSchool={openSchool} onCheck={(p) => goTab('eligibility', { program: p?.name || '' })} />
+    if (s.name === 'school') return <SchoolDetail id={s.id} q={s.q} field={s.field} view={s.view} onBack={back} onOpenProgram={openProgram} />
+    if (s.name === 'program') return <ProgramDetail id={s.id} onBack={back} onOpenSchool={openSchool} onCheck={(p, abroad) => { setScope(abroad ? 'intl' : 'local'); goTab('eligibility', { program: p?.name || '' }) }} />
+    if (s.name === 'check' && s.local) return <LocalMatch row={s.row} onBack={back} onOpenProgram={openProgram} onOpenSchool={openSchool} />
     if (s.name === 'check') return <EligibilityDetail row={s.row} masters={s.masters} onBack={back} onOpenProgram={openProgram} />
     if (s.name === 'search') return <SearchScreen onBack={back} onOpenSchool={openSchool} onOpenProgram={openProgram} onOpenScholarship={openScholarship} onOpenField={(field, sc) => { if (sc) setScope(sc); goTab('programs', { field }) }} />
     if (s.name === 'sat') return <SatTestPage onBack={back} />
     if (s.name === 'satclasses') return <SatClassesPage onBack={back} />
     if (s.name === 'scholarship') return <ScholarshipDetail id={s.id} onBack={back} onOpenSchool={openSchool} />
-    if (PAGES[s.name]) {
-      if (s.name === 'profile') return <ProfilePage onBack={back} />
-      if (s.name === 'plan') return <MyPlanPage onBack={back} />
-      if (s.name === 'interested') return <InterestedPage onBack={back} onOpenProgram={openProgram} onOpenSchool={openSchool} />
-      if (s.name === 'settings') return <SettingsPage onBack={back} />
-      if (s.name === 'invite') return <InvitePage onBack={back} />
-      if (s.name === 'contact') return <ContactPage onBack={back} />
-      return <ComingSoon title={PAGES[s.name]} onBack={back} />
-    }
+    if (s.name === 'you') return <YouPage />
+    if (s.name === 'profile') return <ProfilePage onBack={back} />
+    if (s.name === 'documents') return <DocumentsPage onBack={back} />
+    if (s.name === 'plan') return <MyPlanPage onBack={back} />
+    if (s.name === 'saved') return <SavedPage onBack={back} onOpenProgram={openProgram} />
+    if (s.name === 'settings') return <SettingsPage onBack={back} />
+    if (s.name === 'password') return <PasswordPage onBack={back} />
+    if (s.name === 'twostep') return <TwoStepPage onBack={back} />
+    if (s.name === 'invite') return <InvitePage onBack={back} />
+    if (s.name === 'contact') return <ContactPage onBack={back} />
     if (t === 'home') return <HomeScreen goTab={goTab} onOpenSchool={openSchool} />
-    if (t === 'schools') return <SchoolsList initialKind={s.kind} onOpen={openSchool} />
-    if (t === 'eligibility') return <EligibilityTab key={s.sat || 'e'} initialProgram={s.program} initialSat={s.sat || ''} onOpenProgram={openProgram} />
+    if (t === 'schools') return <SchoolsList initialKind={s.kind} initialCountry={s.country} onOpen={openSchool} />
+    if (t === 'eligibility') return <EligibilityTab key={s.sat || 'e'} initialProgram={s.program} initialSat={s.sat || ''} />
     if (t === 'programs') return <ProgramsList initialQ={s.q} initialField={s.field} onOpen={openProgram} />
     if (t === 'scholarships') return <ScholarshipsList initialFunding={s.funding} onOpen={openScholarship} />
     return null
@@ -128,23 +138,30 @@ export default function Shell() {
     <SavedProvider>
     <ScholarshipProvider>
     <ScopeContext.Provider value={{ scope, setScope }}>
-    <InShell.Provider value>
-      <ShellActions.Provider value={{ openPage, goTab, openSchool, openScholarship, openCheck }}>
+      <ShellActions.Provider value={{ openPage, goTab, openSchool, openScholarship, openCheck, signOut: () => setConfirmOut(true), tabBack }}>
       <View style={{ flex: 1, backgroundColor: colors.page }}>
-        <Header user={user} scope={scope} onScope={(v) => { setScope(v); if (tip) tipDone() }} onHome={() => { toRoot('home'); show('home') }} onPage={openPage} onSignOut={() => setConfirmOut(true)} onSearch={() => { if (stacks[tab][stacks[tab].length - 1].name !== 'search') push({ name: 'search' }) }} />
-        {tip && <ScopeTip onDone={tipDone} />}
-        <NewVersionBanner />
-        <TrialBanner user={user} />
+        {isRoot(top) && (
+          <>
+            <Header user={user} scope={scope} onScope={(v) => { setScope(v); if (tip) tipDone() }} onHome={() => { toRoot('home'); show('home') }} onAccount={() => openPage('you')} />
+            {tip && <ScopeTip onDone={tipDone} />}
+            <NewVersionBanner />
+            <LimitedBanner user={user} />
+          </>
+        )}
         <View style={{ flex: 1 }}>
           {TABS.filter((t) => seen[t.key]).map((t) => (
             <View key={t.key} style={t.key === tab ? { flex: 1 } : { display: 'none' }}>
               {stacks[t.key].map((s, i) => (
-                <View key={s.key} style={i === stacks[t.key].length - 1 ? { flex: 1 } : { display: 'none' }}>{render(t.key, s)}</View>
+                <View key={s.key} style={i === stacks[t.key].length - 1 ? { flex: 1 } : { display: 'none' }}>
+                  <InShell.Provider value={isRoot(s) ? 'root' : 'sub'}>
+                    <BackLabel.Provider value={i ? nameOf(t.key, stacks[t.key][i - 1]) : 'Back'}>{render(t.key, s)}</BackLabel.Provider>
+                  </InShell.Provider>
+                </View>
               ))}
             </View>
           ))}
         </View>
-        <TabBar active={tab} onPress={(k) => (k === tab ? toRoot(k) : show(k))} />
+        {isRoot(top) && <TabBar active={tab} onPress={(k) => (k === tab ? toRoot(k) : show(k))} />}
         <ConfirmDialog
           open={confirmOut} title="Sign out?" text="You will need to sign in again to see your results."
           confirmLabel="Sign out" cancelLabel="Stay signed in"
@@ -152,7 +169,6 @@ export default function Shell() {
         />
       </View>
       </ShellActions.Provider>
-    </InShell.Provider>
     </ScopeContext.Provider>
     </ScholarshipProvider>
     </SavedProvider>

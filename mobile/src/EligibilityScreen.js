@@ -1,112 +1,87 @@
-import { useEffect, useMemo, useState } from 'react'
-import { ActivityIndicator, Pressable, Text, View } from 'react-native'
+import { useContext, useEffect, useMemo, useState } from 'react'
+import { Pressable, Text, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
 import { useAuth } from './AuthContext'
+import { Answer, Check, Empty, Gate, Head, Heart, ListCard, SchoolTag, shortSchool } from './cards'
+import { GradeRow } from './grades'
 import * as api from './lib/api'
-import { CORE_SUBJECTS, DEGREE_CLASSES, DISCLAIMER, ELECTIVE_SUBJECTS, FIELDS, GRADES, colors } from './lib/constants'
-import { Badge, Button, Card, Chips, ErrorText, Field, Gate, Input, Screen, SelectField, Title, styles } from './ui'
+import { CORE_SUBJECTS, DEGREE_CLASSES, DISCLAIMER, ELECTIVE_SUBJECTS, FIELDS, FIELD_ICONS, colors } from './lib/constants'
+import { useScholarships } from './ScholarshipContext'
+import { BackLink, Button, Card, Circle, ErrorText, Failed, Field, Fold, H2, Input, Item, PickSheet, Rows, Screen, SearchBox, Seg, SelectField, ShellActions, Spinner, Steps, Title, styles, useTabBack } from './ui'
 
-// Check My Eligibility, local undergraduate (step 7). Copied from the website's src/pages/Eligibility.jsx.
+// What can you get into, in Ghana: 1 your results, 2 what to study, 3 your chances.
 // The labels come from the database (check_eligibility), so the app and the website give the same answer for the same grades.
 // Masters (first-degree class, optional CGPA) and top-up (diploma or HND held) use the website's checks too.
 
-const labelTone = {
-  'Strong match': 'green', 'Good chance': 'green', 'Worth a try': 'orange', 'Long shot': 'orange',
-  'Meets stated class': 'green', 'Below stated class': 'orange', 'Meets stated CGPA': 'green', 'Below stated CGPA': 'orange',
-  'Qualification matches': 'green', 'Different qualification needed': 'orange',
-}
-// Masters and top-up results: schools you meet first, then schools that state no rule, then schools asking for more.
-const classRank = (r) => (/^Meets|^Qualification matches/.test(r.label) ? 0 : /^Below|^Different|^Not yet/.test(r.label) ? 2 : 1)
-const outOfReach = (r) => /^(Below|Not yet|Different)/.test(r.label)
-const byClass = (list) => [...(list || [])].sort((a, b) => classRank(a) - classRank(b))
-const H2 = { fontSize: 20, fontWeight: '700', color: colors.ink }
-const H3 = { fontSize: 16, fontWeight: '700', color: colors.ink }
-const gradeOptions = [{ value: '', label: 'Grade' }, ...GRADES.map((g) => ({ value: g, label: g }))]
-const SHOW = 10
+const FEW = 3 // cards shown in a group before "Show more"
+const STEP = 10
 
-function ResultCard({ item, highlight, onOpen }) {
-  const [more, setMore] = useState(false)
-  const shortLabel = item.label === 'Requirements met' && item.cutoff == null ? 'Requirements met, no cut-off added' : item.label === 'Long shot' ? 'Long shot: well above the cut-off' : item.label
-  const long = [item.entryNote, ...(item.notes || [])].filter(Boolean)
+// Short answer on the card. The database decides the label; this only picks the words and the colour.
+function answer(r) {
+  if (r.cutoff != null && /^(Strong match|Good chance)$/.test(r.label)) return { kind: 'good', text: `Cut-off was ${r.cutoff}` }
+  if (r.cutoff != null && r.label === 'Worth a try') return { kind: 'todo', text: `Cut-off was ${r.cutoff}` }
+  if (r.cutoff != null && r.label === 'Long shot') return { kind: 'info', text: `Cut-off was ${r.cutoff}` }
+  if (r.label === 'Requirements met') return { kind: 'good', text: 'You meet the grades' }
+  if (r.label === 'Not yet eligible') {
+    const f = r.failures || []
+    return { kind: 'info', text: f.length && f.every((x) => /no grade entered/.test(x)) ? 'Needs another subject' : 'Needs higher grades' }
+  }
+  if (/^Meets|^Qualification matches/.test(r.label)) return { kind: 'good', text: r.label === 'Meets stated CGPA' ? 'You meet the CGPA' : r.label === 'Qualification matches' ? 'Your qualification fits' : 'You meet the class' }
+  if (/^Below/.test(r.label)) return { kind: 'info', text: r.label === 'Below stated CGPA' ? 'Needs a higher CGPA' : 'Needs a higher class' }
+  if (/^Different/.test(r.label)) return { kind: 'info', text: 'Needs another qualification' }
+  return { kind: 'info', text: 'Check with the school' }
+}
+
+const GROUPS = [['Strong match', 'Strong match', 'strong matches'], ['Good chance', 'Good chance', 'good chances'], ['Requirements met', 'You meet the grades', ''], ['Worth a try', 'Worth a try', 'to try'], ['No data yet', 'Check with the school', '']]
+
+function ResultCard({ r, school }) {
+  const { openCheck } = useContext(ShellActions)
   return (
-    <View style={{ backgroundColor: '#fff', borderRadius: 16, padding: 16, gap: 8, borderWidth: highlight ? 2 : 1, borderColor: highlight ? colors.orange : colors.line }}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-        <Badge tone={labelTone[item.label]}>{shortLabel}</Badge>
-        {item.projection && <Badge tone="orange">Projection</Badge>}
-        {item.demo && <Badge tone="orange">Sample data</Badge>}
-      </View>
-      <Text style={H3}>{item.programName}</Text>
-      <Text style={styles.hint}>{item.schoolName}</Text>
-      {item.aggregate != null && <Text style={styles.body}>Your aggregate: <Text style={{ fontWeight: '700' }}>{item.aggregate}</Text>{item.cutoff != null ? ` · Cut-off: ${item.cutoff}` : ''}</Text>}
-      {(item.failures || []).slice(0, 3).map((f) => <Text key={f} style={styles.body}>{'•'} {f}</Text>)}
-      {item.programId && <Button label="View program page" onPress={() => onOpen({ id: item.programId })} />}
-      {long.length > 0 && (
-        <Pressable onPress={() => setMore(!more)} accessibilityRole="button" hitSlop={8}>
-          <Text style={styles.link}>{more ? 'Hide details' : 'Details'}</Text>
-        </Pressable>
-      )}
-      {more && long.map((n) => <Text key={n} style={styles.hint}>{n}</Text>)}
-    </View>
+    <ListCard name={r.programName} sub={shortSchool(r.schoolName)} logoName={r.schoolName} logo={school?.logo_url} left={<Answer {...answer(r)} />} right={<SchoolTag schoolId={school?.id} />}
+      heart={<Heart id={r.programId} name={r.programName} />} onPress={() => openCheck({ row: r, local: true })} />
   )
 }
 
-// A list that shows 10 at a time with a Show more button (the website pages them).
-function ResultList({ items, highlight, onOpen }) {
-  const [n, setN] = useState(SHOW)
-  useEffect(() => setN(SHOW), [items])
+function List({ items, more = '', first = STEP }) {
+  const { schoolNamed } = useScholarships()
+  const [n, setN] = useState(first)
   return (
     <View style={{ gap: 12 }}>
-      {items.slice(0, n).map((r) => <ResultCard key={r.programId} item={r} highlight={highlight} onOpen={onOpen} />)}
-      {items.length > n && <Button variant="outline" label={`Show more (${items.length - n} left)`} onPress={() => setN(n + SHOW)} />}
+      {items.slice(0, n).map((r) => <ResultCard key={r.programId} r={r} school={schoolNamed[(r.schoolName || '').toLowerCase()]} />)}
+      {items.length > n && <Button variant="outline" label={`Show more${more ? ` ${more}` : ''}`} onPress={() => setN(n + STEP)} />}
     </View>
   )
 }
 
-// A section that opens and closes, like the website's <details>.
-function Fold({ title, open: startOpen = false, children }) {
-  const [open, setOpen] = useState(startOpen)
-  return (
-    <Card>
-      <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-        <Text style={[H3, { flex: 1 }]}>{title}</Text>
-        <Text style={styles.link}>{open ? 'Hide' : 'Show'}</Text>
-      </Pressable>
-      {open && children}
-    </Card>
-  )
-}
+const Sections = ({ items }) => GROUPS.map(([label, title, more]) => {
+  const list = items.filter((r) => r.label === label)
+  return list.length ? <View key={label} style={{ gap: 12 }}><H2>{title}</H2><List items={list} more={more} first={FEW} /></View> : null
+})
 
-// Type part of a program name, then tap one of the matches.
-function ProgramPicker({ options, value, onChange, disabled }) {
-  const [text, setText] = useState(value || '')
-  useEffect(() => { setText(value || '') }, [value])
+// Type part of a programme's name, then tap one of the matches.
+function ProgramPicker({ options, value, onChange, placeholder }) {
+  const [text, setText] = useState('')
   const words = text.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  const matches = useMemo(() => (words.length ? options.filter((n) => words.every((w) => n.toLowerCase().includes(w))) : options), [options, text]) // eslint-disable-line react-hooks/exhaustive-deps
-  const shown = value ? [] : matches.slice(0, 8)
+  const matches = useMemo(() => (words.length ? options.filter((n) => words.every((w) => n.toLowerCase().includes(w))) : []), [options, text]) // eslint-disable-line react-hooks/exhaustive-deps
+  if (value) return <Rows><Item left={<Circle icon="book-outline" tone="green" />} title={value} right={<Pressable onPress={() => { onChange(''); setText('') }} hitSlop={14} accessibilityRole="button" accessibilityLabel={`Remove ${value}`}><Ionicons name="close" size={22} color={colors.muted} /></Pressable>} /></Rows>
   return (
-    <View style={{ gap: 6 }}>
-      <Input placeholder="Start typing, for example nursing or law" autoCorrect={false} editable={!disabled} value={text}
-        onChangeText={(t) => { setText(t); if (value) onChange('') }} />
-      {!disabled && text.trim().length > 0 && !value && (
-        <View style={{ borderWidth: 1, borderColor: colors.line, borderRadius: 12, backgroundColor: '#fff' }}>
-          {shown.map((n) => (
-            <Pressable key={n} onPress={() => { onChange(n); setText(n) }} accessibilityRole="button" style={{ paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#eee' }}>
-              <Text style={styles.body}>{n}</Text>
-            </Pressable>
-          ))}
-          {shown.length === 0 && <Text style={[styles.hint, { padding: 12 }]}>No program matches. Try fewer letters.</Text>}
-          {matches.length > shown.length && <Text style={[styles.hint, { padding: 12 }]}>{matches.length - shown.length} more. Keep typing to narrow it down.</Text>}
-        </View>
-      )}
+    <View style={{ gap: 12 }}>
+      <SearchBox value={text} onChange={setText} placeholder={placeholder} />
+      {matches.length > 0 && <Rows>{matches.slice(0, 8).map((n) => <Item key={n} title={n} onPress={() => onChange(n)} />)}</Rows>}
+      {words.length > 0 && !matches.length && <Text style={styles.small}>No programme matches. Try fewer letters.</Text>}
+      {matches.length > 8 && <Text style={styles.small}>{matches.length - 8} more. Keep typing.</Text>}
     </View>
   )
 }
 
-export default function EligibilityScreen({ initialProgram = '', onOpenProgram, scopeSwitch = null }) {
+export default function EligibilityScreen({ initialProgram = '' }) {
   const { user } = useAuth()
+  const { bySchool, schoolNamed } = useScholarships()
   const [programs, setPrograms] = useState([])
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [step, setStep] = useState(1)
   const [mode, setMode] = useState('final')
   const [grades, setGrades] = useState({})
   const [electives, setElectives] = useState(['', '', ''])
@@ -118,6 +93,8 @@ export default function EligibilityScreen({ initialProgram = '', onOpenProgram, 
   const [degreeClass, setDegreeClass] = useState('')
   const [cgpa, setCgpa] = useState('')
   const [qualification, setQualification] = useState('')
+  const [picking, setPicking] = useState(-1) // which elective is being chosen
+  useTabBack('eligibility', step > 1 ? () => setStep(step - 1) : null)
   const masters = level === 'masters'
   const topup = level === 'topup'
 
@@ -139,42 +116,38 @@ export default function EligibilityScreen({ initialProgram = '', onOpenProgram, 
       const e = [...(r.electives || [])]
       while (e.length < 3) e.push('')
       setElectives(e.slice(0, 5))
-    })
+    }).catch(() => {})
     return () => { live = false }
   }, [user.id])
 
-  // Programs for the chosen level: masters, top-up (they list an entry qualification), or undergraduate (everything else except diplomas and certificates).
+  // Programmes for the chosen level: masters, top-up (they list an entry qualification), or bachelor's (everything else except diplomas and certificates).
   const scoped = useMemo(() => programs.filter((p) => (masters ? p.level === 'Masters' : topup ? !!p.entryQualification : p.level !== 'Masters' && p.level !== 'Diploma' && p.level !== 'Certificate' && !p.entryQualification)), [programs, masters, topup])
   const qualifications = useMemo(() => [...new Set(programs.map((p) => p.entryQualification).filter(Boolean))].sort(), [programs])
   const programNames = useMemo(() => [...new Set(scoped.filter((p) => !field || p.field === field).map((p) => p.group))].sort((a, b) => a.localeCompare(b)), [scoped, field])
 
-  // Arriving from a program page: fill in that program by its common name once the list is loaded.
+  // Arriving from a programme page: fill in that programme by its common name once the list is loaded.
   useEffect(() => {
-    if (!initialProgram || !scoped.length) return
+    if (!initialProgram || !programs.length) return
     const low = initialProgram.toLowerCase()
-    const hit = scoped.find((p) => p.name.toLowerCase() === low) || scoped.find((p) => p.group.toLowerCase() === low)
-    if (hit) { setProgramName(hit.group); setField(hit.field || '') }
-  }, [scoped, initialProgram])
+    const hit = programs.find((p) => p.name.toLowerCase() === low) || programs.find((p) => p.group.toLowerCase() === low)
+    if (!hit) return
+    if (hit.level === 'Masters') setLevel('masters')
+    else if (hit.entryQualification) setLevel('topup')
+    setProgramName(hit.group)
+    setField('')
+  }, [programs, initialProgram])
 
   const setGrade = (s) => (g) => setGrades((cur) => ({ ...cur, [s]: g }))
   const pickElective = (i, name) => setElectives((cur) => cur.map((x, j) => (j === i ? name : x)))
 
-  const run = async () => {
+  // Step 1 is done when the answers are enough to work with.
+  const next = () => {
     setError('')
-    if (topup) {
-      if (!qualification) return setError('Choose the qualification you hold.')
-      if (!programName) return setError('Type the top-up program you want and choose it from the list.')
-      setBusy(true)
-      try { setOutput(await api.checkTopupEligibility({ programName, qualification })) } catch (e) { setError(e.message) }
-      return setBusy(false)
-    }
+    if (topup) { if (!qualification) return setError('Choose the qualification you hold.'); return setStep(2) }
     if (masters) {
-      if (!degreeClass) return setError('Choose your first-degree class.')
-      if (!programName) return setError('Type the masters program you want and choose it from the list.')
+      if (!degreeClass) return setError('Choose your first degree class.')
       if (cgpa !== '' && !(Number(cgpa) >= 0 && Number(cgpa) <= 5)) return setError('Your CGPA must be a number from 0 to 5, for example 3.2.')
-      setBusy(true)
-      try { setOutput(await api.checkMastersEligibility({ programName, degreeClass, cgpa, scope: 'local' })) } catch (e) { setError(e.message) }
-      return setBusy(false)
+      return setStep(2)
     }
     const chosen = electives.filter(Boolean)
     if (new Set(chosen).size !== chosen.length) return setError('Each elective can only be picked once.')
@@ -182,213 +155,215 @@ export default function EligibilityScreen({ initialProgram = '', onOpenProgram, 
     if (!grades['English Language']) missing.push('English Language')
     if (!grades['Core Mathematics']) missing.push('Core Mathematics')
     if (!grades['Integrated Science'] && !grades['Social Studies']) missing.push('Integrated Science or Social Studies')
-    const graded = chosen.filter((x) => grades[x])
-    if (graded.length < 3) missing.push(`${3 - graded.length} more elective${3 - graded.length === 1 ? '' : 's'} with a grade`)
-    if (missing.length) return setError(`We cannot work out your aggregate yet. Please add: ${missing.join(', ')}.`)
-    // One of field or program is enough. A program gives a precise answer; a field alone shows your chances across every program in it.
-    if (!programName && !field) return setError('Pick a field or type a program. One of them is enough.')
-
-    const clean = {}
-    ;[...CORE_SUBJECTS, ...chosen].forEach((s) => { if (grades[s]) clean[s] = grades[s] })
-    setBusy(true)
-    try {
-      const res = await api.checkEligibility({ programName, scope: 'local', mode, grades: clean, electives: chosen, sat: '' })
-      setOutput(programName ? res : { ...res, programName: '', fieldOnly: field })
-    } catch (e) {
-      setBusy(false)
-      return setError(e.message)
-    }
-    setBusy(false)
-    // Saved results are reused on the website too. A failed save must not be silent.
-    try { await api.saveResults(user.id, { mode, grades: clean, electives: chosen, sat: '' }) } catch (e) { setError(`Your results were checked but could not be saved: ${e.message}`) }
+    const graded = chosen.filter((x) => grades[x]).length
+    if (graded < 3) missing.push(`${3 - graded} more elective${graded === 2 ? '' : 's'} with a grade`)
+    if (missing.length) return setError(`Please add: ${missing.join(', ')}.`)
+    return setStep(2)
   }
 
-  // Qualify: meets the requirements and the aggregate is not far above the cut-off. Long shot: meets them but well above. Not yet: does not meet them.
-  const bucket = (list, kind) => (list || []).filter((r) => (kind === 'not' ? r.label === 'Not yet eligible' : kind === 'long' ? r.label === 'Long shot' : r.label !== 'Not yet eligible' && r.label !== 'Long shot'))
-  const qualified = bucket(output?.targets, 'yes')
-  const longShots = bucket(output?.targets, 'long')
-  const notYet = bucket(output?.targets, 'not')
-  // Field only (no program chosen): programs in that field are the main list, the rest come after.
+  const run = async () => {
+    setError('')
+    if (!programName && (masters || topup)) return setError(`Type the ${masters ? 'masters' : 'top-up'} programme you want and choose it.`)
+    if (!programName && !field) return setError('Tap a field or type a programme.')
+    setBusy(true)
+    try {
+      if (topup) setOutput(await api.checkTopupEligibility({ programName, qualification }))
+      else if (masters) setOutput(await api.checkMastersEligibility({ programName, degreeClass, cgpa, scope: 'local' }))
+      else {
+        const chosen = electives.filter(Boolean)
+        const clean = {}
+        ;[...CORE_SUBJECTS, ...chosen].forEach((s) => { if (grades[s]) clean[s] = grades[s] })
+        const res = await api.checkEligibility({ programName, scope: 'local', mode, grades: clean, electives: chosen, sat: '' })
+        setOutput(programName ? res : { ...res, programName: '', fieldOnly: field })
+        // Saved results are reused on the website too. A failed save must not be silent.
+        api.saveResults(user.id, { mode, grades: clean, electives: chosen, sat: '' }).catch((e) => setError(`Your results were checked but could not be saved: ${e.message}`))
+      }
+      setStep(3)
+    } catch (e) { setError(e.message) }
+    return setBusy(false)
+  }
+
+  // The programmes the student asked for, then everything else. Equal chances: the school with a scholarship comes first (Rosan, 22 Dec).
   const fieldIds = useMemo(() => (output?.fieldOnly ? new Set(programs.filter((p) => p.field === output.fieldOnly).map((p) => p.id)) : null), [programs, output])
-  const inField = (list) => (fieldIds ? (list || []).filter((r) => fieldIds.has(r.programId)) : [])
-  const outField = (list) => (fieldIds ? (list || []).filter((r) => !fieldIds.has(r.programId)) : list)
-  const fq = bucket(inField(output?.others), 'yes')
-  const fl = bucket(inField(output?.others), 'long')
-  const fn = bucket(inField(output?.others), 'not')
-  const othersQualify = bucket(outField(output?.others), 'yes')
-  const othersLong = bucket(outField(output?.others), 'long')
-  const othersNot = bucket(outField(output?.others), 'not')
+  const [asked, rest] = useMemo(() => {
+    const aid = (r) => (bySchool[schoolNamed[(r.schoolName || '').toLowerCase()]?.id]?.length ? 0 : 1)
+    const sort = (list) => list.map((r, i) => [r, i]).sort(([a, i], [b, j]) => (a.ord ?? 0) - (b.ord ?? 0) || (a.diff ?? 99) - (b.diff ?? 99) || aid(a) - aid(b) || i - j).map(([r]) => r)
+    const others = output?.others || []
+    return fieldIds ? [sort(others.filter((r) => fieldIds.has(r.programId))), sort(others.filter((r) => !fieldIds.has(r.programId)))] : [sort(output?.targets || []), sort(others)]
+  }, [output, fieldIds, bySchool, schoolNamed])
 
-  if (loading) return <Screen><View style={{ paddingVertical: 32 }}><ActivityIndicator color={colors.orangeInk} /></View></Screen>
+  if (loading) return <Screen><Spinner /></Screen>
+  if (!programs.length) return <Screen><Title title="Your results" /><Failed text={error || 'The programmes did not load.'} onRetry={() => setTries((n) => n + 1)} /></Screen>
 
-  return (
-    <Screen>
-      <Title title="Check My Eligibility" sub="Choose a field, a program, or both. A program gives a precise answer. A field alone shows your chances across every program in it." />
-      {scopeSwitch}
-      {!programs.length && !!error && <View style={{ gap: 6, marginBottom: 12 }}><ErrorText>{error}</ErrorText><Button variant="outline" label="Try again" onPress={() => setTries((n) => n + 1)} /></View>}
-
-      <View style={{ gap: 16 }}>
-        <Chips value={level} onChange={(v) => { setLevel(v); setProgramName(''); setField(''); setOutput(null); setError('') }}
-          options={[{ value: 'undergraduate', label: 'Undergraduate' }, ...(qualifications.length ? [{ value: 'topup', label: 'Diploma or HND holder' }] : []), { value: 'masters', label: 'Masters' }]} />
+  if (step === 1) {
+    return (
+      <Screen key="one" gap={16}>
+        <Steps at={1} />
+        <Title title="Your results" sub={masters || topup ? '' : 'Tap a grade to change it.'} />
+        <Seg value={level} onChange={(v) => { setLevel(v); setProgramName(''); setField(''); setError('') }} options={[['undergraduate', "Bachelor's"], ...(qualifications.length ? [['topup', 'Top-up']] : []), ['masters', 'Masters']]} />
         {topup ? (
-        <Card>
-          <Text style={H2}>1. Your qualification</Text>
-          <Field label="Qualification you hold" hint="Top-up programs are for people who already have a diploma or HND. Schools may also ask for credit passes, a good pass or registration, which the result lists.">
-            <SelectField title="Qualification" placeholder="Choose qualification" value={qualification} onChange={setQualification} options={qualifications.map((c) => ({ value: c, label: c }))} />
-          </Field>
-        </Card>
+          <Field label="What do you hold now?" hint="Top-up is for people with a diploma or HND."><SelectField title="Your qualification" placeholder="Choose one" value={qualification} onChange={setQualification} options={qualifications.map((c) => ({ value: c, label: c }))} searchable={qualifications.length > 8} /></Field>
         ) : masters ? (
-        <Card>
-          <Text style={H2}>1. Your first degree</Text>
-          <Field label="Degree class" hint="Schools set their own minimum class. We compare yours with the class each school states, and we say so when a school does not publish one.">
-            <SelectField title="Degree class" placeholder="Choose class" value={degreeClass} onChange={setDegreeClass} options={DEGREE_CLASSES.map((c) => ({ value: c, label: c }))} />
-          </Field>
-          <Field label="CGPA (optional)" hint="Only a few schools ask for it, for example 2.5 out of 4.0. Leave it empty if you do not know it.">
-            <Input keyboardType="decimal-pad" placeholder="For example 3.2" value={cgpa} onChangeText={(v) => setCgpa(v.replace(/[^0-9.]/g, '').slice(0, 4))} />
-          </Field>
-        </Card>
+          <>
+            <Field label="Your first degree class"><SelectField title="Degree class" placeholder="Choose one" value={degreeClass} onChange={setDegreeClass} options={DEGREE_CLASSES.map((c) => ({ value: c, label: c }))} /></Field>
+            <Field label="CGPA (optional)" hint="Only a few schools ask for it."><Input keyboardType="decimal-pad" placeholder="For example 3.2" value={cgpa} onChangeText={(v) => setCgpa(v.replace(/[^0-9.]/g, '').slice(0, 4))} /></Field>
+          </>
         ) : (
-        <Card>
-          <Text style={H2}>1. Your results</Text>
-          <Chips value={mode} onChange={setMode} options={[{ value: 'final', label: 'Final WASSCE results' }, { value: 'terminal', label: 'Terminal or mock' }]} />
-          {mode === 'terminal' && <Text style={styles.hint}>Results will be labelled as a projection.</Text>}
-          <Text style={H3}>Core subjects</Text>
+          <>
+            <H2>Core subjects</H2>
+            <Rows>{CORE_SUBJECTS.map((s) => <GradeRow key={s} subject={s} grade={grades[s] || ''} onChange={setGrade(s)} />)}</Rows>
+            <H2>Your electives</H2>
+            <Rows>{electives.map((s, i) => <GradeRow key={i} subject={s} placeholder={`Elective ${i + 1}`} grade={s ? grades[s] || '' : ''} onChange={(g) => s && setGrade(s)(g)} onSubject={() => setPicking(i)} />)}</Rows>
+            {electives.length < 5 && (
+              <Pressable onPress={() => setElectives([...electives, ''])} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 44 }}>
+                <Ionicons name="add" size={22} color={colors.orangeInk} /><Text style={{ fontSize: 16, fontWeight: '600', color: colors.orangeInk }}>Add a subject</Text>
+              </Pressable>
+            )}
+            <H2>These results are</H2>
+            <Seg value={mode} onChange={setMode} options={[['final', 'Final WASSCE'], ['terminal', 'Mock or terminal']]} />
+            <PickSheet open={picking >= 0} title="Elective subject" searchable value={electives[picking]} onClose={() => setPicking(-1)} onChange={(v) => pickElective(picking, v)}
+              options={ELECTIVE_SUBJECTS.filter((s) => s === electives[picking] || !electives.includes(s)).map((s) => ({ value: s, label: s }))} />
+          </>
+        )}
+        <ErrorText>{error}</ErrorText>
+        <Button label="Next" onPress={next} />
+      </Screen>
+    )
+  }
+
+  if (step === 2) {
+    const typed = masters || topup
+    return (
+      <Screen key="two" gap={16} footer={<Button label="See my chances" busy={busy} onPress={run} style={{ flex: 1 }} />}>
+        <BackLink label="Your results" onPress={() => { setStep(1); setError('') }} />
+        <Steps at={2} />
+        <Title title="What do you want to study?" />
+        <ErrorText>{error}</ErrorText>
+        {typed || programName ? null : (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-            {CORE_SUBJECTS.map((s) => (
-              <View key={s} style={{ width: '47%' }}>
-                <Field label={s}><SelectField title={s} placeholder="Grade" value={grades[s] || ''} onChange={setGrade(s)} options={gradeOptions} /></Field>
-              </View>
+            {FIELDS.map((f) => (
+              <Pressable key={f} onPress={() => setField(field === f ? '' : f)} accessibilityRole="button" accessibilityState={{ selected: field === f }}
+                style={({ pressed }) => [styles.shadow, { flexBasis: '46%', flexGrow: 1, height: 100, borderRadius: 18, alignItems: 'center', justifyContent: 'center', gap: 9, backgroundColor: field === f ? colors.green : '#fff' }, pressed && styles.pressed]}>
+                <Ionicons name={FIELD_ICONS[f]} size={30} color={colors.ink} />
+                <Text style={{ fontSize: 15, fontWeight: '600', color: colors.ink }}>{f}</Text>
+              </Pressable>
             ))}
           </View>
-          <Text style={H3}>Elective subjects (best 3 count)</Text>
-          {electives.map((name, i) => (
-            <View key={i} style={{ flexDirection: 'row', gap: 10 }}>
-              <View style={{ flex: 2 }}>
-                <SelectField title={`Elective subject ${i + 1}`} placeholder="Choose subject" value={name} onChange={(v) => pickElective(i, v)} options={[{ value: '', label: 'Choose subject' }, ...ELECTIVE_SUBJECTS.map((s) => ({ value: s, label: s }))]} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <SelectField title={`Grade for elective ${i + 1}`} placeholder="Grade" value={name ? grades[name] || '' : ''} onChange={(g) => name && setGrade(name)(g)} options={gradeOptions} />
-              </View>
-            </View>
-          ))}
-          {electives.length < 5 && <Button variant="outline" label="Add another elective" onPress={() => setElectives([...electives, ''])} />}
-        </Card>
         )}
+        {programNames.length === 0 ? <Text style={styles.body}>No {masters ? 'masters' : topup ? 'top-up' : ''} programmes here yet.</Text>
+          : <ProgramPicker key={`${level}${field}`} options={programNames} value={programName} onChange={setProgramName} placeholder={typed ? 'Type a programme' : field ? `Or type a ${field} programme` : 'Or type a programme'} />}
+      </Screen>
+    )
+  }
 
-        <Card>
-          <Text style={H2}>2. What do you want to study?</Text>
-          <Field label="Field" hint={masters || topup ? 'Optional. Narrows the program list below.' : 'Pick a field to see your chances across all its programs, or pick a program below for a precise answer. One is enough.'}>
-            <SelectField searchable title="Field" placeholder="All fields" value={field} onChange={(v) => { setField(v); setProgramName('') }} options={[{ value: '', label: 'All fields' }, ...FIELDS.map((f) => ({ value: f, label: f }))]} />
-          </Field>
-          <Field label="Program" hint={programNames.length === 0 ? (masters ? 'No masters programs added yet. We are adding them school by school.' : topup ? 'No top-up programs added yet.' : 'No programs added yet.') : 'Type part of the name, then choose from the list.'}>
-            <ProgramPicker key={field} options={programNames} value={programName} onChange={setProgramName} disabled={programNames.length === 0} />
-          </Field>
-        </Card>
-
-        <ErrorText>{programs.length ? error : ''}</ErrorText>
-        <Button label={busy ? 'Checking...' : 'Check eligibility'} busy={busy} disabled={busy} onPress={run} />
-      </View>
-
-      {output && output.locked && (
-        <View style={{ gap: 12, marginTop: 24 }}>
-          <Text style={H2}>Results</Text>
-          <Text style={styles.body}>{output.fieldOnly ? `We found ${fieldIds ? fieldIds.size : 0} program${fieldIds && fieldIds.size === 1 ? '' : 's'} in ${output.fieldOnly}.` : `We found ${output.targetCount} school${output.targetCount === 1 ? '' : 's'} offering this program and ${output.otherCount} other option${output.otherCount === 1 ? '' : 's'}.`}</Text>
-          <Gate text="Your aggregate, match labels and rank are for accounts with full access." />
+  const edit = <Pressable onPress={() => setStep(1)} accessibilityRole="button" accessibilityLabel="Edit your answers" hitSlop={14}><Text style={styles.link}>Edit</Text></Pressable>
+  const chosen = output.fieldOnly || output.programName
+  if (output.locked) {
+    const n = output.fieldOnly ? fieldIds.size : output.targetCount
+    return <Screen key="locked"><Title title="Your chances" /><Gate text={`We found ${n} programme${n === 1 ? '' : 's'} for ${chosen}. Your chances at each one need full access.`} /><Button variant="outline" label="Edit my answers" onPress={() => setStep(1)} /></Screen>
+  }
+  const degree = !!(output.yourClass || output.yourQualification)
+  const no = (r) => /^(Below|Not yet|Different)/.test(r.label)
+  const fits = (r) => /^Meets|^Qualification matches/.test(r.label)
+  const aggregate = asked.find((r) => r.aggregate != null)?.aggregate ?? output.aggregate
+  const good = asked.filter((r) => !no(r) && r.label !== 'Long shot')
+  const long = asked.filter((r) => r.label === 'Long shot')
+  const not = asked.filter(no)
+  const other = rest.filter((r) => (degree ? fits(r) : !no(r) && r.label !== 'Long shot' && r.label !== 'No data yet'))
+  return (
+    <Screen key="three" gap={16}>
+      <Title title="Your chances" sub={chosen} />
+      <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
+        {degree || aggregate == null ? <Circle icon="school-outline" tone="green" size={52} /> : (
+          <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: colors.green, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 26, fontWeight: '700', color: colors.ink }}>{aggregate}</Text></View>
+        )}
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontSize: 17, lineHeight: 22, fontWeight: '700', color: colors.ink }}>{output.yourClass || output.yourQualification || (output.mode === 'terminal' ? 'Your mock aggregate' : 'Your aggregate')}</Text>
+          <Text style={styles.small}>{output.yourClass ? 'Your first degree' : output.yourQualification ? 'What you hold now' : aggregate == null ? output.reason : '6 is the best. Lower is better.'}</Text>
         </View>
+        {edit}
+      </Card>
+      <ErrorText>{error}</ErrorText>
+      {good.length === 0 && <Empty icon="compass-outline" title="Nothing fits yet" text={long.length || not.length ? 'Look below at what is missing, or try another field.' : 'Try another field or programme.'} action="Try another" onPress={() => setStep(2)} />}
+      {degree ? (
+        <>
+          {good.some(fits) && <><H2>You meet the rules</H2><List items={good.filter(fits)} first={5} /></>}
+          {good.some((r) => !fits(r)) && <><H2>Check with the school</H2><List items={good.filter((r) => !fits(r))} first={5} /></>}
+        </>
+      ) : <Sections items={good} />}
+      {long.length > 0 && <Fold title={`Long shots, well above the cut-off (${long.length})`}><List items={long} /></Fold>}
+      {not.length > 0 && <Fold title={`Not yet, something is missing (${not.length})`}><List items={not} /></Fold>}
+      {other.length > 0 && <Fold title={`Other programmes you can get into (${other.length})`}><List items={other} /></Fold>}
+      <Text style={styles.small}>{DISCLAIMER}</Text>
+    </Screen>
+  )
+}
+
+// Where the student stands next to the last cut-off. 6 is the best aggregate, so the line runs from 6 on the left.
+function Scale({ you, cut }) {
+  const [w, setW] = useState(0)
+  const end = Math.max(24, you, cut)
+  const at = (v) => ((v - 6) / (end - 6)) * w
+  const side = (v, width) => Math.max(0, Math.min(w - width, at(v) - width / 2))
+  return (
+    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: 76, marginHorizontal: 6 }} accessible accessibilityLabel={`You have ${you}. The last cut-off was ${cut}. Lower is better.`}>
+      {w > 0 && (
+        <>
+          <View style={{ position: 'absolute', top: 34, left: 0, right: 0, height: 8, borderRadius: 4, backgroundColor: '#e6e3d4' }} />
+          <View style={{ position: 'absolute', top: 34, left: 0, width: Math.max(8, at(cut)), height: 8, borderRadius: 4, backgroundColor: colors.green }} />
+          <View style={{ position: 'absolute', top: 27, left: at(you) - 11, width: 22, height: 22, borderRadius: 11, borderWidth: 4, borderColor: '#fff', backgroundColor: colors.ink, elevation: 3, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } }} />
+          <Text style={{ position: 'absolute', top: 0, left: side(you, 70), width: 70, textAlign: 'center', fontSize: 14, fontWeight: '700', color: colors.ink }}>You {you}</Text>
+          <Text style={{ position: 'absolute', top: 54, left: side(cut, 120), width: 120, textAlign: 'center', fontSize: 14, color: colors.muted }}>Last cut-off {cut}</Text>
+        </>
       )}
+    </View>
+  )
+}
 
-      {output && !output.locked && (output.yourClass || output.yourQualification) && (
-        <View style={{ gap: 14, marginTop: 24 }}>
-          <Text style={H2}>Results</Text>
-          <Text style={styles.body}>{output.yourClass ? <>Your first-degree class: <Text style={{ fontWeight: '700' }}>{output.yourClass}</Text>.</> : <>Your qualification: <Text style={{ fontWeight: '700' }}>{output.yourQualification}</Text>.</>} Each school sets its own entry rules, so confirm with the school before you apply.</Text>
-          <Text style={H3}>Schools offering {output.programName}</Text>
-          {(output.targets || []).length === 0 && <Text style={styles.body}>No schools offer this {output.yourClass ? 'masters' : 'top-up'} program yet.</Text>}
-          <ResultList items={byClass(output.targets)} highlight onOpen={onOpenProgram} />
-          <Text style={H3}>All {output.yourClass ? 'masters' : 'top-up'} programs you qualify for</Text>
-          <Text style={styles.hint}>{output.yourClass ? 'Every masters program your degree class fits, including ones you did not choose. Programs that state no minimum class are included, so check with the school.' : 'Every top-up program your qualification fits, including ones you did not choose.'}</Text>
-          {(output.others || []).filter((r) => !outOfReach(r)).length === 0 && <Text style={styles.body}>No other programs match yet.</Text>}
-          <ResultList items={byClass((output.others || []).filter((r) => !outOfReach(r)))} onOpen={onOpenProgram} />
-          {(output.others || []).some(outOfReach) && (
-            <Fold title={`${output.yourClass ? 'Masters' : 'Top-up'} programs you do not qualify for yet (${output.others.filter(outOfReach).length})`}>
-              <ResultList items={output.others.filter(outOfReach)} onOpen={onOpenProgram} />
-            </Fold>
-          )}
-          <Text style={styles.hint}>{DISCLAIMER}</Text>
-        </View>
-      )}
+const INSIDE = {
+  'Strong match': 'Your aggregate is well inside the last cut-off.',
+  'Good chance': 'Your aggregate is inside the last cut-off.',
+  'Worth a try': 'You are just above the last cut-off. It moves each year.',
+  'Long shot': 'You are well above the last cut-off.',
+}
 
-      {output && !output.locked && !output.yourClass && !output.yourQualification && (
-        <View style={{ gap: 14, marginTop: 24 }}>
-          <Text style={H2}>Results</Text>
-          {output.aggregate != null ? (
-            <>
-              <Text style={styles.body}>Your aggregate: <Text style={{ fontWeight: '700' }}>{output.aggregate}</Text> (lower is better, 6 is the best possible).</Text>
-              <Text style={styles.hint}>Counted from English, Mathematics, Integrated Science (science programs) or Social Studies (other programs), plus your 3 best electives. You need at least C6 in each of the three core subjects.</Text>
-            </>
-          ) : <Text style={styles.body}>{output.reason}</Text>}
-          {output.mode === 'terminal' && <Text style={[styles.body, { fontWeight: '700' }]}>These are projections based on terminal or mock grades.</Text>}
+// One result, opened from the list: where you stand, each rule ticked, scholarships at the school.
+export function LocalMatch({ row: r, onBack, onOpenProgram, onOpenSchool }) {
+  const { user } = useAuth()
+  const { bySchool, schoolNamed } = useScholarships()
+  const school = schoolNamed[(r.schoolName || '').toLowerCase()]
+  const aid = bySchool[school?.id] || []
+  const [mine, setMine] = useState(null) // the student's grades and this programme's rules
+  const degree = r.failures == null
+  useEffect(() => {
+    if (degree) return undefined
+    let live = true
+    Promise.all([api.programRules(r.programId), api.getMyResults(user.id)]).then(([rules, res]) => live && setMine({ rules, grades: res?.grades || {} })).catch(() => {})
+    return () => { live = false }
+  }, [r.programId, user.id, degree])
 
-          {output.fieldOnly && (
-            <>
-              <Text style={H3}>{output.fieldOnly} programs you qualify for, best first</Text>
-              <Text style={styles.hint}>This shows your chances across the whole field. Pick a program above for a precise answer.</Text>
-              {fq.length === 0 && <Text style={styles.body}>{fl.length > 0 ? 'None of these programs is a realistic match for your aggregate yet. The ones where you meet the requirements but are well above the cut-off are listed below.' : 'You do not meet the entry requirements for any program in this field yet. What is missing is listed below.'}</Text>}
-              <ResultList items={fq} highlight onOpen={onOpenProgram} />
-              {fl.length > 0 && (
-                <Fold title={`${output.fieldOnly} programs where your aggregate is well above the cut-off (${fl.length})`} open={fq.length === 0 && fn.length === 0}>
-                  <ResultList items={fl} onOpen={onOpenProgram} />
-                </Fold>
-              )}
-              {fn.length > 0 && (
-                <Fold title={`${output.fieldOnly} programs you do not qualify for yet (${fn.length})`} open={fq.length === 0 && fl.length === 0}>
-                  <ResultList items={fn} onOpen={onOpenProgram} />
-                </Fold>
-              )}
-              <Text style={H3}>Programs in other fields you qualify for</Text>
-              {othersQualify.length === 0 && <Text style={styles.body}>No programs in other fields match your results yet.</Text>}
-              <ResultList items={othersQualify} onOpen={onOpenProgram} />
-              <Text style={styles.hint}>{DISCLAIMER}</Text>
-            </>
-          )}
-          {!output.fieldOnly && (
-          <>
-          <Text style={H3}>Schools offering {output.programName} that you qualify for</Text>
-          {output.targets.length === 0 && <Text style={styles.body}>No schools offer this program yet.</Text>}
-          {output.targets.length > 0 && qualified.length === 0 && (
-            <Text style={styles.body}>{longShots.length > 0 ? 'None of these schools is a realistic match for your aggregate yet. The ones where you meet the entry requirements but are well above the cut-off are listed below.' : 'You do not meet the entry requirements for any school offering this program yet. What is missing for each school is listed below.'}</Text>
-          )}
-          <ResultList items={qualified} highlight onOpen={onOpenProgram} />
-          {longShots.length > 0 && (
-            <Fold title={`Schools offering ${output.programName} where your aggregate is well above the cut-off (${longShots.length})`} open={qualified.length === 0 && notYet.length === 0}>
-              <Text style={styles.hint}>You meet the entry requirements, but admission is unlikely with your aggregate.</Text>
-              <ResultList items={longShots} onOpen={onOpenProgram} />
-            </Fold>
-          )}
-          {notYet.length > 0 && (
-            <Fold title={`Schools offering ${output.programName} that you do not qualify for yet (${notYet.length})`} open={qualified.length === 0 && longShots.length === 0}>
-              <ResultList items={notYet} onOpen={onOpenProgram} />
-            </Fold>
-          )}
-
-          <Text style={H3}>All programs you qualify for, best first</Text>
-          <Text style={styles.hint}>{qualified.length === 0 ? `You do not meet the requirements for ${output.programName} yet. These are the programs you do qualify for.` : 'These are every program your results qualify for, including ones you did not choose.'}</Text>
-          {othersQualify.length === 0 && <Text style={styles.body}>No other programs match your results yet.</Text>}
-          <ResultList items={othersQualify} onOpen={onOpenProgram} />
-          {othersLong.length > 0 && (
-            <Fold title={`Other programs where your aggregate is well above the cut-off (${othersLong.length})`}>
-              <ResultList items={othersLong} onOpen={onOpenProgram} />
-            </Fold>
-          )}
-          {othersNot.length > 0 && (
-            <Fold title={`Programs you do not qualify for yet (${othersNot.length})`}>
-              <ResultList items={othersNot} onOpen={onOpenProgram} />
-            </Fold>
-          )}
-          <Text style={styles.hint}>{DISCLAIMER}</Text>
-          </>
-          )}
-        </View>
-      )}
+  const failures = r.failures || []
+  const failed = failures.map((f) => { const i = f.indexOf(': '); return [f.slice(0, i), f.slice(i + 2)] })
+  const bad = new Set(failed.map(([s]) => s))
+  // The core subjects are always checked by the database, so with no failure among them they are met.
+  const lines = degree ? [] : [
+    ...failed.map(([s, t]) => ({ kind: 'fail', title: s.startsWith('Needs') ? `${s.replace(/^Needs one of$/, 'One of these').replace(/^Needs (\d) of$/, '$1 of these')}` : s, text: t.replace(/^./, (c) => c.toUpperCase()) })),
+    ...(CORE_SUBJECTS.some((s) => bad.has(s)) ? [] : [{ kind: 'good', title: 'Core subjects', text: 'You meet the grades' }]),
+    ...(mine?.rules || []).filter((x) => x.group == null && !CORE_SUBJECTS.includes(x.subject) && !bad.has(x.subject) && mine.grades[x.subject]).map((x) => ({ kind: 'good', title: x.subject, text: `You have ${mine.grades[x.subject]}` })),
+    ...((mine?.rules || []).some((x) => x.group != null) && !failed.some(([s]) => s.startsWith('Needs')) ? [{ kind: 'good', title: 'Electives', text: 'You have the subjects they ask for' }] : []),
+  ]
+  const says = [r.entryNote, ...(r.notes || []).filter((n) => !/no match label|^No requirements or cut-off/.test(n))].filter(Boolean)
+  const head = answer(r)
+  return (
+    <Screen footer={<><Heart big id={r.programId} name={r.programName} /><Button label="View programme" onPress={() => onOpenProgram({ id: r.programId })} style={{ flex: 1 }} /></>}>
+      <BackLink label="Your chances" onPress={onBack} />
+      <Head name={r.programName} sub={r.schoolName} logoName={r.schoolName} logo={school?.logo_url} />
+      {r.cutoff != null && r.aggregate != null && INSIDE[r.label] ? (
+        <Card style={{ paddingVertical: 18 }}><H2>{r.label}</H2><Scale you={r.aggregate} cut={r.cutoff} /><Text style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}>{INSIDE[r.label]}</Text></Card>
+      ) : degree ? <Card><Check kind={head.kind} title={head.text} /></Card> : null}
+      {lines.length > 0 && <Card style={{ paddingVertical: 18, gap: 16 }}><H2>Your check</H2>{lines.map((l, i) => <Check key={i} {...l} />)}</Card>}
+      {aid.length > 0 && <><H2>Scholarships here</H2><Rows><Item left={<Circle icon="school-outline" />} title={aid.length === 1 ? aid[0].name : `${aid.length} scholarships at this school`} sub={shortSchool(r.schoolName)} onPress={() => onOpenSchool({ id: school.id, view: 'money' })} /></Rows></>}
+      {says.length > 0 && <Fold title="Good to know"><Card>{says.map((t) => <Text key={t} style={styles.body}>{t}</Text>)}</Card></Fold>}
     </Screen>
   )
 }

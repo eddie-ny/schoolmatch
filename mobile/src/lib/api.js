@@ -220,7 +220,7 @@ export async function saveProfile(userId, profile) {
 export async function getProgramsWithRules(ids) {
   const out = []
   for (let i = 0; i < ids.length; i += 80) {
-    const { data, error } = await supabase.from('programs').select('*, program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high), schools(id, name, country, logo_url, admission_ug:admission_info->>ug, admission_pg:admission_info->>pg, admission_english:admission_info->>english)').in('id', ids.slice(i, i + 80))
+    const { data, error } = await supabase.from('programs').select('*, program_requirements(subject, min_grade, any_of_group, any_of_need), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high), schools(id, name, country, logo_url, admission_ug:admission_info->>ug, admission_pg:admission_info->>pg, admission_english:admission_info->>english)').in('id', ids.slice(i, i + 80))
     fail(error, 'Could not load the programs.')
     for (const f of data || []) out.push(mapFull(f, f.schools))
   }
@@ -303,7 +303,8 @@ export async function listScholarships() {
   return retrying(async () => {
     const cdn = await viaCdn('/api/catalog')
     if (cdn?.error) throw new Error(cdn.error.message)
-    if (cdn) return cdn.data.scholarships.map(scholarshipRow(Object.fromEntries(cdn.data.schools.map((x) => [x.id, x]))))
+    // The same answer holds every school, which gives the results screens their logos and scholarship tags.
+    if (cdn) return { rows: cdn.data.scholarships.map(scholarshipRow(Object.fromEntries(cdn.data.schools.map((x) => [x.id, x])))), schools: cdn.data.schools }
     // The database returns at most 1000 rows a request, so read page after page until a short page comes back.
     const data = []
     for (let from = 0; ; from += 1000) {
@@ -318,7 +319,7 @@ export async function listScholarships() {
       const r = await supabase.from('schools_summary').select('id, name, country, logo_url').in('id', ids.slice(i, i + 60))
       for (const x of r.data || []) schools[x.id] = x
     }
-    return data.map(scholarshipRow(schools))
+    return { rows: data.map(scholarshipRow(schools)), schools: Object.values(schools) }
   })
 }
 
@@ -376,10 +377,10 @@ export async function getProgramsFull(ids) {
   const sids = [...new Set(progs.map((p) => p.school_id))]
   const schools = {}
   for (let i = 0; i < sids.length; i += 60) {
-    const r = await supabase.from('schools_summary').select('id, name, country').in('id', sids.slice(i, i + 60))
+    const r = await supabase.from('schools_summary').select('id, name, country, city, logo_url').in('id', sids.slice(i, i + 60))
     for (const x of r.data || []) schools[x.id] = x
   }
-  return progs.map((p) => ({ id: p.id, schoolId: p.school_id, schoolName: schools[p.school_id]?.name || '', name: p.name, level: p.level, field: p.field, demo: p.demo, mode: p.mode || 'Regular', campus: p.campus || '' }))
+  return progs.map((p) => ({ id: p.id, schoolId: p.school_id, schoolName: schools[p.school_id]?.name || '', schoolCountry: schools[p.school_id]?.country || '', schoolCity: schools[p.school_id]?.city || '', schoolLogo: schools[p.school_id]?.logo_url || '', name: p.name, level: p.level, field: p.field, demo: p.demo, mode: p.mode || 'Regular', campus: p.campus || '' }))
 }
 
 // The signed-in student, or null. With two-step verification on, the database hides the profile until the code is entered,
@@ -462,6 +463,28 @@ async function searchProgramsOnce({ scope = 'all', q = '', field = '', level = '
   return { rows, total: data?.[0] ? Number(data[0].total) : 0 }
 }
 
+// The last cut-off of each programme in a list, { id: aggregate }. Asked once per programme in a visit; only full access may read it.
+const cutoffs = new Map()
+export async function lastCutoffs(ids) {
+  const missing = ids.filter((id) => !cutoffs.has(id))
+  if (missing.length) {
+    const { data, error } = await supabase.from('program_cutoffs').select('program_id, year, cutoff_aggregate').in('program_id', missing).order('year')
+    if (!error) {
+      missing.forEach((id) => cutoffs.set(id, null))
+      for (const c of data || []) if (c.cutoff_aggregate != null) cutoffs.set(c.program_id, c.cutoff_aggregate)
+    }
+  }
+  return Object.fromEntries(ids.map((id) => [id, cutoffs.get(id) ?? null]))
+}
+
+// The entry rules of one programme (Ghana results, opened).
+export async function programRules(id) {
+  const { data, error } = await supabase.from('program_requirements').select('subject, min_grade, any_of_group, any_of_need').eq('program_id', id)
+  if (error) return []
+  return (data || []).map(asRule)
+}
+const asRule = (r) => ({ subject: r.subject, minGrade: r.min_grade, group: r.any_of_group ?? null, need: r.any_of_need || 1 })
+
 // The countries that have schools on this side of the site (for the Abroad filter).
 export async function listCountries(scope = 'intl') {
   const { data } = await publicRpc('program_countries', { p_scope: toScope(scope) })
@@ -495,7 +518,7 @@ function mapFull(f, school) {
     satPolicy: f.sat_policy || '', minWassceGrade: f.min_wassce_grade || '', wassceAlone: f.wassce_alone ?? null, wassceCounts: f.wassce_counts || null, minWassceEnglish: f.min_wassce_english || '', minIelts: f.min_ielts != null ? Number(f.min_ielts) : null, minToefl: f.min_toefl ?? null, minDuolingo: f.min_duolingo ?? null,
     schoolUg: school?.admission_ug || '', schoolPg: school?.admission_pg || '', schoolEnglish: school?.admission_english || '',
     englishTestWaiver: !!f.english_test_waiver, foundationAvailable: !!f.foundation_available, verified: !!f.verified,
-    requirements: (f.program_requirements || []).map((r) => ({ subject: r.subject, minGrade: r.min_grade })),
+    requirements: (f.program_requirements || []).map(asRule),
     cutoffAggregate: latest?.cutoff_aggregate ?? null, cutoffYear: latest?.year ?? null,
     satLow: latest?.sat_low ?? null, satHigh: latest?.sat_high ?? null,
   }
@@ -510,17 +533,17 @@ export async function getProgramGroup(id) {
   if (head.error) throw new Error('Could not load the program.')
   if (!head.data) return null
   const school = await getSchool(head.data.school_id)
-  let q = supabase.from('programs').select('*, program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high)').eq('school_id', head.data.school_id).eq('name', eqVal(head.data.name))
+  let q = supabase.from('programs').select('*, program_requirements(subject, min_grade, any_of_group, any_of_need), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high)').eq('school_id', head.data.school_id).eq('name', eqVal(head.data.name))
   q = head.data.level ? q.eq('level', head.data.level) : q.is('level', null)
   const { data, error } = await q
-  if (error) throw new Error('Could not load the program details.')
+  if (error) throw new Error('Could not load the programme details.')
   let rows = data || []
   // Summary-only accounts cannot read the full table, so show the summary facts and let the screen lock the rest.
   if (!rows.length) {
     let s = supabase.from('programs_summary').select('id, school_id, name, level, field, demo, mode, campus').eq('school_id', head.data.school_id).eq('name', eqVal(head.data.name))
     s = head.data.level ? s.eq('level', head.data.level) : s.is('level', null)
     const sum = await s
-    if (sum.error) throw new Error('Could not load the program details.')
+    if (sum.error) throw new Error('Could not load the programme details.')
     rows = sum.data || []
   }
   return { school, variants: rows.map((f) => mapFull(f, school)) }

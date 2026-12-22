@@ -205,21 +205,12 @@ export async function getCurrentUser() {
   const claimKey = `wemk.claimed.${uid}`
   let claimed = false
   try { claimed = sessionStorage.getItem(claimKey) === '1' } catch { /* storage blocked */ }
-  if (!claimed) {
-    try { await supabase.rpc('claim_staff_invite') } catch { /* not an invited person */ }
-    if (sess.session.user.email_confirmed_at) { try { sessionStorage.setItem(claimKey, '1') } catch { /* storage blocked */ } }
-  }
 
-  const [prof, parent, sub, docs, res, adm] = await Promise.all([
-    supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
-    supabase.from('parent_contacts').select('name, phone, email, confirmed_at').eq('student_id', uid).maybeSingle(),
-    supabase.from('subscriptions').select('*').eq('user_id', uid).maybeSingle(),
-    supabase.from('documents').select('id, doc_type, file_path, uploaded_at').eq('student_id', uid).order('uploaded_at'),
-    supabase.from('results').select('id, kind, exam, sat_score, result_grades(subject, subject_type, grade)').eq('student_id', uid).eq('exam', 'WASSCE').maybeSingle(),
-    supabase.from('admin_users').select('role').eq('user_id', uid).maybeSingle(),
-  ])
-  if (prof.error) throw new Error(prof.error.message)
-  const p = prof.data
+  // The whole account in one request (step327). It was seven, which overloaded the database when a crowd signed in.
+  const { data: acc, error } = await supabase.rpc('my_account', { p_claim: !claimed })
+  if (error) throw new Error(error.message)
+  if (!claimed && sess.session.user.email_confirmed_at) { try { sessionStorage.setItem(claimKey, '1') } catch { /* storage blocked */ } }
+  const p = acc?.profile
   if (!p) {
     // With two-step verification on, the database hides everything until the code is entered.
     const m = await mfaState()
@@ -230,14 +221,14 @@ export async function getCurrentUser() {
   }
 
   let results = null
-  if (res.data) {
+  if (acc.results) {
     const grades = {}
     const electives = []
-    for (const g of res.data.result_grades || []) {
+    for (const g of acc.results.result_grades || []) {
       grades[g.subject] = g.grade
       if (g.subject_type === 'elective') electives.push(g.subject)
     }
-    results = { mode: res.data.kind, grades, electives, sat: res.data.sat_score ?? '' }
+    results = { mode: acc.results.kind, grades, electives, sat: acc.results.sat_score ?? '' }
   }
 
   return {
@@ -251,8 +242,8 @@ export async function getCurrentUser() {
     dateOfBirth: p.date_of_birth,
     isMinor: p.is_minor,
     disabled: !!p.disabled_at,
-    role: adm.data ? (adm.data.role === 'support' ? 'support' : 'admin') : 'student',
-    staffRole: adm.data ? adm.data.role : null, // 'owner', 'super_admin', 'admin' or 'support'
+    role: acc.staff_role ? (acc.staff_role === 'support' ? 'support' : 'admin') : 'student',
+    staffRole: acc.staff_role || null, // 'owner', 'super_admin', 'admin' or 'support'
     createdAt: p.created_at,
     trialEndsAt: p.trial_ends_at,
     profile: {
@@ -264,9 +255,9 @@ export async function getCurrentUser() {
       studyField: p.study_field || '',
       gender: p.gender || '',
     },
-    parent: parent.data ? { name: parent.data.name, phone: parent.data.phone, email: parent.data.email, confirmedAt: parent.data.confirmed_at } : null,
-    subscription: sub.data ? { plan: sub.data.plan, status: sub.data.status, expiresAt: sub.data.expires_at, autoRenew: sub.data.auto_renew } : null,
-    documents: (docs.data || []).map((d) => ({ id: d.id, name: d.file_path.split('/').pop(), path: d.file_path, uploadedAt: d.uploaded_at })),
+    parent: acc.parent ? { name: acc.parent.name, phone: acc.parent.phone, email: acc.parent.email, confirmedAt: acc.parent.confirmed_at } : null,
+    subscription: acc.subscription ? { plan: acc.subscription.plan, status: acc.subscription.status, expiresAt: acc.subscription.expires_at, autoRenew: acc.subscription.auto_renew } : null,
+    documents: (acc.documents || []).map((d) => ({ id: d.id, name: d.file_path.split('/').pop(), path: d.file_path, uploadedAt: d.uploaded_at })),
     results,
   }
 }
@@ -391,6 +382,7 @@ async function fetchAll(table, columns, filter = (q) => q) {
 // Staff read the database directly, so their own edits show at once.
 let freshReads = false
 export const setFreshReads = (on) => { freshReads = !!on }
+export const freshReadsOn = () => freshReads
 
 // { data, error } from the cached endpoint, or null when it cannot be used (local dev, endpoint missing,
 // connection dropped). On null the caller asks Supabase directly. A database error behind the endpoint is
@@ -399,7 +391,10 @@ async function viaCdn(path) {
   if (freshReads) return null
   try {
     const r = await fetch(path)
-    if (!(r.headers.get('content-type') || '').includes('application/json')) return null
+    // Blocked for too many requests, or the endpoint itself failed: do not send the same request to the database instead.
+    const json = (r.headers.get('content-type') || '').includes('application/json')
+    if (!json && (r.status === 429 || r.status >= 500)) return { data: null, error: { message: r.status === 429 ? 'Too many requests' : 'The site is busy. Please try again in a minute.', code: String(r.status), status: r.status } }
+    if (!json) return null
     const body = await r.json()
     if (!r.ok) return { data: null, error: { message: body?.message || `HTTP ${r.status}`, code: body?.code || String(r.status), status: r.status } }
     return { data: body, error: null }
@@ -413,42 +408,38 @@ export async function publicRpc(fn, args) {
   return (await viaCdn(`/api/rpc?fn=${fn}&a=${encodeURIComponent(JSON.stringify(args))}`)) || supabase.rpc(fn, args)
 }
 
-export async function loadCatalog() {
-  const quiet = (q) => q.then((r) => (r.error ? { data: [] } : r)) // no access to the full tables is normal, not an error
-  // Full details are only for signed-in people with access; visitors are refused, so do not ask for them.
-  const { data: sess } = await supabase.auth.getSession()
-  const none = Promise.resolve({ data: [] })
-  // Only the columns used below. '*' downloaded about 3.3 MB (school descriptions and more) on every visit.
-  const full = sess.session ? [
-    quiet(fetchAll('schools', 'id, website, category')),
-    quiet(fetchAll('scholarships', 'id, school_id, field, source_url, award_note, gender, level, min_aggregate, min_sat, criteria, deadline, link')),
-  ] : [none, none]
-  // Programmes are no longer downloaded here. Pages search them on the server, a page at a time.
+// The lists everyone may see. The same for every visitor, so the answer is shared before and after sign-in.
+export async function loadPublicCatalog() {
   const cdn = await viaCdn('/api/catalog')
   if (cdn?.error) fail(cdn.error, 'Could not load the catalogue.')
-  const [sS, sC, fS, fC] = await Promise.all([
-    // Both lists are over 1000 rows, so they are read in pages.
-    cdn ? { data: cdn.data.schools, error: null } : fetchAll('schools_summary', '*'),
-    cdn ? { data: cdn.data.scholarships, error: null } : fetchAll('scholarships_summary', '*'),
-    ...full,
-  ])
+  if (cdn) return cdn.data
+  // Both lists are over 1000 rows, so they are read in pages.
+  const [sS, sC] = await Promise.all([fetchAll('schools_summary', '*'), fetchAll('scholarships_summary', '*')])
   fail(sS.error || sC.error, 'Could not load the catalogue.')
+  return { schools: sS.data, scholarships: sC.data }
+}
 
-  const fullSchools = Object.fromEntries((fS.data || []).map((x) => [x.id, x]))
-  const fullSch = Object.fromEntries((fC.data || []).map((x) => [x.id, x]))
+// School websites and scholarship details, for people with full access only (step327). One request; it was four.
+export async function loadMemberCatalog() {
+  const { data, error } = await supabase.rpc('member_catalogue')
+  fail(error, 'Could not load the scholarship details.')
+  return data
+}
 
-  const schools = sS.data.map((x) => {
-    const f = fullSchools[x.id] || x
-    return { id: x.id, name: x.name, country: x.country, type: x.type, city: x.city, website: f.website || '', category: x.category || f.category || '', logoUrl: x.logo_url || logoFor(x.name), verified: x.verified, demo: x.demo, programCount: x.program_count ?? 0 }
-  })
+// Programmes are not in the catalogue. Pages search them on the server, a page at a time.
+export function buildCatalog(pub, member) {
+  const fullSchools = Object.fromEntries((member?.schools || []).map((x) => [x.id, x]))
+  const fullSch = Object.fromEntries((member?.scholarships || []).map((x) => [x.id, x]))
+
+  const schools = pub.schools.map((x) => ({ id: x.id, name: x.name, country: x.country, type: x.type, city: x.city, website: fullSchools[x.id]?.website || '', category: x.category || '', logoUrl: x.logo_url || logoFor(x.name), verified: x.verified, demo: x.demo, programCount: x.program_count ?? 0 }))
   const programs = []
 
-  const scholarships = sC.data.map((x) => {
+  const scholarships = pub.scholarships.map((x) => {
     const f = fullSch[x.id] || {}
     return {
       id: x.id, name: x.name, funder: x.funder, country: x.country, fundingType: x.funding_type, verified: x.verified, demo: x.demo,
-      schoolId: x.school_id ?? f.school_id ?? null, field: f.field || '', sourceUrl: f.source_url || '', awardNote: f.award_note || '',
-      gender: x.gender ?? f.gender ?? null, // 'female' or 'male' when only that gender can apply
+      schoolId: x.school_id ?? null, field: f.field || '', sourceUrl: f.source_url || '', awardNote: f.award_note || '',
+      gender: x.gender ?? null, // 'female' or 'male' when only that gender can apply
       level: f.level || '', minAggregate: f.min_aggregate ?? null, minSat: f.min_sat ?? null,
       criteria: f.criteria || '', deadline: f.deadline || '', link: f.link || '',
     }
@@ -472,8 +463,6 @@ export async function setSaved(programId, on) {
   const { error } = await q
   fail(error, 'Could not update your interested list.')
 }
-
-export async function listSchools() { return (await loadCatalog()).schools }
 
 // ---------- Admin spreadsheet import (writes to the database; row level security allows admins only) ----------
 const CORE = ['English Language', 'Core Mathematics', 'Integrated Science', 'Social Studies']

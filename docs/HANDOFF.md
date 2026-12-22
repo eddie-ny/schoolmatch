@@ -91,6 +91,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 0. Security (7 Dec): turn on 2FA for the jambaconsult Vercel login (owner: not now). Remove the unused Supabase service role key, JWT secret and Postgres password from Vercel env (not started).
 1. Phone test in Expo Go (My plan confirmed working 7 Dec): search tabs, phone rules on sign-up and Profile, 2-step code box.
 5. Supabase Pro or not (backups, more users).
+6. Heavy traffic (22 Dec): Resend's free plan stops at 100 emails a day, about 41 sign-ups. Pro is needed before a big promotion.
 
 ### Claude can do
 1. After the contract is signed: private-school scholarships (48 US left, then UK, Canada, Australia, Japan, Korea, China). Official pages only.
@@ -108,6 +109,13 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 - Prices or payment links in the app.
 
 ## 9. Log (newest first; short entries)
+
+### 22 Dec 2026, crashes under heavy traffic: two fixes (Claude Code)
+- Why it crashed (7 Dec, 19:15 to 19:54 UTC): the free Supabase database was overloaded; Vercel answered normally. The 8 Dec cache fixed signed-out visitors, but a signed-in first page still made 7 to 16 database requests. Report: https://claude.ai/artifact/RcKj3WyBdrgvsAz9d4Cn92
+- step327 adds `my_account()` (the account in 1 request, was 7) and `member_catalogue()` (members' details in 1, was 4). Both run as the caller, so row level security still decides. **Run step327 BEFORE this website version is released: without it nobody can sign in.** Undo: put the old website back first, then drop the functions.
+- `useCatalog.js`: the public lists are loaded once and reused after sign-in; member details only for full access. `viaCdn`: a blocked (429) or failed (5xx) answer no longer sends the same request to the database. `api/_supabase.js`: `stale-if-error`, so the CDN keeps the last good lists for up to a day when the database fails. Checked on a preview: with the old setting the second request after a failure got the error, with the new one it got the saved list (500, 502, 504).
+- Counted in a browser against a mock database, signed in, first page: home 7 to 1, /local 15 to 2, schools 11 to 2, programmes 12 to 3, programme page 16 to 7, eligibility 12 to 3. Not load tested: never do that on the live site.
+- Still open: Resend free plan stops at 100 emails a day (about 41 sign-ups); the app still makes the separate requests and needs the same change.
 
 ### 22 Dec 2026, UK fees for international students (Claude Code)
 - step324 (owner said yes 22 Dec; applied by Claude once PR #51 is merged) fills the yearly international fee in GBP for 12,147 UK undergraduate programmes at 97 schools, read from about 12,000 course pages and the universities' own fee pages. Fee year in the note: 2027/28 for 8,770, 2026/27 for 701, no year shown on the page for 2,676. Empty fees only. Pages with several different fees or only a UK fee were skipped, nothing estimated. The note keeps saying that entry requirements are not in the record. One random programme per school was checked against its page. Tested on a local Postgres (test, load, rerun). Data `scripts/data/uk_fees_2026-12-22.json`, generator `scripts/gen_uk_fees.py`. Too big for `execute_sql`: apply it the way step323 was.

@@ -6,7 +6,7 @@ import { ConfirmDialog, Header, ScopeTip, TABS, TabBar, TrialBanner } from './Ch
 import HomeScreen from './HomeScreen'
 import * as Application from 'expo-application'
 import { PAYMENTS, SITE, colors } from './lib/constants'
-import EligibilityTab from './IntlEligibilityScreen'
+import EligibilityTab, { EligibilityDetail } from './IntlEligibilityScreen'
 import { InterestedPage, MyPlanPage, ProfilePage, SettingsPage } from './AccountPages'
 import { InvitePage } from './MorePages'
 import { ComingSoon, ContactPage } from './Pages'
@@ -96,11 +96,13 @@ export default function Shell() {
   const openSchool = (p) => push({ name: 'school', ...p })
   const openProgram = (p) => push({ name: 'program', ...p })
   const openScholarship = (p) => push({ name: 'scholarship', ...p })
+  const openCheck = (p) => push({ name: 'check', ...p })
   const back = () => pop(tab)
 
   const render = (t, s) => {
     if (s.name === 'school') return <SchoolDetail id={s.id} q={s.q} field={s.field} onBack={back} onOpenProgram={openProgram} />
     if (s.name === 'program') return <ProgramDetail id={s.id} onBack={back} onOpenSchool={openSchool} onCheck={(p) => goTab('eligibility', { program: p?.name || '' })} />
+    if (s.name === 'check') return <EligibilityDetail row={s.row} masters={s.masters} onBack={back} onOpenProgram={openProgram} />
     if (s.name === 'search') return <SearchScreen onBack={back} onOpenSchool={openSchool} onOpenProgram={openProgram} onOpenScholarship={openScholarship} onOpenField={(field, sc) => { if (sc) setScope(sc); goTab('programs', { field }) }} />
     if (s.name === 'sat') return <SatTestPage onBack={back} />
     if (s.name === 'satclasses') return <SatClassesPage onBack={back} />
@@ -127,7 +129,7 @@ export default function Shell() {
     <ScholarshipProvider>
     <ScopeContext.Provider value={{ scope, setScope }}>
     <InShell.Provider value>
-      <ShellActions.Provider value={{ openPage, goTab, openSchool, openScholarship }}>
+      <ShellActions.Provider value={{ openPage, goTab, openSchool, openScholarship, openCheck }}>
       <View style={{ flex: 1, backgroundColor: colors.page }}>
         <Header user={user} scope={scope} onScope={(v) => { setScope(v); if (tip) tipDone() }} onHome={() => { toRoot('home'); show('home') }} onPage={openPage} onSignOut={() => setConfirmOut(true)} onSearch={() => { if (stacks[tab][stacks[tab].length - 1].name !== 'search') push({ name: 'search' }) }} />
         {tip && <ScopeTip onDone={tipDone} />}

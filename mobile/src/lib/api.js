@@ -220,7 +220,7 @@ export async function saveProfile(userId, profile) {
 export async function getProgramsWithRules(ids) {
   const out = []
   for (let i = 0; i < ids.length; i += 80) {
-    const { data, error } = await supabase.from('programs').select('*, program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high), schools(id, name, country, admission_ug:admission_info->>ug, admission_pg:admission_info->>pg, admission_english:admission_info->>english)').in('id', ids.slice(i, i + 80))
+    const { data, error } = await supabase.from('programs').select('*, program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high), schools(id, name, country, logo_url, admission_ug:admission_info->>ug, admission_pg:admission_info->>pg, admission_english:admission_info->>english)').in('id', ids.slice(i, i + 80))
     fail(error, 'Could not load the programs.')
     for (const f of data || []) out.push(mapFull(f, f.schools))
   }
@@ -489,7 +489,7 @@ const isLocalCountry = (c) => (c || '').toLowerCase() === 'ghana'
 function mapFull(f, school) {
   const latest = [...(f?.program_cutoffs || [])].sort((a, b) => b.year - a.year)[0]
   return {
-    id: f.id, schoolId: f.school_id, schoolName: school?.name || '', schoolCountry: school?.country || '', name: f.name, level: f.level, field: f.field, demo: f.demo, mode: f.mode || 'Regular', campus: f.campus || '',
+    id: f.id, schoolId: f.school_id, schoolName: school?.name || '', schoolCountry: school?.country || '', schoolLogo: school?.logo_url || '', name: f.name, level: f.level, field: f.field, demo: f.demo, mode: f.mode || 'Regular', campus: f.campus || '',
     international: school ? !isLocalCountry(school.country) : false,
     feesUsd: f.fees_usd ?? null, feesGhs: f.fees_ghs ?? null, feeAmount: f.fee_amount != null ? Number(f.fee_amount) : null, feeCurrency: f.fee_currency || '', entryNote: f.entry_note || '', mastersFormat: f.masters_format || '', entryQualification: f.entry_qualification || '', minDegreeClass: f.min_degree_class || '', minGpa: f.min_gpa != null ? Number(f.min_gpa) : null, grePolicy: f.gre_policy || '', minGre: f.min_gre ?? null, credentialEval: f.credential_eval || '', durationYears: f.duration_years ?? null,
     satPolicy: f.sat_policy || '', minWassceGrade: f.min_wassce_grade || '', wassceAlone: f.wassce_alone ?? null, wassceCounts: f.wassce_counts || null, minWassceEnglish: f.min_wassce_english || '', minIelts: f.min_ielts != null ? Number(f.min_ielts) : null, minToefl: f.min_toefl ?? null, minDuolingo: f.min_duolingo ?? null,

@@ -1,4 +1,4 @@
--- step327: fewer database requests per signed-in visit (22 Dec 2026). NOT APPLIED until the owner says yes.
+-- step327: fewer database requests per signed-in visit (22 Dec 2026). APPLIED 22 Dec 2026 after the owner's yes.
 --
 -- Why: on 7 Dec 2026 a crowd overloaded the database. A signed-in first page still makes 11 to 16 requests.
 -- 1. my_account(): the person's own account in one request instead of seven.

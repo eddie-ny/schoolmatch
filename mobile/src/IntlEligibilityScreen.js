@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native'
 import { useAuth } from './AuthContext'
 import EligibilityScreen from './EligibilityScreen'
 import { Answer, Check, Empty, Funding, Gate, Head, Heart, ListCard, Tag, place } from './cards'
-import { GradeRow } from './grades'
+import { ElectiveSheet, GradeRow } from './grades'
 import { forLevel, useScholarships } from './ScholarshipContext'
 import { matchScholarship } from './lib/scholarshipMatch'
 import * as api from './lib/api'
@@ -24,7 +24,7 @@ export default function EligibilityTab({ initialProgram = '', initialSat = '' })
 // A rule we do not have is left out (Rosan, 22 Dec), with the school's own words where we have them, never guessed.
 const rank = (c) => DEGREE_CLASSES.indexOf(c)
 const gradeOk = (have, need) => GRADES.indexOf(have) !== -1 && GRADES.indexOf(need) !== -1 && GRADES.indexOf(have) <= GRADES.indexOf(need)
-const SUBJECTS = ['English Language', 'Mathematics', 'Integrated Science or Social Studies', 'Best elective', 'Second elective', 'Third elective']
+const CORE = ['English Language', 'Mathematics', 'Integrated Science or Social Studies'] // the first three of the six grades; the last three are electives
 const TESTS = [
   { value: 'none', label: 'No English test yet' },
   { value: 'ielts', label: 'IELTS (0 to 9)' },
@@ -114,17 +114,18 @@ function mastersLabel(p, cls, gpa) {
     : { text: 'Needs a higher class', kind: 'info', order: 5 }
 }
 
-// Grades saved in the local check fill the six boxes, so the student enters them once.
-function gradesFromSaved(r) {
+// Results saved in the Ghana check fill the six boxes, so the student enters them once. The best three electives are used.
+function fromSaved(r) {
   const out = ['', '', '', '', '', '']
-  if (!r?.grades) return out
+  const names = ['', '', '']
+  if (!r?.grades) return { grades: out, names }
   const g = r.grades
   out[0] = g['English Language'] || ''
   out[1] = g['Core Mathematics'] || ''
   out[2] = g['Integrated Science'] || g['Social Studies'] || ''
-  const best = (r.electives || []).map((n) => g[n]).filter((x) => GRADES.includes(x)).sort((a, b) => GRADES.indexOf(a) - GRADES.indexOf(b)).slice(0, 3)
-  best.forEach((x, i) => { out[3 + i] = x })
-  return out
+  const best = (r.electives || []).filter((n) => GRADES.includes(g[n])).sort((a, b) => GRADES.indexOf(g[a]) - GRADES.indexOf(g[b])).slice(0, 3)
+  best.forEach((n, i) => { out[3 + i] = g[n]; names[i] = n })
+  return { grades: out, names }
 }
 
 const PAGE = 10
@@ -209,6 +210,8 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
   const [countries, setCountries] = useState([])
   const [picked, setPicked] = useState([])
   const [grades, setGrades] = useState(['', '', '', '', '', ''])
+  const [electives, setElectives] = useState(['', '', '']) // names only; the check uses the grades
+  const [picking, setPicking] = useState(-1) // which elective is being chosen
   const [sat, setSat] = useState(initialSat)
   const [test, setTest] = useState('none')
   const [score, setScore] = useState('')
@@ -229,7 +232,9 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
     let live = true
     api.getMyResults(user.id).then((r) => {
       if (!live || !r) return
-      setGrades(gradesFromSaved(r))
+      const saved = fromSaved(r)
+      setGrades(saved.grades)
+      setElectives(saved.names)
       if (r.sat && !initialSat) setSat(String(r.sat))
     }).catch(() => {})
     return () => { live = false }
@@ -305,8 +310,11 @@ function IntlEligibility({ initialSat = '', initialStudy = '' }) {
           </>
         ) : (
           <>
-            <H2>WASSCE grades</H2>
-            <Rows>{SUBJECTS.map((s, i) => <GradeRow key={s} subject={s} grade={grades[i]} onChange={setGrade(i)} />)}</Rows>
+            <H2>Core subjects</H2>
+            <Rows>{CORE.map((s, i) => <GradeRow key={s} subject={s} grade={grades[i]} onChange={setGrade(i)} />)}</Rows>
+            <H2>Your best three electives</H2>
+            <Rows>{electives.map((s, i) => <GradeRow key={i} subject={s} placeholder={`Elective ${i + 1}`} grade={grades[3 + i]} onChange={setGrade(3 + i)} onSubject={() => setPicking(i)} />)}</Rows>
+            <ElectiveSheet at={picking} electives={electives} onPick={(at, name) => setElectives((cur) => cur.map((x, j) => (j === at ? name : x)))} onClose={() => setPicking(-1)} />
             <H2>Tests, if you have taken them</H2>
             <Field label="SAT score"><Input keyboardType="number-pad" placeholder="400 to 1600" value={sat} onChangeText={(v) => setSat(v.replace(/[^0-9]/g, '').slice(0, 4))} /></Field>
             {satBad && <ErrorText>Enter a score from 400 to 1600, or leave it empty.</ErrorText>}

@@ -18,22 +18,23 @@ export default function HomeScreen({ goTab, onOpenSchool }) {
   const { scope } = useScope()
   const { openPage } = useContext(ShellActions)
   const abroad = scope === 'intl'
-  const [st, setSt] = useState({ rows: [], loading: true, error: '' })
+  const [st, setSt] = useState({ scope, rows: [], loading: true, error: '' })
   const [tries, setTries] = useState(0)
   const [refreshing, setRefreshing] = useState(false)
 
   useEffect(() => {
     let live = true
-    setSt({ rows: [], loading: true, error: '' })
+    setSt({ scope, rows: [], loading: true, error: '' })
     const ask = abroad ? api.listCountries('intl').then((r) => [...r].sort((a, b) => Number(b.n || 0) - Number(a.n || 0)).slice(0, COUNTRIES)) : api.searchSchools({ scope, limit: 8, offset: 0 }).then((r) => r.rows)
-    ask.then((rows) => live && setSt({ rows, loading: false, error: '' }))
-      .catch((e) => live && setSt({ rows: [], loading: false, error: e.message }))
+    ask.then((rows) => live && setSt({ scope, rows, loading: false, error: '' }))
+      .catch((e) => live && setSt({ scope, rows: [], loading: false, error: e.message }))
       .finally(() => live && setRefreshing(false))
     return () => { live = false }
   }, [scope, tries]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const again = useCallback(() => setTries((n) => n + 1), [])
-  const { rows, loading, error } = st
+  // Countries and schools are different rows. Right after the Ghana / Abroad switch the old ones are still here, and drawing them as the other kind closed the app.
+  const { rows, loading, error } = st.scope === scope ? st : { rows: [], loading: true, error: '' }
 
   return (
     <Screen onRefresh={() => { setRefreshing(true); again() }} refreshing={refreshing} gap={20}>

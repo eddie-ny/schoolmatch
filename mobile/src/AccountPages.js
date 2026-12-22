@@ -16,7 +16,8 @@ import { PHONE_HINT, checkPhone } from './lib/phone'
 import { FIELDS, PAYMENTS, SHS_PROGRAMS, SITE, colors, levelName } from './lib/constants'
 import { PASSWORD_RULE, passwordProblem } from './lib/validation'
 import { groupPrograms } from './lib/variants'
-import { BackLink, Button, Card, Circle, CodeBoxes, ErrorText, Failed, Field, Fold, H2, Input, Item, Notice, PasswordInput, Rows, Screen, Seg, SelectField, ShellActions, Spinner, Tick, Title, Wide, styles } from './ui'
+import { UPDATED, VERSION } from './lib/version'
+import { BackLink, Button, Card, Circle, CodeBoxes, ErrorText, Failed, Field, Fold, H2, Input, Item, Loader, Notice, PasswordInput, Rows, Screen, Seg, SelectField, ShellActions, Spinner, Tick, Title, Wide, styles } from './ui'
 
 const opts = (list, any) => [{ value: '', label: any }, ...list.map((x) => ({ value: x, label: x }))]
 const FUNDING = ['Self-funded', 'Partial funding', 'Fully funded']
@@ -84,7 +85,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const niceDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? `${Number(m[3])} ${MONTHS[m[2] - 1]} ${m[1]}` : iso || '' }
 
 // ---------- You: everything about the account, one tap away ----------
-export function YouPage() {
+export function YouPage({ onClose }) {
   const { user } = useAuth()
   const { openPage, signOut } = useContext(ShellActions)
   const [labels, setLabels] = useState({})
@@ -96,6 +97,7 @@ export function YouPage() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: colors.orange, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 27, fontWeight: '700', color: colors.ink }}>{initialOf(user)}</Text></View>
         <View style={{ flex: 1 }}><Title title={user.fullName || 'You'} size={24} sub={user.email} /></View>
+        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" hitSlop={6} style={[styles.close, { alignSelf: 'flex-start' }]}><Ionicons name="close" size={22} color={colors.ink} /></Pressable>
       </View>
       <Wide icon="star-outline" tone={plan.full ? 'green' : 'orange'} title={plan.name} sub={plan.line} onPress={go('plan')} />
       <Rows>
@@ -108,6 +110,7 @@ export function YouPage() {
         <Item left={<Circle icon="settings-outline" />} title="Settings" onPress={go('settings')} />
       </Rows>
       <Rows><Item left={<Circle icon="log-out-outline" tone="red" />} title="Sign out" color="#b3261e" right={null} onPress={signOut} /></Rows>
+      <Text style={[styles.small, { textAlign: 'center' }]}>{[VERSION, UPDATED].filter(Boolean).join('\n')}</Text>
     </Screen>
   )
 }
@@ -356,6 +359,7 @@ function PayCard({ subActive, refresh }) {
           </Pressable>
           {!!checkout && (
             <WebView source={{ uri: checkout.url }} onShouldStartLoadWithRequest={onNav} startInLoadingState
+              renderLoading={() => <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' }}><Loader /></View>}
               onNavigationStateChange={(n) => { if (n.url?.startsWith(RETURN)) finish(checkout.reference) }}
               originWhitelist={['*']} setSupportMultipleWindows={false} />
           )}

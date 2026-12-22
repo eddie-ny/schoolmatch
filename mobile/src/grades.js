@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
-import { GRADES, colors } from './lib/constants'
-import { Sheet, styles } from './ui'
+import { CORE_SUBJECTS, ELECTIVE_SUBJECTS, GRADES, colors } from './lib/constants'
+import { PickSheet, Sheet, styles } from './ui'
 
 // One subject with its grade on the right. A tap opens nine big buttons, so a grade takes two taps.
 // onSubject makes the name a button too, for electives.
@@ -35,4 +35,22 @@ export function GradeRow({ subject, grade, onChange, onSubject, placeholder }) {
       </Sheet>
     </View>
   )
+}
+
+// Type an elective, then tap it. A subject that is not in our list can be used as typed.
+// at: which of the electives is being chosen, -1 for none.
+const same = (a, b) => a.toLowerCase() === b.toLowerCase()
+// Short names students use, so they still find the full name the schools' rules use.
+const find = (t) => t.replace(/^e[- ]?(?=math)/, 'elective ').replace(/\bmaths\b/, 'math').replace(/\bict\b/, 'information communication')
+export function ElectiveSheet({ at, electives, onPick, onClose }) {
+  const taken = electives.filter((s, i) => s && i !== at)
+  const options = ELECTIVE_SUBJECTS.filter((s) => !taken.includes(s)).map((s) => ({ value: s, label: s }))
+  const custom = (text) => {
+    const name = text.trim().replace(/\s+/g, ' ').slice(0, 60).replace(/^./, (c) => c.toUpperCase())
+    const short = find(name.toLowerCase())
+    // A short name of a subject already picked, such as E-maths, must not go in twice.
+    if (short !== name.toLowerCase() && taken.some((s) => short.split(' ').every((w) => s.toLowerCase().includes(w)))) return ''
+    return name.length < 3 || [...taken, ...CORE_SUBJECTS, ...ELECTIVE_SUBJECTS].some((s) => same(s, name)) ? '' : name
+  }
+  return <PickSheet open={at >= 0} title="Elective subject" searchable placeholder="Type the subject" custom={custom} find={find} value={electives[at]} options={options} onChange={(v) => onPick(at, v)} onClose={onClose} />
 }

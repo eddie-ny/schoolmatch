@@ -227,14 +227,16 @@ export async function getProgramsWithRules(ids) {
   return out
 }
 
+// Details already downloaded in this visit, so changing a grade or a score fetches only the programmes that are new to the list.
+const eligibleDetails = new Map()
 // Abroad programmes ranked against the student's answers by the database, best chance first (step329). Returns { items, total }.
 export async function eligiblePrograms({ level, q = '', countries = [], grades = [], sat = 0, test = 'none', score = '', cls = '', gpa = '' }) {
   const num = (v) => (v !== '' && Number.isFinite(Number(v)) ? Number(v) : null)
   const { data, error } = await supabase.rpc('intl_eligibility', { p_level: level, p_q: q, p_countries: countries, p_grades: grades, p_sat: sat, p_test: test, p_score: num(score), p_class: cls, p_gpa: num(gpa) })
   fail(error, 'Could not check your eligibility.')
   const ids = (data || []).map((x) => x.id)
-  const byId = Object.fromEntries((await getProgramsWithRules(ids)).map((p) => [p.id, p]))
-  return { items: ids.map((id) => byId[id]).filter(Boolean), total: data?.[0] ? Number(data[0].total) : 0 }
+  for (const p of await getProgramsWithRules(ids.filter((id) => !eligibleDetails.has(id)))) eligibleDetails.set(p.id, p)
+  return { items: ids.map((id) => eligibleDetails.get(id)).filter(Boolean), total: data?.[0] ? Number(data[0].total) : 0 }
 }
 
 export async function saveSat(userId, sat) {

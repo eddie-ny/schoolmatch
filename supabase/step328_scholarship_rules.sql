@@ -1,4 +1,4 @@
--- step328: a small answer for the scholarship rules (22 Dec 2026). NOT APPLIED until the owner says yes.
+-- step328: a small answer for the scholarship rules (22 Dec 2026). APPLIED 22 Dec 2026 after the owner's yes.
 --
 -- Why: a crowd test on a private copy showed that member_catalogue() (step327) still sends 0.9 MB on every signed-in visit,
 -- mostly long scholarship texts that only the scholarship page shows. This sends the rules the lists need, about 0.09 MB.

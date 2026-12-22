@@ -3,11 +3,11 @@ import { Pressable, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { useAuth } from './AuthContext'
 import { Answer, Check, Empty, Gate, Head, Heart, ListCard, SchoolTag, shortSchool } from './cards'
-import { GradeRow } from './grades'
+import { ElectiveSheet, GradeRow } from './grades'
 import * as api from './lib/api'
-import { CORE_SUBJECTS, DEGREE_CLASSES, DISCLAIMER, ELECTIVE_SUBJECTS, FIELDS, FIELD_ICONS, colors } from './lib/constants'
+import { CORE_SUBJECTS, DEGREE_CLASSES, DISCLAIMER, FIELDS, FIELD_ICONS, colors } from './lib/constants'
 import { useScholarships } from './ScholarshipContext'
-import { BackLink, Button, Card, Circle, ErrorText, Failed, Field, Fold, H2, Input, Item, PickSheet, Rows, Screen, SearchBox, Seg, SelectField, ShellActions, Spinner, Steps, Title, styles, useTabBack } from './ui'
+import { BackLink, Button, Card, Circle, ErrorText, Failed, Field, Fold, H2, Input, Item, Rows, Screen, SearchBox, Seg, SelectField, ShellActions, Spinner, Steps, Title, styles, useTabBack } from './ui'
 
 // What can you get into, in Ghana: 1 your results, 2 what to study, 3 your chances.
 // The labels come from the database (check_eligibility), so the app and the website give the same answer for the same grades.
@@ -221,8 +221,7 @@ export default function EligibilityScreen({ initialProgram = '' }) {
             )}
             <H2>These results are</H2>
             <Seg value={mode} onChange={setMode} options={[['final', 'Final WASSCE'], ['terminal', 'Mock or terminal']]} />
-            <PickSheet open={picking >= 0} title="Elective subject" searchable value={electives[picking]} onClose={() => setPicking(-1)} onChange={(v) => pickElective(picking, v)}
-              options={ELECTIVE_SUBJECTS.filter((s) => s === electives[picking] || !electives.includes(s)).map((s) => ({ value: s, label: s }))} />
+            <ElectiveSheet at={picking} electives={electives} onPick={pickElective} onClose={() => setPicking(-1)} />
           </>
         )}
         <ErrorText>{error}</ErrorText>

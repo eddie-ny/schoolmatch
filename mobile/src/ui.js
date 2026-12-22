@@ -19,7 +19,7 @@ export function Screen({ children, onRefresh, refreshing = false, footer, hero, 
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
       <ScrollView style={styles.flex} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}
-        refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.orangeInk]} tintColor={colors.orangeInk} progressViewOffset={root ? 0 : insets.top} /> : undefined}>
+        refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.orange]} tintColor={colors.orange} progressViewOffset={root ? 0 : insets.top} /> : undefined}>
         {hero}
         <View style={{ paddingHorizontal: 16, gap, paddingTop: hero ? 0 : root ? 8 : insets.top + 8, paddingBottom: root || footer ? 28 : insets.bottom + 32 }}>{children}</View>
       </ScrollView>
@@ -49,7 +49,9 @@ export function H2({ children, link, onPress }) {
 
 export const Card = ({ children, style }) => <View style={[styles.card, style]}>{children}</View>
 
-export const Spinner = () => <View style={{ paddingVertical: 32 }}><ActivityIndicator color={colors.orangeInk} /></View>
+// Every loader is brand orange (Rosan, 22 Dec).
+export const Loader = () => <ActivityIndicator size="large" color={colors.orange} />
+export const Spinner = () => <View style={{ paddingVertical: 32 }}><Loader /></View>
 
 // A round icon. tone: orange, green or red.
 const TONES = { orange: [colors.orangeSoft, colors.brown], green: [colors.greenSoft, colors.greenInk], red: ['#fbe9e7', '#b3261e'], grey: [colors.track, colors.muted] }
@@ -125,8 +127,8 @@ export function Button({ label, onPress, busy, disabled, variant = 'orange', ico
   const color = variant === 'dark' ? '#fff' : variant === 'plain' ? colors.orangeInk : colors.ink
   return (
     <Pressable onPress={onPress} disabled={off} accessibilityRole="button" accessibilityState={{ disabled: !!off }}
-      style={({ pressed }) => [styles.btn, BTN[variant], off && { opacity: 0.5 }, pressed && styles.pressed, style]}>
-      {busy ? <ActivityIndicator color={color} /> : <><Text style={[styles.btnText, { color }]}>{label}</Text>{!!icon && <Ionicons name={icon} size={19} color={color} />}</>}
+      style={({ pressed }) => [styles.btn, BTN[variant], busy ? { backgroundColor: '#fff' } : off && { opacity: 0.5 }, pressed && styles.pressed, style]}>
+      {busy ? <ActivityIndicator color={colors.orange} /> : <><Text style={[styles.btnText, { color }]}>{label}</Text>{!!icon && <Ionicons name={icon} size={19} color={color} />}</>}
     </Pressable>
   )
 }
@@ -163,9 +165,11 @@ export function Sheet({ open, title, onClose, children, footer }) {
 }
 
 // A list to pick from. With `searchable` there is a box at the top to narrow it.
-export function PickSheet({ open, title, value, options, onChange, onClose, searchable }) {
+// custom(text): lets the person use what they typed when it is not in the list. It gives the text to use, or '' when it can't be used.
+export function PickSheet({ open, title, value, options, onChange, onClose, searchable, custom, placeholder = 'Type to search', find = (t) => t }) {
   const [q, setQ] = useState('')
-  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const words = find(q.trim().toLowerCase()).split(/\s+/).filter(Boolean)
+  const own = custom && q.trim() ? custom(q) : ''
   const shown = words.length ? options.filter((o) => o.value !== '' && words.every((w) => String(o.label).toLowerCase().includes(w))) : options
   const close = () => { onClose(); setQ('') }
   return (
@@ -173,8 +177,8 @@ export function PickSheet({ open, title, value, options, onChange, onClose, sear
       {searchable && (
         <View style={styles.search}>
           <Ionicons name="search" size={20} color={colors.greenInk} />
-          <TextInput value={q} onChangeText={setQ} placeholder="Type to search" placeholderTextColor="#75726a" style={styles.searchInput} autoCorrect={false} autoCapitalize="none" returnKeyType="done"
-            onSubmitEditing={() => { if (words.length && shown.length === 1) { onChange(shown[0].value); close() } }} />
+          <TextInput value={q} onChangeText={setQ} placeholder={placeholder} placeholderTextColor="#75726a" style={styles.searchInput} autoFocus={!!custom} autoCorrect={false} autoCapitalize={custom ? 'words' : 'none'} returnKeyType="done"
+            onSubmitEditing={() => { const v = words.length && shown.length === 1 ? shown[0].value : shown.length ? '' : own; if (v) { onChange(v); close() } }} />
         </View>
       )}
       <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0, flexShrink: 1 }}>
@@ -187,7 +191,13 @@ export function PickSheet({ open, title, value, options, onChange, onClose, sear
             </Pressable>
           )
         })}
-        {shown.length === 0 && <Text style={[styles.sub, { paddingVertical: 16 }]}>Nothing matches. Try fewer letters.</Text>}
+        {!!own && (
+          <Pressable style={[styles.option, shown.length > 0 && { borderTopWidth: 1, borderColor: colors.soft }]} onPress={() => { onChange(own); close() }} accessibilityRole="button">
+            <Ionicons name="add" size={22} color={colors.greenInk} />
+            <Text style={{ flex: 1, fontSize: 16, color: colors.ink, fontWeight: '600' }}>Use {own}</Text>
+          </Pressable>
+        )}
+        {shown.length === 0 && !own && <Text style={[styles.sub, { paddingVertical: 16 }]}>Nothing matches. Try fewer letters.</Text>}
       </ScrollView>
     </Sheet>
   )

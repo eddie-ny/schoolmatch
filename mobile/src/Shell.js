@@ -82,8 +82,14 @@ export default function Shell() {
   const push = (s) => setStacks((cur) => ({ ...cur, [tab]: [...cur[tab], mk(s)] }))
   const pop = useCallback((k) => setStacks((cur) => (cur[k].length > 1 ? { ...cur, [k]: cur[k].slice(0, -1) } : cur)), [])
   const toRoot = (k) => setStacks((cur) => ({ ...cur, [k]: cur[k].slice(0, 1) }))
+  // The You page closes, with anything opened from it, as soon as the person goes somewhere else.
+  const closeYou = () => setStacks((cur) => Object.fromEntries(Object.entries(cur).map(([k, list]) => {
+    const at = list.findIndex((s) => s.name === 'you')
+    return [k, at > 0 ? list.slice(0, at) : list]
+  })))
   // Go to a tab. With params the tab starts fresh with them (for example Schools with a kind already chosen).
   const goTab = (k, params) => {
+    closeYou()
     if (params) setStacks((cur) => ({ ...cur, [k]: [mk({ name: 'root', ...params })] }))
     show(k)
   }
@@ -116,7 +122,7 @@ export default function Shell() {
     if (s.name === 'sat') return <SatTestPage onBack={back} />
     if (s.name === 'satclasses') return <SatClassesPage onBack={back} />
     if (s.name === 'scholarship') return <ScholarshipDetail id={s.id} onBack={back} onOpenSchool={openSchool} />
-    if (s.name === 'you') return <YouPage />
+    if (s.name === 'you') return <YouPage onClose={back} />
     if (s.name === 'profile') return <ProfilePage onBack={back} />
     if (s.name === 'documents') return <DocumentsPage onBack={back} />
     if (s.name === 'plan') return <MyPlanPage onBack={back} />
@@ -142,7 +148,7 @@ export default function Shell() {
       <View style={{ flex: 1, backgroundColor: colors.page }}>
         {isRoot(top) && (
           <>
-            <Header user={user} scope={scope} onScope={(v) => { setScope(v); if (tip) tipDone() }} onHome={() => { toRoot('home'); show('home') }} onAccount={() => openPage('you')} />
+            <Header user={user} scope={scope} onScope={(v) => { setScope(v); closeYou(); if (tip) tipDone() }} onHome={() => { closeYou(); toRoot('home'); show('home') }} onAccount={() => (top.name === 'you' ? closeYou() : openPage('you'))} />
             {tip && <ScopeTip onDone={tipDone} />}
             <NewVersionBanner />
             <LimitedBanner user={user} />
@@ -161,7 +167,7 @@ export default function Shell() {
             </View>
           ))}
         </View>
-        {isRoot(top) && <TabBar active={tab} onPress={(k) => (k === tab ? toRoot(k) : show(k))} />}
+        {isRoot(top) && <TabBar active={top.name === 'you' ? '' : tab} onPress={(k) => { closeYou(); if (k === tab) toRoot(k); else show(k) }} />}
         <ConfirmDialog
           open={confirmOut} title="Sign out?" text="You will need to sign in again to see your results."
           confirmLabel="Sign out" cancelLabel="Stay signed in"

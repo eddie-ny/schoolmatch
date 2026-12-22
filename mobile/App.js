@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { StatusBar } from 'expo-status-bar'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
-import { ActivityIndicator, BackHandler, View } from 'react-native'
+import { BackHandler, View } from 'react-native'
 import { AuthProvider, useAuth } from './src/AuthContext'
 import { Login, MfaChallenge, Signup, Welcome } from './src/AuthScreens'
 import Shell from './src/Shell'
 import { colors } from './src/lib/constants'
+import { Loader } from './src/ui'
 
 function Root() {
   const { user, loading } = useAuth()
@@ -18,7 +19,7 @@ function Root() {
   }, [user, view])
 
   if (loading) {
-    return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.page }}><ActivityIndicator color={colors.orangeInk} /></View>
+    return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.page }}><Loader /></View>
   }
   if (!user && view === 'signup') return <Signup onBack={() => setView('welcome')} goLogin={() => setView('login')} />
   if (!user && view === 'login') return <Login onBack={() => setView('welcome')} goSignup={() => setView('signup')} />

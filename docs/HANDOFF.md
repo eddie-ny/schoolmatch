@@ -118,6 +118,7 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ### 22 Dec 2026, Wikimedia pictures through our own domain (claude.ai)
 - The User-Agent fix of PR #39 did not work on the owner's phone: every Wikimedia logo still showed initials, while a logo from jambaconsult.com (Dún Laoghaire) showed. `vercel.json` now allows `/_vercel/image?url=<wikimedia address>&w=256 or 1080&q=75` (Vercel Image Optimization, kept 31 days); the app loads Wikimedia logos and photos through it. Counts against the Vercel plan's monthly image limit: two sizes only, so keep it that way.
+- The app now gets these pictures from `/api/picture?url=...&w=256 or 1080` (`api/picture.js`), not from `/_vercel/image` directly. On the owner's Android phone the direct address gave a JPEG, so see-through logos had a black background; sending an `Accept: image/webp` header from the app (PR #54) did not help on the phone. Don't rely on headers from the app's `<Image>`.
 
 ### 22 Dec 2026, school logos (claude.ai)
 - Owner saw no logos in the app. Two causes. (1) Android: Wikimedia refuses the default Android user agent, so logos that exist did not show; fixed with `imageSource()` in `mobile/src/lib/thumb.js` (PR #39, merged into mobile, in Expo Go, waiting for the owner's phone check). (2) 375 schools outside Ghana had no logo in the database.

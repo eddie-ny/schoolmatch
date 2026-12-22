@@ -15,7 +15,7 @@ import { fundingRank } from '../lib/scholarshipSections'
 // Eligibility for the International path.
 // Bachelors: WASSCE grades, SAT score and English proof, checked against each school's published rules.
 // Masters: first degree class.
-// Only things that can be checked from results are asked. A rule we do not have is shown as missing, with the school's own words where we have them, never guessed.
+// Only things that can be checked from results are asked. A rule we do not have is left out (Rosan, 22 Dec), with the school's own words where we have them, never guessed.
 const rank = (c) => DEGREE_CLASSES.indexOf(c)
 const gradeOk = (have, need) => GRADES.indexOf(have) !== -1 && GRADES.indexOf(need) !== -1 && GRADES.indexOf(have) <= GRADES.indexOf(need)
 
@@ -35,7 +35,7 @@ function bachelorsChecks(p, me) {
   const counts = p.wassceCounts || []
   const needs = [p.minWassceGrade && `${p.minWassceGrade} or better in all six`, ...counts.map(([g, n]) => `at least ${n} at ${g}${g === 'A1' ? '' : ' or better'}`)].filter(Boolean).join(', and ')
   if (p.wassceAlone === false) checks.push({ k: 'WASSCE', state: 'fail', more: true, ask: true, text: 'WASSCE alone is not enough. You need a foundation year or another qualification first.' })
-  else if (!needs) checks.push({ k: 'WASSCE', state: 'unknown', missing: true, text: 'We do not have this rule yet' })
+  else if (!needs) checks.push({ k: 'WASSCE', state: 'unknown', missing: true })
   // UK: a grade without a confirmed "WASSCE alone is enough" may be only for English or a foundation year, so it is never shown as met (also in step332).
   else if (p.schoolCountry === 'United Kingdom' && p.wassceAlone == null) checks.push({ k: 'WASSCE', state: 'unknown', ask: true, text: `${p.minWassceGrade} or better is listed, but the school may ask for more than WASSCE` })
   else if (me.grades.some((g) => !g)) checks.push({ k: 'WASSCE', state: 'unknown', text: `Needs ${needs}. Enter all six grades.` })
@@ -45,7 +45,7 @@ function bachelorsChecks(p, me) {
   // SAT
   // Outside the US and Canada the SAT is normally not part of entry, so having no rule is not a gap.
   if (!p.satPolicy && !['United States', 'Canada'].includes(p.schoolCountry)) { /* no line */ }
-  else if (!p.satPolicy) checks.push({ k: 'SAT', state: 'unknown', missing: true, text: 'We do not have this rule yet' })
+  else if (!p.satPolicy) checks.push({ k: 'SAT', state: 'unknown', missing: true })
   else if (p.satPolicy === 'required') {
     if (!me.sat) checks.push({ k: 'SAT', state: 'fail', todo: true, text: 'SAT is required. Enter a score or take the practice test.' })
     else if (p.satLow != null && me.sat < p.satLow) checks.push({ k: 'SAT', state: 'fail', text: `SAT is required. Admitted students scored about ${p.satLow} to ${p.satHigh ?? p.satLow}. No official minimum.` })
@@ -60,9 +60,9 @@ function bachelorsChecks(p, me) {
     const need = { ielts: p.minIelts, toefl: p.minToefl, duolingo: p.minDuolingo }
     const any = Object.values(need).some((v) => v != null)
     const orGrade = p.minWassceEnglish ? `${p.minWassceEnglish} or better in WASSCE English, or ` : ''
-    if (!any && orGrade && (!me.grades[0] || me.test !== 'none')) checks.push({ k: 'English', state: 'unknown', text: `Needs ${orGrade}an English test. ${me.grades[0] ? 'We do not have the minimum for the test yet.' : 'Enter your English grade.'}` })
+    if (!any && orGrade && (!me.grades[0] || me.test !== 'none')) checks.push({ k: 'English', state: 'unknown', text: `Needs ${orGrade}an English test.${me.grades[0] ? '' : ' Enter your English grade.'}` })
     else if (!any && orGrade) checks.push({ k: 'English', state: 'fail', todo: true, text: `Needs ${orGrade}an English test` })
-    else if (!any) checks.push({ k: 'English', state: 'unknown', missing: true, text: 'We do not have this rule yet' })
+    else if (!any) checks.push({ k: 'English', state: 'unknown', missing: true })
     else if (me.test === 'none' || !me.score) checks.push({ k: 'English', state: 'fail', todo: true, text: `English test needed: ${orGrade}${[p.minIelts != null && `IELTS ${p.minIelts}`, p.minToefl != null && `TOEFL ${p.minToefl}`, p.minDuolingo != null && `Duolingo ${p.minDuolingo}`].filter(Boolean).join(', ')}` })
     else if (need[me.test] == null) checks.push({ k: 'English', state: 'unknown', text: 'This school does not list a minimum for that test' })
     else if (Number(me.score) >= need[me.test]) checks.push({ k: 'English', state: 'pass', proved: true, text: `Your ${TESTS.find((t) => t.id === me.test).label.split(' ')[0]} score meets the minimum of ${need[me.test]}` })
@@ -80,7 +80,7 @@ function summarise(checks, p) {
   const met = { met: passes.length, proved: passes.filter((c) => c.proved).length, todo: Number(fails.length > 0) }
   if (fails.some((c) => !c.todo)) return { text: fails.some((c) => c.more) ? 'Needs more than WASSCE' : 'Not yet', tone: 'orange', order: 5, ...met }
   if (fails.length) return { text: 'Test still needed', tone: 'orange', order: passes.length ? 0 : 1, ...met }
-  if (checks.every((c) => c.missing)) return p.schoolUg || p.schoolEnglish ? { text: 'Read what the school says', tone: 'gray', order: 3, ...met } : { text: 'Rules not added yet', tone: 'gray', order: 4, ...met }
+  if (checks.every((c) => c.missing)) return p.schoolUg || p.schoolEnglish ? { text: 'Read what the school says', tone: 'gray', order: 3, ...met } : { text: 'Check with the school', tone: 'gray', order: 4, ...met }
   if (!passes.length) return { text: p.schoolUg && checks.some((c) => c.ask) ? 'Read what the school says' : 'Not checked yet', tone: 'gray', order: 2, ...met }
   if (checks.some((c) => c.state === 'unknown')) return { text: 'Meets the rules we have', tone: 'gray', order: 0, ...met }
   return { text: 'Meets the requirements', tone: 'green', order: 0, ...met }
@@ -99,7 +99,7 @@ function mastersLabel(p, cls, gpa) {
   if (p.minGpa != null && Number.isFinite(g) && g < p.minGpa) return { text: `Below the stated GPA (${p.minGpa.toFixed(2)})`, tone: 'orange', order: 5 }
   if (!p.minDegreeClass) {
     if (p.minGpa != null) return Number.isFinite(g) ? { text: 'Meets the stated GPA', tone: 'green', order: 0 } : { text: `Needs a GPA of ${p.minGpa.toFixed(2)}. Enter yours to check.`, tone: 'gray', order: 2 }
-    return p.schoolPg ? { text: 'Read what the school says', tone: 'gray', order: 3 } : { text: 'Rules not added yet', tone: 'gray', order: 4 }
+    return p.schoolPg ? { text: 'Read what the school says', tone: 'gray', order: 3 } : { text: 'Check with the school', tone: 'gray', order: 4 }
   }
   return rank(cls) !== -1 && rank(cls) <= rank(p.minDegreeClass)
     ? { text: 'Meets the stated class', tone: 'green', order: 0 }
@@ -306,9 +306,9 @@ function InternationalEligibilityInner() {
           {rows.map(({ p, lab, checks }) => (
             <div key={p.id} className="space-y-2">
               <Badge tone={lab.tone}>{lab.text}</Badge>
-              {checks.length > 0 && (
+              {checks.some((c) => !c.missing) && (
                 <ul className="text-sm space-y-1">
-                  {checks.map((c) => (
+                  {checks.filter((c) => !c.missing).map((c) => (
                     <li key={c.k} className={tone[c.state]}><span aria-hidden="true" className="font-bold mr-1">{mark[c.state]}</span><b>{c.k}:</b> {c.text}</li>
                   ))}
                 </ul>
@@ -322,7 +322,7 @@ function InternationalEligibilityInner() {
         </div>
         </>
       )}
-      <p className="text-sm text-neutral-600 mt-6">This is guidance, not a guarantee of admission. A "?" means we do not have that rule yet, or we need an answer from you. Always confirm requirements with the school.</p>
+      <p className="text-sm text-neutral-600 mt-6">This is guidance, not a guarantee of admission. A "?" means we need an answer from you, or you should check with the school. Always confirm requirements with the school.</p>
     </div>
   )
 }

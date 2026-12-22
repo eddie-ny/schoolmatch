@@ -8,6 +8,9 @@ scripts/data/subject_needs_2026-12-22.json holds, for each school, the course pa
 A page with no clear rule, or with rules that do not agree, is not in the file, so those programmes stay empty (not known).
 A level subjects are written as the WASSCE elective of the same subject (A level Mathematics = Elective Mathematics). Subjects with
 no WASSCE elective are left out of an "any of" group when the group has others that do. Core Mathematics never counts as Elective Mathematics.
+Canada: the school's own WASSCE or Ghana rules (Toronto Metropolitan: its table for American and British students). A plain "Mathematics" sets no elective;
+"Elective Mathematics" or calculus does. Australia: Mathematical Methods or Specialist Mathematics = Elective Mathematics, General Mathematics sets no elective,
+and "assumed knowledge" or "recommended" is not a rule. The University of Sydney's mathematics rule does not apply to international students with a WASSCE.
 
 Run from the repo root: python3 scripts/gen_subject_needs.py
 """
@@ -33,7 +36,7 @@ insert into subj values
 {rows};
 """
 change = "update public.programs p set subject_needs = s.needs from (select needs, unnest(ids) as id from subj) s where p.id = s.id and p.subject_needs is distinct from s.needs;\n"
-head = f"""-- step334, part 1 of 2: the elective subjects {N} programmes in the UK, Ireland and the Netherlands ask for,
+head = f"""-- step334, part 1 of 2: the elective subjects {N} programmes in the UK, Ireland, the Netherlands, Canada, Australia and China ask for,
 -- read from each school's own course page on 22 Dec 2026. {SET} need certain subjects, {N - SET} pages say no subjects are set.
 -- Adds one column (subject_needs) and fills it. Nothing else changes. Data: {DATA}.
 -- Then run part 2, step334b_subjects_in_ranking.sql. Run {NAME}_TEST.sql first. Running this twice changes nothing the second time.
@@ -52,7 +55,7 @@ begin
   if n > 0 then raise exception 'FAIL: % programmes are not in the database', n; end if;
   select count(*), count(*) filter (where subject_needs <> '[]') into n, m from programs where subject_needs is not null;
   if n <> {N} or m <> {SET} then raise exception 'FAIL: filled % with % rules, expected {N} and {SET}', n, m; end if;
-  select count(*) into n from programs p join schools s on s.id = p.school_id where p.subject_needs is not null and (s.country not in ('United Kingdom', 'Ireland', 'Netherlands') or p.level = 'Masters');
+  select count(*) into n from programs p join schools s on s.id = p.school_id where p.subject_needs is not null and (s.country not in ('United Kingdom', 'Ireland', 'Netherlands', 'Canada', 'Australia', 'China') or p.level = 'Masters');
   if n > 0 then raise exception 'FAIL: % rules on the wrong programmes', n; end if;
   select count(*) into n from programs p, jsonb_array_elements(p.subject_needs) g where jsonb_array_length(g->'any') < (g->>'need')::int;
   if n > 0 then raise exception 'FAIL: % rules cannot be met', n; end if;

@@ -35,7 +35,7 @@ export function forLevel(list = [], masters) {
   return list.filter((s) => {
     const l = String(s.level || '').toLowerCase()
     if (!l) return true
-    return masters ? /postgrad|master|graduate/.test(l) : /undergrad|bachelor|first-year/.test(l)
+    return masters ? /postgrad|master|\bgraduate/.test(l) : /undergrad|bachelor|first-year/.test(l)
   })
 }
 

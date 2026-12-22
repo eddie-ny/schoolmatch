@@ -7,6 +7,7 @@ import { supabase } from './supabase'
 import { CONFIRM_BY_CODE, CORE_SUBJECTS } from './constants'
 import { logoFor } from './logos'
 import { Sentry } from './sentry.js'
+import { subjectKeys } from './subjectNeeds'
 
 export const PASSWORD_RULE = 'Use at least 8 characters with upper case, lower case and numbers.'
 export const passwordProblem = (pw) =>
@@ -973,7 +974,7 @@ function mapFull(f, school) {
     id: f.id, schoolId: f.school_id, schoolName: school?.name || '', schoolCountry: school?.country || '', name: f.name, level: f.level, field: f.field, demo: f.demo, mode: f.mode || 'Regular', campus: f.campus || '',
     international: school ? !isLocalCountry(school.country) : false,
     feesUsd: f.fees_usd ?? null, feesGhs: f.fees_ghs ?? null, feeAmount: f.fee_amount != null ? Number(f.fee_amount) : null, feeCurrency: f.fee_currency || '', entryNote: f.entry_note || '', mastersFormat: f.masters_format || '', entryQualification: f.entry_qualification || '', minDegreeClass: f.min_degree_class || '', minGpa: f.min_gpa != null ? Number(f.min_gpa) : null, grePolicy: f.gre_policy || '', minGre: f.min_gre ?? null, credentialEval: f.credential_eval || '', durationYears: f.duration_years ?? null,
-    satPolicy: f.sat_policy || '', minWassceGrade: f.min_wassce_grade || '', wassceAlone: f.wassce_alone ?? null, wassceCounts: f.wassce_counts || null, minWassceEnglish: f.min_wassce_english || '', minIelts: f.min_ielts != null ? Number(f.min_ielts) : null, minToefl: f.min_toefl ?? null, minDuolingo: f.min_duolingo ?? null,
+    satPolicy: f.sat_policy || '', minWassceGrade: f.min_wassce_grade || '', wassceAlone: f.wassce_alone ?? null, wassceCounts: f.wassce_counts || null, minWassceEnglish: f.min_wassce_english || '', subjectNeeds: f.subject_needs ?? null, minIelts: f.min_ielts != null ? Number(f.min_ielts) : null, minToefl: f.min_toefl ?? null, minDuolingo: f.min_duolingo ?? null,
     schoolUg: school?.admission_ug || '', schoolPg: school?.admission_pg || '', schoolEnglish: school?.admission_english || '',
     englishTestWaiver: !!f.english_test_waiver, foundationAvailable: !!f.foundation_available, verified: !!f.verified,
     requirements: (f.program_requirements || []).map((r) => ({ subject: r.subject, minGrade: r.min_grade })),
@@ -1086,9 +1087,9 @@ export async function getProgramsFull(ids) {
 // Details already downloaded in this visit, so changing a grade or a score fetches only the programmes that are new to the list.
 const eligibleDetails = new Map()
 // Abroad programmes ranked against the student's answers by the database, best chance first (step329). Returns { items, total }.
-export async function eligiblePrograms({ level, q = '', countries = [], grades = [], sat = 0, test = 'none', score = '', cls = '', gpa = '' }) {
+export async function eligiblePrograms({ level, q = '', countries = [], grades = [], subjects = [], sat = 0, test = 'none', score = '', cls = '', gpa = '' }) {
   const num = (v) => (v !== '' && Number.isFinite(Number(v)) ? Number(v) : null)
-  const { data, error } = await supabase.rpc('intl_eligibility', { p_level: level, p_q: q, p_countries: countries, p_grades: grades, p_sat: sat, p_test: test, p_score: num(score), p_class: cls, p_gpa: num(gpa) })
+  const { data, error } = await supabase.rpc('intl_eligibility', { p_level: level, p_q: q, p_countries: countries, p_grades: grades, p_sat: sat, p_test: test, p_score: num(score), p_class: cls, p_gpa: num(gpa), p_subjects: subjectKeys(subjects) })
   fail(error, 'Could not check your eligibility.')
   const ids = (data || []).map((x) => x.id)
   for (const p of await getProgramsFull(ids.filter((id) => !eligibleDetails.has(id)))) eligibleDetails.set(p.id, p)

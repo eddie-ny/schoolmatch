@@ -220,21 +220,21 @@ export async function saveProfile(userId, profile) {
 export async function getProgramsWithRules(ids) {
   const out = []
   for (let i = 0; i < ids.length; i += 80) {
-    const { data, error } = await supabase.from('programs').select('*, program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high), schools(id, name, country)').in('id', ids.slice(i, i + 80))
+    const { data, error } = await supabase.from('programs').select('*, program_requirements(subject, min_grade), program_cutoffs(year, cutoff_aggregate, sat_low, sat_high), schools(id, name, country, admission_ug:admission_info->>ug, admission_pg:admission_info->>pg, admission_english:admission_info->>english)').in('id', ids.slice(i, i + 80))
     fail(error, 'Could not load the programs.')
     for (const f of data || []) out.push(mapFull(f, f.schools))
   }
   return out
 }
 
-// Program ids at the given schools (used so schools with scholarships are never lost in a long list).
-export async function listProgramsAtSchools({ schoolIds, q = '', level = '', limit = 40 }) {
-  if (!schoolIds.length) return []
-  let query = supabase.from('programs_summary').select('id').in('school_id', schoolIds.slice(0, 150)).limit(limit)
-  if (level) query = query.eq('level', level)
-  if (q.trim()) query = query.ilike('name', `%${q.trim().replace(/[%_,]/g, ' ')}%`)
-  const { data, error } = await query
-  return error ? [] : (data || []).map((x) => x.id)
+// Abroad programmes ranked against the student's answers by the database, best chance first (step329). Returns { items, total }.
+export async function eligiblePrograms({ level, q = '', countries = [], grades = [], sat = 0, test = 'none', score = '', cls = '', gpa = '' }) {
+  const num = (v) => (v !== '' && Number.isFinite(Number(v)) ? Number(v) : null)
+  const { data, error } = await supabase.rpc('intl_eligibility', { p_level: level, p_q: q, p_countries: countries, p_grades: grades, p_sat: sat, p_test: test, p_score: num(score), p_class: cls, p_gpa: num(gpa) })
+  fail(error, 'Could not check your eligibility.')
+  const ids = (data || []).map((x) => x.id)
+  const byId = Object.fromEntries((await getProgramsWithRules(ids)).map((p) => [p.id, p]))
+  return { items: ids.map((id) => byId[id]).filter(Boolean), total: data?.[0] ? Number(data[0].total) : 0 }
 }
 
 export async function saveSat(userId, sat) {
@@ -491,6 +491,7 @@ function mapFull(f, school) {
     international: school ? !isLocalCountry(school.country) : false,
     feesUsd: f.fees_usd ?? null, feesGhs: f.fees_ghs ?? null, feeAmount: f.fee_amount != null ? Number(f.fee_amount) : null, feeCurrency: f.fee_currency || '', entryNote: f.entry_note || '', mastersFormat: f.masters_format || '', entryQualification: f.entry_qualification || '', minDegreeClass: f.min_degree_class || '', minGpa: f.min_gpa != null ? Number(f.min_gpa) : null, grePolicy: f.gre_policy || '', minGre: f.min_gre ?? null, credentialEval: f.credential_eval || '', durationYears: f.duration_years ?? null,
     satPolicy: f.sat_policy || '', minWassceGrade: f.min_wassce_grade || '', minIelts: f.min_ielts != null ? Number(f.min_ielts) : null, minToefl: f.min_toefl ?? null, minDuolingo: f.min_duolingo ?? null,
+    schoolUg: school?.admission_ug || '', schoolPg: school?.admission_pg || '', schoolEnglish: school?.admission_english || '',
     englishTestWaiver: !!f.english_test_waiver, foundationAvailable: !!f.foundation_available, verified: !!f.verified,
     requirements: (f.program_requirements || []).map((r) => ({ subject: r.subject, minGrade: r.min_grade })),
     cutoffAggregate: latest?.cutoff_aggregate ?? null, cutoffYear: latest?.year ?? null,

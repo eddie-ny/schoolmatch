@@ -7,7 +7,7 @@ import { useScope } from '../hooks/useScope'
 import { useSchoolScholarships } from '../hooks/useSchoolScholarships'
 import { BackLink, Badge, Gate, PageTitle, Spinner, VerifiedBadges } from '../components/ui'
 import { Monogram } from '../components/Cards'
-import { getSchool } from '../lib/api'
+import { getSchool, getScholarshipTexts } from '../lib/api'
 import { buildSections, officialLink } from '../lib/scholarshipSections'
 
 function Fact({ label, children }) {
@@ -38,12 +38,19 @@ export default function ScholarshipDetail() {
     if (s?.schoolId) getSchool(s.schoolId).then((x) => live && setPic(x?.imageUrl || '')).catch(() => {})
     return () => { live = false }
   }, [s?.schoolId])
-  const sections = useMemo(() => (s ? buildSections(s) : []), [s])
+  const full = access.level === 'full'
+  const [texts, setTexts] = useState({ data: null, error: '' })
+  useEffect(() => {
+    let live = true
+    setTexts({ data: null, error: '' })
+    if (full) getScholarshipTexts(id).then((data) => live && setTexts({ data, error: '' })).catch((e) => live && setTexts({ data: null, error: e.message }))
+    return () => { live = false }
+  }, [id, full])
+  const sections = useMemo(() => (texts.data ? buildSections(texts.data) : []), [texts.data])
   if (loading) return <Spinner />
   if (!user) return <Gate />
   if (!s) return <div className="space-y-3"><BackLink to={to('/scholarships')}>Back to scholarships</BackLink><p>This scholarship could not be found.</p></div>
-  const full = access.level === 'full'
-  const link = officialLink(s.link)
+  const link = officialLink(texts.data?.link)
   const schoolBase = school && String(school.country).toLowerCase() === 'ghana' ? '/local' : '/international'
   const showName = school?.name || s.funder
 
@@ -87,7 +94,7 @@ export default function ScholarshipDetail() {
           </div>
         )}
       </div>
-      {!full ? <Gate text="Subscribe to see who can apply, the deadline and the link for this scholarship." /> : sections.length === 0 ? (
+      {!full ? <Gate text="Subscribe to see who can apply, the deadline and the link for this scholarship." /> : texts.error ? <p className="text-red-700" role="alert">{texts.error}</p> : !texts.data ? <Spinner /> : sections.length === 0 ? (
         <p className="text-neutral-800">The provider has not published detailed requirements. Use the link above to check with them.</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">

@@ -419,29 +419,36 @@ export async function loadPublicCatalog() {
   return { schools: sS.data, scholarships: sC.data }
 }
 
-// School websites and scholarship details, for people with full access only (step327). One request; it was four.
+// The entry rules of every scholarship (level, course, aggregate, SAT, deadline), for people with full access only (step328).
+// The long texts are read one scholarship at a time (getScholarshipTexts): sending them all was 0.9 MB on every visit.
 export async function loadMemberCatalog() {
-  const { data, error } = await supabase.rpc('member_catalogue')
+  const { data, error } = await supabase.rpc('member_scholarship_rules')
   fail(error, 'Could not load the scholarship details.')
   return data
 }
 
+// What the scholarship page shows on top of the list: the award, who can apply and the official link.
+export async function getScholarshipTexts(id) {
+  const { data, error } = await supabase.from('scholarships').select('award_note, criteria, link').eq('id', id).maybeSingle()
+  fail(error, 'Could not load the details of this scholarship.')
+  return { awardNote: data?.award_note || '', criteria: data?.criteria || '', link: data?.link || '' }
+}
+
 // Programmes are not in the catalogue. Pages search them on the server, a page at a time.
 export function buildCatalog(pub, member) {
-  const fullSchools = Object.fromEntries((member?.schools || []).map((x) => [x.id, x]))
-  const fullSch = Object.fromEntries((member?.scholarships || []).map((x) => [x.id, x]))
+  const rules = Object.fromEntries((member || []).map((x) => [x.id, x]))
 
-  const schools = pub.schools.map((x) => ({ id: x.id, name: x.name, country: x.country, type: x.type, city: x.city, website: fullSchools[x.id]?.website || '', category: x.category || '', logoUrl: x.logo_url || logoFor(x.name), verified: x.verified, demo: x.demo, programCount: x.program_count ?? 0 }))
+  const schools = pub.schools.map((x) => ({ id: x.id, name: x.name, country: x.country, type: x.type, city: x.city, category: x.category || '', logoUrl: x.logo_url || logoFor(x.name), verified: x.verified, demo: x.demo, programCount: x.program_count ?? 0 }))
   const programs = []
 
   const scholarships = pub.scholarships.map((x) => {
-    const f = fullSch[x.id] || {}
+    const f = rules[x.id] || {}
     return {
       id: x.id, name: x.name, funder: x.funder, country: x.country, fundingType: x.funding_type, verified: x.verified, demo: x.demo,
-      schoolId: x.school_id ?? null, field: f.field || '', sourceUrl: f.source_url || '', awardNote: f.award_note || '',
+      schoolId: x.school_id ?? null, field: f.field || '',
       gender: x.gender ?? null, // 'female' or 'male' when only that gender can apply
       level: f.level || '', minAggregate: f.min_aggregate ?? null, minSat: f.min_sat ?? null,
-      criteria: f.criteria || '', deadline: f.deadline || '', link: f.link || '',
+      deadline: f.deadline || '',
     }
   })
   return { schools, programs, scholarships }

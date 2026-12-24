@@ -1,5 +1,6 @@
 // Plain-language facts for a programme. Only what we hold: a rule we do not have is left out (Rosan, 22 Dec).
 import { needsText } from './subjectNeeds'
+import { averageText } from './wassceAverage'
 export const SAT = { required: 'Required', optional: 'Optional', not_considered: 'Not used' }
 export const money = (n, cur) => `${cur} ${Number(n).toLocaleString()}`
 
@@ -42,6 +43,7 @@ export function needs(v, masters) {
   else if (!masters && !v.requirements?.length) {
     if (v.minWassceGrade) out.push([`${v.minWassceGrade} or better`, 'WASSCE, main subjects'])
     for (const [g, n] of v.wassceCounts || []) out.push([`At least ${n} at ${g}${g === 'A1' ? '' : ' or better'}`, 'WASSCE subjects'])
+    if (v.wassceAverage) out.push([`Average of ${v.wassceAverage.grade}`, `WASSCE: ${averageText(v.wassceAverage)}`])
   }
   if (!masters && v.subjectNeeds) out.push(v.subjectNeeds.length ? [needsText(v.subjectNeeds), 'Subjects you need, at the level the school asks for'] : ['No set subjects', 'The school does not ask for certain electives'])
   if (v.minDegreeClass) out.push([v.minDegreeClass, 'First degree, this class or better'])

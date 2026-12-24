@@ -1,0 +1,21 @@
+{
+  "about": "Schools that ask for an average WASSCE grade (step337). quote = the words on the school's page.",
+  "scale": "A1 = 1, B2 = 2, B3 = 3, C4 = 4, C5 = 5, C6 = 6, D7 = 7, E8 = 8, F9 = 9. The average is taken over these numbers; schools may use percentages.",
+  "rules": [
+    {"school": "Brock University", "says": "At least 6 subjects, minimum overall average C4", "source": "https://brocku.ca/admissions/requirements-by-country/", "read": "2026-12-24, through a web search (the site refuses cloud requests)"},
+    {"school": "St. Thomas University", "says": "Average of C4 across five academic subjects, including English", "source": "https://communications.stu.ca/international-admissions", "read": "Nov 2026, not re-read (the network settings block the site)"},
+    {"school": "University of Ottawa", "says": "Minimum average of 75% (B3), may be higher for some programmes", "source": "https://www.uottawa.ca/study/undergraduate-studies/international-applicants/ghana", "read": "2026-12-24"},
+    {"school": "Laurentian University", "says": "Ghana: min average of C4 or higher. Another part of the page says final grades of C4 or better are required for most programmes", "source": "https://laurentian.ca/academics/admissions/international/undergraduate-admissions", "read": "2026-12-24"},
+    {"school": "Memorial University of Newfoundland and Labrador", "says": "Minimum average of C4 in the five required subject areas, with a passing grade in each", "source": "https://www.mun.ca/undergrad/admissions/i-want-to-apply/international-high-school-curriculum-requirements/west-african-examinations-council-waec-or-nation/", "read": "2026-12-24"},
+    {"school": "The University of Winnipeg", "says": "5 academic passes, including English, with an average of B (B3)", "source": "https://www.uwinnipeg.ca/future-student/international/countries-a-to-z/-g-.html", "read": "2026-12-24, through a web search (the site refuses cloud requests)"},
+    {"school": "University of Northern British Columbia", "says": "Minimum overall average D7 on English and four other subjects", "source": "https://www.unbc.ca/sites/default/files/sections/admissions/undergraduate/ghana-admissionrequirementssept2021at.pdf", "read": "2026-12-24, through a web search. The sheet is from Sept 2021"},
+    {"school": "University of Iowa", "says": "Minimum average overall grade on core academic subjects: C4 (WASSCE since 2006)", "source": "https://admissions.uiowa.edu/apply/academic-requirements-country", "read": "2026-12-24. Nursing, teaching, social work and similar left out"},
+    {"school": "James Madison University", "says": "WASSCE: minimum average of B3 or Good", "source": "https://www.jmu.edu/admissions/apply/country-reqs/africa-and-middle-east/ghana.shtml", "read": "2026-12-24. Nursing, teaching, social work and similar left out"},
+    {"school": "University of Manitoba", "says": "Set for each course: average C5, B3 or B2 over four subjects with English and Mathematics, none below C6 (C5 for Commerce and Engineering); Fine Arts C5 over the top three", "source": "https://umanitoba.ca/explore/undergraduate-admissions/requirements/international-admission-requirements", "read": "2026-12-24. 9 courses have no rule there for entry straight from school"}
+  ],
+  "left_as_they_are": [
+    {"school": "Queen's University (Canada)", "why": "Asks for a combination of B2 and B3, so B3 in each subject stays"},
+    {"school": "University of Windsor", "why": "Its WAEC average (B3, top five) is given for Nigeria only"},
+    {"school": "Texas State University", "why": "Its average is for the last three school years, not for WASSCE"}
+  ]
+}

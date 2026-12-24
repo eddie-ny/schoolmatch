@@ -14,6 +14,7 @@ import { forLevel, useSchoolScholarships } from '../hooks/useSchoolScholarships'
 import { fundingRank } from '../lib/scholarshipSections'
 import { matchScholarship } from '../lib/scholarshipMatch'
 import { subjectCheck } from '../lib/subjectNeeds'
+import { averageMet, averageText } from '../lib/wassceAverage'
 
 // Eligibility for the International path.
 // Bachelors: WASSCE grades, SAT score and English proof, checked against each school's published rules.
@@ -34,14 +35,14 @@ const TESTS = [
 function bachelorsChecks(p, me) {
   const checks = []
   const counts = p.wassceCounts || []
-  const needs = [p.minWassceGrade && `${p.minWassceGrade} or better in all six`, ...counts.map(([g, n]) => `at least ${n} at ${g}${g === 'A1' ? '' : ' or better'}`)].filter(Boolean).join(', and ')
+  const needs = [p.minWassceGrade && `${p.minWassceGrade} or better in all six`, ...counts.map(([g, n]) => `at least ${n} at ${g}${g === 'A1' ? '' : ' or better'}`), p.wassceAverage && averageText(p.wassceAverage)].filter(Boolean).join(', and ')
   if (p.wassceAlone === false) checks.push({ k: 'WASSCE', state: 'fail', more: true, ask: true, text: 'Not enough on its own. You need a foundation year or another qualification first.' })
   else if (!needs) checks.push({ k: 'WASSCE', state: 'unknown', missing: true })
   // UK: a grade without a confirmed "WASSCE alone is enough" may be only for English or a foundation year, so it is never shown as met (also in step332).
   else if (p.schoolCountry === 'United Kingdom' && p.wassceAlone == null) checks.push({ k: 'WASSCE', state: 'unknown', ask: true, text: `${p.minWassceGrade} or better is listed. The school may ask for more.` })
   else if (me.grades.some((g) => !g)) checks.push({ k: 'WASSCE', state: 'unknown', text: `Needs ${needs}. Enter all six grades.` })
-  else if ((!p.minWassceGrade || me.grades.every((g) => gradeOk(g, p.minWassceGrade))) && counts.every(([need, n]) => me.grades.filter((g) => gradeOk(g, need)).length >= n)) checks.push({ k: 'WASSCE', state: 'pass', proved: true, text: `You have ${needs}` })
-  else checks.push({ k: 'WASSCE', state: 'fail', text: `Needs ${needs}. Some of your grades are lower.` })
+  else if ((!p.minWassceGrade || me.grades.every((g) => gradeOk(g, p.minWassceGrade))) && counts.every(([need, n]) => me.grades.filter((g) => gradeOk(g, need)).length >= n) && (!p.wassceAverage || averageMet(p.wassceAverage, me.grades))) checks.push({ k: 'WASSCE', state: 'pass', proved: true, text: `You have ${needs}` })
+  else checks.push({ k: 'WASSCE', state: 'fail', text: `Needs ${needs}. ${p.wassceAverage ? 'Your grades are lower.' : 'Some of your grades are lower.'}` })
 
   // Outside the US and Canada the SAT is normally not part of entry, so having no rule is not a gap.
   if (!p.satPolicy && !['United States', 'Canada'].includes(p.schoolCountry)) { /* no line */ }

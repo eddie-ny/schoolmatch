@@ -9,6 +9,7 @@ import { HeartButton, Monogram, ScholarshipCard } from '../components/Cards'
 import { forLevel, useSchoolScholarships } from '../hooks/useSchoolScholarships'
 import { getProgramGroup } from '../lib/api'
 import { variantLabel } from '../lib/variants'
+import { needsText } from '../lib/subjectNeeds'
 import { fullDegreeName } from '../lib/degreeNames'
 
 const SAT = { required: 'Required', optional: 'Optional', not_considered: 'Not considered' }
@@ -59,6 +60,7 @@ function keyFacts(v, masters) {
       : 'Your 3 best electives, any subjects'])
   }
   if (v.minWassceGrade && !v.requirements?.length) out.push(['WASSCE results', `${v.minWassceGrade} or better in your main subjects`])
+  if (!masters && v.subjectNeeds) out.push(['Subjects', v.subjectNeeds.length ? `${needsText(v.subjectNeeds)}, at the level the school asks for` : 'The school sets no subjects'])
   if (masters && v.mastersFormat) out.push(['How you study', v.mastersFormat])
   if (v.minDegreeClass) out.push(['Your first degree', `${v.minDegreeClass} or better`])
   if (v.minGpa != null) out.push(['Minimum GPA', `${v.minGpa.toFixed(2)} out of 4.0`])

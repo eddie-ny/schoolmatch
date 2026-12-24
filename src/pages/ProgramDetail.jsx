@@ -10,6 +10,7 @@ import { forLevel, useSchoolScholarships } from '../hooks/useSchoolScholarships'
 import { getProgramGroup } from '../lib/api'
 import { variantLabel } from '../lib/variants'
 import { needsText } from '../lib/subjectNeeds'
+import { averageText } from '../lib/wassceAverage'
 import { fullDegreeName } from '../lib/degreeNames'
 
 const SAT = { required: 'Required', optional: 'Optional', not_considered: 'Not considered' }
@@ -60,6 +61,7 @@ function keyFacts(v, masters) {
       : 'Your 3 best electives, any subjects'])
   }
   if (v.minWassceGrade && !v.requirements?.length) out.push(['WASSCE results', `${v.minWassceGrade} or better in your main subjects`])
+  if (v.wassceAverage) out.push(['WASSCE results', `You need ${averageText(v.wassceAverage)}`])
   if (!masters && v.subjectNeeds) out.push(['Subjects', v.subjectNeeds.length ? `${needsText(v.subjectNeeds)}, at the level the school asks for` : 'The school sets no subjects'])
   if (masters && v.mastersFormat) out.push(['How you study', v.mastersFormat])
   if (v.minDegreeClass) out.push(['Your first degree', `${v.minDegreeClass} or better`])

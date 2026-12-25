@@ -1,0 +1,74 @@
+{
+ "8429f7c8-d2ab-4bd9-b2d8-cadbdd6d2a18": {
+  "school": "California State University-Chico",
+  "from": "optional",
+  "to": "not_considered",
+  "programmes": 83,
+  "url": "https://www.calstate.edu/apply/freshman/getting_into_the_csu/pages/testing-requirements.aspx",
+  "words": "The CSU no longer uses SAT or ACT scores in admission, for every campus."
+ },
+ "2ee7ee7a-5f6e-4c0e-90a7-2be1e918bdd6": {
+  "school": "California State University-Monterey Bay",
+  "from": "optional",
+  "to": "not_considered",
+  "programmes": 29,
+  "url": "https://www.calstate.edu/apply/freshman/getting_into_the_csu/pages/testing-requirements.aspx",
+  "words": "The CSU no longer uses SAT or ACT scores in admission, for every campus."
+ },
+ "d5fb5fe3-cb06-4351-8d4b-676f2b2713db": {
+  "school": "California State University-San Marcos",
+  "from": "optional",
+  "to": "not_considered",
+  "programmes": 51,
+  "url": "https://www.calstate.edu/apply/freshman/getting_into_the_csu/pages/testing-requirements.aspx",
+  "words": "The CSU no longer uses SAT or ACT scores in admission, for every campus."
+ },
+ "1c4f32fd-f7c7-478e-87b9-a0bd17025a39": {
+  "school": "San Francisco State University",
+  "from": "optional",
+  "to": "not_considered",
+  "programmes": 78,
+  "url": "https://www.calstate.edu/apply/freshman/getting_into_the_csu/pages/testing-requirements.aspx",
+  "words": "The CSU no longer uses SAT or ACT scores in admission, for every campus."
+ },
+ "1f12230b-433c-46a4-9d48-a14926270999": {
+  "school": "University of Louisiana at Monroe",
+  "from": "optional",
+  "to": "required",
+  "programmes": 37,
+  "url": "https://www.ulm.edu/admissions/international.html",
+  "words": "International students must take the SAT or ACT to be admitted."
+ },
+ "2c8e8919-0abc-437b-b1de-8fda88736e90": {
+  "school": "University of Southern Mississippi",
+  "from": "required",
+  "to": "optional",
+  "programmes": 69,
+  "url": "https://www.usm.edu/undergraduate-admissions/international-admissions/index.php",
+  "words": "International applicants: SAT or ACT is optional, needed only for the freshman merit scholarship."
+ },
+ "ddbd10c6-0131-413d-822c-d6a893207ec5": {
+  "school": "University of Central Oklahoma",
+  "from": "required",
+  "to": "optional",
+  "programmes": 68,
+  "url": "https://www.uco.edu/students/oga/future-students/undergraduate-admissions",
+  "words": "International freshmen can be admitted on high school grades (2.70 GPA); a test score is the other route."
+ },
+ "2cd6532e-b3c0-4ea3-a9ea-62912654c342": {
+  "school": "Dalton State College",
+  "from": "required",
+  "to": "optional",
+  "programmes": 24,
+  "url": "https://www.daltonstate.edu/admissions/admission-requirements/",
+  "words": "ACT and SAT scores are currently waived for acceptance; the university system lists it as test-optional by policy."
+ },
+ "433833ae-ecab-44a2-889c-a95d2ef125b8": {
+  "school": "The University of Tennessee-Chattanooga",
+  "from": "required",
+  "to": "optional",
+  "programmes": 44,
+  "url": "https://www.utc.edu/academic-affairs/center-for-global-education/international-student-and-scholar-services/prospective-students",
+  "words": "International applicants are strongly encouraged to send SAT scores; without one they may sit the ACT on campus in the first semester."
+ }
+}

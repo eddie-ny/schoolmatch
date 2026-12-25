@@ -1,5 +1,6 @@
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
 import { useAuth } from './AuthContext'
 import EligibilityScreen from './EligibilityScreen'
 import { Answer, Check, Empty, Funding, Gate, Head, Heart, ListCard, Tag, place } from './cards'
@@ -10,10 +11,10 @@ import * as api from './lib/api'
 import { getAccess } from './lib/access'
 import { DEGREE_CLASSES, GRADES, colors } from './lib/constants'
 import { fundingRank } from './lib/scholarshipSections'
-import { subjectCheck } from './lib/subjectNeeds'
+import { subjectCheck, subjectList } from './lib/subjectNeeds'
 import { averageMet, averageText } from './lib/wassceAverage'
 import { useDebounced } from './SchoolParts'
-import { BackLink, Button, Card, Chip, ErrorText, Field, Fold, H2, Input, Item, Rows, Screen, Seg, SelectField, ShellActions, Spinner, Steps, Title, styles, useScope, useTabBack } from './ui'
+import { BackLink, Button, Card, Chip, ErrorText, Field, Fold, H2, Input, Item, Rows, Screen, Seg, SelectField, Sheet, ShellActions, Spinner, Steps, Title, styles, useScope, useTabBack } from './ui'
 
 // Your chances, in Ghana or abroad (the switch in the header). Ghana is EligibilityScreen; abroad is below.
 export default function EligibilityTab({ initialProgram = '', initialSat = '' }) {
@@ -71,8 +72,7 @@ function bachelorsChecks(p, me) {
     else if (Number(me.score) >= need[me.test]) checks.push({ k: 'English', state: 'pass', proved: true, text: `Your ${TESTS.find((t) => t.value === me.test).label.split(' ')[0]} score meets the minimum of ${need[me.test]}` })
     else checks.push({ k: 'English', state: 'fail', text: `Your score is below the minimum of ${need[me.test]}` })
   }
-  // Outside this list a missing rule is left out, but a course can still need set electives, so this line always shows (Rosan, 22 Dec).
-  checks.push(subjectCheck(p.subjectNeeds, me.subjects))
+  checks.push({ ...subjectCheck(p.subjectNeeds, me.subjects), list: subjectList(p.subjectNeeds, me.subjects) })
   return checks
 }
 
@@ -141,6 +141,25 @@ const ProgramCard = ({ row: { p, lab, aid }, onPress }) => (
     right={aid.length > 0 && <Tag text={aid[0].fundingType === 'Full' ? 'Full scholarship' : 'Scholarship'} />} heart={<Heart id={p.id} name={p.name} />} onPress={onPress} />
 )
 
+// The Subjects line says yes or no. A tap on it, or on its i, shows the subjects.
+const SUBJECT_TEXT = { pass: 'You have the subjects', fail: 'Tap to see what it needs', unknown: 'Tap to see them' }
+function SubjectLine({ check: c }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel="Subjects this course needs" hitSlop={8} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 10 }, pressed && styles.pressed]}>
+        <View style={{ flex: 1 }}><Check kind={KIND(c)} title={c.label || c.k} text={SUBJECT_TEXT[c.state]} /></View>
+        <Ionicons name="information-circle-outline" size={26} color={colors.greenInk} />
+      </Pressable>
+      <Sheet open={open} title="Subjects for this course" onClose={() => setOpen(false)}>
+        <Card style={{ gap: 16 }}>{c.list.map((g) => <Check key={g.text} kind={g.have ? 'good' : g.have === false ? 'fail' : 'info'} title={g.text} />)}</Card>
+        {c.state === 'unknown' && <Text style={styles.small}>Add your electives to see which ones you have.</Text>}
+      </Sheet>
+    </>
+  )
+}
+const KIND = (c) => (c.state === 'pass' ? 'good' : c.todo ? 'todo' : c.state === 'fail' ? 'fail' : c.ok ? 'good' : 'info')
+
 // One programme, opened from the list: the student's check, the scholarships there, and the school's own words behind a tap.
 export function EligibilityDetail({ row, masters, onBack, onOpenProgram }) {
   const { openScholarship } = useContext(ShellActions)
@@ -156,7 +175,7 @@ export function EligibilityDetail({ row, masters, onBack, onOpenProgram }) {
       <Card style={{ paddingVertical: 18, gap: 16 }}>
         <H2>Your check</H2>
         {known.length === 0 && <Answer kind={lab.kind} text={lab.text} />}
-        {lines.map((c) => <Check key={c.k} kind={c.state === 'pass' ? 'good' : c.todo ? 'todo' : c.state === 'fail' ? 'fail' : c.ok ? 'good' : 'info'} title={c.label || c.k} text={c.text} />)}
+        {lines.map((c) => (c.list?.length ? <SubjectLine key={c.k} check={c} /> : <Check key={c.k} kind={KIND(c)} title={c.label || c.k} text={c.text} />))}
       </Card>
       {aid.length > 0 && (
         <>

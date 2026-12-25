@@ -11,6 +11,7 @@ import EligibilityTab, { EligibilityDetail } from './IntlEligibilityScreen'
 import { DocumentsPage, MyPlanPage, PasswordPage, ProfilePage, SavedPage, SettingsPage, TwoStepPage, YouPage } from './AccountPages'
 import { InvitePage } from './MorePages'
 import { ContactPage } from './Pages'
+import { useKeyboard } from './keyboard'
 import { SavedProvider } from './SavedContext'
 import { ScholarshipProvider } from './ScholarshipContext'
 import { ProgramDetail, ProgramsList } from './ProgramScreens'
@@ -70,6 +71,7 @@ export default function Shell() {
   }, [])
   const tipDone = () => { setTip(false); AsyncStorage.setItem(TIP_KEY, '1').catch(() => {}) }
   const { user, signOut } = useAuth()
+  const typing = !!useKeyboard() // the tabs make room for the page while the keyboard is open
   const counter = useRef(1)
   const mk = (s) => ({ key: counter.current++, ...s })
   const [tab, setTab] = useState('home')
@@ -167,7 +169,7 @@ export default function Shell() {
             </View>
           ))}
         </View>
-        {isRoot(top) && <TabBar active={top.name === 'you' ? '' : tab} onPress={(k) => { closeYou(); if (k === tab) toRoot(k); else show(k) }} />}
+        {isRoot(top) && !typing && <TabBar active={top.name === 'you' ? '' : tab} onPress={(k) => { closeYou(); if (k === tab) toRoot(k); else show(k) }} />}
         <ConfirmDialog
           open={confirmOut} title="Sign out?" text="You will need to sign in again to see your results."
           confirmLabel="Sign out" cancelLabel="Stay signed in"

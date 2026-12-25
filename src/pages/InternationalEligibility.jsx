@@ -68,7 +68,6 @@ function bachelorsChecks(p, me) {
     else if (Number(me.score) >= need[me.test]) checks.push({ k: 'English', state: 'pass', proved: true, text: `Your ${TESTS.find((t) => t.id === me.test).label.split(' ')[0]} score meets the minimum of ${need[me.test]}` })
     else checks.push({ k: 'English', state: 'fail', text: `Your score is below the minimum of ${need[me.test]}` })
   }
-  // Outside this list a missing rule is left out, but a course can still need set electives, so this line always shows (Rosan, 22 Dec).
   checks.push(subjectCheck(p.subjectNeeds, me.subjects))
   return checks
 }

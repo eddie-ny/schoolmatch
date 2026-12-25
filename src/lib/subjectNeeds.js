@@ -39,9 +39,10 @@ const say = (g) => (g.need > 1 ? `${NUM[g.need] || g.need} of ${list(g.any.map(n
 export const needsText = (needs) => (needs.every((g) => g.any.length === 1) ? list(needs.map(say), 'and') : needs.map(say).join(', and '))
 
 // One line for "Your check". names are the student's electives; with fewer than three we cannot say a subject is missing.
+// A course whose subjects we do not have shows no line (Rosan, 25 Dec).
 export function subjectCheck(needs, names) {
   const k = 'Subjects'
-  if (!needs) return { k, state: 'unknown', missing: true, note: true, text: 'Check which subjects this course needs' }
+  if (!needs) return { k, state: 'unknown', missing: true }
   if (!needs.length) return { k, state: 'unknown', missing: true, note: true, ok: true, text: 'No set electives here' }
   const have = subjectKeys(names)
   const lacks = needs.filter((g) => g.any.filter((s) => have.includes(key(s))).length < g.need)

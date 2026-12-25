@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, KeyboardAvoidingView, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { colors } from './lib/constants'
+import { KeyboardRoom, useKeyboard } from './keyboard'
 
 // Where a screen sits: 'root' has the header and the tabs around it, 'sub' was opened on top and fills the phone, false is before sign-in.
 export const InShell = createContext(false)
@@ -11,20 +12,35 @@ export const BackLabel = createContext('Back')
 // Lets any screen open a menu page (for example Profile) or switch tab without passing functions down.
 export const ShellActions = createContext({ openPage: () => {}, goTab: () => {}, openSchool: () => {}, openScholarship: () => {}, openCheck: () => {}, signOut: () => {}, tabBack: { current: {} } })
 
+// A sheet has its own box to type in, so the page behind it stays where it is.
+let sheets = 0
+
 // footer: buttons that stay at the bottom. hero: a picture that runs to the edges at the top.
 export function Screen({ children, onRefresh, refreshing = false, footer, hero, gap = 18 }) {
   const place = useContext(InShell)
   const insets = useSafeAreaInsets()
   const root = place === 'root'
+  const typing = !!useKeyboard()
+  const list = useRef(null)
+  const top = useRef(0)
+  // The page got shorter for the keyboard: scroll until the box being typed in shows.
+  const reveal = () => setTimeout(() => {
+    const input = typing && !sheets && TextInput.State.currentlyFocusedInput()
+    if (!input || !list.current) return
+    input.measureInWindow((x, y, w, h) => list.current?.measureInWindow((lx, ly, lw, lh) => {
+      const under = y + h + 16 - (ly + lh)
+      if (lh > 0 && under > 0) list.current?.scrollTo({ y: top.current + Math.min(under, y - ly), animated: true })
+    }))
+  }, 60)
   return (
-    <KeyboardAvoidingView style={styles.flex} behavior="padding">
-      <ScrollView style={styles.flex} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}
+    <KeyboardRoom style={styles.flex}>
+      <ScrollView ref={list} onLayout={reveal} onScroll={(e) => { top.current = e.nativeEvent.contentOffset.y }} scrollEventThrottle={16} style={styles.flex} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}
         refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[colors.orange]} tintColor={colors.orange} progressViewOffset={root ? 0 : insets.top} /> : undefined}>
         {hero}
         <View style={{ paddingHorizontal: 16, gap, paddingTop: hero ? 0 : root ? 8 : insets.top + 8, paddingBottom: root || footer ? 28 : insets.bottom + 32 }}>{children}</View>
       </ScrollView>
-      {!!footer && <View style={[styles.footer, { paddingBottom: insets.bottom + 14 }]}>{footer}</View>}
-    </KeyboardAvoidingView>
+      {!!footer && <View style={[styles.footer, { paddingBottom: (typing ? 0 : insets.bottom) + 14 }]}>{footer}</View>}
+    </KeyboardRoom>
   )
 }
 
@@ -143,14 +159,20 @@ export const Notice = ({ children, tone = 'green' }) => (
 )
 
 // A page that slides up from the bottom. children scroll, footer stays.
-export function Sheet({ open, title, onClose, children, footer }) {
+// tall: always the full height, so a box to type in stays at the top when the list under it gets short.
+export function Sheet({ open, title, onClose, children, footer, tall }) {
   const insets = useSafeAreaInsets()
+  useEffect(() => {
+    if (!open) return undefined
+    sheets++
+    return () => { sheets-- }
+  }, [open])
   return (
     <Modal visible={open} transparent animationType="slide" statusBarTranslucent onRequestClose={onClose}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+      <KeyboardRoom style={{ flex: 1 }}>
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
           <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" />
-          <View style={[styles.sheet, { paddingBottom: insets.bottom + 18 }]}>
+          <View style={[styles.sheet, tall && { height: '88%' }, { paddingBottom: insets.bottom + 18 }]}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <Text style={[styles.title, { flex: 1, fontSize: 24, lineHeight: 30 }]} accessibilityRole="header">{title}</Text>
               <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" style={styles.close}><Ionicons name="close" size={22} color={colors.ink} /></Pressable>
@@ -159,7 +181,7 @@ export function Sheet({ open, title, onClose, children, footer }) {
             {!!footer && <View style={{ flexDirection: 'row', gap: 10 }}>{footer}</View>}
           </View>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardRoom>
     </Modal>
   )
 }
@@ -173,7 +195,7 @@ export function PickSheet({ open, title, value, options, onChange, onClose, sear
   const shown = words.length ? options.filter((o) => o.value !== '' && words.every((w) => String(o.label).toLowerCase().includes(w))) : options
   const close = () => { onClose(); setQ('') }
   return (
-    <Sheet open={open} title={title} onClose={close}>
+    <Sheet open={open} title={title} onClose={close} tall={searchable}>
       {searchable && (
         <View style={styles.search}>
           <Ionicons name="search" size={20} color={colors.greenInk} />

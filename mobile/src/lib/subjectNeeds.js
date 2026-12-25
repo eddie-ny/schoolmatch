@@ -39,13 +39,25 @@ const say = (g) => (g.need > 1 ? `${NUM[g.need] || g.need} of ${list(g.any.map(n
 export const needsText = (needs) => (needs.every((g) => g.any.length === 1) ? list(needs.map(say), 'and') : needs.map(say).join(', and '))
 
 // One line for "Your check". names are the student's electives; with fewer than three we cannot say a subject is missing.
+// A course whose subjects we do not have shows no line (Rosan, 25 Dec).
 export function subjectCheck(needs, names) {
   const k = 'Subjects'
-  if (!needs) return { k, state: 'unknown', missing: true, note: true, text: 'Check which subjects this course needs' }
+  if (!needs) return { k, state: 'unknown', missing: true }
   if (!needs.length) return { k, state: 'unknown', missing: true, note: true, ok: true, text: 'No set electives here' }
   const have = subjectKeys(names)
   const lacks = needs.filter((g) => g.any.filter((s) => have.includes(key(s))).length < g.need)
   if (!lacks.length) return { k, state: 'pass', proved: true, text: `You have ${needsText(needs)}` }
   if (have.filter((s) => s !== ANY_LANGUAGE).length < 3) return { k, state: 'unknown', text: `Needs ${needsText(needs)}. Add your electives to check.` }
   return { k, state: 'fail', label: 'Subject missing', short: lacks.length === 1 && lacks[0].any.length === 1 ? `Needs ${name(lacks[0].any[0])}` : 'Needs other subjects', text: `Needs ${needsText(needs)}` }
+}
+
+// The same rule, one group for each line: what to have, and whether the student has it. have is null while we cannot say.
+export function subjectList(needs, names) {
+  const have = subjectKeys(names)
+  const enough = have.filter((s) => s !== ANY_LANGUAGE).length >= 3
+  return (needs || []).map((g) => {
+    const met = g.any.filter((s) => have.includes(key(s))).length >= g.need
+    const text = say(g)
+    return { text: text.charAt(0).toUpperCase() + text.slice(1), have: met || (enough ? false : null) }
+  })
 }

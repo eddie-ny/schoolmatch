@@ -19,7 +19,7 @@ load = ("create temp table sat (school_id uuid primary key, policy text not null
 where = ("p.school_id = s.school_id and p.level = 'Undergraduate' and p.sat_policy is null\n  and p.id not in ("
          + ', '.join(f"'{i}'" for i in skip) + ')')
 change = f"update public.programs p set sat_policy = s.policy from sat s where {where};\n"
-N = 4542
+N = 4521
 open(f'supabase/{NAME}.sql', 'w').write(f"""-- step338: the SAT rule for {N} US bachelor's programmes at {len(D)} schools that had none, from each school's own pages on 25 Dec 2026.
 -- Schools: {by['optional']} optional, {by['not_considered']} not considered, {by['required']} required. Only empty rules are filled. Nothing else changes.
 -- Data: {DATA}. Run {NAME}_TEST.sql first. Running this twice changes nothing the second time.

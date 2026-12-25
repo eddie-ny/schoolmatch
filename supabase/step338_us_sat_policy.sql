@@ -1,5 +1,5 @@
--- step338: the SAT rule for 4542 US bachelor's programmes at 98 schools that had none, from each school's own pages on 25 Dec 2026.
--- Schools: 59 optional, 35 not considered, 4 required. Only empty rules are filled. Nothing else changes.
+-- step338: the SAT rule for 4521 US bachelor's programmes at 97 schools that had none, from each school's own pages on 25 Dec 2026.
+-- Schools: 59 optional, 35 not considered, 3 required. Only empty rules are filled. Nothing else changes.
 -- Data: scripts/data/us_sat_policy_2026-12-25.json. Run step338_us_sat_policy_TEST.sql first. Running this twice changes nothing the second time.
 -- The eligibility ranking picks the rules up at the next catalogue refresh, which runs by itself.
 begin;
@@ -85,7 +85,6 @@ insert into sat values
 ('c6be4a47-cdaa-4dfa-a295-c39bea025159', 'optional'),
 ('d09d2b8b-e105-4a20-a110-9b75d430f1df', 'optional'),
 ('d18c458f-58d3-4ed9-b31d-2797495817fe', 'optional'),
-('d3493a16-994e-4ba2-9a36-da59f212e0a0', 'required'),
 ('d3514790-dfc1-43e7-b9ce-5b93b90aff60', 'optional'),
 ('d383d5eb-4a49-439c-b2e2-dbe050fec658', 'not_considered'),
 ('d4e2cb42-9f7b-4bb0-9cce-3a81e80ca5e2', 'not_considered'),

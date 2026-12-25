@@ -83,7 +83,6 @@ insert into sat values
 ('c6be4a47-cdaa-4dfa-a295-c39bea025159', 'optional'),
 ('d09d2b8b-e105-4a20-a110-9b75d430f1df', 'optional'),
 ('d18c458f-58d3-4ed9-b31d-2797495817fe', 'optional'),
-('d3493a16-994e-4ba2-9a36-da59f212e0a0', 'required'),
 ('d3514790-dfc1-43e7-b9ce-5b93b90aff60', 'optional'),
 ('d383d5eb-4a49-439c-b2e2-dbe050fec658', 'not_considered'),
 ('d4e2cb42-9f7b-4bb0-9cce-3a81e80ca5e2', 'not_considered'),
@@ -112,7 +111,7 @@ begin
   select count(*) into n from sat s left join schools c on c.id = s.school_id and c.country = 'United States' where c.id is null;
   if n > 0 then raise exception 'FAIL: % schools are not US schools in the database', n; end if;
   select count(*) into n from pg_temp.t where sat_policy is distinct from before;
-  if n <> 4542 then raise exception 'FAIL: filled %, expected 4542', n; end if;
+  if n <> 4521 then raise exception 'FAIL: filled %, expected 4521', n; end if;
   select count(*) into n from pg_temp.t where sat_policy is distinct from before and (before is not null or level <> 'Undergraduate');
   if n > 0 then raise exception 'FAIL: % rules on the wrong programmes', n; end if;
   select count(*) into n from pg_temp.t where sat_policy is not null and sat_policy not in ('required', 'optional', 'not_considered');

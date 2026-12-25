@@ -114,6 +114,11 @@ Contract: GHS 16,000, 4 months free maintenance after completion, one paid packa
 
 ## 9. Log (newest first; short entries)
 
+### 25 Dec 2026: app, typing above the keyboard and the subjects behind the i (PR 92, Expo Go preview)
+- On the owner's Android phone the page vanished while typing: Expo Go shrinks the app for the keyboard and `KeyboardAvoidingView` (padding on Android since PR 77) added the space again. `mobile/src/keyboard.js` measures what is really covered and adds only that. Use `KeyboardRoom`, not `KeyboardAvoidingView`. The public Android app (7e96601) still has the old code; not known if it shows the fault there.
+- Owner's rule (25 Dec), replaces the 22 Dec one: a tap on the i shows a course's subjects; when we do not have them there is no Subjects line. App only. The website still says "Check which subjects this course needs", so `subjectNeeds.js` differs there (null case, and `subjectList`) until the owner says yes to the same change on the website.
+- Release to the public Android app needs the owner's yes after trying it in Expo Go.
+
 ### 24 Dec 2026: schools that ask for an average WASSCE grade (step337, applied)
 - APPLIED 24 Dec 11:59 to 12:02 UTC by Claude after the owner's yes: TEST passed live, then step337 and step337b. Website PR #89 and app PR #90 merged (Expo Go). The public Android app waits for the owner to test in Expo Go and say yes.
 - New column `programs.wassce_average`, for example `{"grade":"C4","of":5,"core":[1],"floor":"E8"}`: the best 5 subjects average C4, English always counts, none below E8. 684 bachelor's programmes at 10 schools get one; the old "this grade in all six" goes. 9 Manitoba courses lose their C5, because its page gives no rule for them.

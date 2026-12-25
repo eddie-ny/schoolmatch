@@ -1,0 +1,146 @@
+{
+ "d08e9242-a8d9-46db-ace8-3eb50fc52a99": {
+  "school": "Cornell University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 81,
+  "url": "https://faq.enrollment.cornell.edu/admissions/standardized-testing/does-cornell-university-require-sat-or-act",
+  "words": "SAT or ACT required for students applying to enrol in fall 2026 or later, all undergraduate colleges."
+ },
+ "817b941d-078b-46de-9b0a-5f1d2b691ef7": {
+  "school": "Stanford University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 52,
+  "url": "https://admission.stanford.edu/apply/international/index.html",
+  "words": "ACT or SAT is required, also on the international applicants page; English tests cannot replace it."
+ },
+ "ebff605d-704e-4cc9-9ed3-538976348df5": {
+  "school": "University of Pennsylvania",
+  "from": "optional",
+  "to": "required",
+  "programmes": 77,
+  "url": "https://admissions.upenn.edu/how-to-apply/preparing-your-application/testing",
+  "words": "SAT or ACT required for domestic and international first-year applicants; a hardship waiver exists, for example when no test centre is available."
+ },
+ "52712d1f-b39e-4b46-a9f7-cc5b3472d569": {
+  "school": "Johns Hopkins University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 63,
+  "url": "https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/standardized-testing/",
+  "words": "First-year applicants must submit SAT or ACT scores."
+ },
+ "f3a08818-a7a6-4186-92e9-6c0065f25988": {
+  "school": "Yale University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 51,
+  "url": "https://admissions.yale.edu/standardized-testing",
+  "words": "From 2026-27 the ACT or SAT is required; AP, IB and international leaving exams do not fulfil it."
+ },
+ "068f3dff-c0e4-44a2-89a1-4a972349dd34": {
+  "school": "Brown University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 59,
+  "url": "https://admission.brown.edu/first-year/standardized-tests",
+  "words": "SAT or ACT required for all first-year applicants; those who could not test explain why."
+ },
+ "50ec5b8d-993c-4905-889d-9b46992e497c": {
+  "school": "Auburn University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 93,
+  "url": "https://auburn.edu/admissions/prospective-students/international/index.php",
+  "words": "ACT or SAT required of all international freshmen; the test-optional path ends with fall 2026."
+ },
+ "cc0694db-6519-4f07-a618-f17f0c70ab02": {
+  "school": "Kennesaw State University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 70,
+  "url": "https://www.kennesaw.edu/admissions/undergraduate/admission-requirements/international.php",
+  "words": "First-year students, international included, must submit SAT or ACT scores."
+ },
+ "6bb975d7-d9e5-4a6d-b1a4-0763fb8834db": {
+  "school": "Georgia Southern University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 76,
+  "url": "https://www.georgiasouthern.edu/admissions-aid/international-students/admission-requirements-for-international-students",
+  "words": "International first-year applicants need SAT or ACT scores."
+ },
+ "0b3b97f8-2c43-49f7-807d-ead68d8a51c1": {
+  "school": "Georgia State University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 54,
+  "url": "https://admissions.gsu.edu/bachelors-degree/apply/int-first-years/",
+  "words": "International first-year applicants to the Atlanta campus for fall 2026 or later must submit SAT or ACT scores."
+ },
+ "ea1d56d7-6195-466d-9147-0ebc84f6164d": {
+  "school": "Texas State University",
+  "from": "required",
+  "to": "optional",
+  "programmes": 77,
+  "url": "https://www.admissions.txst.edu/contact/faq.html",
+  "words": "International students need no ACT or SAT score unless they attended a US high school for 2 years or more."
+ },
+ "579e7b52-9850-46dd-ab99-578a101f4ee8": {
+  "school": "University of Southern Maine",
+  "from": "required",
+  "to": "optional",
+  "programmes": 54,
+  "url": "https://usm.maine.edu/office-of-admissions/apply/undergraduate-admission/",
+  "words": "SAT or ACT scores are not required; applicants may send them."
+ },
+ "c6ccaed7-79a1-4b99-815f-aede7bfab49c": {
+  "school": "University of Nebraska at Omaha",
+  "from": "required",
+  "to": "optional",
+  "programmes": 68,
+  "url": "https://www.unomaha.edu/undergraduate-admissions/apply/first-year/requirements.php",
+  "words": "A test score is only one of three ways to qualify; a 3.0 GPA or upper half of the class also does."
+ },
+ "e597c805-0e3f-4e30-8a49-52015e5bb249": {
+  "school": "University of Connecticut",
+  "from": "required",
+  "to": "optional",
+  "programmes": 85,
+  "url": "https://admissions.uconn.edu/apply/international/first-year/",
+  "words": "UConn is test-optional; no applicant is disadvantaged without a score."
+ },
+ "df40cd48-a636-4cff-b465-6164b2f016aa": {
+  "school": "University of Connecticut-Avery Point",
+  "from": "required",
+  "to": "optional",
+  "programmes": 85,
+  "url": "https://admissions.uconn.edu/apply/international/first-year/",
+  "words": "UConn is test-optional; no applicant is disadvantaged without a score."
+ },
+ "f6ebc7fa-2760-49fd-86a1-0808a2dbe967": {
+  "school": "University of Connecticut-Hartford Campus",
+  "from": "required",
+  "to": "optional",
+  "programmes": 85,
+  "url": "https://admissions.uconn.edu/apply/international/first-year/",
+  "words": "UConn is test-optional; no applicant is disadvantaged without a score."
+ },
+ "f15a741e-37c1-4653-a3a7-c38cfe604151": {
+  "school": "University of Connecticut-Stamford",
+  "from": "required",
+  "to": "optional",
+  "programmes": 85,
+  "url": "https://admissions.uconn.edu/apply/international/first-year/",
+  "words": "UConn is test-optional; no applicant is disadvantaged without a score."
+ },
+ "f564b5af-d3b6-4e9b-9833-bde7caf0ce61": {
+  "school": "University of Connecticut-Waterbury Campus",
+  "from": "required",
+  "to": "optional",
+  "programmes": 85,
+  "url": "https://admissions.uconn.edu/apply/international/first-year/",
+  "words": "UConn is test-optional; no applicant is disadvantaged without a score."
+ }
+}

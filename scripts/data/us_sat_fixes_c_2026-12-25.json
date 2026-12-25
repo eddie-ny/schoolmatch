@@ -1,0 +1,90 @@
+{
+ "6106bfd7-2e3d-4521-bd42-ebbd6fe63942": {
+  "school": "Southeastern Louisiana University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 36,
+  "url": "https://www.southeastern.edu/apply/international/freshmen-materials/",
+  "words": "The SAT or ACT is required for beginning freshman international students to gain admission."
+ },
+ "21615328-0cab-4e40-9640-79e1d731ce8f": {
+  "school": "University of New Orleans",
+  "from": "optional",
+  "to": "required",
+  "programmes": 35,
+  "url": "https://www.uno.edu/admissions/apply-international/requirements",
+  "words": "International freshmen must have the minimum ACT/SAT scores: math ACT 19 or SAT 510. Only prior US college credit replaces the math score."
+ },
+ "9441e5a6-47d2-41b1-80b7-75f502c2b846": {
+  "school": "The University of Texas at El Paso",
+  "from": "optional",
+  "to": "required",
+  "programmes": 58,
+  "url": "https://www.utep.edu/admissions/international-student/",
+  "words": "All international students must submit entrance exam scores: SAT 1070 or ACT 23."
+ },
+ "b27a56ba-9acc-479d-b6a0-2070406beb75": {
+  "school": "Mississippi Valley State University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 24,
+  "url": "https://www.mvsu.edu/international-students",
+  "words": "International freshman applicants are required to submit either the ACT (21 or above) or the SAT. The checklist on another page says \"if taken\"; the catalogue agrees with \"required\"."
+ },
+ "e2d5c4df-d93d-4919-b35f-8d2c05fdabda": {
+  "school": "Texas Southern University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 49,
+  "url": "https://tsu.edu/faqs/international-admission.php",
+  "words": "All incoming freshmen must submit SAT or ACT results, no matter if they live in the US or a foreign country. The 2026-2027 catalogue agrees."
+ },
+ "a81edf4e-9b82-442a-8e48-0985f2d52a21": {
+  "school": "Coastal Carolina University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 51,
+  "url": "https://www.coastal.edu/admissions/international/frequentlyaskedquestions/",
+  "words": "Applicants who finish school in a country on the English-speaking list must take the SAT or ACT (FAQ and catalogue). The English proficiency page lists Ghana and Nigeria."
+ },
+ "09ee7518-1b2a-4908-a8f8-d603bcf5ec71": {
+  "school": "Clayton  State University",
+  "from": "optional",
+  "to": "required",
+  "programmes": 32,
+  "url": "https://www.clayton.edu/admissions/undergrad/freshman.php",
+  "words": "All students applying for Fall 2027 and beyond will be required to submit ACT/SAT scores. The international page also asks freshmen for scores."
+ },
+ "a591db13-439b-4755-b02b-4068b4ddcfc8": {
+  "school": "Louisiana State University at Alexandria",
+  "from": "required",
+  "to": "optional",
+  "programmes": 21,
+  "url": "https://www.lsua.edu/apply/international-students/",
+  "words": "Test scores are not required for admission but are used for scholarships and fee waivers."
+ },
+ "8d2b7457-29af-4353-89f9-8c50e7dfd18f": {
+  "school": "College of the Ozarks",
+  "from": "required",
+  "to": "optional",
+  "programmes": 47,
+  "url": "https://www.cofo.edu/Admissions/Apply",
+  "words": "International applicants: ACT/SAT/CLT scores will be considered if submitted."
+ },
+ "1c6ce3ce-b08a-45a2-a7e0-7b17ff7905c4": {
+  "school": "Ohio State University-Lima Campus",
+  "from": "required",
+  "to": "optional",
+  "programmes": 12,
+  "url": "https://lima.osu.edu/future-students/apply",
+  "words": "Test scores are optional for most regional campus applicants. Only the Columbus campus requires them. No separate rule for students from abroad was found."
+ },
+ "0064ecec-8593-4387-af01-835419566f48": {
+  "school": "University of Minnesota-Crookston",
+  "from": "optional",
+  "to": "not_considered",
+  "programmes": 28,
+  "url": "https://crk.umn.edu/admissions/faq",
+  "words": "Test-free: ACT and SAT scores are not considered in admission, and are not required for international students."
+ }
+}
